@@ -1,0 +1,16 @@
+{
+  "workspaces": [
+    { "code": "harbourview", "clientName": "Harbourview Health (fictional prospect)", "template": "general-hospital", "country": "GB", "timeZone": "Europe/London",
+      "languages": ["en"], "branding": { "displayName": "Harbourview Health", "primaryColour": "#0B5C8C", "logoText": "HH" }, "expiresOn": "2027-01-31" },
+    { "code": "saffron", "clientName": "Saffron Valley Medical Centre (fictional prospect)", "template": "general-hospital", "country": "IN", "timeZone": "Asia/Kolkata",
+      "languages": ["en", "hi"], "branding": { "displayName": "Saffron Valley Medical", "primaryColour": "#9A3412", "logoText": "SV" }, "expiresOn": "2027-01-31" },
+    { "code": "desertrose", "clientName": "Desert Rose Hospital (fictional prospect)", "template": "general-hospital", "country": "AE", "timeZone": "Asia/Dubai",
+      "languages": ["en", "ar"], "branding": { "displayName": "Desert Rose Hospital", "primaryColour": "#7C2D57", "logoText": "DR" }, "expiresOn": "2027-01-31" },
+    { "code": "eastgate", "clientName": "Eastgate Heart Clinic (fictional prospect)", "template": "specialty-clinic", "country": "AU", "timeZone": "Australia/Sydney",
+      "languages": ["en"], "branding": { "displayName": "Eastgate Heart Clinic", "primaryColour": "#14532D", "logoText": "EH" }, "expiresOn": "2027-01-31" },
+    { "code": "lakeshore", "clientName": "Lakeshore Health System (fictional prospect, setup demo)", "template": "fresh-setup", "country": "US", "timeZone": "America/Chicago",
+      "languages": ["en"], "branding": { "displayName": "Lakeshore Health", "primaryColour": "#1E3A8A", "logoText": "LH" }, "expiresOn": "2027-01-31" },
+    { "code": "rehearsal", "clientName": "Internal rehearsal workspace", "template": "general-hospital", "country": "GB", "timeZone": "Europe/London",
+      "languages": ["en", "hi", "ar"], "branding": { "displayName": "MediTwist Rehearsal", "primaryColour": "#0B6B57", "logoText": "MT" }, "expiresOn": "2027-03-31" }
+  ]
+}

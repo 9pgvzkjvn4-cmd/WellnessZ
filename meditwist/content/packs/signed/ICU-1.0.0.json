@@ -1,0 +1,331 @@
+{
+  "packCode": "ICU",
+  "version": "1.0.0",
+  "specialtyCode": "ICU",
+  "sourceCode": "SCCM",
+  "title": "Intensive care (illustrative)",
+  "cards": [
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000005001",
+      "title": "Sedation scale targets (illustrative)",
+      "statement": "Use a validated sedation scale such as RASS and aim for light sedation in most mechanically ventilated adults.",
+      "plainLanguage": "The team aims to keep you comfortable but able to wake up easily.",
+      "grade": 2,
+      "strength": "Conditional",
+      "sourceCode": "SCCM",
+      "sourceReference": "SCCM PADIS guideline (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-01-29",
+      "keywords": [
+        "sedation",
+        "rass",
+        "light sedation",
+        "ventilated"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "सेडेशन स्केल लक्ष्य (illustrative)",
+          "statement": "RASS जैसे मान्य सेडेशन स्केल का उपयोग करें और अधिकांश वेंटिलेटर पर रखे वयस्कों में हल्के सेडेशन का लक्ष्य रखें।",
+          "plainLanguage": "टीम आपको आरामदायक रखते हुए आसानी से जागने योग्य रखने का प्रयास करती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "أهداف مقياس التهدئة (illustrative)",
+          "statement": "استخدم مقياس تهدئة معتمداً مثل RASS واستهدف تهدئة خفيفة لدى معظم البالغين على جهاز التنفس الاصطناعي.",
+          "plainLanguage": "يسعى الفريق لإبقائك مرتاحاً مع القدرة على الاستيقاظ بسهولة."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000005002",
+      "title": "Daily sedation interruption (illustrative)",
+      "statement": "Perform daily sedation interruption or protocol-led lightening of sedation, paired with a spontaneous breathing trial when safe.",
+      "plainLanguage": "Each day, sleep medicines are reduced to see how well you can breathe on your own.",
+      "grade": 2,
+      "strength": "Conditional",
+      "sourceCode": "SCCM",
+      "sourceReference": "SCCM PADIS guideline (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-02-22",
+      "keywords": [
+        "sedation interruption",
+        "awakening trial",
+        "spontaneous breathing trial",
+        "weaning"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "दैनिक सेडेशन विराम (illustrative)",
+          "statement": "रोज़ सेडेशन रोकें या प्रोटोकॉल के अनुसार हल्का करें, और सुरक्षित होने पर स्वतः श्वसन परीक्षण के साथ जोड़ें।",
+          "plainLanguage": "हर दिन नींद की दवाएँ कम की जाती हैं ताकि देखा जा सके कि आप खुद कितना साँस ले सकते हैं।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "الإيقاف اليومي للتهدئة (illustrative)",
+          "statement": "أوقف التهدئة يومياً أو خففها وفق البروتوكول، مع اقترانها بتجربة التنفس التلقائي عندما يكون ذلك آمناً.",
+          "plainLanguage": "كل يوم تُخفّض أدوية النوم لمعرفة قدرتك على التنفس بنفسك."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000005003",
+      "title": "Delirium screening (illustrative)",
+      "statement": "Screen for delirium every shift with a validated tool such as CAM-ICU and treat reversible causes.",
+      "plainLanguage": "Confusion is common in intensive care, so the team checks for it often and treats the causes.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "SCCM",
+      "sourceReference": "SCCM PADIS guideline (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-02-08",
+      "keywords": [
+        "delirium",
+        "cam-icu",
+        "confusion",
+        "screening"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "डेलिरियम स्क्रीनिंग (illustrative)",
+          "statement": "हर पाली में CAM-ICU जैसे मान्य उपकरण से डेलिरियम की जाँच करें और प्रतिवर्ती कारणों का उपचार करें।",
+          "plainLanguage": "गहन चिकित्सा में भ्रम आम है, इसलिए टीम इसे अक्सर जाँचती है और कारणों का इलाज करती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "فحص الهذيان (illustrative)",
+          "statement": "افحص الهذيان في كل مناوبة بأداة معتمدة مثل CAM-ICU وعالج الأسباب القابلة للعكس.",
+          "plainLanguage": "التشوش شائع في العناية المركزة، لذلك يفحصه الفريق كثيراً ويعالج أسبابه."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000005004",
+      "title": "Early mobilisation in ICU (illustrative)",
+      "statement": "Start early, progressive mobilisation and rehabilitation in critically ill adults once they are physiologically stable.",
+      "plainLanguage": "Moving early, even in bed, helps you get stronger sooner.",
+      "grade": 2,
+      "strength": "Conditional",
+      "sourceCode": "ESICM",
+      "sourceReference": "ESICM rehabilitation recommendations (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-05-31",
+      "keywords": [
+        "early mobilisation",
+        "rehabilitation",
+        "mobility",
+        "icu-acquired weakness"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "आईसीयू में शीघ्र गतिशीलता (illustrative)",
+          "statement": "शारीरिक रूप से स्थिर होते ही गंभीर रूप से बीमार वयस्कों में शीघ्र, क्रमिक गतिशीलता और पुनर्वास शुरू करें।",
+          "plainLanguage": "जल्दी हिलना-डुलना, बिस्तर में भी, आपको जल्दी मज़बूत बनाता है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "التحريك المبكر في العناية المركزة (illustrative)",
+          "statement": "ابدأ التحريك وإعادة التأهيل المبكر والتدريجي لدى البالغين المصابين بأمراض حرجة بمجرد استقرارهم.",
+          "plainLanguage": "الحركة المبكرة، حتى في السرير، تساعدك على استعادة قوتك أسرع."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000005005",
+      "title": "VAP prevention bundle (illustrative)",
+      "statement": "Use a ventilator care bundle including head-of-bed elevation, oral care, daily sedation review and subglottic secretion drainage where available.",
+      "plainLanguage": "The team keeps the head of the bed raised and the mouth clean to help prevent a lung infection.",
+      "grade": 3,
+      "strength": "Conditional",
+      "sourceCode": "CDC",
+      "sourceReference": "CDC ventilator-associated event prevention guidance (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-08-31",
+      "keywords": [
+        "vap",
+        "ventilator",
+        "ventilator-associated pneumonia",
+        "care bundle",
+        "oral care"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "वीएपी रोकथाम बंडल (illustrative)",
+          "statement": "बिस्तर का सिरा ऊँचा रखना, मुँह की देखभाल, दैनिक सेडेशन समीक्षा और उपलब्ध होने पर सबग्लॉटिक स्राव निकासी सहित वेंटिलेटर देखभाल बंडल अपनाएँ।",
+          "plainLanguage": "फेफड़ों के संक्रमण से बचाने के लिए टीम बिस्तर का सिरा ऊँचा और मुँह साफ रखती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "حزمة الوقاية من الالتهاب الرئوي المرتبط بجهاز التنفس (illustrative)",
+          "statement": "طبّق حزمة رعاية جهاز التنفس بما فيها رفع رأس السرير والعناية بالفم والمراجعة اليومية للتهدئة وشفط الإفرازات تحت المزمار عند توفره.",
+          "plainLanguage": "يرفع الفريق رأس السرير وينظف الفم للمساعدة على منع عدوى الرئة."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000005006",
+      "title": "Pressure injury prevention (illustrative)",
+      "statement": "Assess pressure injury risk on admission and regularly, use pressure-redistributing surfaces and reposition patients on a planned schedule.",
+      "plainLanguage": "The team changes your position often to protect your skin.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE CG179 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-10-31",
+      "keywords": [
+        "pressure injury",
+        "pressure ulcer",
+        "repositioning",
+        "skin integrity"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "दबाव घाव की रोकथाम (illustrative)",
+          "statement": "भर्ती पर और नियमित रूप से दबाव घाव का जोखिम आँकें, दबाव वितरित करने वाली सतहों का उपयोग करें और योजना के अनुसार रोगी की स्थिति बदलें।",
+          "plainLanguage": "आपकी त्वचा की रक्षा के लिए टीम अक्सर आपकी स्थिति बदलती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "الوقاية من إصابات الضغط (illustrative)",
+          "statement": "قيّم خطر إصابات الضغط عند الدخول وبانتظام، واستخدم أسطحاً لإعادة توزيع الضغط، وغيّر وضعية المريض وفق جدول مخطط.",
+          "plainLanguage": "يغيّر الفريق وضعيتك كثيراً لحماية جلدك."
+        }
+      ]
+    }
+  ],
+  "pathways": [
+    {
+      "pathwayId": "7a2e9c40-0000-4000-8000-000000005001",
+      "definition": {
+        "code": "SEDATION-DELIRIUM",
+        "title": "Sedation and delirium review (illustrative)",
+        "specialtyCode": "ICU",
+        "sourceReference": "SCCM PADIS guideline (illustrative summary)",
+        "fields": [
+          {
+            "path": "diagnosis.evidence",
+            "label": "Evidence statement",
+            "kind": "Evidence",
+            "section": "Evidence",
+            "value": "Use a validated sedation scale to aim for light sedation, interrupt or lighten sedation daily where safe, and screen for delirium every shift.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "monitoring.deliriumScreenHours",
+            "label": "Delirium screening interval",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "12",
+            "unit": "hours",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "monitoring.painScore",
+            "label": "Behavioural pain score that prompts treatment",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "3",
+            "unit": "points",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "treatment.sedative",
+            "label": "Sedative (local formulary)",
+            "kind": "Drug",
+            "section": "Dose",
+            "value": "propofol",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "treatment.sedativeDose",
+            "label": "Dose",
+            "kind": "Text",
+            "section": "Dose",
+            "value": "Dose per local formulary",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "administration.titration",
+            "label": "Giving sedation",
+            "kind": "Text",
+            "section": "Administration",
+            "value": "Titrate to the agreed sedation target and perform a daily awakening trial unless contraindicated.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "escalation.contact",
+            "label": "Escalation contact",
+            "kind": "Contact",
+            "section": "Administration",
+            "value": "ICU consultant on call (see local escalation contacts)",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "interactions.check",
+            "label": "Interactions",
+            "kind": "Text",
+            "section": "Interactions",
+            "value": "Review all sedative, opioid and anticholinergic medicines for interactions and delirium risk using the local formulary at each daily review.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.summary",
+            "label": "What this means for you",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "Your relative is kept comfortable but lightly asleep, and is checked often for confusion.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.questions",
+            "label": "Questions to ask",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "Why is my relative confused?\nHow can we help them feel calm?\nWhen will the sleep medicine be reduced?",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          }
+        ],
+        "translations": [
+          {
+            "languageCode": "hi",
+            "fields": {
+              "plain.summary": "आपके परिजन को आरामदायक पर हल्की नींद में रखा जाता है, और भ्रम के लिए अक्सर जाँचा जाता है।",
+              "plain.questions": "मेरे परिजन भ्रमित क्यों हैं?\nहम उन्हें शांत महसूस कराने में कैसे मदद कर सकते हैं?\nनींद की दवा कब कम की जाएगी?"
+            }
+          },
+          {
+            "languageCode": "ar",
+            "fields": {
+              "plain.summary": "يُبقى قريبك مرتاحاً في نوم خفيف، ويُفحص كثيراً للكشف عن التشوش.",
+              "plain.questions": "لماذا قريبي مشوش؟\nكيف يمكننا مساعدته على الشعور بالهدوء؟\nمتى ستُخفّض أدوية النوم؟"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

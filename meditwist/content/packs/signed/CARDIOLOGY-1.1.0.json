@@ -1,0 +1,611 @@
+{
+  "packCode": "CARDIOLOGY",
+  "version": "1.1.0",
+  "specialtyCode": "CARDIOLOGY",
+  "sourceCode": "NICE",
+  "title": "Cardiology (illustrative)",
+  "cards": [
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000002001",
+      "title": "Diagnosing hypertension (illustrative)",
+      "statement": "If clinic blood pressure is 140/90 mmHg or higher, confirm the diagnosis with ambulatory or home monitoring before starting treatment.",
+      "plainLanguage": "Your blood pressure is checked at home or with a wearable monitor to be sure before treatment starts.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG136 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-01-20",
+      "keywords": [
+        "hypertension",
+        "blood pressure",
+        "ambulatory monitoring",
+        "diagnosis"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "उच्च रक्तचाप का निदान (illustrative)",
+          "statement": "यदि क्लिनिक में रक्तचाप सीमा पर या उससे ऊपर हो, तो उपचार शुरू करने से पहले एम्बुलेटरी या घरेलू निगरानी से निदान की पुष्टि करें।",
+          "plainLanguage": "उपचार शुरू करने से पहले पक्का करने के लिए आपका रक्तचाप घर पर या पहनने वाले मॉनिटर से जाँचा जाता है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "تشخيص ارتفاع ضغط الدم (illustrative)",
+          "statement": "إذا كان ضغط الدم في العيادة عند الحد أو أعلى منه، فأكّد التشخيص بالمراقبة المتنقلة أو المنزلية قبل بدء العلاج.",
+          "plainLanguage": "يُقاس ضغطك في المنزل أو بجهاز محمول للتأكد قبل بدء العلاج."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000002002",
+      "title": "Home blood pressure monitoring (illustrative)",
+      "statement": "For home monitoring, take paired seated readings morning and evening for several days, discard the first day and use the average of the rest.",
+      "plainLanguage": "Measure your blood pressure at home the way you were shown and write down the readings.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG136 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-02-15",
+      "keywords": [
+        "home blood pressure",
+        "self-monitoring",
+        "hypertension",
+        "readings"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "घर पर रक्तचाप निगरानी (illustrative)",
+          "statement": "घरेलू निगरानी में कई दिनों तक सुबह और शाम बैठकर जोड़ी में रीडिंग लें, पहला दिन छोड़कर बाकी का औसत निकालें।",
+          "plainLanguage": "बताए गए तरीके से घर पर अपना रक्तचाप मापें और रीडिंग लिख लें।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "مراقبة ضغط الدم في المنزل (illustrative)",
+          "statement": "عند المراقبة المنزلية، خذ قراءتين متتاليتين جالساً صباحاً ومساءً لعدة أيام، واستبعد اليوم الأول ثم احسب متوسط الباقي.",
+          "plainLanguage": "قِس ضغطك في المنزل كما تعلّمت، ودوّن القراءات."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000002003",
+      "title": "Statins for cardiovascular prevention (illustrative)",
+      "statement": "Offer statin therapy for primary prevention when estimated cardiovascular risk is raised, after discussing benefits and side effects, and to everyone with established cardiovascular disease.",
+      "plainLanguage": "A cholesterol medicine can lower your chance of a heart attack or stroke.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG238 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-04-30",
+      "keywords": [
+        "statin",
+        "cholesterol",
+        "lipids",
+        "cardiovascular risk",
+        "prevention"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "हृदय रोग रोकथाम के लिए स्टैटिन (illustrative)",
+          "statement": "लाभ और दुष्प्रभावों पर चर्चा के बाद बढ़े हृदय जोखिम में प्राथमिक रोकथाम के लिए, और स्थापित हृदय रोग वाले सभी लोगों को स्टैटिन दें।",
+          "plainLanguage": "कोलेस्ट्रॉल की एक दवा दिल के दौरे या स्ट्रोक की संभावना घटा सकती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "الستاتينات للوقاية القلبية الوعائية (illustrative)",
+          "statement": "قدّم الستاتين للوقاية الأولية عند ارتفاع الخطر القلبي الوعائي بعد مناقشة الفوائد والآثار الجانبية، ولجميع المصابين بمرض قلبي وعائي ثابت.",
+          "plainLanguage": "دواء الكوليسترول يمكن أن يقلل احتمال النوبة القلبية أو السكتة."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000002004",
+      "title": "Anticoagulation in atrial fibrillation (illustrative)",
+      "statement": "Assess stroke risk with a validated score and offer oral anticoagulation, preferring a direct oral anticoagulant, unless bleeding risk or contraindications outweigh the benefit.",
+      "plainLanguage": "With an irregular heartbeat, a blood thinner can lower your risk of stroke.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "ESC",
+      "sourceReference": "ESC atrial fibrillation guideline (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-05-31",
+      "keywords": [
+        "atrial fibrillation",
+        "anticoagulation",
+        "stroke prevention",
+        "doac",
+        "af"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "एट्रियल फिब्रिलेशन में एंटीकोएगुलेशन (illustrative)",
+          "statement": "मान्य स्कोर से स्ट्रोक जोखिम आँकें और मौखिक एंटीकोएगुलेशन दें, अधिमानतः सीधा मौखिक एंटीकोएगुलेंट, जब तक रक्तस्राव जोखिम लाभ से अधिक न हो।",
+          "plainLanguage": "अनियमित धड़कन में खून पतला करने वाली दवा स्ट्रोक का खतरा कम कर सकती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "مضادات التخثر في الرجفان الأذيني (illustrative)",
+          "statement": "قيّم خطر السكتة بمقياس معتمد وقدّم مضاد تخثر فموياً، ويُفضّل مضاد التخثر الفموي المباشر، ما لم يفق خطر النزف الفائدة.",
+          "plainLanguage": "مع عدم انتظام ضربات القلب، يمكن لمميّع الدم أن يقلل خطر السكتة."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000002005",
+      "title": "Diuretics in heart failure (illustrative)",
+      "statement": "Use loop diuretics to relieve congestion in heart failure and adjust to the lowest dose that keeps the patient free of fluid overload.",
+      "plainLanguage": "Water tablets help remove extra fluid and ease breathlessness and swelling.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG106 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-06-30",
+      "keywords": [
+        "heart failure",
+        "diuretic",
+        "congestion",
+        "oedema",
+        "furosemide"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "हृदय विफलता में मूत्रवर्धक (illustrative)",
+          "statement": "हृदय विफलता में जमाव से राहत के लिए लूप मूत्रवर्धक का उपयोग करें और उसे न्यूनतम प्रभावी स्तर पर समायोजित करें।",
+          "plainLanguage": "पानी की गोलियाँ अतिरिक्त तरल निकालकर साँस फूलना और सूजन कम करती हैं।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "مدرات البول في قصور القلب (illustrative)",
+          "statement": "استخدم مدرات العروة لتخفيف الاحتقان في قصور القلب، مع تعديلها إلى أدنى مستوى فعّال.",
+          "plainLanguage": "حبوب الماء تساعد على إخراج السوائل الزائدة وتخفيف ضيق النفس والتورم."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000002006",
+      "title": "Daily weight monitoring in heart failure (illustrative)",
+      "statement": "Advise people with heart failure to weigh themselves daily and contact their team if weight rises quickly or symptoms worsen.",
+      "plainLanguage": "Weigh yourself each morning, because sudden weight gain can mean fluid is building up.",
+      "grade": 3,
+      "strength": "Conditional",
+      "sourceCode": "ESC",
+      "sourceReference": "ESC heart failure guideline (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-07-31",
+      "keywords": [
+        "heart failure",
+        "daily weight",
+        "self-care",
+        "fluid retention"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "हृदय विफलता में दैनिक वजन निगरानी (illustrative)",
+          "statement": "हृदय विफलता वाले लोगों को रोज़ वजन लेने और वजन तेज़ी से बढ़ने या लक्षण बिगड़ने पर टीम से संपर्क करने की सलाह दें।",
+          "plainLanguage": "हर सुबह अपना वजन लें, क्योंकि अचानक वजन बढ़ना तरल जमा होने का संकेत हो सकता है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "مراقبة الوزن اليومية في قصور القلب (illustrative)",
+          "statement": "انصح مرضى قصور القلب بوزن أنفسهم يومياً والتواصل مع فريقهم إذا ارتفع الوزن بسرعة أو ساءت الأعراض.",
+          "plainLanguage": "زِن نفسك كل صباح، فزيادة الوزن المفاجئة قد تعني تجمع السوائل."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000002007",
+      "title": "Secondary prevention after ACS (illustrative)",
+      "statement": "After acute coronary syndrome, offer dual antiplatelet therapy, a statin, a beta-blocker and an ACE inhibitor unless contraindicated, with regular review.",
+      "plainLanguage": "After a heart attack, several medicines work together to protect your heart.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG185 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-08-31",
+      "keywords": [
+        "acs",
+        "secondary prevention",
+        "antiplatelet",
+        "myocardial infarction",
+        "heart attack"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "एसीएस के बाद द्वितीयक रोकथाम (illustrative)",
+          "statement": "तीव्र कोरोनरी सिंड्रोम के बाद, विरोधाभास न हो तो दोहरी एंटीप्लेटलेट चिकित्सा, स्टैटिन, बीटा-ब्लॉकर और एसीई अवरोधक दें तथा नियमित समीक्षा करें।",
+          "plainLanguage": "दिल के दौरे के बाद कई दवाएँ मिलकर आपके दिल की रक्षा करती हैं।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "الوقاية الثانوية بعد المتلازمة التاجية الحادة (illustrative)",
+          "statement": "بعد المتلازمة التاجية الحادة، قدّم علاجاً مزدوجاً مضاداً للصفيحات وستاتيناً وحاصراً لمستقبلات بيتا ومثبطاً للإنزيم المحوّل ما لم يوجد مانع، مع مراجعة منتظمة.",
+          "plainLanguage": "بعد النوبة القلبية، تعمل عدة أدوية معاً لحماية قلبك."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000002008",
+      "title": "Cardiac rehabilitation (illustrative)",
+      "statement": "Offer exercise-based cardiac rehabilitation with education and psychological support to all eligible patients after a cardiac event.",
+      "plainLanguage": "A supervised exercise and education programme helps you recover and stay well.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "ESC",
+      "sourceReference": "ESC cardiovascular prevention guideline (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-09-30",
+      "keywords": [
+        "cardiac rehabilitation",
+        "cardiac rehab",
+        "exercise",
+        "recovery"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "हृदय पुनर्वास (illustrative)",
+          "statement": "हृदय घटना के बाद सभी पात्र रोगियों को शिक्षा और मनोवैज्ञानिक सहायता के साथ व्यायाम-आधारित हृदय पुनर्वास दें।",
+          "plainLanguage": "निगरानी में व्यायाम और शिक्षा का कार्यक्रम आपको ठीक होने और स्वस्थ रहने में मदद करता है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "إعادة التأهيل القلبي (illustrative)",
+          "statement": "قدّم إعادة تأهيل قلبي قائمة على التمارين مع التثقيف والدعم النفسي لجميع المرضى المؤهلين بعد حدث قلبي.",
+          "plainLanguage": "برنامج تمارين وتثقيف تحت الإشراف يساعدك على التعافي والبقاء بصحة جيدة."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000002009",
+      "title": "Lifestyle advice for heart health (illustrative)",
+      "statement": "Give personalised advice on stopping smoking, healthy diet, salt reduction, physical activity and alcohol at every cardiovascular risk review.",
+      "plainLanguage": "Stopping smoking, eating well, moving more and using less salt all help your heart.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "WHO",
+      "sourceReference": "WHO cardiovascular risk management guidance (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-10-31",
+      "keywords": [
+        "lifestyle",
+        "diet",
+        "salt",
+        "physical activity",
+        "smoking"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "हृदय स्वास्थ्य के लिए जीवनशैली सलाह (illustrative)",
+          "statement": "हर हृदय जोखिम समीक्षा में धूम्रपान छोड़ने, स्वस्थ आहार, कम नमक, शारीरिक गतिविधि और शराब पर व्यक्तिगत सलाह दें।",
+          "plainLanguage": "धूम्रपान छोड़ना, अच्छा खाना, अधिक चलना और कम नमक आपके दिल की मदद करते हैं।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "نصائح نمط الحياة لصحة القلب (illustrative)",
+          "statement": "قدّم نصائح شخصية حول الإقلاع عن التدخين والغذاء الصحي وتقليل الملح والنشاط البدني والكحول في كل مراجعة للخطر القلبي.",
+          "plainLanguage": "الإقلاع عن التدخين والأكل الصحي والحركة أكثر وتقليل الملح كلها تساعد قلبك."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000002010",
+      "title": "Syncope initial assessment (illustrative)",
+      "statement": "Assess transient loss of consciousness with a detailed history, examination and ECG, and refer urgently for red flags such as syncope on exertion or an abnormal ECG.",
+      "plainLanguage": "If you fainted, the team will ask what happened and check a tracing of your heart.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE CG109 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-02-28",
+      "keywords": [
+        "syncope",
+        "blackout",
+        "fainting",
+        "loss of consciousness",
+        "ecg"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "बेहोशी (सिंकोपी) का प्रारंभिक आकलन (illustrative)",
+          "statement": "विस्तृत इतिहास, जाँच और ईसीजी से अस्थायी बेहोशी का आकलन करें और परिश्रम के दौरान बेहोशी या असामान्य ईसीजी जैसे खतरे के संकेतों पर तुरंत रेफर करें।",
+          "plainLanguage": "अगर आप बेहोश हुए थे, तो टीम पूछेगी कि क्या हुआ और आपके दिल की जाँच करेगी।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "التقييم الأولي للإغماء (illustrative)",
+          "statement": "قيّم فقدان الوعي العابر بقصة مرضية مفصلة وفحص سريري وتخطيط قلب، وأحِل المريض بشكل عاجل عند وجود علامات خطر مثل الإغماء أثناء الجهد أو تخطيط قلب غير طبيعي.",
+          "plainLanguage": "إذا أُغمي عليك، سيسألك الفريق عما حدث ويفحص تخطيط قلبك."
+        }
+      ]
+    }
+  ],
+  "pathways": [
+    {
+      "pathwayId": "7a2e9c40-0000-4000-8000-000000002001",
+      "definition": {
+        "code": "HTN-ADULT",
+        "title": "Hypertension in adults (illustrative)",
+        "specialtyCode": "CARDIOLOGY",
+        "sourceReference": "NICE NG136 (illustrative summary)",
+        "fields": [
+          {
+            "path": "diagnosis.evidence",
+            "label": "Evidence statement",
+            "kind": "Evidence",
+            "section": "Evidence",
+            "value": "Confirm hypertension with ambulatory monitoring, or home monitoring if ambulatory monitoring is unsuitable, whenever clinic blood pressure is at or above the clinic threshold.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "diagnosis.clinicSystolic",
+            "label": "Clinic systolic threshold",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "130",
+            "unit": "mmHg",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "diagnosis.clinicDiastolic",
+            "label": "Clinic diastolic threshold",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "90",
+            "unit": "mmHg",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "monitoring.reviewWeeks",
+            "label": "Review interval after starting treatment",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "4",
+            "unit": "weeks",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "treatment.firstLine",
+            "label": "First-line drug (local formulary)",
+            "kind": "Drug",
+            "section": "Dose",
+            "value": "amlodipine",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "treatment.firstLineDose",
+            "label": "Dose",
+            "kind": "Text",
+            "section": "Dose",
+            "value": "Dose per local formulary",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "administration.timing",
+            "label": "Taking the medicine",
+            "kind": "Text",
+            "section": "Administration",
+            "value": "Take at the same time each day; check adherence at every review.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "escalation.contact",
+            "label": "Escalation contact",
+            "kind": "Contact",
+            "section": "Administration",
+            "value": "On-call medical registrar (see local escalation contacts)",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "interactions.check",
+            "label": "Interactions",
+            "kind": "Text",
+            "section": "Interactions",
+            "value": "Check current medicines for interactions using the local formulary before starting or changing treatment.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.summary",
+            "label": "What this means for you",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "High blood pressure often causes no symptoms, so we check it carefully before and during treatment.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.questions",
+            "label": "Questions to ask",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "What should my blood pressure be?\nHow do I check it at home?\nWhich side effects should I look out for?",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          }
+        ],
+        "translations": [
+          {
+            "languageCode": "hi",
+            "fields": {
+              "plain.summary": "उच्च रक्तचाप के अक्सर कोई लक्षण नहीं होते, इसलिए हम उपचार से पहले और उसके दौरान इसकी ध्यान से जाँच करते हैं।",
+              "plain.questions": "मेरा रक्तचाप कितना होना चाहिए?\nमैं इसे घर पर कैसे जाँचूँ?\nमुझे किन दुष्प्रभावों पर ध्यान देना चाहिए?"
+            }
+          },
+          {
+            "languageCode": "ar",
+            "fields": {
+              "plain.summary": "ارتفاع ضغط الدم غالباً لا يسبب أعراضاً، لذلك نفحصه بعناية قبل العلاج وأثناءه.",
+              "plain.questions": "كم يجب أن يكون ضغط دمي؟\nكيف أقيسه في المنزل؟\nما الآثار الجانبية التي يجب أن أنتبه لها؟"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pathwayId": "7a2e9c40-0000-4000-8000-000000002002",
+      "definition": {
+        "code": "HF-FOLLOWUP",
+        "title": "Heart failure follow-up (illustrative)",
+        "specialtyCode": "CARDIOLOGY",
+        "sourceReference": "NICE NG106 (illustrative summary)",
+        "fields": [
+          {
+            "path": "diagnosis.evidence",
+            "label": "Evidence statement",
+            "kind": "Evidence",
+            "section": "Evidence",
+            "value": "Review people with heart failure regularly for symptoms, fluid status, kidney function and electrolytes, and keep diuretic therapy at the lowest effective level.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "monitoring.weightGain",
+            "label": "Weight gain that should prompt contact with the team",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "2",
+            "unit": "kg",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "monitoring.reviewWeeks",
+            "label": "Review interval after a medicine change",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "2",
+            "unit": "weeks",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "monitoring.heartRate",
+            "label": "Resting heart rate below which titration is paused",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "50",
+            "unit": "beats/min",
+            "isLocked": false,
+            "stricterWhen": "Higher"
+          },
+          {
+            "path": "treatment.diuretic",
+            "label": "Loop diuretic (local formulary)",
+            "kind": "Drug",
+            "section": "Dose",
+            "value": "furosemide",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "treatment.diureticDose",
+            "label": "Dose",
+            "kind": "Text",
+            "section": "Dose",
+            "value": "Dose per local formulary",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "administration.timing",
+            "label": "Taking the diuretic",
+            "kind": "Text",
+            "section": "Administration",
+            "value": "Take the diuretic in the morning, or as agreed, so that sleep is not disturbed.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "escalation.contact",
+            "label": "Escalation contact",
+            "kind": "Contact",
+            "section": "Administration",
+            "value": "Heart failure specialist nurse (see local escalation contacts)",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "interactions.check",
+            "label": "Interactions",
+            "kind": "Text",
+            "section": "Interactions",
+            "value": "Check for medicines that can worsen heart failure or kidney function, such as anti-inflammatory painkillers, using the local formulary.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.summary",
+            "label": "What this means for you",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "Regular checks and weighing yourself every day help us spot fluid build-up early.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.questions",
+            "label": "Questions to ask",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "How much weight gain should worry me?\nWhen should I take my water tablet?\nWho do I call if I feel more breathless?",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          }
+        ],
+        "translations": [
+          {
+            "languageCode": "hi",
+            "fields": {
+              "plain.summary": "नियमित जाँच और रोज़ अपना वजन लेने से हमें शरीर में तरल जमा होने का जल्दी पता चलता है।",
+              "plain.questions": "कितना वजन बढ़ना चिंता की बात है?\nमुझे पानी की गोली कब लेनी चाहिए?\nसाँस ज़्यादा फूलने पर मैं किसे फ़ोन करूँ?"
+            }
+          },
+          {
+            "languageCode": "ar",
+            "fields": {
+              "plain.summary": "الفحوص المنتظمة ووزن نفسك كل يوم تساعدنا على اكتشاف تجمع السوائل مبكراً.",
+              "plain.questions": "ما مقدار زيادة الوزن الذي يجب أن يقلقني؟\nمتى يجب أن آخذ حبة الماء؟\nبمن أتصل إذا زاد ضيق نفسي؟"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

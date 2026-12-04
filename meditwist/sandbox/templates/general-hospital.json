@@ -1,0 +1,29 @@
+{
+  "code": "general-hospital",
+  "tier": "Standard",
+  "site": { "code": "MAIN", "name": "Main campus" },
+  "specialties": ["EMERGENCY", "CARDIOLOGY", "PAEDIATRICS", "MEDICINE", "ICU"],
+  "packs": ["EMERGENCY@1.0.0", "CARDIOLOGY@1.0.0", "PAEDIATRICS@1.0.0", "MEDICINE@1.0.0", "ICU@1.0.0"],
+  "governance": { "requiredApprovals": 2, "reviewCycleMonths": 12 },
+  "wizard": "publish",
+  "formularySample": "formulary-sample.csv",
+  "config": [
+    { "layer": "Site", "key": "escalation.onCallPhone", "value": "+00 1234 5000" },
+    { "layer": "Organisation", "key": "voice.speed", "value": 1.0, "isLocked": true },
+    { "layer": "Organisation", "key": "guideline.precedence", "value": ["LOCAL", "NICE", "WHO"] },
+    { "layer": "Department", "key": "home.layout", "value": ["pathways", "search", "updates", "tools", "contacts"], "specialty": "CARDIOLOGY" },
+    { "layer": "Department", "key": "tools.calculators", "value": ["map", "bsa"], "specialty": "ICU" },
+    { "layer": "Department", "key": "escalation.onCallPhone", "value": "+00 1234 5111", "specialty": "CARDIOLOGY" }
+  ],
+  "scenario": {
+    "localVariationOf": "HTN-ADULT",
+    "localChanges": [
+      { "path": "treatment.firstLine", "value": "lercanidipine (local formulary choice)" },
+      { "path": "diagnosis.clinicSystolic", "value": "135" }
+    ],
+    "localRationale": "Local formulary prefers lercanidipine; the department screens at a lower systolic threshold (sample rationale).",
+    "pendingChangeOn": "HTN-ADULT",
+    "pendingChanges": [ { "path": "monitoring.reviewWeeks", "value": "2" } ],
+    "sampleUsageDays": 30
+  }
+}

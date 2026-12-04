@@ -1,0 +1,10 @@
+{
+  "code": "fresh-setup",
+  "tier": "Standard",
+  "site": { "code": "MAIN", "name": "Main campus" },
+  "specialties": [],
+  "packs": [],
+  "governance": { "requiredApprovals": 2, "reviewCycleMonths": 12 },
+  "wizard": "stop-at-identity",
+  "config": []
+}

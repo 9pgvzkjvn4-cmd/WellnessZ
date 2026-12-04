@@ -1,0 +1,20 @@
+{
+  "code": "specialty-clinic",
+  "tier": "Essential",
+  "site": { "code": "CLINIC", "name": "Outpatient clinic" },
+  "specialties": ["CARDIOLOGY", "MEDICINE"],
+  "packs": ["CARDIOLOGY@1.0.0", "MEDICINE@1.0.0"],
+  "governance": { "requiredApprovals": 2, "reviewCycleMonths": 12 },
+  "wizard": "publish",
+  "formularySample": "formulary-sample.csv",
+  "config": [
+    { "layer": "Site", "key": "escalation.onCallPhone", "value": "+00 1234 7000" },
+    { "layer": "Organisation", "key": "voice.speed", "value": 0.9 }
+  ],
+  "scenario": {
+    "localVariationOf": "HTN-ADULT",
+    "localChanges": [ { "path": "treatment.firstLine", "value": "lercanidipine (local formulary choice)" } ],
+    "localRationale": "Clinic formulary choice (sample rationale).",
+    "sampleUsageDays": 30
+  }
+}

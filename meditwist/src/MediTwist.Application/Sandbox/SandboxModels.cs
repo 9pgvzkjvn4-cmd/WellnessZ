@@ -106,7 +106,7 @@ public sealed record DemoQueries(IReadOnlyDictionary<string, IReadOnlyList<strin
         foreach (var raw in markdown.Split('\n'))
         {
             var line = raw.Trim();
-            if (line.StartsWith("## ")) { section = line[3..].Trim(); target = null; }
+            if (line.StartsWith("## ")) { section = line[3..].Trim(); target = section is "Hindi" or "Arabic" ? must : null; }
             else if (line.StartsWith("### Must return nothing")) target = nothing;
             else if (line.StartsWith("### Must return")) target = must;
             else if (line.StartsWith("- `") && line.EndsWith('`') && section is not null && target is not null)

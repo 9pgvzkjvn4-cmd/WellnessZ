@@ -3,7 +3,17 @@
     <Project Path="database/MediTwist.DbMigrator/MediTwist.DbMigrator.csproj" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/MediTwist.Api/MediTwist.Api.csproj" />
     <Project Path="src/MediTwist.Application/MediTwist.Application.csproj" />
     <Project Path="src/MediTwist.Domain/MediTwist.Domain.csproj" />
+    <Project Path="src/MediTwist.Infrastructure/MediTwist.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MediTwist.IntegrationTests/MediTwist.IntegrationTests.csproj" />
+    <Project Path="tests/MediTwist.UnitTests/MediTwist.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/MediTwist.PackTool/MediTwist.PackTool.csproj" />
+    <Project Path="tools/MediTwist.SandboxCli/MediTwist.SandboxCli.csproj" />
   </Folder>
 </Solution>
