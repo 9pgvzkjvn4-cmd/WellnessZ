@@ -1,5 +1,5 @@
 # preprod: production-like. No demo data (startup refuses if any demo user exists), TLS, secure cookies.
-# Flyway may be run as a separate deployment step (database/scripts/flyway-migrate.sh) with MAT_FLYWAY_ENABLED=false.
+# Flyway may be run as a separate deployment step (database/scripts/db-migrate.sh) with MAT_FLYWAY_ENABLED=false.
 spring:
   datasource:
     password: ${MAT_DB_APP_PASSWORD}
