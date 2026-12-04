@@ -1,0 +1,8 @@
+{
+  "persona": "nurse",
+  "title": "Nurse: one pathway, every role",
+  "steps": [
+    { "id": "nurse-1-view", "scene": 5, "title": "The nurse view", "text": "The same pathway, but the server sends only the sections a nurse needs: no dose or interactions sections.", "route": "/pathways/7a2e9c40-0000-4000-8000-000000002001", "target": "pathway-tabs" },
+    { "id": "nurse-2-tools", "scene": 5, "title": "Calculators", "text": "Illustrative calculators show their formula. They also work offline.", "route": "/tools", "target": "tools-list" }
+  ]
+}

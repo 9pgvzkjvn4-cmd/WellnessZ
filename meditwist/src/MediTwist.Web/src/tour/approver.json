@@ -1,0 +1,9 @@
+{
+  "persona": "approver",
+  "title": "Approver: review and sign a change",
+  "steps": [
+    { "id": "appr-1-inbox", "scene": 4, "title": "Approvals inbox", "text": "Changes submitted by the department lead wait here, with their classification and the approvals they still need.", "route": "/approvals", "target": "approvals-list" },
+    { "id": "appr-2-decide", "scene": 4, "title": "Decide", "text": "Open a change, read each field's before and after, then approve or reject. Each decision is signed; the first characters of the signature are shown.", "route": "/approvals", "target": "approvals-list" },
+    { "id": "appr-3-badge", "scene": 4, "title": "Local variation", "text": "After publishing, the pathway carries a 'Local variation' badge and can be compared with the universal version.", "route": "/pathways/7a2e9c40-0000-4000-8000-000000002001", "target": "pathway-header" }
+  ]
+}

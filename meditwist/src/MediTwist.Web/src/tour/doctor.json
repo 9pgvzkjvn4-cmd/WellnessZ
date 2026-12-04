@@ -1,0 +1,11 @@
+{
+  "persona": "doctor",
+  "title": "Doctor: find the evidence",
+  "steps": [
+    { "id": "doc-1-search", "scene": 3, "title": "Search a clinical question", "text": "Type a question as you would on a ward round. Try one of the suggested phrases.", "route": "/search", "target": "search-box" },
+    { "id": "doc-2-cards", "scene": 3, "title": "Grade, strength and source", "text": "Every card shows its grade, strength and source body, and is labelled illustrative. Translated cards carry a machine-draft label.", "route": "/search", "target": "search-results" },
+    { "id": "doc-3-language", "scene": 3, "title": "Switch language", "text": "Use the language switch in the header. Arabic mirrors the layout from right to left.", "route": "/search", "target": "lang-switch" },
+    { "id": "doc-4-pathway", "scene": 5, "title": "A pathway as a doctor sees it", "text": "Sections are tabs. The server decides which sections each role receives.", "route": "/pathways/7a2e9c40-0000-4000-8000-000000002001", "target": "pathway-tabs" },
+    { "id": "doc-5-offline", "scene": 6, "title": "When the network drops", "text": "Pathways from a downloaded department pack and the calculators keep working offline.", "route": "/offline", "target": "offline-list" }
+  ]
+}

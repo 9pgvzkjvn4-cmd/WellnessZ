@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/test-results/
+**/playwright-report/
+src/MediTwist.Api/wwwroot/
+sandbox/.env
+sandbox/.codes/
+sandbox/.keys/
+sandbox/workspaces.local.json
+**/*.pfx
+**/*.key
+**/*private*.pem
+docs/
+.git/

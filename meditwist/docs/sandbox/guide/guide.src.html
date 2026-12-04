@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>MediTwist Sandbox: Configuration, Deployment and Demo Guide</title>
+<link rel="stylesheet" href="guide.css"></head><body>
+
+<section class="cover">
+  <div class="brand">MediTwist</div>
+  <div>
+    <div class="kicker">Sandbox guide · for operators and presenters</div>
+    <h1>Configuration, Deployment and Demo Guide</h1>
+    <p class="sub">Step-by-step: set up the MediTwist demo sandbox, deploy it on one server, give several clients their own isolated workspace, and run a convincing demo.</p>
+  </div>
+  <div>
+    <table>
+      <tr><td><b>What it is</b></td><td>One HTTPS address serving several client workspaces. Each client signs in with its own access code and sees only its own organisation: branding, departments, pathways, approvals, audit and insights.</td></tr>
+      <tr><td><b>Who reads what</b></td><td>Part 1–3: whoever deploys and operates the sandbox. Part 4: whoever manages client workspaces. Part 5–6: whoever presents.</td></tr>
+      <tr><td><b>Goes with</b></td><td>The delivery archive <code>MediTwist-Sandbox-Deliverables.zip</code> (code, database, packs, scripts, tests, evidence, screenshots).</td></tr>
+    </table>
+    <p class="small">Version 1.0 · 4 December 2026. Clinical content in the sandbox is illustrative only and not clinically reviewed. The sandbox must never hold patient information.</p>
+  </div>
+</section>
+
+<section class="part">
+<h2>Contents</h2>
+<div class="toc">
+<p><b>Part 1 · What you are deploying</b><br>1.1 The sandbox at a glance<br>1.2 How it is put together<br>1.3 What is in the delivery archive<br>1.4 Workspaces, templates and personas</p>
+<p><b>Part 2 · Before you start</b><br>2.1 Server and network<br>2.2 Secrets and where they live<br>2.3 Choosing the hosting profile</p>
+<p><b>Part 3 · Step-by-step configuration and deployment</b><br>3.1 Server deployment (internet)<br>3.2 Presenter laptop (no internet at the client)<br>3.3 Developer machine (without Docker for the app)<br>3.4 Checking the deployment<br>3.5 Troubleshooting</p>
+<p><b>Part 4 · Serving many clients</b><br>4.1 The workspace manifest<br>4.2 Onboarding a client<br>4.3 The vendor console<br>4.4 Reset, rotate, extend, disable<br>4.5 Why clients cannot see each other<br>4.6 Tailoring a workspace to a client</p>
+<p><b>Part 5 · Using the product in a demo</b><br>5.1 Entering a workspace<br>5.2 Personas and the persona switcher<br>5.3 The guided tour and feedback<br>5.4 The 25-minute storyline, scene by scene<br>5.5 Demo search phrases</p>
+<p><b>Part 6 · Running demos for several clients</b><br>6.1 A demo calendar<br>6.2 Before, during and after<br>6.3 If something goes wrong in front of a client</p>
+<p><b>Part 7 · Safety rules and limits</b></p>
+<p><b>Appendix</b><br>A Command reference<br>B Configuration keys and layers<br>C Test evidence<br>D Deviations from the build brief</p>
+</div>
+</section>
+
+<!-- ===================================================== PART 1 -->
+<section class="part">
+<div class="kicker">Part 1</div>
+<h1>What you are deploying</h1>
+<p class="lead">The MediTwist sandbox is the real product (same API, database scripts and security controls) running in a mode built for demonstrations: access-code sign-in, ready-made workspaces, a permanent sandbox banner and demo aids.</p>
+
+<h2>1.1 The sandbox at a glance</h2>
+<table>
+<tr><th>Capability</th><th>What a client sees</th></tr>
+<tr><td>Own workspace</td><td>Their name, colour, country and languages; their own departments, approvals, audit and insights.</td></tr>
+<tr><td>Setup wizard</td><td>A hospital going live in minutes: identity, specialties, signed knowledge packs, local formulary and contacts, governance, training, go-live checks.</td></tr>
+<tr><td>Seven-layer configuration</td><td>Universal → Country → Organisation → Site → Specialty → Department → User, with locks and a "try it" preview of the impact.</td></tr>
+<tr><td>Evidence search</td><td>Illustrative evidence cards with grade, strength and named source, in English, Hindi or Arabic (right-to-left).</td></tr>
+<tr><td>Pathway governance</td><td>Change a local drug or threshold; stricter, neutral or looser classification; rationale and an extra approver for looser changes; the author can never approve their own change; "Local variation" badge after publishing.</td></tr>
+<tr><td>Role views</td><td>The same pathway as doctor, nurse, pharmacist and patient. The patient sees plain language only and can press Listen.</td></tr>
+<tr><td>Guideline updates</td><td>A new universal pack version arrives as a proposed three-way merge that keeps local choices and lists conflicts.</td></tr>
+<tr><td>Offline</td><td>A department pack downloaded to the phone that still opens without a network.</td></tr>
+<tr><td>Insights and audit</td><td>What staff search for and cannot find, pathway use, local versus universal, the append-only audit trail with CSV export.</td></tr>
+</table>
+
+<h2>1.2 How it is put together</h2>
+<div class="arch">
+  <div class="light"><b>Client laptop or phone</b>browser + access code</div>
+  <div><b>Reverse proxy (Caddy)</b>TLS certificate, ports 80/443, forwards to the app</div>
+  <div class="dark"><b>MediTwist app</b>ASP.NET Core API + React screens, environment "Sandbox", port 8080, non-root, read-only file system</div>
+  <div><b>SQL Server 2022 Express</b>one database, row-level security per workspace</div>
+  <div class="light"><b>Workspace manifest</b>sandbox/workspaces.json</div>
+  <div class="light"><b>Sandbox CLI</b>provision, reset, rotate, rebuild</div>
+  <div class="light"><b>Signed packs</b>content/packs (ECDSA P-256)</div>
+  <div class="light"><b>Schema "sbx"</b>workspaces, access log, feedback</div>
+</div>
+<p>Two one-shot containers run at every start: <b>dbsetup</b> (creates the database and the two SQL logins) and <b>migrate</b> (applies the database scripts and creates any workspace in the manifest that does not exist yet). Only when the environment is named <code>Sandbox</code> are four things added: access-code sign-in, the workspace service, the separate <code>sbx</code> schema and the demo aids. The app refuses to start if sandbox mode is switched on in any other environment.</p>
+
+<h2>1.3 What is in the delivery archive</h2>
+<table>
+<tr><th>Folder / file</th><th>Contents</th></tr>
+<tr><td><code>meditwist/sandbox.sh</code></td><td>The one command for operators: init-env, up, status, reset, rebuild, rotate, extend, disable, test, logs, down.</td></tr>
+<tr><td><code>meditwist/Dockerfile</code>, <code>sandbox/compose.yaml</code>, <code>sandbox/Caddyfile</code></td><td>Image (web + API + migrator + CLI) and the five-service deployment.</td></tr>
+<tr><td><code>sandbox/workspaces.json</code>, <code>sandbox/templates/</code>, <code>sandbox/samples/</code></td><td>Client workspaces (no secrets), the three workspace templates, the fictional formulary sample.</td></tr>
+<tr><td><code>database/</code></td><td>Setup scripts, 12 product migrations, the sandbox schema, the signed pack catalogue, the migrator, database security tests T01–T06.</td></tr>
+<tr><td><code>content/packs/</code></td><td>Five illustrative specialty packs (+ Cardiology 1.1.0 for the update scene), review log, demo queries, signed copies and the publisher public key.</td></tr>
+<tr><td><code>src/</code></td><td>Domain, Application, Infrastructure, Api (.NET 10) and Web (React 19).</td></tr>
+<tr><td><code>tools/</code>, <code>tests/</code></td><td>Pack signing tool, sandbox CLI; unit, integration and browser tests.</td></tr>
+<tr><td><code>docs/sandbox/</code></td><td>The build brief, PLAN, DECISIONS, RUNBOOK, evidence (real test output), screenshots and this guide.</td></tr>
+</table>
+<div class="warn"><b>Not in the archive, by design:</b> <code>sandbox/.env</code> (passwords and keys), <code>sandbox/.codes/</code> (access codes) and <code>sandbox/.keys/</code> (the pack-signing private key). They are created on your host by the steps in Part 3.</div>
+
+<h2>1.4 Workspaces, templates and personas</h2>
+<h3>Templates</h3>
+<table>
+<tr><th>Template</th><th>State after provisioning</th><th>Best for</th></tr>
+<tr><td><code>general-hospital</code></td><td>Live; five specialties (Emergency, Cardiology, Paediatrics, Internal medicine, ICU); five packs installed; formulary and on-call contacts; voice speed locked at organisation level; a published local variation of the adult hypertension pathway; one change waiting for approval; 30 days of sample usage.</td><td>Hospitals, scenes 2–7.</td></tr>
+<tr><td><code>specialty-clinic</code></td><td>Live; Cardiology and Internal medicine; Essential tier; one local variation; sample usage.</td><td>Single-specialty clinics.</td></tr>
+<tr><td><code>fresh-setup</code></td><td>Draft; branding only; the setup wizard has not been run.</td><td>Scene 1: "your own hospital, live in minutes".</td></tr>
+</table>
+<h3>The six workspaces shipped in the manifest</h3>
+<table>
+<tr><th>Code</th><th>Client (fictional)</th><th>Template</th><th>Country</th><th>Languages</th></tr>
+<tr><td>harbourview</td><td>Harbourview Health</td><td>general-hospital</td><td>GB</td><td>en</td></tr>
+<tr><td>saffron</td><td>Saffron Valley Medical Centre</td><td>general-hospital</td><td>IN</td><td>en, hi</td></tr>
+<tr><td>desertrose</td><td>Desert Rose Hospital</td><td>general-hospital</td><td>AE</td><td>en, ar</td></tr>
+<tr><td>eastgate</td><td>Eastgate Heart Clinic</td><td>specialty-clinic</td><td>AU</td><td>en</td></tr>
+<tr><td>lakeshore</td><td>Lakeshore Health System</td><td>fresh-setup</td><td>US</td><td>en</td></tr>
+<tr><td>rehearsal</td><td>Internal rehearsal workspace</td><td>general-hospital</td><td>GB</td><td>en, hi, ar</td></tr>
+</table>
+<p>Replace these with your real prospects before the first client demo (Part 4.1). All names are invented.</p>
+<h3>Personas (the same nine in every workspace)</h3>
+<table>
+<tr><th>Persona</th><th>Name (invented)</th><th>Roles</th><th>Used to show</th></tr>
+<tr><td>superadmin</td><td>Sam Rivera</td><td>Organisation + site superadmin</td><td>Setup, configuration, insights, audit</td></tr>
+<tr><td>lead</td><td>Dr Lee Okafor</td><td>Department lead, clinician</td><td>Pathway builder, offline pack</td></tr>
+<tr><td>approver1</td><td>Dr Asha Menon</td><td>Clinical approver</td><td>First approval</td></tr>
+<tr><td>approver2</td><td>Dr Tom Haddad</td><td>Clinical approver</td><td>Second approval</td></tr>
+<tr><td>approver3</td><td>Dr Mei Castillo</td><td>Clinical approver</td><td>Extra approval for a looser change</td></tr>
+<tr><td>doctor</td><td>Dr Noor Petrov</td><td>Clinician</td><td>Search, pathway view</td></tr>
+<tr><td>nurse</td><td>Jo Mensah</td><td>Nurse</td><td>Nurse view</td></tr>
+<tr><td>pharmacist</td><td>Ravi Lindqvist</td><td>Pharmacist</td><td>Pharmacist view</td></tr>
+<tr><td>patient</td><td>Alex</td><td>Patient</td><td>Plain-language view, Listen</td></tr>
+</table>
+<p>The vendor team has a tenth identity, <b>platform</b>, entered with the separate vendor admin code. It sees only the workspace console, never a client's data.</p>
+</section>
+
+<!-- ===================================================== PART 2 -->
+<section class="part">
+<div class="kicker">Part 2</div>
+<h1>Before you start</h1>
+
+<h2>2.1 Server and network</h2>
+<table>
+<tr><th>Item</th><th>Requirement</th></tr>
+<tr><td>Virtual machine</td><td>Linux (Ubuntu 24.04 LTS recommended), 4 vCPU, 16 GB memory, 100 GB disk. SQL Server needs at least 2 GB of memory. Sized for about 25 people at once (an estimate).</td></tr>
+<tr><td>Software</td><td>Docker Engine with the compose plugin, git. Nothing else: .NET and Node run inside the build.</td></tr>
+<tr><td>DNS</td><td>One name, e.g. <code>sandbox.example.com</code>, pointing at the server.</td></tr>
+<tr><td>Firewall</td><td>Inbound 80 and 443 open (80 is used for the certificate challenge and redirects). SSH only from your office range.</td></tr>
+<tr><td>Outbound</td><td>The build pulls images from mcr.microsoft.com and Docker Hub, packages from nuget.org and registry.npmjs.org; Caddy contacts Let's Encrypt.</td></tr>
+</table>
+
+<h2>2.2 Secrets and where they live</h2>
+<table>
+<tr><th>Secret</th><th>Where</th><th>Created by</th></tr>
+<tr><td>SQL Server sa, app and migrator passwords</td><td><code>sandbox/.env</code> (mode 600, host only)</td><td><code>./sandbox.sh init-env</code></td></tr>
+<tr><td>Usage hashing key, approval signing key</td><td><code>sandbox/.env</code></td><td><code>./sandbox.sh init-env</code></td></tr>
+<tr><td>Vendor admin code</td><td><code>sandbox/.codes/platform.txt</code>; only its salted hash is in <code>.env</code></td><td><code>./sandbox.sh admin-code</code></td></tr>
+<tr><td>Workspace access codes</td><td><code>sandbox/.codes/&lt;workspace&gt;.txt</code>; only salted hashes (PBKDF2-SHA256, 210 000 iterations) are in the database</td><td><code>./sandbox.sh up</code>, <code>rotate</code>, or the vendor console</td></tr>
+<tr><td>Pack-signing private key</td><td><code>sandbox/.keys/</code> on the content author's machine only</td><td><code>sandbox/scripts/sign-all-packs.sh</code></td></tr>
+</table>
+<div class="note">Back up <code>sandbox/.env</code> and <code>sandbox/.codes/</code> to a password manager. The database needs no backup: it is rebuilt from Git.</div>
+
+<h2>2.3 Choosing the hosting profile</h2>
+<table>
+<tr><th>Profile</th><th>Use it for</th><th>Section</th></tr>
+<tr><td>A · Container host</td><td>The shared sandbox on the internet that every client uses.</td><td>3.1</td></tr>
+<tr><td>C · Presenter laptop</td><td>A demo at a client site with no (or untrusted) internet. Same files, Docker Desktop.</td><td>3.2</td></tr>
+<tr><td>Developer machine</td><td>Changing the product: app and web run from source, SQL Server in a container.</td><td>3.3</td></tr>
+</table>
+<p class="small">Profile B (Windows Server with IIS) from the build brief is not part of this delivery; see Appendix D.</p>
+</section>
+
+<!-- ===================================================== PART 3 -->
+<section class="part">
+<div class="kicker">Part 3</div>
+<h1>Step-by-step configuration and deployment</h1>
+
+<h2>3.1 Server deployment (profile A, internet)</h2>
+<div class="step"><div class="n">1</div><div class="b"><b>Install Docker and git on the server.</b>
+<pre>curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker "$USER"      # then log out and back in
+sudo apt-get install -y git unzip</pre></div></div>
+
+<div class="step"><div class="n">2</div><div class="b"><b>Put the code on the server.</b> Either clone your private repository or copy and unzip the delivery archive:
+<pre>unzip MediTwist-Sandbox-Deliverables.zip
+cd MediTwist-Sandbox-Deliverables/meditwist
+chmod +x sandbox.sh sandbox/scripts/*.sh sandbox/docker/init.sh</pre></div></div>
+
+<div class="step"><div class="n">3</div><div class="b"><b>Create the secrets file.</b> Give the public name and an e-mail address for the certificate:
+<pre>SANDBOX_DOMAIN=sandbox.example.com SANDBOX_TLS=ops@example.com ./sandbox.sh init-env</pre>
+This writes <code>sandbox/.env</code> with random passwords and keys, builds the image (5–10 minutes the first time) and creates the vendor admin code in <code>sandbox/.codes/platform.txt</code>. Check the file: every line has a value and <code>SANDBOX_ADMIN_CODE_HASH</code> is in single quotes.</div></div>
+
+<div class="step"><div class="n">4</div><div class="b"><b>Choose the client workspaces.</b> Edit <code>sandbox/workspaces.json</code> (Part 4.1). Codes are lower-case letters and digits, 3 to 32 characters.</div></div>
+
+<div class="step"><div class="n">5</div><div class="b"><b>Start everything.</b>
+<pre>./sandbox.sh up</pre>
+Expected: the five services start in order (db → dbsetup → migrate → app → proxy). The <code>migrate</code> log shows every script applied and one line per workspace, for example
+<pre>created  harbourview  general-hospital    3.2s
+code     harbourview  written to sandbox/.codes/harbourview.txt (expires 2027-01-31)</pre>
+The command ends with <code>Ready: https://sandbox.example.com:443/</code>.</div></div>
+
+<div class="step"><div class="n">6</div><div class="b"><b>Check it (3.4).</b> <code>./sandbox.sh status</code>, <code>./sandbox.sh test</code> and <code>./sandbox.sh verify-queries harbourview</code>.</div></div>
+
+<div class="step"><div class="n">7</div><div class="b"><b>Operations.</b> Containers restart automatically (<code>unless-stopped</code>). Add an uptime check on <code>https://&lt;domain&gt;/health/ready</code>, log rotation in <code>/etc/docker/daemon.json</code>, and a weekly <code>./sandbox.sh rebuild</code> (cron). Details: <code>sandbox/deploy.md</code>.</div></div>
+
+<h2>3.2 Presenter laptop (profile C)</h2>
+<ol>
+<li>Install Docker Desktop (Windows: with WSL 2; use Git Bash or WSL for <code>sandbox.sh</code>).</li>
+<li>Unzip the archive and run <code>SANDBOX_DOMAIN=localhost SANDBOX_TLS=internal ./sandbox.sh init-env</code>.</li>
+<li>Optional: in <code>sandbox/workspaces.json</code> keep only the client of the day and <code>rehearsal</code>.</li>
+<li><code>./sandbox.sh up</code>, then open <code>https://localhost/</code>. Accept the local certificate once (or trust Caddy's local CA).</li>
+<li>Do this the day before, at home, with internet: the build needs it. At the client site the laptop needs no network.</li>
+</ol>
+<div class="note">Port 443 already in use on the laptop? Set <code>SANDBOX_HTTPS_PORT=8443</code> and <code>SANDBOX_HTTP_PORT=8080</code> in <code>sandbox/.env</code> and open <code>https://localhost:8443/</code>.</div>
+
+<h2>3.3 Developer machine</h2>
+<pre># SQL Server 2022 Express in a container named mtsql
+docker run -d --name mtsql -e ACCEPT_EULA=Y -e MSSQL_PID=Express -e MSSQL_SA_PASSWORD="$SA_PASSWORD" -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+# database from nothing, with the development tenant and the sandbox schema
+SA_PASSWORD=... APP_PASSWORD=... MIGRATOR_PASSWORD=... sandbox/scripts/reset-db.sh --sandbox
+# tests
+dotnet test tests/MediTwist.UnitTests
+APP_PASSWORD=... sandbox/scripts/run-integration-tests.sh
+SA_PASSWORD=... APP_PASSWORD=... database/tests/run-tests.sh
+cd src/MediTwist.Web &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm run build</pre>
+<p>Run the API with <code>ASPNETCORE_ENVIRONMENT=Development</code> (DevAuth sign-in to the development tenant) or <code>Sandbox</code> (access codes; needs the variables listed in <code>sandbox/.env.example</code>). Workspaces: <code>DOTNET_ENVIRONMENT=Sandbox dotnet run --project tools/MediTwist.SandboxCli -- provision</code>.</p>
+<p>Changing clinical content: edit <code>content/packs/sandbox/*.json</code>, update <code>REVIEW-LOG.md</code>, run <code>sandbox/scripts/sign-all-packs.sh</code> (it refuses numeric doses and unlabelled cards), commit the new <code>content/packs/signed/</code> and <code>database/sandbox/SBX_S01_pack_catalogue.sql</code>.</p>
+
+<h2>3.4 Checking the deployment</h2>
+<table>
+<tr><th>Check</th><th>How</th><th>Expected</th></tr>
+<tr><td>Containers</td><td><code>./sandbox.sh status</code></td><td>db, app, proxy "running"; dbsetup and migrate "exited (0)"; every workspace Active.</td></tr>
+<tr><td>Smoke test</td><td><code>./sandbox.sh test</code></td><td>All PASS: health, CSP, HSTS, noindex, sign-in, persona, search, antiforgery refusal, rate limit.</td></tr>
+<tr><td>Demo content</td><td><code>./sandbox.sh verify-queries harbourview</code></td><td>"56 passed, 0 failed" (must-return and must-return-nothing phrases, including Hindi and Arabic).</td></tr>
+<tr><td>Certificate</td><td>Open the address in a browser</td><td>Padlock, no warning (profile A).</td></tr>
+<tr><td>Isolation</td><td>Enter two workspaces in two browsers</td><td>Different names and colours; nothing of one appears in the other.</td></tr>
+</table>
+
+<h2>3.5 Troubleshooting</h2>
+<table>
+<tr><th>Symptom</th><th>Cause and fix</th></tr>
+<tr><td><code>set APP_PASSWORD in sandbox/.env</code></td><td>A value is missing in <code>.env</code>. Re-run <code>init-env</code> on a fresh copy or fill the value.</td></tr>
+<tr><td>App exits with "Sandbox:AdminAccessCodeHash must be set"</td><td>Run <code>./sandbox.sh admin-code</code>, then <code>./sandbox.sh up</code>.</td></tr>
+<tr><td>Admin code refused although correct</td><td>The hash in <code>.env</code> lost its <code>$</code> signs: it must be in single quotes.</td></tr>
+<tr><td>db unhealthy</td><td>Less than 2 GB memory, or a weak <code>SA_PASSWORD</code>. <code>./sandbox.sh logs db</code>.</td></tr>
+<tr><td>No certificate (profile A)</td><td>DNS not pointing at the server or port 80 closed. <code>./sandbox.sh logs proxy</code>.</td></tr>
+<tr><td>"Too many attempts" at the access page</td><td>More than 5 tries a minute from one address: wait a minute. After 10 wrong codes a workspace locks for 15 minutes.</td></tr>
+<tr><td>"This workspace has expired"</td><td><code>./sandbox.sh extend &lt;ws&gt; 2027-03-31</code>.</td></tr>
+<tr><td>Signed out suddenly</td><td>The workspace was reset (sessions of the old tenant end). Enter the code again.</td></tr>
+<tr><td>Build fails behind a company proxy</td><td>See "Behind a TLS-inspecting proxy" in <code>sandbox/deploy.md</code>.</td></tr>
+</table>
+</section>
+
+<!-- ===================================================== PART 4 -->
+<section class="part">
+<div class="kicker">Part 4</div>
+<h1>Serving many clients from one sandbox</h1>
+
+<h2>4.1 The workspace manifest</h2>
+<p><code>sandbox/workspaces.json</code> lists every client. It holds no secret and is safe to commit.</p>
+<pre>{ "code": "northfield", "clientName": "Northfield Hospital (prospect)", "template": "general-hospital",
+  "country": "GB", "timeZone": "Europe/London", "languages": ["en", "ar"],
+  "branding": { "displayName": "Northfield Hospital", "primaryColour": "#0B5C8C", "logoText": "NH" },
+  "expiresOn": "2027-02-28" }</pre>
+<table>
+<tr><th>Field</th><th>Rule</th></tr>
+<tr><td>code</td><td>3–32 lower-case letters/digits; becomes the start of the access code.</td></tr>
+<tr><td>template</td><td><code>general-hospital</code>, <code>specialty-clinic</code> or <code>fresh-setup</code>.</td></tr>
+<tr><td>country</td><td>GB, IN, US, AE, SA or AU have country defaults (languages, guideline precedence).</td></tr>
+<tr><td>languages</td><td>Any of en, hi, ar. Arabic switches the screens to right-to-left.</td></tr>
+<tr><td>primaryColour</td><td>Must keep text readable (contrast 4.5:1 on white); otherwise the safe MediTwist green is used.</td></tr>
+<tr><td>expiresOn</td><td>Entry is refused after this date (normally 2–4 weeks after the demo).</td></tr>
+</table>
+<p><code>./sandbox.sh up</code> (or <code>provision</code>) creates only the workspaces that do not exist yet and never touches the others.</p>
+
+<h2>4.2 Onboarding a client</h2>
+<div class="step"><div class="n">1</div><div class="b">Add the client to the manifest and run <code>./sandbox.sh up</code>, <b>or</b> create it in the vendor console (4.3).</div></div>
+<div class="step"><div class="n">2</div><div class="b">Take the code from <code>sandbox/.codes/&lt;code&gt;.txt</code> (or copy it from the console, where it is shown <b>once</b>).</div></div>
+<div class="step"><div class="n">3</div><div class="b">E-mail the address <code>https://&lt;domain&gt;/</code>. Send the code by a <b>different channel</b> (phone, text message, chat).</div></div>
+<div class="step"><div class="n">4</div><div class="b">Tell them what it is: a demonstration with illustrative content, not for clinical use, no patient information.</div></div>
+<div class="step"><div class="n">5</div><div class="b">After the demo, read their feedback in the console, then reset, disable or let the workspace expire.</div></div>
+
+<h2>4.3 The vendor console</h2>
+<p>Enter <code>sandbox/.codes/platform.txt</code> on the access page and choose "Platform administrator". The console lists every workspace with status, template, expiry, last reset and last entry, and lets you create, reset, rotate, extend and disable workspaces and read feedback. It shows no client data.</p>
+{{FIG:platform|The vendor console: one row per client workspace.}}
+
+<h2>4.4 Reset, rotate, extend, disable</h2>
+<table>
+<tr><th>Action</th><th>Command</th><th>Effect</th></tr>
+<tr><td>Reset</td><td><code>./sandbox.sh reset &lt;ws&gt;</code></td><td>New tenant from the template in about 2 seconds; the old one is suspended (nothing is deleted); open sessions end; <b>code unchanged</b>; other workspaces untouched.</td></tr>
+<tr><td>Self-reset</td><td>Superadmin persona, "Reset this workspace"</td><td>The same, at most 3 times an hour; the presenter can do it without the server.</td></tr>
+<tr><td>Rebuild</td><td><code>./sandbox.sh rebuild</code></td><td>Reset every active workspace (codes unchanged).</td></tr>
+<tr><td>Full rebuild</td><td><code>./sandbox.sh full-rebuild</code></td><td>Drops the database and recreates everything from Git; <b>every workspace gets a new code</b>.</td></tr>
+<tr><td>Rotate</td><td><code>./sandbox.sh rotate &lt;ws&gt;</code></td><td>New code; the old code stops working at once.</td></tr>
+<tr><td>Extend</td><td><code>./sandbox.sh extend &lt;ws&gt; 2027-03-31</code></td><td>New expiry date; an expired workspace becomes active again.</td></tr>
+<tr><td>Disable</td><td><code>./sandbox.sh disable &lt;ws&gt;</code></td><td>Entry refused at once.</td></tr>
+</table>
+
+<h2>4.5 Why clients cannot see each other</h2>
+<ul>
+<li>Every workspace is a separate tenant. Every tenant-owned row carries its tenant id, and SQL Server <b>row-level security</b> filters and blocks every read and write by the tenant set, read-only, on the database connection. The application cannot switch tenant on an open connection.</li>
+<li>An access code finds exactly one workspace; the session cookie carries that workspace and tenant; switching persona stays in the same workspace.</li>
+<li>Universal (shared) content is read-only for tenants. Installing a newer pack in one workspace does not change what another workspace sees.</li>
+<li>Automated tests prove it: database tests T01, T03, T06 and the integration test "Workspaces are isolated".</li>
+</ul>
+
+<h2>4.6 Tailoring a workspace to a client</h2>
+<table>
+<tr><th>Client type</th><th>Template</th><th>Emphasise</th><th>Shorten</th></tr>
+<tr><td>Single-specialty clinic</td><td><code>specialty-clinic</code></td><td>Scene 1 (fast go-live), scene 3, scene 5 with the patient view</td><td>Scenes 2 and 7</td></tr>
+<tr><td>General hospital</td><td><code>general-hospital</code> + a <code>fresh-setup</code> workspace for scene 1</td><td>Scenes 4 and 5 (governance, role tailoring), scene 6</td><td>None</td></tr>
+<tr><td>Multi-site network or ministry</td><td>Two workspaces for the same client in different countries or languages</td><td>Scene 2 (layers and locks), scene 7 (isolation, audit, insights), security design</td><td>Scene 3</td></tr>
+</table>
+<p>Before each demo set the display name, colour, country and languages in the manifest, choose the specialty the audience works in, rehearse in <code>rehearsal</code>, and reset the client's workspace the evening before.</p>
+</section>
+
+<!-- ===================================================== PART 5 -->
+<section class="part">
+<div class="kicker">Part 5</div>
+<h1>Using the product in a demo</h1>
+
+<h2>5.1 Entering a workspace</h2>
+<ol>
+<li>Open the sandbox address. The access page explains that this is a demonstration with illustrative content.</li>
+<li>Tick "I understand: illustrative content, no patient information" (entry is refused without it).</li>
+<li>Type the access code (case and dashes do not matter; O/0 and I/1 are treated alike).</li>
+<li>Choose a persona. The client's name and colours appear at once.</li>
+</ol>
+{{FIG:access|Access page: notice, tick box and access code.}}
+{{FIG:persona|Persona chooser after a correct code.}}
+
+<h2>5.2 Personas and the persona switcher</h2>
+<p>The persona menu in the header switches person in two clicks without the code again (for example lead → approver1 → approver2 → lead). The permanent sandbox banner stays at the top of every screen.</p>
+{{FIG:home|Department home for the doctor: banner, branding, persona switcher and tiles.}}
+
+<h2>5.3 The guided tour and feedback</h2>
+<p>Each persona has a short guided tour the presenter can advance step by step. Every step has thumbs up/down; feedback is stored per workspace and read in the vendor console. The <code>/demo</code> page is the presenter's run-sheet with the scenes below and the demo search phrases.</p>
+{{FIG:demo|The /demo run-sheet for the presenter.}}
+
+<h2>5.4 The 25-minute storyline, scene by scene</h2>
+
+<h3>Scene 1 · Your own hospital, live in minutes (superadmin, 5 min) — workspace with template fresh-setup</h3>
+<ol>
+<li>Enter the fresh-setup workspace's code, choose <b>Sam Rivera (superadmin)</b>: the client's name and colour are already there.</li>
+<li>Open <b>Setup</b>. Walk the steps: tier → identity (sandbox access codes) → specialties and languages → knowledge packs (each pack shows source, version and signature; install them) → local overlays (upload the formulary CSV: the screen shows the diff before saving; enter the on-call number) → governance (two approvers) → training.</li>
+<li>Open <b>Go-live checks</b>: five green checks. Press <b>Publish</b>: the tenant becomes Live and the time taken is shown.</li>
+</ol>
+{{FIG:setup|Setup wizard in the fresh-setup workspace.}}
+
+<h3>Scene 2 · Configure, never code (superadmin, 3 min)</h3>
+<ol>
+<li>Open <b>Configuration</b>, pick <code>voice.speed</code> or <code>home.layout</code>: the seven layers show where the value comes from.</li>
+<li>Use <b>Try it</b> for one department: the preview lists which departments and sites change.</li>
+<li>Switch to the doctor and try to set a personal voice speed: refused, "Locked at the Organisation layer" (the general-hospital template locks it).</li>
+</ol>
+{{FIG:config|Configuration explorer: layers, lock and the reason an override is ignored.}}
+
+<h3>Scene 3 · Find the evidence (doctor, 3 min) — on a phone if possible</h3>
+<ol>
+<li>As <b>Dr Noor Petrov</b>, search "sepsis" or "blood pressure". Open a card: grade, strength and named source; every title says "(illustrative)".</li>
+<li>Switch language (Hindi in saffron/rehearsal, Arabic in desertrose/rehearsal: the layout turns right-to-left). Translated text is labelled as a machine draft.</li>
+<li>Open the patient-facing text and press <b>Listen</b>.</li>
+</ol>
+{{FIG:search|Search results with grade, source and illustrative labels.}}
+{{FIG:rtl|The same workspace in Arabic, right-to-left.}}
+
+<h3>Scene 4 · Adapt a pathway safely (lead, then approvers, 5 min)</h3>
+<ol>
+<li>As <b>Dr Lee Okafor (lead)</b> open the adult hypertension pathway: padlocks on locked fields, the "Local variation" badge from the earlier local change.</li>
+<li>Open the <b>builder</b>, change the review interval from 4 to 8 weeks: classified <b>Looser</b>, so a rationale of at least 20 characters and a third approver are required. (Lowering a threshold shows <b>Stricter</b>.)</li>
+<li>Submit. Try to approve as the lead: refused, "You cannot approve a change you wrote".</li>
+<li>Switch to approver1, approver2 and approver3 and approve; switch back to the lead and <b>Publish</b>. The new version appears with its approvals and signatures; <b>Compare</b> shows local against universal.</li>
+</ol>
+{{FIG:builder|Pathway builder: classification, rationale and required approvals.}}
+{{FIG:approvals|Approvals: decisions, signatures and the self-approval refusal.}}
+
+<h3>Scene 5 · One pathway, every role (nurse, pharmacist, patient, 3 min)</h3>
+<ol>
+<li>Open the same pathway as nurse, pharmacist and patient (or, as lead, use "preview as role").</li>
+<li>The sections differ by role; the patient sees plain language only, in large type, and can press Listen.</li>
+</ol>
+{{FIG:pathway|Pathway view with section tabs, padlocks and the local-variation badge.}}
+{{FIG:patient|Patient view: plain language and Listen.}}
+
+<h3>Scene 6 · The guideline changes, and the network drops (lead, then doctor, 3 min)</h3>
+<ol>
+<li>As superadmin install <b>CARDIOLOGY 1.1.0</b> (Setup → packs). As the lead open <b>Guideline updates</b>: the hypertension pathway has a new universal version.</li>
+<li><b>Propose merge</b>: locked wording comes from the new guideline, the local drug choice is kept, and the threshold the hospital changed is listed as a conflict for approvers.</li>
+<li>On department home press <b>Download offline pack</b>, put the phone in flight mode, and open the pathway from the offline page.</li>
+</ol>
+{{FIG:updates|Guideline update proposed as a three-way merge.}}
+
+<h3>Scene 7 · What leadership sees (superadmin, 3 min)</h3>
+<ol>
+<li><b>Insights</b>: searches without an answer (content gaps), top searches, pathway use, local versus universal, review due. Sample data is labelled as sample.</li>
+<li><b>Audit</b>: everything done in this demo, append-only, exportable as CSV.</li>
+<li>Close with: "Another client's workspace is on this same server, and neither can see the other."</li>
+</ol>
+{{FIG:insights|Insights with sample usage.}}
+{{FIG:audit|Audit trail with CSV export.}}
+
+<h2>5.5 Demo search phrases</h2>
+<p>These are checked automatically (<code>./sandbox.sh verify-queries &lt;ws&gt;</code>) and listed on the <code>/demo</code> page.</p>
+<table>
+<tr><th>Specialty</th><th>Finds an answer</th><th>Finds nothing (shows a content gap)</th></tr>
+<tr><td>Emergency</td><td>sepsis, chest pain, …</td><td>snake bite antivenom, jet lag</td></tr>
+<tr><td>Cardiology</td><td>blood pressure, heart failure, …</td><td>malaria prophylaxis, cataract surgery</td></tr>
+<tr><td>Paediatrics</td><td>febrile seizure, inhaler technique, safeguarding</td><td>head lice, travel vaccination</td></tr>
+<tr><td>Internal medicine</td><td>hba1c, diabetic foot, pneumonia, acute kidney injury</td><td>gout flare, tinnitus</td></tr>
+<tr><td>Intensive care</td><td>delirium, sedation, ventilator, pressure injury</td><td>hip replacement, rabies vaccine</td></tr>
+<tr><td>Hindi / Arabic</td><td>सेप्सिस, उच्च रक्तचाप · الإنتان, ارتفاع ضغط الدم</td><td></td></tr>
+</table>
+</section>
+
+<!-- ===================================================== PART 6 -->
+<section class="part">
+<div class="kicker">Part 6</div>
+<h1>Running demos for several clients</h1>
+
+<h2>6.1 A demo calendar</h2>
+<p>One sandbox serves every client at the same time: each has its own workspace, so demos can overlap and clients can explore on their own afterwards. A simple rhythm:</p>
+<table>
+<tr><th>When</th><th>What</th></tr>
+<tr><td>2 weeks before</td><td>Add the client to the manifest (template by client type, their languages and colour), <code>./sandbox.sh up</code>.</td></tr>
+<tr><td>Day before</td><td>Rehearse in <code>rehearsal</code>; check expiry; <code>./sandbox.sh reset &lt;ws&gt;</code> in the evening; <code>./sandbox.sh test</code>.</td></tr>
+<tr><td>Demo day</td><td>Present from the client's own workspace; for scene 1 use a fresh-setup workspace.</td></tr>
+<tr><td>Same day, after</td><td>Send the address by e-mail and the code by another channel so they can explore.</td></tr>
+<tr><td>Following weeks</td><td>Read feedback in the console; extend, reset or disable.</td></tr>
+<tr><td>Weekly / monthly</td><td><code>rebuild</code> weekly; rotate long-running codes, update images and rerun the scans monthly (RUNBOOK).</td></tr>
+</table>
+
+<h2>6.2 Before, during and after</h2>
+<div class="two">
+<div><h3>Before</h3><ul><li>Workspace Active, expiry after the demo.</li><li>Branding matches the client.</li><li>Laptop profile ready as a fallback.</li><li>Phone ready for scene 3 and the offline scene.</li></ul></div>
+<div><h3>During</h3><ul><li>Say early and out loud: illustrative content, no patient information.</li><li>Use the persona switcher, not new sign-ins.</li><li>Keep the /demo page open in a second tab.</li></ul></div>
+</div>
+<h3>After</h3>
+<ul><li>Client wants to explore: leave the workspace as is until expiry.</li><li>Demo for another team of the same client: reset first.</li><li>Engagement ended: disable.</li></ul>
+
+<h2>6.3 If something goes wrong in front of a client</h2>
+<table>
+<tr><th>Situation</th><th>Recovery (seconds)</th></tr>
+<tr><td>The workspace is in a confusing state</td><td>Superadmin → "Reset this workspace", pick the persona again.</td></tr>
+<tr><td>"Too many attempts"</td><td>Wait one minute; meanwhile continue on the rehearsal workspace already open in another tab.</td></tr>
+<tr><td>Server unreachable</td><td>Switch to the presenter laptop (profile C) started before the meeting.</td></tr>
+<tr><td>An error message</td><td>It shows a trace id; note it and continue. The operator finds it in <code>./sandbox.sh logs app</code>.</td></tr>
+</table>
+</section>
+
+<!-- ===================================================== PART 7 -->
+<section class="part">
+<div class="kicker">Part 7</div>
+<h1>Safety rules and limits</h1>
+<table>
+<tr><th>Rule</th><th>How it is enforced</th></tr>
+<tr><td>No patient data, ever</td><td>Entry notice with a tick box, permanent banner, no fields that invite patient details, short expiry, weekly rebuild.</td></tr>
+<tr><td>Content is illustrative</td><td>"(illustrative)" in every title, "not clinically reviewed" until a named clinician signs the review log, machine-drafted translations labelled.</td></tr>
+<tr><td>No numeric drug doses</td><td>Dose fields say "per local formulary"; the content check refuses a number with a unit unless supplied by a named clinician; the signing tool runs the check.</td></tr>
+<tr><td>Sandbox features stay out of production</td><td>The app refuses to start with sandbox mode outside the Sandbox/Development environments; the migrator refuses <code>--sandbox</code> outside Sandbox; tests prove both.</td></tr>
+<tr><td>Secrets stay off Git</td><td><code>.env</code>, codes and private keys are git-ignored and excluded from the image and the archive.</td></tr>
+<tr><td>Not indexed by search engines</td><td><code>X-Robots-Tag: noindex</code> header and robots meta tag.</td></tr>
+<tr><td>Access codes</td><td>60 random bits, shown once, stored as a salted PBKDF2 hash; 5 attempts a minute per address; 10 wrong codes lock a workspace for 15 minutes; rotation in one command.</td></tr>
+<tr><td>Browser security</td><td>Strict content security policy, HSTS, <code>__Host-</code> cookies (HttpOnly, Secure, SameSite=Strict), antiforgery token on every change.</td></tr>
+</table>
+<h2>What the sandbox is not</h2>
+<p>Hospital single sign-on, production hosting with high availability and backups, licensed and clinically reviewed guideline content, launch from the patient record (FHIR), semantic search, native apps, certification and a clinical safety case are part of the product design but not of the sandbox. Show them as the roadmap.</p>
+</section>
+
+<!-- ===================================================== APPENDIX -->
+<section class="part">
+<div class="kicker">Appendix</div>
+<h1>Reference</h1>
+<h2>A Command reference</h2>
+<table>
+<tr><th>Command</th><th>Does</th></tr>
+<tr><td><code>./sandbox.sh init-env</code></td><td>Create <code>sandbox/.env</code> with random secrets and a vendor admin code.</td></tr>
+<tr><td><code>./sandbox.sh up</code></td><td>Build and start; migrate; create new workspaces; wait until ready.</td></tr>
+<tr><td><code>./sandbox.sh status</code></td><td>Containers and the workspace list.</td></tr>
+<tr><td><code>./sandbox.sh codes</code></td><td>Where the access codes are.</td></tr>
+<tr><td><code>./sandbox.sh reset &lt;ws&gt;</code> / <code>rebuild</code> / <code>full-rebuild</code></td><td>Reset one / all workspaces; drop and rebuild everything (new codes).</td></tr>
+<tr><td><code>./sandbox.sh rotate | extend | disable &lt;ws&gt;</code></td><td>Code and lifetime management.</td></tr>
+<tr><td><code>./sandbox.sh admin-code</code></td><td>New vendor admin code.</td></tr>
+<tr><td><code>./sandbox.sh test</code> / <code>verify-queries &lt;ws&gt;</code></td><td>Smoke test; demo search phrases.</td></tr>
+<tr><td><code>./sandbox.sh logs [service]</code> / <code>down</code> / <code>destroy</code></td><td>Logs; stop; stop and delete all data.</td></tr>
+</table>
+<h2>B Configuration keys and layers</h2>
+<table>
+<tr><th>Key</th><th>Layers</th><th>Meaning</th></tr>
+<tr><td>locale.language</td><td>Country – User</td><td>Interface and content language</td></tr>
+<tr><td>locale.enabledLanguages</td><td>Country – Site</td><td>Languages offered in the switch</td></tr>
+<tr><td>locale.units.glucose</td><td>Country – Site</td><td>mg/dL or mmol/L</td></tr>
+<tr><td>guideline.precedence</td><td>Country – Organisation</td><td>Ordered guideline bodies</td></tr>
+<tr><td>branding.displayName / logoText / primaryColour</td><td>Organisation (colour: – Site)</td><td>Name, text mark and colour</td></tr>
+<tr><td>escalation.onCallPhone</td><td>Site – Department</td><td>Local on-call number</td></tr>
+<tr><td>home.layout</td><td>Specialty – User</td><td>Order of home tiles</td></tr>
+<tr><td>tools.calculators</td><td>Specialty – Department</td><td>Calculators shown (BMI, MAP, BSA)</td></tr>
+<tr><td>offline.packs</td><td>Department</td><td>Pathways in the offline pack</td></tr>
+<tr><td>voice.speed</td><td>Universal – User</td><td>Listen speed 0.5–2.0</td></tr>
+</table>
+<h2>C Test evidence</h2>
+{{EVIDENCE}}
+<h2>D Deviations from the build brief</h2>
+<p>The starter repository named in the brief (<code>meditwist-platform.zip</code>) was not available, so the sandbox was built from scratch to the brief's design. The main differences: Dapper instead of EF Core, a small migrator instead of DbUp, new migration scripts, extra configuration keys and template fields, no Windows Server profile, and stage-by-stage owner approval replaced by one delivery. The full list with reasons is in <code>docs/sandbox/DECISIONS.md</code>.</p>
+</section>
+</body></html>

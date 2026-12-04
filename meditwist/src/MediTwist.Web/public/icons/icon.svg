@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MediTwist">
+  <rect width="512" height="512" rx="96" fill="#0B6B57"/>
+  <path d="M216 120h80v96h96v80h-96v96h-80v-96h-96v-80h96z" fill="#ffffff"/>
+  <path d="M120 424c64-40 208-40 272 0" stroke="#9FE0CF" stroke-width="20" fill="none" stroke-linecap="round"/>
+</svg>

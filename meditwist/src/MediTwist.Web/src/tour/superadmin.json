@@ -1,0 +1,13 @@
+{
+  "persona": "superadmin",
+  "title": "Superadmin: live in minutes, configure never code, what leadership sees",
+  "steps": [
+    { "id": "sa-1-runsheet", "scene": 1, "title": "The demo run-sheet", "text": "This page lists the seven scenes of the demo. Each scene names the persona to use and links straight to the right screen.", "route": "/demo", "target": "demo-scenes" },
+    { "id": "sa-2-setup", "scene": 1, "title": "Your own hospital, live in minutes", "text": "The setup wizard has eight steps. A fresh workspace waits at 'Connect identity'. Steps that are done show what was chosen.", "route": "/setup", "target": "setup-steps" },
+    { "id": "sa-3-checks", "scene": 1, "title": "Go-live checks", "text": "Five checks must pass before the organisation goes live: identity, specialties, signed packs, two-person governance and training.", "route": "/setup", "target": "setup-checks" },
+    { "id": "sa-4-layers", "scene": 2, "title": "Configure, never code", "text": "Every setting resolves through seven layers, from Universal to User. The layer that supplied the value is highlighted.", "route": "/config", "target": "config-layers" },
+    { "id": "sa-5-tryit", "scene": 2, "title": "Try a change before saving", "text": "Preview a value at another layer. A value under a lock is ignored, and the reason is shown. The impact panel counts the departments affected.", "route": "/config", "target": "config-tryit" },
+    { "id": "sa-6-insights", "scene": 7, "title": "What leadership sees", "text": "Most searched topics, searches with no answer, pathway use by department and local versus universal use. These charts use sample data.", "route": "/insights", "target": "insights-charts" },
+    { "id": "sa-7-audit", "scene": 7, "title": "Every action is traced", "text": "The audit ledger is append-only: the application login cannot change or delete entries. Filter it and export it as CSV.", "route": "/audit", "target": "audit-table" }
+  ]
+}

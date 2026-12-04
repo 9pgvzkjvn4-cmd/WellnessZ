@@ -1,0 +1,12 @@
+{
+  "persona": "lead",
+  "title": "Department lead: adapt a pathway safely, absorb a guideline update",
+  "steps": [
+    { "id": "lead-1-home", "scene": 4, "title": "Your department's home", "text": "The tiles and their order come from the home.layout setting for this department.", "route": "/", "target": "home-tiles" },
+    { "id": "lead-2-builder", "scene": 4, "title": "Adapt a pathway", "text": "Change the local drug or a threshold. Fields with a padlock come from the guideline and cannot be changed locally.", "route": "/builder/7a2e9c40-0000-4000-8000-000000002001", "target": "builder-fields" },
+    { "id": "lead-3-classify", "scene": 4, "title": "Stricter, neutral or looser", "text": "Every edit is classified as you type. A looser change needs a rationale of at least 20 characters and one extra approval.", "route": "/builder/7a2e9c40-0000-4000-8000-000000002001", "target": "builder-classify" },
+    { "id": "lead-4-approvals", "scene": 4, "title": "Two-person approval", "text": "Submitted changes wait here. Try to approve your own change: the server refuses, because nobody approves their own work.", "route": "/approvals", "target": "approvals-list" },
+    { "id": "lead-5-updates", "scene": 6, "title": "The guideline changes", "text": "When a newer universal version arrives, propose a merge. Local choices are kept, locked text follows the guideline and conflicts are listed for review.", "route": "/updates", "target": "updates-list" },
+    { "id": "lead-6-offline", "scene": 6, "title": "Offline pack", "text": "Download the department pack. It is checked against its SHA-256 and stays usable on this device with no network.", "route": "/", "target": "home-offline" }
+  ]
+}

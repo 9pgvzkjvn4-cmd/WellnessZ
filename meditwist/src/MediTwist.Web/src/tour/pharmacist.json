@@ -1,0 +1,8 @@
+{
+  "persona": "pharmacist",
+  "title": "Pharmacist: one pathway, every role",
+  "steps": [
+    { "id": "pharm-1-view", "scene": 5, "title": "The pharmacist view", "text": "The pharmacist sees the dose and interactions sections. Doses name the drug and say 'per local formulary'.", "route": "/pathways/7a2e9c40-0000-4000-8000-000000002001", "target": "pathway-tabs" },
+    { "id": "pharm-2-tools", "scene": 5, "title": "Calculators", "text": "Body surface area and other illustrative calculators, with their formula.", "route": "/tools", "target": "tools-list" }
+  ]
+}

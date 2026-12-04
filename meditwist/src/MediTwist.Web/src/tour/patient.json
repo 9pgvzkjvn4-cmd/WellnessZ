@@ -1,0 +1,8 @@
+{
+  "persona": "patient",
+  "title": "Patient: plain language and listen",
+  "steps": [
+    { "id": "pat-1-topics", "scene": 5, "title": "Information for you", "text": "A patient sees plain language only, in large type. No clinical menus.", "route": "/", "target": "patient-topics" },
+    { "id": "pat-2-listen", "scene": 5, "title": "Listen", "text": "Press Listen to hear the text read aloud by the device's own voice, at the speed set for this workspace.", "route": "/patient/7a2e9c40-0000-4000-8000-000000002001", "target": "listen" }
+  ]
+}
