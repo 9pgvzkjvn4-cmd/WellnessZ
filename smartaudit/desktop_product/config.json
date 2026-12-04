@@ -1,0 +1,16 @@
+{
+  "_comment": "Sandbox profile: fictional SQLite databases in sandbox_data/, mock mailer (codes in outbox/ and on screen), any e-mail may sign in.",
+  "mode": "sandbox",
+  "host": "127.0.0.1",
+  "port": 8765,
+  "allow_list": {"emails": [], "domains": [], "allow_any": true},
+  "mailer": {"kind": "sandbox", "from": "smartaudit@localhost"},
+  "otp": {"ttl_minutes": 10, "max_attempts": 5, "resend_cooldown_seconds": 30, "max_per_hour": 5},
+  "session": {"idle_minutes": 30, "absolute_hours": 8},
+  "sample_rows": 4000,
+  "as_of": "2026-11-30",
+  "sandbox_data_dir": "sandbox_data",
+  "outbox_dir": "outbox",
+  "log_dir": "logs",
+  "engine": {}
+}

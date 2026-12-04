@@ -1,0 +1,1730 @@
+{
+ "sap_s4hana": {
+  "vendor": "sap_s4hana",
+  "database": "sap_s4hana",
+  "tables": {
+   "supplier": "LFA1",
+   "charge_master": "NTPK",
+   "location": "T001L",
+   "item": "MARA",
+   "encounter": "NFAL",
+   "stock_lot": "MCHB",
+   "movement": "MSEG",
+   "contract_price": "A016",
+   "invoice_line": "RSEG",
+   "case_usage": "ZNMATV",
+   "charge_line": "NLEI",
+   "cd_transaction": "ZBTM_CABLOG"
+  },
+  "fields": {
+   "supplier.supplier_id": [
+    "LFA1",
+    "LIFNR"
+   ],
+   "supplier.name": [
+    "LFA1",
+    "NAME1"
+   ],
+   "supplier.tax_id": [
+    "LFA1",
+    "STCD1"
+   ],
+   "charge_master.charge_code": [
+    "NTPK",
+    "TALST"
+   ],
+   "charge_master.description": [
+    "NTPK",
+    "KTXT"
+   ],
+   "charge_master.list_price": [
+    "NTPK",
+    "PREIS"
+   ],
+   "charge_master.effective_from": [
+    "NTPK",
+    "BEGDT"
+   ],
+   "location.location_id": [
+    "T001L",
+    "LGORT"
+   ],
+   "location.name": [
+    "T001L",
+    "LGOBE"
+   ],
+   "location.location_type": [
+    "T001L",
+    "ZZLTYP"
+   ],
+   "item.item_id": [
+    "MARA",
+    "MATNR"
+   ],
+   "item.description": [
+    "MARA",
+    "MAKTX"
+   ],
+   "item.category": [
+    "MARA",
+    "MTART"
+   ],
+   "item.uom": [
+    "MARA",
+    "MEINS"
+   ],
+   "item.unit_cost": [
+    "MARA",
+    "STPRS"
+   ],
+   "item.chargeable": [
+    "MARA",
+    "ZZBILLABLE"
+   ],
+   "item.charge_code": [
+    "MARA",
+    "ZZTALST"
+   ],
+   "item.controlled": [
+    "MARA",
+    "ZZBTM"
+   ],
+   "item.gtin": [
+    "MARA",
+    "EAN11"
+   ],
+   "encounter.encounter_id": [
+    "NFAL",
+    "FALNR"
+   ],
+   "encounter.payer_class": [
+    "NFAL",
+    "VERSART"
+   ],
+   "encounter.admit_date": [
+    "NFAL",
+    "BEGDT"
+   ],
+   "encounter.discharge_date": [
+    "NFAL",
+    "ENDDT"
+   ],
+   "encounter.location_id": [
+    "NFAL",
+    "ORGPF"
+   ],
+   "stock_lot.lot_id": [
+    "MCHB",
+    "CHARG"
+   ],
+   "stock_lot.item_id": [
+    "MCHB",
+    "MATNR"
+   ],
+   "stock_lot.location_id": [
+    "MCHB",
+    "LGORT"
+   ],
+   "stock_lot.lot_no": [
+    "MCHB",
+    "LICHA"
+   ],
+   "stock_lot.expiry_date": [
+    "MCHB",
+    "VFDAT"
+   ],
+   "stock_lot.qty_on_hand": [
+    "MCHB",
+    "CLABS"
+   ],
+   "stock_lot.unit_cost": [
+    "MCHB",
+    "STPRS"
+   ],
+   "movement.movement_id": [
+    "MSEG",
+    "MBLNR"
+   ],
+   "movement.item_id": [
+    "MSEG",
+    "MATNR"
+   ],
+   "movement.location_id": [
+    "MSEG",
+    "LGORT"
+   ],
+   "movement.lot_id": [
+    "MSEG",
+    "CHARG"
+   ],
+   "movement.movement_type": [
+    "MSEG",
+    "BWART"
+   ],
+   "movement.qty": [
+    "MSEG",
+    "MENGE"
+   ],
+   "movement.movement_date": [
+    "MSEG",
+    "BUDAT_MKPF"
+   ],
+   "contract_price.supplier_id": [
+    "A016",
+    "LIFNR"
+   ],
+   "contract_price.item_id": [
+    "A016",
+    "MATNR"
+   ],
+   "contract_price.contract_price": [
+    "A016",
+    "KBETR"
+   ],
+   "contract_price.valid_from": [
+    "A016",
+    "DATAB"
+   ],
+   "contract_price.valid_to": [
+    "A016",
+    "DATBI"
+   ],
+   "invoice_line.invoice_no": [
+    "RSEG",
+    "XBLNR"
+   ],
+   "invoice_line.line_no": [
+    "RSEG",
+    "BUZEI"
+   ],
+   "invoice_line.supplier_id": [
+    "RSEG",
+    "LIFNR"
+   ],
+   "invoice_line.item_id": [
+    "RSEG",
+    "MATNR"
+   ],
+   "invoice_line.qty": [
+    "RSEG",
+    "MENGE"
+   ],
+   "invoice_line.unit_price": [
+    "RSEG",
+    "NETPR"
+   ],
+   "invoice_line.invoice_date": [
+    "RSEG",
+    "BLDAT"
+   ],
+   "invoice_line.paid": [
+    "RSEG",
+    "ZZPAID"
+   ],
+   "case_usage.usage_id": [
+    "ZNMATV",
+    "ZUSAGE"
+   ],
+   "case_usage.encounter_id": [
+    "ZNMATV",
+    "FALNR"
+   ],
+   "case_usage.item_id": [
+    "ZNMATV",
+    "MATNR"
+   ],
+   "case_usage.qty": [
+    "ZNMATV",
+    "MENGE"
+   ],
+   "case_usage.usage_date": [
+    "ZNMATV",
+    "ERDAT"
+   ],
+   "case_usage.staff_id": [
+    "ZNMATV",
+    "ERNAM"
+   ],
+   "charge_line.charge_id": [
+    "NLEI",
+    "LNRLS"
+   ],
+   "charge_line.encounter_id": [
+    "NLEI",
+    "FALNR"
+   ],
+   "charge_line.charge_code": [
+    "NLEI",
+    "TALST"
+   ],
+   "charge_line.qty": [
+    "NLEI",
+    "IMENG"
+   ],
+   "charge_line.unit_price": [
+    "NLEI",
+    "PREIS"
+   ],
+   "charge_line.charge_date": [
+    "NLEI",
+    "IBGDT"
+   ],
+   "cd_transaction.txn_id": [
+    "ZBTM_CABLOG",
+    "TXNID"
+   ],
+   "cd_transaction.location_id": [
+    "ZBTM_CABLOG",
+    "LGORT"
+   ],
+   "cd_transaction.item_id": [
+    "ZBTM_CABLOG",
+    "MATNR"
+   ],
+   "cd_transaction.staff_id": [
+    "ZBTM_CABLOG",
+    "USERID"
+   ],
+   "cd_transaction.txn_type": [
+    "ZBTM_CABLOG",
+    "TXTYP"
+   ],
+   "cd_transaction.qty": [
+    "ZBTM_CABLOG",
+    "MENGE"
+   ],
+   "cd_transaction.txn_time": [
+    "ZBTM_CABLOG",
+    "TSTMP"
+   ],
+   "cd_transaction.witness_id": [
+    "ZBTM_CABLOG",
+    "ZEUGE"
+   ],
+   "cd_transaction.encounter_id": [
+    "ZBTM_CABLOG",
+    "FALNR"
+   ]
+  },
+  "codes": {
+   "item.category": {
+    "ZIMP": "IMPLANT",
+    "ZVRB": "SUPPLY",
+    "ZARZ": "DRUG",
+    "ZSON": "OTHER"
+   },
+   "location.location_type": {
+    "STAT": "WARD",
+    "OPSA": "THEATRE",
+    "APOT": "PHARMACY",
+    "LAGR": "STORE",
+    "SCHR": "CABINET"
+   },
+   "movement.movement_type": {
+    "101": "RECEIPT",
+    "201": "ISSUE",
+    "311": "TRANSFER",
+    "701": "ADJUST",
+    "551": "WRITE_OFF",
+    "122": "RETURN"
+   },
+   "encounter.payer_class": {
+    "01": "PUBLIC",
+    "02": "PRIVATE",
+    "03": "SELF_PAY"
+   },
+   "cd_transaction.txn_type": {
+    "ENTN": "WITHDRAW",
+    "VERA": "ADMINISTER",
+    "VERW": "WASTE",
+    "RUCK": "RETURN"
+   }
+  },
+  "customisation": [
+   "item",
+   "chargeable",
+   "ZZBILLABLE"
+  ]
+ },
+ "oracle_health": {
+  "vendor": "oracle_health",
+  "database": "oracle_health",
+  "tables": {
+   "supplier": "AP_SUPPLIERS",
+   "charge_master": "BILL_ITEM",
+   "location": "MTL_SECONDARY_INVENTORIES",
+   "item": "MTL_SYSTEM_ITEMS_B",
+   "encounter": "ENCOUNTER",
+   "stock_lot": "MTL_ONHAND_QUANTITIES_DETAIL",
+   "movement": "MTL_MATERIAL_TRANSACTIONS",
+   "contract_price": "PO_BLANKET_LINES",
+   "invoice_line": "AP_INVOICE_LINES_ALL",
+   "case_usage": "SN_SUPPLY_USAGE",
+   "charge_line": "CHARGE",
+   "cd_transaction": "RXS_CABINET_TXN"
+  },
+  "fields": {
+   "supplier.supplier_id": [
+    "AP_SUPPLIERS",
+    "VENDOR_ID"
+   ],
+   "supplier.name": [
+    "AP_SUPPLIERS",
+    "VENDOR_NAME"
+   ],
+   "supplier.tax_id": [
+    "AP_SUPPLIERS",
+    "NUM_1099"
+   ],
+   "charge_master.charge_code": [
+    "BILL_ITEM",
+    "CDM_CODE"
+   ],
+   "charge_master.description": [
+    "BILL_ITEM",
+    "EXT_DESCRIPTION"
+   ],
+   "charge_master.list_price": [
+    "BILL_ITEM",
+    "PRICE_AMT"
+   ],
+   "charge_master.effective_from": [
+    "BILL_ITEM",
+    "BEG_EFFECTIVE_DT"
+   ],
+   "location.location_id": [
+    "MTL_SECONDARY_INVENTORIES",
+    "SECONDARY_INVENTORY_NAME"
+   ],
+   "location.name": [
+    "MTL_SECONDARY_INVENTORIES",
+    "DESCRIPTION"
+   ],
+   "location.location_type": [
+    "MTL_SECONDARY_INVENTORIES",
+    "LOCATION_TYPE"
+   ],
+   "item.item_id": [
+    "MTL_SYSTEM_ITEMS_B",
+    "INVENTORY_ITEM_ID"
+   ],
+   "item.description": [
+    "MTL_SYSTEM_ITEMS_B",
+    "DESCRIPTION"
+   ],
+   "item.category": [
+    "MTL_SYSTEM_ITEMS_B",
+    "ITEM_TYPE"
+   ],
+   "item.uom": [
+    "MTL_SYSTEM_ITEMS_B",
+    "PRIMARY_UOM_CODE"
+   ],
+   "item.unit_cost": [
+    "MTL_SYSTEM_ITEMS_B",
+    "ITEM_COST"
+   ],
+   "item.chargeable": [
+    "MTL_SYSTEM_ITEMS_B",
+    "PATIENT_CHARGEABLE_FLAG"
+   ],
+   "item.charge_code": [
+    "MTL_SYSTEM_ITEMS_B",
+    "CDM_CODE"
+   ],
+   "item.controlled": [
+    "MTL_SYSTEM_ITEMS_B",
+    "CONTROLLED_SUBSTANCE_FLAG"
+   ],
+   "item.gtin": [
+    "MTL_SYSTEM_ITEMS_B",
+    "GTIN"
+   ],
+   "encounter.encounter_id": [
+    "ENCOUNTER",
+    "ENCNTR_ID"
+   ],
+   "encounter.payer_class": [
+    "ENCOUNTER",
+    "FINANCIAL_CLASS"
+   ],
+   "encounter.admit_date": [
+    "ENCOUNTER",
+    "REG_DT"
+   ],
+   "encounter.discharge_date": [
+    "ENCOUNTER",
+    "DISCH_DT"
+   ],
+   "encounter.location_id": [
+    "ENCOUNTER",
+    "LOC_NURSE_UNIT"
+   ],
+   "stock_lot.lot_id": [
+    "MTL_ONHAND_QUANTITIES_DETAIL",
+    "ONHAND_QUANTITIES_ID"
+   ],
+   "stock_lot.item_id": [
+    "MTL_ONHAND_QUANTITIES_DETAIL",
+    "INVENTORY_ITEM_ID"
+   ],
+   "stock_lot.location_id": [
+    "MTL_ONHAND_QUANTITIES_DETAIL",
+    "SUBINVENTORY_CODE"
+   ],
+   "stock_lot.lot_no": [
+    "MTL_ONHAND_QUANTITIES_DETAIL",
+    "LOT_NUMBER"
+   ],
+   "stock_lot.expiry_date": [
+    "MTL_ONHAND_QUANTITIES_DETAIL",
+    "EXPIRATION_DATE"
+   ],
+   "stock_lot.qty_on_hand": [
+    "MTL_ONHAND_QUANTITIES_DETAIL",
+    "PRIMARY_TRANSACTION_QUANTITY"
+   ],
+   "stock_lot.unit_cost": [
+    "MTL_ONHAND_QUANTITIES_DETAIL",
+    "ITEM_UNIT_COST"
+   ],
+   "movement.movement_id": [
+    "MTL_MATERIAL_TRANSACTIONS",
+    "TRANSACTION_ID"
+   ],
+   "movement.item_id": [
+    "MTL_MATERIAL_TRANSACTIONS",
+    "INVENTORY_ITEM_ID"
+   ],
+   "movement.location_id": [
+    "MTL_MATERIAL_TRANSACTIONS",
+    "SUBINVENTORY_CODE"
+   ],
+   "movement.lot_id": [
+    "MTL_MATERIAL_TRANSACTIONS",
+    "ONHAND_QUANTITIES_ID"
+   ],
+   "movement.movement_type": [
+    "MTL_MATERIAL_TRANSACTIONS",
+    "TRANSACTION_TYPE_ID"
+   ],
+   "movement.qty": [
+    "MTL_MATERIAL_TRANSACTIONS",
+    "TRANSACTION_QUANTITY"
+   ],
+   "movement.movement_date": [
+    "MTL_MATERIAL_TRANSACTIONS",
+    "TRANSACTION_DATE"
+   ],
+   "contract_price.supplier_id": [
+    "PO_BLANKET_LINES",
+    "VENDOR_ID"
+   ],
+   "contract_price.item_id": [
+    "PO_BLANKET_LINES",
+    "ITEM_ID"
+   ],
+   "contract_price.contract_price": [
+    "PO_BLANKET_LINES",
+    "UNIT_PRICE"
+   ],
+   "contract_price.valid_from": [
+    "PO_BLANKET_LINES",
+    "START_DATE"
+   ],
+   "contract_price.valid_to": [
+    "PO_BLANKET_LINES",
+    "END_DATE"
+   ],
+   "invoice_line.invoice_no": [
+    "AP_INVOICE_LINES_ALL",
+    "INVOICE_NUM"
+   ],
+   "invoice_line.line_no": [
+    "AP_INVOICE_LINES_ALL",
+    "LINE_NUMBER"
+   ],
+   "invoice_line.supplier_id": [
+    "AP_INVOICE_LINES_ALL",
+    "VENDOR_ID"
+   ],
+   "invoice_line.item_id": [
+    "AP_INVOICE_LINES_ALL",
+    "INVENTORY_ITEM_ID"
+   ],
+   "invoice_line.qty": [
+    "AP_INVOICE_LINES_ALL",
+    "QUANTITY_INVOICED"
+   ],
+   "invoice_line.unit_price": [
+    "AP_INVOICE_LINES_ALL",
+    "UNIT_PRICE"
+   ],
+   "invoice_line.invoice_date": [
+    "AP_INVOICE_LINES_ALL",
+    "INVOICE_DATE"
+   ],
+   "invoice_line.paid": [
+    "AP_INVOICE_LINES_ALL",
+    "PAYMENT_STATUS_FLAG"
+   ],
+   "case_usage.usage_id": [
+    "SN_SUPPLY_USAGE",
+    "USAGE_ID"
+   ],
+   "case_usage.encounter_id": [
+    "SN_SUPPLY_USAGE",
+    "ENCNTR_ID"
+   ],
+   "case_usage.item_id": [
+    "SN_SUPPLY_USAGE",
+    "ITEM_ID"
+   ],
+   "case_usage.qty": [
+    "SN_SUPPLY_USAGE",
+    "QTY_USED"
+   ],
+   "case_usage.usage_date": [
+    "SN_SUPPLY_USAGE",
+    "USAGE_DT"
+   ],
+   "case_usage.staff_id": [
+    "SN_SUPPLY_USAGE",
+    "PRSNL_ID"
+   ],
+   "charge_line.charge_id": [
+    "CHARGE",
+    "CHARGE_ITEM_ID"
+   ],
+   "charge_line.encounter_id": [
+    "CHARGE",
+    "ENCNTR_ID"
+   ],
+   "charge_line.charge_code": [
+    "CHARGE",
+    "CDM_CODE"
+   ],
+   "charge_line.qty": [
+    "CHARGE",
+    "ITEM_QUANTITY"
+   ],
+   "charge_line.unit_price": [
+    "CHARGE",
+    "ITEM_PRICE"
+   ],
+   "charge_line.charge_date": [
+    "CHARGE",
+    "SERVICE_DT"
+   ],
+   "cd_transaction.txn_id": [
+    "RXS_CABINET_TXN",
+    "TXN_ID"
+   ],
+   "cd_transaction.location_id": [
+    "RXS_CABINET_TXN",
+    "LOCATION_CD"
+   ],
+   "cd_transaction.item_id": [
+    "RXS_CABINET_TXN",
+    "ITEM_ID"
+   ],
+   "cd_transaction.staff_id": [
+    "RXS_CABINET_TXN",
+    "PRSNL_ID"
+   ],
+   "cd_transaction.txn_type": [
+    "RXS_CABINET_TXN",
+    "TXN_TYPE"
+   ],
+   "cd_transaction.qty": [
+    "RXS_CABINET_TXN",
+    "QTY"
+   ],
+   "cd_transaction.txn_time": [
+    "RXS_CABINET_TXN",
+    "TXN_DT_TM"
+   ],
+   "cd_transaction.witness_id": [
+    "RXS_CABINET_TXN",
+    "WITNESS_PRSNL_ID"
+   ],
+   "cd_transaction.encounter_id": [
+    "RXS_CABINET_TXN",
+    "ENCNTR_ID"
+   ]
+  },
+  "codes": {
+   "item.category": {
+    "IMPL": "IMPLANT",
+    "MEDSURG": "SUPPLY",
+    "PHARM": "DRUG",
+    "MISC": "OTHER"
+   },
+   "location.location_type": {
+    "NURSE UNIT": "WARD",
+    "SURGERY": "THEATRE",
+    "PHARMACY": "PHARMACY",
+    "WAREHOUSE": "STORE",
+    "ADC": "CABINET"
+   },
+   "movement.movement_type": {
+    "18": "RECEIPT",
+    "35": "ISSUE",
+    "2": "TRANSFER",
+    "8": "ADJUST",
+    "31": "WRITE_OFF",
+    "36": "RETURN"
+   },
+   "encounter.payer_class": {
+    "MEDICARE": "PUBLIC",
+    "COMMERCIAL": "PRIVATE",
+    "SELF PAY": "SELF_PAY"
+   },
+   "cd_transaction.txn_type": {
+    "WITHDRAW": "WITHDRAW",
+    "ADMIN": "ADMINISTER",
+    "WASTE": "WASTE",
+    "RETURN": "RETURN"
+   }
+  },
+  "customisation": null
+ },
+ "epic_clarity": {
+  "vendor": "epic_clarity",
+  "database": "epic_clarity",
+  "tables": {
+   "supplier": "CLARITY_VENDOR",
+   "charge_master": "CLARITY_EAP",
+   "location": "CLARITY_DEP",
+   "item": "OR_SPLY",
+   "encounter": "PAT_ENC_HSP",
+   "stock_lot": "INV_LOT_BAL",
+   "movement": "INV_TRANS",
+   "contract_price": "SPLY_CONTRACT_PRICE",
+   "invoice_line": "INV_INVOICE_LINE",
+   "case_usage": "OR_LOG_SUPPLIES",
+   "charge_line": "HSP_TRANSACTIONS",
+   "cd_transaction": "CABINET_TXN_HX"
+  },
+  "fields": {
+   "supplier.supplier_id": [
+    "CLARITY_VENDOR",
+    "VENDOR_ID"
+   ],
+   "supplier.name": [
+    "CLARITY_VENDOR",
+    "VENDOR_NAME"
+   ],
+   "supplier.tax_id": [
+    "CLARITY_VENDOR",
+    "TAX_ID"
+   ],
+   "charge_master.charge_code": [
+    "CLARITY_EAP",
+    "PROC_CODE"
+   ],
+   "charge_master.description": [
+    "CLARITY_EAP",
+    "PROC_NAME"
+   ],
+   "charge_master.list_price": [
+    "CLARITY_EAP",
+    "UNIT_CHARGE_AMT"
+   ],
+   "charge_master.effective_from": [
+    "CLARITY_EAP",
+    "EFF_DATE"
+   ],
+   "location.location_id": [
+    "CLARITY_DEP",
+    "DEPARTMENT_ID"
+   ],
+   "location.name": [
+    "CLARITY_DEP",
+    "DEPARTMENT_NAME"
+   ],
+   "location.location_type": [
+    "CLARITY_DEP",
+    "DEP_TYPE_C"
+   ],
+   "item.item_id": [
+    "OR_SPLY",
+    "SUPPLY_ID"
+   ],
+   "item.description": [
+    "OR_SPLY",
+    "SUPPLY_NAME"
+   ],
+   "item.category": [
+    "OR_SPLY",
+    "SUPPLY_TYPE_C"
+   ],
+   "item.uom": [
+    "OR_SPLY",
+    "UNIT_OF_MEASURE"
+   ],
+   "item.unit_cost": [
+    "OR_SPLY",
+    "SITE_UNIT_COST"
+   ],
+   "item.chargeable": [
+    "OR_SPLY",
+    "CHARGEABLE_YN"
+   ],
+   "item.charge_code": [
+    "OR_SPLY",
+    "CHG_PROC_CODE"
+   ],
+   "item.controlled": [
+    "OR_SPLY",
+    "CONTROLLED_YN"
+   ],
+   "item.gtin": [
+    "OR_SPLY",
+    "GTIN"
+   ],
+   "encounter.encounter_id": [
+    "PAT_ENC_HSP",
+    "PAT_ENC_CSN_ID"
+   ],
+   "encounter.payer_class": [
+    "PAT_ENC_HSP",
+    "FIN_CLASS_C"
+   ],
+   "encounter.admit_date": [
+    "PAT_ENC_HSP",
+    "HOSP_ADMSN_TIME"
+   ],
+   "encounter.discharge_date": [
+    "PAT_ENC_HSP",
+    "HOSP_DISCH_TIME"
+   ],
+   "encounter.location_id": [
+    "PAT_ENC_HSP",
+    "DEPARTMENT_ID"
+   ],
+   "stock_lot.lot_id": [
+    "INV_LOT_BAL",
+    "LOT_BAL_ID"
+   ],
+   "stock_lot.item_id": [
+    "INV_LOT_BAL",
+    "SUPPLY_ID"
+   ],
+   "stock_lot.location_id": [
+    "INV_LOT_BAL",
+    "INV_LOC_ID"
+   ],
+   "stock_lot.lot_no": [
+    "INV_LOT_BAL",
+    "LOT_NUM"
+   ],
+   "stock_lot.expiry_date": [
+    "INV_LOT_BAL",
+    "EXP_DATE"
+   ],
+   "stock_lot.qty_on_hand": [
+    "INV_LOT_BAL",
+    "QTY_ON_HAND"
+   ],
+   "stock_lot.unit_cost": [
+    "INV_LOT_BAL",
+    "LOT_COST"
+   ],
+   "movement.movement_id": [
+    "INV_TRANS",
+    "TRANS_ID"
+   ],
+   "movement.item_id": [
+    "INV_TRANS",
+    "SUPPLY_ID"
+   ],
+   "movement.location_id": [
+    "INV_TRANS",
+    "INV_LOC_ID"
+   ],
+   "movement.lot_id": [
+    "INV_TRANS",
+    "LOT_BAL_ID"
+   ],
+   "movement.movement_type": [
+    "INV_TRANS",
+    "TRANS_TYPE_C"
+   ],
+   "movement.qty": [
+    "INV_TRANS",
+    "TRANS_QTY"
+   ],
+   "movement.movement_date": [
+    "INV_TRANS",
+    "TRANS_DATE"
+   ],
+   "contract_price.supplier_id": [
+    "SPLY_CONTRACT_PRICE",
+    "VENDOR_ID"
+   ],
+   "contract_price.item_id": [
+    "SPLY_CONTRACT_PRICE",
+    "SUPPLY_ID"
+   ],
+   "contract_price.contract_price": [
+    "SPLY_CONTRACT_PRICE",
+    "CONTRACT_PRICE"
+   ],
+   "contract_price.valid_from": [
+    "SPLY_CONTRACT_PRICE",
+    "START_DATE"
+   ],
+   "contract_price.valid_to": [
+    "SPLY_CONTRACT_PRICE",
+    "END_DATE"
+   ],
+   "invoice_line.invoice_no": [
+    "INV_INVOICE_LINE",
+    "INVOICE_NUM"
+   ],
+   "invoice_line.line_no": [
+    "INV_INVOICE_LINE",
+    "LINE"
+   ],
+   "invoice_line.supplier_id": [
+    "INV_INVOICE_LINE",
+    "VENDOR_ID"
+   ],
+   "invoice_line.item_id": [
+    "INV_INVOICE_LINE",
+    "SUPPLY_ID"
+   ],
+   "invoice_line.qty": [
+    "INV_INVOICE_LINE",
+    "QTY"
+   ],
+   "invoice_line.unit_price": [
+    "INV_INVOICE_LINE",
+    "PRICE"
+   ],
+   "invoice_line.invoice_date": [
+    "INV_INVOICE_LINE",
+    "INVOICE_DATE"
+   ],
+   "invoice_line.paid": [
+    "INV_INVOICE_LINE",
+    "PAID_YN"
+   ],
+   "case_usage.usage_id": [
+    "OR_LOG_SUPPLIES",
+    "LOG_SUPPLY_ID"
+   ],
+   "case_usage.encounter_id": [
+    "OR_LOG_SUPPLIES",
+    "PAT_ENC_CSN_ID"
+   ],
+   "case_usage.item_id": [
+    "OR_LOG_SUPPLIES",
+    "SUPPLY_ID"
+   ],
+   "case_usage.qty": [
+    "OR_LOG_SUPPLIES",
+    "SUPPLIES_USED"
+   ],
+   "case_usage.usage_date": [
+    "OR_LOG_SUPPLIES",
+    "USED_DATE"
+   ],
+   "case_usage.staff_id": [
+    "OR_LOG_SUPPLIES",
+    "DOC_USER_ID"
+   ],
+   "charge_line.charge_id": [
+    "HSP_TRANSACTIONS",
+    "TX_ID"
+   ],
+   "charge_line.encounter_id": [
+    "HSP_TRANSACTIONS",
+    "PAT_ENC_CSN_ID"
+   ],
+   "charge_line.charge_code": [
+    "HSP_TRANSACTIONS",
+    "PROC_CODE"
+   ],
+   "charge_line.qty": [
+    "HSP_TRANSACTIONS",
+    "QUANTITY"
+   ],
+   "charge_line.unit_price": [
+    "HSP_TRANSACTIONS",
+    "PRICE_PER_UNIT"
+   ],
+   "charge_line.charge_date": [
+    "HSP_TRANSACTIONS",
+    "SERVICE_DATE"
+   ],
+   "cd_transaction.txn_id": [
+    "CABINET_TXN_HX",
+    "TXN_ID"
+   ],
+   "cd_transaction.location_id": [
+    "CABINET_TXN_HX",
+    "DEPARTMENT_ID"
+   ],
+   "cd_transaction.item_id": [
+    "CABINET_TXN_HX",
+    "SUPPLY_ID"
+   ],
+   "cd_transaction.staff_id": [
+    "CABINET_TXN_HX",
+    "USER_ID"
+   ],
+   "cd_transaction.txn_type": [
+    "CABINET_TXN_HX",
+    "TXN_TYPE_C"
+   ],
+   "cd_transaction.qty": [
+    "CABINET_TXN_HX",
+    "TXN_QTY"
+   ],
+   "cd_transaction.txn_time": [
+    "CABINET_TXN_HX",
+    "TXN_DTTM"
+   ],
+   "cd_transaction.witness_id": [
+    "CABINET_TXN_HX",
+    "WITNESS_USER_ID"
+   ],
+   "cd_transaction.encounter_id": [
+    "CABINET_TXN_HX",
+    "PAT_ENC_CSN_ID"
+   ]
+  },
+  "codes": {
+   "item.category": {
+    "1": "IMPLANT",
+    "2": "SUPPLY",
+    "3": "DRUG",
+    "4": "OTHER"
+   },
+   "location.location_type": {
+    "1": "WARD",
+    "2": "THEATRE",
+    "3": "PHARMACY",
+    "4": "STORE",
+    "5": "CABINET"
+   },
+   "movement.movement_type": {
+    "1": "RECEIPT",
+    "2": "ISSUE",
+    "3": "TRANSFER",
+    "4": "ADJUST",
+    "5": "WRITE_OFF",
+    "6": "RETURN"
+   },
+   "encounter.payer_class": {
+    "2": "PUBLIC",
+    "1": "PRIVATE",
+    "4": "SELF_PAY"
+   },
+   "cd_transaction.txn_type": {
+    "1": "WITHDRAW",
+    "2": "ADMINISTER",
+    "3": "WASTE",
+    "4": "RETURN"
+   }
+  },
+  "customisation": [
+   "item",
+   "unit_cost",
+   "SITE_UNIT_COST"
+  ]
+ },
+ "infor_cloudsuite": {
+  "vendor": "infor_cloudsuite",
+  "database": "infor_cloudsuite",
+  "tables": {
+   "supplier": "APVENMAST",
+   "charge_master": "HCCHGMAST",
+   "location": "ICLOCATION",
+   "item": "ITEMMAST",
+   "encounter": "HCENCOUNTER",
+   "stock_lot": "ICLOTBAL",
+   "movement": "ICTRANS",
+   "contract_price": "POVAGRMTLN",
+   "invoice_line": "MAINVDTL",
+   "case_usage": "HCPTUSAGE",
+   "charge_line": "HCPTCHARGE",
+   "cd_transaction": "HCCDCABTXN"
+  },
+  "fields": {
+   "supplier.supplier_id": [
+    "APVENMAST",
+    "VENDOR"
+   ],
+   "supplier.name": [
+    "APVENMAST",
+    "VENDOR_VNAME"
+   ],
+   "supplier.tax_id": [
+    "APVENMAST",
+    "TAX_ID"
+   ],
+   "charge_master.charge_code": [
+    "HCCHGMAST",
+    "CHARGE_CODE"
+   ],
+   "charge_master.description": [
+    "HCCHGMAST",
+    "DESCRIPTION"
+   ],
+   "charge_master.list_price": [
+    "HCCHGMAST",
+    "PRICE"
+   ],
+   "charge_master.effective_from": [
+    "HCCHGMAST",
+    "EFF_DATE"
+   ],
+   "location.location_id": [
+    "ICLOCATION",
+    "LOCATION"
+   ],
+   "location.name": [
+    "ICLOCATION",
+    "NAME"
+   ],
+   "location.location_type": [
+    "ICLOCATION",
+    "LOC_TYPE"
+   ],
+   "item.item_id": [
+    "ITEMMAST",
+    "ITEM"
+   ],
+   "item.description": [
+    "ITEMMAST",
+    "DESCRIPTION"
+   ],
+   "item.category": [
+    "ITEMMAST",
+    "ITEM_CLASS"
+   ],
+   "item.uom": [
+    "ITEMMAST",
+    "STOCK_UOM"
+   ],
+   "item.unit_cost": [
+    "ITEMMAST",
+    "UNIT_COST"
+   ],
+   "item.chargeable": [
+    "ITEMMAST",
+    "PAT_CHRG_FL"
+   ],
+   "item.charge_code": [
+    "ITEMMAST",
+    "CHARGE_CODE"
+   ],
+   "item.controlled": [
+    "ITEMMAST",
+    "SITE_NARC_FL"
+   ],
+   "item.gtin": [
+    "ITEMMAST",
+    "GTIN"
+   ],
+   "encounter.encounter_id": [
+    "HCENCOUNTER",
+    "ENCOUNTER_NBR"
+   ],
+   "encounter.payer_class": [
+    "HCENCOUNTER",
+    "FIN_CLASS"
+   ],
+   "encounter.admit_date": [
+    "HCENCOUNTER",
+    "ADMIT_DATE"
+   ],
+   "encounter.discharge_date": [
+    "HCENCOUNTER",
+    "DISCH_DATE"
+   ],
+   "encounter.location_id": [
+    "HCENCOUNTER",
+    "NURSE_UNIT"
+   ],
+   "stock_lot.lot_id": [
+    "ICLOTBAL",
+    "LOT_KEY"
+   ],
+   "stock_lot.item_id": [
+    "ICLOTBAL",
+    "ITEM"
+   ],
+   "stock_lot.location_id": [
+    "ICLOTBAL",
+    "LOCATION"
+   ],
+   "stock_lot.lot_no": [
+    "ICLOTBAL",
+    "LOT_NBR"
+   ],
+   "stock_lot.expiry_date": [
+    "ICLOTBAL",
+    "EXPIRE_DATE"
+   ],
+   "stock_lot.qty_on_hand": [
+    "ICLOTBAL",
+    "ON_HAND_QTY"
+   ],
+   "stock_lot.unit_cost": [
+    "ICLOTBAL",
+    "LOT_COST"
+   ],
+   "movement.movement_id": [
+    "ICTRANS",
+    "DOC_NBR"
+   ],
+   "movement.item_id": [
+    "ICTRANS",
+    "ITEM"
+   ],
+   "movement.location_id": [
+    "ICTRANS",
+    "LOCATION"
+   ],
+   "movement.lot_id": [
+    "ICTRANS",
+    "LOT_KEY"
+   ],
+   "movement.movement_type": [
+    "ICTRANS",
+    "DOC_TYPE"
+   ],
+   "movement.qty": [
+    "ICTRANS",
+    "QUANTITY"
+   ],
+   "movement.movement_date": [
+    "ICTRANS",
+    "TRANS_DATE"
+   ],
+   "contract_price.supplier_id": [
+    "POVAGRMTLN",
+    "VENDOR"
+   ],
+   "contract_price.item_id": [
+    "POVAGRMTLN",
+    "ITEM"
+   ],
+   "contract_price.contract_price": [
+    "POVAGRMTLN",
+    "BASE_COST"
+   ],
+   "contract_price.valid_from": [
+    "POVAGRMTLN",
+    "EFFECTIVE_DT"
+   ],
+   "contract_price.valid_to": [
+    "POVAGRMTLN",
+    "EXPIRE_DT"
+   ],
+   "invoice_line.invoice_no": [
+    "MAINVDTL",
+    "INVOICE"
+   ],
+   "invoice_line.line_no": [
+    "MAINVDTL",
+    "LINE_NBR"
+   ],
+   "invoice_line.supplier_id": [
+    "MAINVDTL",
+    "VENDOR"
+   ],
+   "invoice_line.item_id": [
+    "MAINVDTL",
+    "ITEM"
+   ],
+   "invoice_line.qty": [
+    "MAINVDTL",
+    "INVOICE_QTY"
+   ],
+   "invoice_line.unit_price": [
+    "MAINVDTL",
+    "ENT_UNIT_CST"
+   ],
+   "invoice_line.invoice_date": [
+    "MAINVDTL",
+    "INVOICE_DATE"
+   ],
+   "invoice_line.paid": [
+    "MAINVDTL",
+    "PAID_FL"
+   ],
+   "case_usage.usage_id": [
+    "HCPTUSAGE",
+    "USAGE_ID"
+   ],
+   "case_usage.encounter_id": [
+    "HCPTUSAGE",
+    "ENCOUNTER_NBR"
+   ],
+   "case_usage.item_id": [
+    "HCPTUSAGE",
+    "ITEM"
+   ],
+   "case_usage.qty": [
+    "HCPTUSAGE",
+    "USED_QTY"
+   ],
+   "case_usage.usage_date": [
+    "HCPTUSAGE",
+    "USED_DATE"
+   ],
+   "case_usage.staff_id": [
+    "HCPTUSAGE",
+    "EMPLOYEE"
+   ],
+   "charge_line.charge_id": [
+    "HCPTCHARGE",
+    "CHARGE_ID"
+   ],
+   "charge_line.encounter_id": [
+    "HCPTCHARGE",
+    "ENCOUNTER_NBR"
+   ],
+   "charge_line.charge_code": [
+    "HCPTCHARGE",
+    "CHARGE_CODE"
+   ],
+   "charge_line.qty": [
+    "HCPTCHARGE",
+    "CHG_QTY"
+   ],
+   "charge_line.unit_price": [
+    "HCPTCHARGE",
+    "CHG_PRICE"
+   ],
+   "charge_line.charge_date": [
+    "HCPTCHARGE",
+    "SVC_DATE"
+   ],
+   "cd_transaction.txn_id": [
+    "HCCDCABTXN",
+    "TXN_ID"
+   ],
+   "cd_transaction.location_id": [
+    "HCCDCABTXN",
+    "LOCATION"
+   ],
+   "cd_transaction.item_id": [
+    "HCCDCABTXN",
+    "ITEM"
+   ],
+   "cd_transaction.staff_id": [
+    "HCCDCABTXN",
+    "EMPLOYEE"
+   ],
+   "cd_transaction.txn_type": [
+    "HCCDCABTXN",
+    "TXN_TYPE"
+   ],
+   "cd_transaction.qty": [
+    "HCCDCABTXN",
+    "QTY"
+   ],
+   "cd_transaction.txn_time": [
+    "HCCDCABTXN",
+    "TXN_TIMESTAMP"
+   ],
+   "cd_transaction.witness_id": [
+    "HCCDCABTXN",
+    "WITNESS"
+   ],
+   "cd_transaction.encounter_id": [
+    "HCCDCABTXN",
+    "ENCOUNTER_NBR"
+   ]
+  },
+  "codes": {
+   "item.category": {
+    "IM": "IMPLANT",
+    "SU": "SUPPLY",
+    "RX": "DRUG",
+    "OT": "OTHER"
+   },
+   "location.location_type": {
+    "NU": "WARD",
+    "OR": "THEATRE",
+    "RX": "PHARMACY",
+    "WH": "STORE",
+    "CB": "CABINET"
+   },
+   "movement.movement_type": {
+    "RC": "RECEIPT",
+    "IS": "ISSUE",
+    "TR": "TRANSFER",
+    "AD": "ADJUST",
+    "WO": "WRITE_OFF",
+    "RT": "RETURN"
+   },
+   "encounter.payer_class": {
+    "GOV": "PUBLIC",
+    "COM": "PRIVATE",
+    "SP": "SELF_PAY"
+   },
+   "cd_transaction.txn_type": {
+    "W": "WITHDRAW",
+    "A": "ADMINISTER",
+    "X": "WASTE",
+    "R": "RETURN"
+   }
+  },
+  "customisation": [
+   "item",
+   "controlled",
+   "SITE_NARC_FL"
+  ]
+ },
+ "homegrown_his": {
+  "vendor": "generic_sql",
+  "database": "homegrown_his",
+  "tables": {
+   "supplier": "vnd_mst",
+   "charge_master": "chg_mst",
+   "location": "loc_mst",
+   "item": "itm_mst",
+   "encounter": "visit",
+   "stock_lot": "stk_lot",
+   "movement": "stk_mov",
+   "contract_price": "vnd_prc",
+   "invoice_line": "inv_dtl",
+   "case_usage": "pt_usage",
+   "charge_line": "pt_chg",
+   "cd_transaction": "cab_txn"
+  },
+  "fields": {
+   "supplier.supplier_id": [
+    "vnd_mst",
+    "vnd_cd"
+   ],
+   "supplier.name": [
+    "vnd_mst",
+    "vnd_nm"
+   ],
+   "supplier.tax_id": [
+    "vnd_mst",
+    "tax_no"
+   ],
+   "charge_master.charge_code": [
+    "chg_mst",
+    "chg_cd"
+   ],
+   "charge_master.description": [
+    "chg_mst",
+    "chg_desc"
+   ],
+   "charge_master.list_price": [
+    "chg_mst",
+    "list_prc"
+   ],
+   "charge_master.effective_from": [
+    "chg_mst",
+    "eff_dt"
+   ],
+   "location.location_id": [
+    "loc_mst",
+    "loc_cd"
+   ],
+   "location.name": [
+    "loc_mst",
+    "loc_nm"
+   ],
+   "location.location_type": [
+    "loc_mst",
+    "loc_typ"
+   ],
+   "item.item_id": [
+    "itm_mst",
+    "itm_cd"
+   ],
+   "item.description": [
+    "itm_mst",
+    "itm_desc"
+   ],
+   "item.category": [
+    "itm_mst",
+    "itm_cat"
+   ],
+   "item.uom": [
+    "itm_mst",
+    "uom_cd"
+   ],
+   "item.unit_cost": [
+    "itm_mst",
+    "std_cst"
+   ],
+   "item.chargeable": [
+    "itm_mst",
+    "chg_flg"
+   ],
+   "item.charge_code": [
+    "itm_mst",
+    "chg_cd"
+   ],
+   "item.controlled": [
+    "itm_mst",
+    "ctrl_flg"
+   ],
+   "item.gtin": [
+    "itm_mst",
+    "gtin_no"
+   ],
+   "encounter.encounter_id": [
+    "visit",
+    "visit_no"
+   ],
+   "encounter.payer_class": [
+    "visit",
+    "payer_cls"
+   ],
+   "encounter.admit_date": [
+    "visit",
+    "adm_dt"
+   ],
+   "encounter.discharge_date": [
+    "visit",
+    "dsch_dt"
+   ],
+   "encounter.location_id": [
+    "visit",
+    "ward_cd"
+   ],
+   "stock_lot.lot_id": [
+    "stk_lot",
+    "lot_key"
+   ],
+   "stock_lot.item_id": [
+    "stk_lot",
+    "itm_cd"
+   ],
+   "stock_lot.location_id": [
+    "stk_lot",
+    "loc_cd"
+   ],
+   "stock_lot.lot_no": [
+    "stk_lot",
+    "lot_no"
+   ],
+   "stock_lot.expiry_date": [
+    "stk_lot",
+    "exp_dt"
+   ],
+   "stock_lot.qty_on_hand": [
+    "stk_lot",
+    "qoh"
+   ],
+   "stock_lot.unit_cost": [
+    "stk_lot",
+    "lot_cst"
+   ],
+   "movement.movement_id": [
+    "stk_mov",
+    "mov_no"
+   ],
+   "movement.item_id": [
+    "stk_mov",
+    "itm_cd"
+   ],
+   "movement.location_id": [
+    "stk_mov",
+    "loc_cd"
+   ],
+   "movement.lot_id": [
+    "stk_mov",
+    "lot_key"
+   ],
+   "movement.movement_type": [
+    "stk_mov",
+    "mov_typ"
+   ],
+   "movement.qty": [
+    "stk_mov",
+    "mov_qty"
+   ],
+   "movement.movement_date": [
+    "stk_mov",
+    "mov_dt"
+   ],
+   "contract_price.supplier_id": [
+    "vnd_prc",
+    "vnd_cd"
+   ],
+   "contract_price.item_id": [
+    "vnd_prc",
+    "itm_cd"
+   ],
+   "contract_price.contract_price": [
+    "vnd_prc",
+    "ctr_prc"
+   ],
+   "contract_price.valid_from": [
+    "vnd_prc",
+    "vld_frm"
+   ],
+   "contract_price.valid_to": [
+    "vnd_prc",
+    "vld_to"
+   ],
+   "invoice_line.invoice_no": [
+    "inv_dtl",
+    "inv_no"
+   ],
+   "invoice_line.line_no": [
+    "inv_dtl",
+    "ln_no"
+   ],
+   "invoice_line.supplier_id": [
+    "inv_dtl",
+    "vnd_cd"
+   ],
+   "invoice_line.item_id": [
+    "inv_dtl",
+    "itm_cd"
+   ],
+   "invoice_line.qty": [
+    "inv_dtl",
+    "inv_qty"
+   ],
+   "invoice_line.unit_price": [
+    "inv_dtl",
+    "unit_prc"
+   ],
+   "invoice_line.invoice_date": [
+    "inv_dtl",
+    "inv_dt"
+   ],
+   "invoice_line.paid": [
+    "inv_dtl",
+    "paid_flg"
+   ],
+   "case_usage.usage_id": [
+    "pt_usage",
+    "use_id"
+   ],
+   "case_usage.encounter_id": [
+    "pt_usage",
+    "visit_no"
+   ],
+   "case_usage.item_id": [
+    "pt_usage",
+    "itm_cd"
+   ],
+   "case_usage.qty": [
+    "pt_usage",
+    "use_qty"
+   ],
+   "case_usage.usage_date": [
+    "pt_usage",
+    "use_dt"
+   ],
+   "case_usage.staff_id": [
+    "pt_usage",
+    "staff_no"
+   ],
+   "charge_line.charge_id": [
+    "pt_chg",
+    "chg_id"
+   ],
+   "charge_line.encounter_id": [
+    "pt_chg",
+    "visit_no"
+   ],
+   "charge_line.charge_code": [
+    "pt_chg",
+    "chg_cd"
+   ],
+   "charge_line.qty": [
+    "pt_chg",
+    "chg_qty"
+   ],
+   "charge_line.unit_price": [
+    "pt_chg",
+    "chg_prc"
+   ],
+   "charge_line.charge_date": [
+    "pt_chg",
+    "chg_dt"
+   ],
+   "cd_transaction.txn_id": [
+    "cab_txn",
+    "txn_no"
+   ],
+   "cd_transaction.location_id": [
+    "cab_txn",
+    "cab_cd"
+   ],
+   "cd_transaction.item_id": [
+    "cab_txn",
+    "itm_cd"
+   ],
+   "cd_transaction.staff_id": [
+    "cab_txn",
+    "staff_no"
+   ],
+   "cd_transaction.txn_type": [
+    "cab_txn",
+    "txn_typ"
+   ],
+   "cd_transaction.qty": [
+    "cab_txn",
+    "txn_qty"
+   ],
+   "cd_transaction.txn_time": [
+    "cab_txn",
+    "txn_ts"
+   ],
+   "cd_transaction.witness_id": [
+    "cab_txn",
+    "wit_staff"
+   ],
+   "cd_transaction.encounter_id": [
+    "cab_txn",
+    "visit_no"
+   ]
+  },
+  "codes": {
+   "item.category": {
+    "IMP": "IMPLANT",
+    "SUP": "SUPPLY",
+    "DRG": "DRUG",
+    "OTH": "OTHER"
+   },
+   "location.location_type": {
+    "WRD": "WARD",
+    "OT": "THEATRE",
+    "PHM": "PHARMACY",
+    "STR": "STORE",
+    "CAB": "CABINET"
+   },
+   "movement.movement_type": {
+    "RCV": "RECEIPT",
+    "ISS": "ISSUE",
+    "TRF": "TRANSFER",
+    "ADJ": "ADJUST",
+    "WO": "WRITE_OFF",
+    "RTN": "RETURN"
+   },
+   "encounter.payer_class": {
+    "GOV": "PUBLIC",
+    "PVT": "PRIVATE",
+    "SELF": "SELF_PAY",
+    "CHAR": "SELF_PAY"
+   },
+   "cd_transaction.txn_type": {
+    "WDR": "WITHDRAW",
+    "ADM": "ADMINISTER",
+    "WST": "WASTE",
+    "RTN": "RETURN"
+   }
+  },
+  "customisation": null
+ }
+}

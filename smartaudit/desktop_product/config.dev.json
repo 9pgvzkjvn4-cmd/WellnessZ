@@ -1,0 +1,17 @@
+{
+  "_comment": "Dev profile: DB-API connectors against the PostgreSQL dev replica (deploy/database), mock mailer. Use the Generic SQL connector (homegrown_his schema) or a vendor card with the matching schema.",
+  "mode": "dev",
+  "host": "127.0.0.1",
+  "port": 8765,
+  "allow_list": {"emails": [], "domains": [], "allow_any": true},
+  "mailer": {"kind": "sandbox", "from": "smartaudit-dev@localhost"},
+  "otp": {"ttl_minutes": 10, "max_attempts": 5, "resend_cooldown_seconds": 30, "max_per_hour": 5},
+  "session": {"idle_minutes": 30, "absolute_hours": 8},
+  "sample_rows": 4000,
+  "as_of": "2026-11-30",
+  "sandbox_data_dir": "sandbox_data",
+  "outbox_dir": "outbox",
+  "log_dir": "logs",
+  "connection_defaults": {"host": "127.0.0.1", "port": 5432, "database": "smartaudit_dev", "schema": "homegrown_his", "username": "smartaudit_ro"},
+  "engine": {}
+}

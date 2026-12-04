@@ -1,0 +1,24 @@
+{
+  "_comment": "Live profile. Copy to config.production.json, fill in the allow-list and the hospital's internal SMTP relay, then start with: python start_sandbox.py --config config.production.json --no-build. The relay password (if the relay needs one) is read from the environment variable named in smtp.password_env, never from this file.",
+  "mode": "live",
+  "host": "127.0.0.1",
+  "port": 8765,
+  "allow_list": {
+    "emails": ["cto@example-hospital.org", "deputy.cto@example-hospital.org"],
+    "domains": [],
+    "allow_any": false
+  },
+  "mailer": {"kind": "smtp", "from": "smartaudit@example-hospital.org"},
+  "smtp": {"host": "smtp-relay.example-hospital.org", "port": 587, "starttls": true, "username": "", "password_env": "SMARTAUDIT_SMTP_PASSWORD", "timeout": 20},
+  "otp": {"ttl_minutes": 10, "max_attempts": 5, "resend_cooldown_seconds": 30, "max_per_hour": 5},
+  "session": {"idle_minutes": 30, "absolute_hours": 8},
+  "sample_rows": 4000,
+  "as_of": null,
+  "log_dir": "logs",
+  "outbox_dir": "outbox",
+  "connection_defaults": {},
+  "engine": {
+    "filing_window_days": {"PUBLIC": 365, "PRIVATE": 180, "SELF_PAY": 365},
+    "net_realisation": {"PUBLIC": 0.30, "PRIVATE": 0.55, "SELF_PAY": 0.15}
+  }
+}

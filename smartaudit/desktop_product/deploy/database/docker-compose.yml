@@ -1,0 +1,30 @@
+# SmartAudit Desktop - PostgreSQL 16 dev database (five synthetic hospital schemas + read-only account).
+#   cp .env.example .env    # then set the passwords
+#   docker compose up -d    # first start restores the data (about 20 s) and creates smartaudit_ro
+# The port is published on 127.0.0.1 only. To rebuild from scratch: docker compose down -v && docker compose up -d
+name: smartaudit-dev
+services:
+  db:
+    image: postgres:16
+    container_name: smartaudit-dev-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartaudit_dev
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?set POSTGRES_ADMIN_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+      SMARTAUDIT_RO_PASSWORD: ${SMARTAUDIT_RO_PASSWORD:?set SMARTAUDIT_RO_PASSWORD in .env}
+      SMARTAUDIT_WRITER_DEMO_PASSWORD: ${SMARTAUDIT_WRITER_DEMO_PASSWORD:-}
+    ports:
+      - "127.0.0.1:${SMARTAUDIT_DB_PORT:-5432}:5432"
+    volumes:
+      - smartaudit_pgdata:/var/lib/postgresql/data
+      - ./docker-init:/docker-entrypoint-initdb.d:ro
+      - ./sql:/smartaudit-sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d smartaudit_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  smartaudit_pgdata:

@@ -1,0 +1,5 @@
+# Live profile: install only the driver for the hospital's replica engine.
+psycopg[binary]>=3.1,<4      # PostgreSQL
+oracledb>=2.0                # Oracle (thin mode, no Oracle client needed)
+hdbcli>=2.19                 # SAP HANA
+pyodbc>=5.0                  # SQL Server (also needs Microsoft ODBC Driver 18 for SQL Server)

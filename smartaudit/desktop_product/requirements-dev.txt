@@ -1,0 +1,2 @@
+# Dev profile (PostgreSQL dev database). The sandbox profile needs nothing beyond Python 3.10+.
+psycopg[binary]>=3.1,<4

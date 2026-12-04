@@ -1,0 +1,12 @@
+logs/
+outbox/
+shots/
+.venv/
+__pycache__/
+*.pyc
+tests/last_run*.json
+deploy/database/.env
+config.production.json
+# regenerated deterministically on first run (synth/generate_hospital.py, seed 20261204)
+sandbox_data/*.sqlite
+sandbox_data/*.sqlite-journal
