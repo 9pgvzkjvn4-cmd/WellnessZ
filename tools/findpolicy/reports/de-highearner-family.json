@@ -1,0 +1,742 @@
+{
+  "tool": "FindPolicy",
+  "version": "1.0.0",
+  "dataReviewed": "2026-12",
+  "country": {
+    "code": "DE",
+    "name": "Germany",
+    "currency": "EUR",
+    "locale": "de-DE",
+    "regulator": "Federal Ministry of Health (BMG) and Federal Financial Supervisory Authority (BaFin)",
+    "publicSystem": "Health insurance is mandatory. About 90% are in statutory insurance (GKV), with income-based contributions and free family co-insurance for dependants without income. Self-employed people, civil servants and employees above the compulsory-insurance income threshold may choose private insurance (PKV).",
+    "keyRules": [
+      "Health insurance is compulsory for all residents.",
+      "GKV contribution: 14.6% of gross income plus an insurer-specific additional rate (average about 2.9% in 2026), split with the employer, up to the contribution ceiling (about EUR 69,750 a year in 2026).",
+      "GKV family co-insurance covers dependants without income at no extra cost: a strong reason for families to stay in GKV.",
+      "PKV premiums are set at entry age with ageing reserves and include a statutory 10% surcharge from 21 to 60.",
+      "Switching from PKV back to GKV after 55 is almost impossible: treat PKV as a lifelong decision."
+    ],
+    "waiting": {
+      "initialDays": 0,
+      "pedMonths": 0,
+      "specificDiseaseMonths": 0,
+      "maternityMonths": 8,
+      "note": "GKV accepts everyone with no waiting periods. PKV asks detailed health questions (often 3 to 10 years back) and can add risk surcharges or exclusions; general waiting 3 months, 8 months for childbirth, dental and psychotherapy, unless waived."
+    },
+    "sources": [
+      {
+        "t": "Federal Ministry of Health: health insurance",
+        "u": "https://www.bundesgesundheitsministerium.de"
+      },
+      {
+        "t": "GKV-Spitzenverband",
+        "u": "https://www.gkv-spitzenverband.de"
+      },
+      {
+        "t": "Verband der Privaten Krankenversicherung",
+        "u": "https://www.pkv.de"
+      }
+    ],
+    "tiers": [
+      "Statutory standard (GKV)",
+      "GKV plus supplementary",
+      "Private standard (PKV)",
+      "Private premium (PKV)"
+    ],
+    "coverageModel": "tier"
+  },
+  "input": {
+    "country": "DE",
+    "residency": "citizen",
+    "employment": "employee",
+    "annualIncome": 95000,
+    "hasPriorCover": false,
+    "newResident": false,
+    "members": [
+      {
+        "name": "Jonas",
+        "relation": "self",
+        "age": 36,
+        "smoker": false,
+        "bmi": null,
+        "conditions": []
+      },
+      {
+        "name": "Lea",
+        "relation": "spouse",
+        "age": 34,
+        "smoker": false,
+        "bmi": null,
+        "conditions": []
+      },
+      {
+        "name": "Child 1",
+        "relation": "child",
+        "age": 5,
+        "smoker": false,
+        "bmi": null,
+        "conditions": []
+      },
+      {
+        "name": "Child 2",
+        "relation": "child",
+        "age": 2,
+        "smoker": false,
+        "bmi": null,
+        "conditions": []
+      }
+    ],
+    "desiredTier": 3,
+    "sumInsured": null,
+    "budget": null,
+    "priorities": [
+      "private_room",
+      "dental_vision"
+    ]
+  },
+  "household": {
+    "types": [
+      "family"
+    ],
+    "description": "you, your spouse and 2 children",
+    "size": 4
+  },
+  "underwriting": {
+    "members": [
+      {
+        "name": "Jonas",
+        "relation": "self",
+        "age": 36,
+        "ageBand": "36–45",
+        "riskPoints": 1,
+        "outcome": "Standard acceptance",
+        "outcomeLevel": "standard",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [],
+        "flags": []
+      },
+      {
+        "name": "Lea",
+        "relation": "spouse",
+        "age": 34,
+        "ageBand": "26–35",
+        "riskPoints": 0,
+        "outcome": "Standard acceptance",
+        "outcomeLevel": "standard",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [],
+        "flags": []
+      },
+      {
+        "name": "Child 1",
+        "relation": "child",
+        "age": 5,
+        "ageBand": "child rate",
+        "riskPoints": 0,
+        "outcome": "Standard acceptance",
+        "outcomeLevel": "standard",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [],
+        "flags": []
+      },
+      {
+        "name": "Child 2",
+        "relation": "child",
+        "age": 2,
+        "ageBand": "child rate",
+        "riskPoints": 0,
+        "outcome": "Standard acceptance",
+        "outcomeLevel": "standard",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [],
+        "flags": []
+      }
+    ],
+    "checklist": {
+      "factors": [
+        {
+          "id": "age",
+          "name": "Age of each insured member",
+          "relevance": "high",
+          "countryNote": "PKV premium depends on entry age (ageing reserves); GKV does not price on age.",
+          "sellerChecks": "Entry age against the product's minimum and maximum, the age band used for pricing, and whether age triggers a pre-policy medical check.",
+          "evidence": [
+            "Date-of-birth proof (passport, national ID, birth certificate)"
+          ],
+          "impact": "Premium rises by age band; older entrants may need medical tests, co-payment or a senior-specific product.",
+          "appliesToYou": true
+        },
+        {
+          "id": "residency",
+          "name": "Country of residence and residency status",
+          "relevance": "high",
+          "countryNote": "Residence in Germany creates the duty to insure.",
+          "sellerChecks": "That the person lives where the policy is sold, their status (citizen, permanent resident, work-visa holder, visitor) and, in some markets, the city or zone, which sets the price and network.",
+          "evidence": [
+            "Address proof",
+            "Visa or residence permit",
+            "Tax or social-security number where required"
+          ],
+          "impact": "Decides which products can be sold at all (public scheme, local private plan, expat or visitor plan) and the zone price.",
+          "appliesToYou": true
+        },
+        {
+          "id": "relationship",
+          "name": "Relationship of each member to the proposer",
+          "relevance": "high",
+          "countryNote": "GKV family co-insurance covers spouse and children without own income free; PKV charges each person.",
+          "sellerChecks": "Insurable interest: that dependants (spouse, children, parents, in-laws) are allowed on this product, and dependent-child age limits.",
+          "evidence": [
+            "Marriage certificate or partnership proof",
+            "Children's birth certificates"
+          ],
+          "impact": "Some members must go on a separate policy; children usually leave a family policy at a cut-off age (often 18 to 26).",
+          "appliesToYou": true
+        },
+        {
+          "id": "occupation",
+          "name": "Occupation and hazardous activities",
+          "relevance": "high",
+          "countryNote": "Employee, self-employed or civil servant decides GKV or PKV access.",
+          "sellerChecks": "Hazardous jobs (mining, offshore, armed forces, aviation crew) and adventure sports.",
+          "evidence": [
+            "Declaration",
+            "Employer letter"
+          ],
+          "impact": "Exclusion of injuries from the activity or an occupational loading.",
+          "appliesToYou": true
+        },
+        {
+          "id": "income_eligibility",
+          "name": "Income and public-scheme eligibility",
+          "relevance": "high",
+          "countryNote": "Compulsory-insurance threshold (about EUR 77,400 a year in 2026) decides whether employees can leave GKV; contributions are a share of income up to a ceiling.",
+          "sellerChecks": "Income that decides subsidies, public-scheme eligibility or whether private cover is allowed (for example the German statutory threshold or US premium tax credits).",
+          "evidence": [
+            "Tax return",
+            "Payslips"
+          ],
+          "impact": "Changes which option is cheapest or even permitted.",
+          "appliesToYou": true
+        },
+        {
+          "id": "pre_existing",
+          "name": "Pre-existing conditions (PED)",
+          "relevance": "high",
+          "countryNote": "PKV only: detailed health questions decide surcharges and exclusions.",
+          "sellerChecks": "Every diagnosed condition, its date of diagnosis, current medication, hospital stays and surgeries, usually over the last 2 to 5 years, through a health declaration.",
+          "evidence": [
+            "Health declaration form",
+            "Prescriptions",
+            "Discharge summaries",
+            "Recent test reports"
+          ],
+          "impact": "Depending on country: waiting period before the condition is covered, a premium loading, a permanent exclusion, referral to an underwriter, or decline. Community-rated and guaranteed-issue markets cannot price on health but may still apply waiting periods.",
+          "appliesToYou": false
+        },
+        {
+          "id": "bmi",
+          "name": "Height, weight and BMI",
+          "relevance": "medium",
+          "countryNote": "PKV may surcharge high BMI.",
+          "sellerChecks": "BMI band; very high or very low BMI is treated as a risk factor in medically underwritten markets.",
+          "evidence": [
+            "Self-declared height and weight",
+            "Measured at medical test"
+          ],
+          "impact": "BMI above about 32 to 35 commonly attracts a loading or a test; above about 40 may be referred or declined.",
+          "appliesToYou": false
+        },
+        {
+          "id": "prior_cover",
+          "name": "Previous insurance and claims history",
+          "relevance": "medium",
+          "countryNote": "Proof of previous cover; gaps cause back-payments.",
+          "sellerChecks": "Continuous prior cover, its waiting periods already served, and past claims.",
+          "evidence": [
+            "Previous policy schedule",
+            "Claims history",
+            "Portability or transfer form",
+            "Certificate of creditable coverage"
+          ],
+          "impact": "Continuity credit can shorten or remove waiting periods (portability in India, switch terms in UK, transfer certificates in Australia); a gap can add loadings.",
+          "appliesToYou": false
+        },
+        {
+          "id": "pregnancy",
+          "name": "Pregnancy or planned pregnancy",
+          "relevance": "medium",
+          "countryNote": "GKV covers fully; PKV after waiting period.",
+          "sellerChecks": "Whether a member is pregnant at application or plans a pregnancy soon.",
+          "evidence": [
+            "Declaration"
+          ],
+          "impact": "A current pregnancy is usually excluded as pre-existing; maternity benefits normally have a 9 to 48 month waiting period.",
+          "appliesToYou": false
+        },
+        {
+          "id": "family_history",
+          "name": "Family medical history",
+          "relevance": "low",
+          "countryNote": "Not priced.",
+          "sellerChecks": "Early heart disease, cancer, diabetes or hereditary conditions in parents and siblings.",
+          "evidence": [
+            "Declaration"
+          ],
+          "impact": "May trigger additional tests; rarely priced on its own where genetic-discrimination rules apply.",
+          "appliesToYou": true
+        },
+        {
+          "id": "enrolment_window",
+          "name": "Enrolment window",
+          "relevance": "low",
+          "countryNote": "Returning from PKV to GKV is very limited after 55.",
+          "sellerChecks": "Whether the purchase falls inside an open-enrolment or guaranteed-issue window, or a qualifying life event.",
+          "evidence": [
+            "Date of event (move, marriage, birth, loss of cover, turning 65)"
+          ],
+          "impact": "Outside the window you may be refused or medically underwritten (for example US Medigap after the 6-month open-enrolment period).",
+          "appliesToYou": true
+        },
+        {
+          "id": "kyc",
+          "name": "Identity and know-your-customer checks",
+          "relevance": "low",
+          "countryNote": "Standard identity checks.",
+          "sellerChecks": "Identity of the proposer and payer, and sanctions screening.",
+          "evidence": [
+            "Photo ID",
+            "Tax ID",
+            "Bank account in proposer's name"
+          ],
+          "impact": "Policy cannot be issued without it.",
+          "appliesToYou": true
+        },
+        {
+          "id": "medical_tests",
+          "name": "Pre-policy medical examination",
+          "relevance": "low",
+          "countryNote": "Rare; PKV may ask for doctor reports.",
+          "sellerChecks": "Whether age, sum insured or a declared condition triggers tests, and the results.",
+          "evidence": [
+            "Tests at an insurer-approved centre (blood sugar, lipids, ECG, kidney and liver function, urine, sometimes TMT or echo)"
+          ],
+          "impact": "Abnormal results lead to loading, exclusion or decline; normal results can remove a condition from the PED list.",
+          "appliesToYou": false
+        },
+        {
+          "id": "tobacco",
+          "name": "Tobacco, nicotine and alcohol use",
+          "relevance": "low",
+          "countryNote": "Not usually priced.",
+          "sellerChecks": "Current or recent (usually 12 months) smoking, vaping, chewing tobacco and alcohol consumption.",
+          "evidence": [
+            "Declaration",
+            "Cotinine test in some markets"
+          ],
+          "impact": "Smoker loading where the law allows it (for example up to 1.5x under US ACA rules); false declaration can void a claim.",
+          "appliesToYou": false
+        },
+        {
+          "id": "area_of_cover",
+          "name": "Area of cover and travel pattern",
+          "relevance": "low",
+          "countryNote": "EU cover through the European Health Insurance Card in GKV.",
+          "sellerChecks": "Where treatment will be needed: home country only, a region, worldwide excluding the USA, or worldwide.",
+          "evidence": [
+            "Declaration of country of residence and nationality"
+          ],
+          "impact": "Worldwide cover including the USA typically costs about twice cover that excludes it.",
+          "appliesToYou": false
+        },
+        {
+          "id": "sum_insured_income",
+          "name": "Sum insured against income",
+          "relevance": "not used",
+          "countryNote": "Not used.",
+          "sellerChecks": "That a very high sum insured is in line with the proposer's income and lifestyle (financial underwriting).",
+          "evidence": [
+            "Income proof for high cover (salary slips, tax return)"
+          ],
+          "impact": "Cover may be capped or extra tests requested for high sums insured.",
+          "appliesToYou": false
+        }
+      ],
+      "documents": [
+        "Date-of-birth proof (passport, national ID, birth certificate)",
+        "Address proof",
+        "Visa or residence permit",
+        "Tax or social-security number where required",
+        "Marriage certificate or partnership proof",
+        "Children's birth certificates",
+        "Declaration",
+        "Employer letter",
+        "Tax return",
+        "Payslips",
+        "Health declaration form",
+        "Prescriptions",
+        "Discharge summaries",
+        "Recent test reports"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "de-gkv-plus",
+      "name": "GKV plus supplementary insurance",
+      "kind": "Statutory plus private top-up",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 3,
+      "coverageLabel": "Private standard (PKV)",
+      "siRange": null,
+      "copayPct": 1,
+      "pedWaitMonths": 8,
+      "pedExcluded": false,
+      "underwriting": "GKV none; supplementary has health questions",
+      "features": {
+        "maternity": 1,
+        "opd": 0.85,
+        "ped_fast": 0.8,
+        "private_room": 0.8,
+        "international": 0.5,
+        "mental_health": 0.8,
+        "dental_vision": 0.85,
+        "wellness": 0.7,
+        "high_limit": 1,
+        "chronic": 1,
+        "broad_network": 1
+      },
+      "premium": {
+        "annual": 8834,
+        "low": 7067,
+        "high": 11043,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Jonas",
+            "annual": 7874
+          },
+          {
+            "name": "Lea",
+            "annual": 480
+          },
+          {
+            "name": "Child 1",
+            "annual": 240
+          },
+          {
+            "name": "Child 2",
+            "annual": 240
+          }
+        ],
+        "notes": [
+          "Your share only; the employer pays about the same again",
+          "Dependants without own income are co-insured free"
+        ]
+      },
+      "score": 94,
+      "scoreParts": {
+        "coverage": 30,
+        "needs": 20.6,
+        "preExisting": 15,
+        "affordability": 18.3,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Matches your coverage level: Private standard (PKV)",
+        "Strong on private room or choice of hospital, dental and vision"
+      ],
+      "watch": [],
+      "pros": [
+        "Private room and chief physician in hospital",
+        "Dental implants and glasses topped up"
+      ],
+      "cons": [
+        "Supplementary part can exclude existing conditions"
+      ],
+      "labels": [
+        "Best match"
+      ]
+    },
+    {
+      "id": "de-pkv-premium",
+      "name": "Private full insurance (PKV) premium",
+      "kind": "Private full",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 4,
+      "coverageLabel": "Private premium (PKV)",
+      "siRange": null,
+      "copayPct": 0,
+      "pedWaitMonths": 3,
+      "pedExcluded": false,
+      "underwriting": "Detailed health questionnaire (3 to 10 years); surcharges or exclusions",
+      "features": {
+        "maternity": 1,
+        "opd": 1,
+        "ped_fast": 0.2,
+        "private_room": 1,
+        "international": 0.8,
+        "mental_health": 0.8,
+        "dental_vision": 0.9,
+        "wellness": 0.8,
+        "high_limit": 1,
+        "chronic": 0.9,
+        "broad_network": 1
+      },
+      "premium": {
+        "annual": 19800,
+        "low": 15840,
+        "high": 24750,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Jonas",
+            "annual": 8580
+          },
+          {
+            "name": "Lea",
+            "annual": 6600
+          },
+          {
+            "name": "Child 1",
+            "annual": 2310
+          },
+          {
+            "name": "Child 2",
+            "annual": 2310
+          }
+        ],
+        "notes": []
+      },
+      "score": 88,
+      "scoreParts": {
+        "coverage": 27,
+        "needs": 23.8,
+        "preExisting": 15,
+        "affordability": 12.2,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Above the coverage level you asked for",
+        "Strong on private room or choice of hospital, dental and vision"
+      ],
+      "watch": [],
+      "pros": [
+        "Single room, chief physician, high dental refunds, worldwide cover"
+      ],
+      "cons": [
+        "Highest cost; same long-term lock-in as standard PKV"
+      ],
+      "labels": [
+        "Most comprehensive"
+      ]
+    },
+    {
+      "id": "de-pkv",
+      "name": "Private full insurance (PKV) standard",
+      "kind": "Private full",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 3,
+      "coverageLabel": "Private standard (PKV)",
+      "siRange": null,
+      "copayPct": 5,
+      "pedWaitMonths": 3,
+      "pedExcluded": false,
+      "underwriting": "Detailed health questionnaire (3 to 10 years); surcharges or exclusions",
+      "features": {
+        "maternity": 0.8,
+        "opd": 0.9,
+        "ped_fast": 0.2,
+        "private_room": 0.7,
+        "international": 0.6,
+        "mental_health": 0.6,
+        "dental_vision": 0.6,
+        "wellness": 0.6,
+        "high_limit": 1,
+        "chronic": 0.8,
+        "broad_network": 1
+      },
+      "premium": {
+        "annual": 14400,
+        "low": 11520,
+        "high": 18000,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Jonas",
+            "annual": 6240
+          },
+          {
+            "name": "Lea",
+            "annual": 4800
+          },
+          {
+            "name": "Child 1",
+            "annual": 1680
+          },
+          {
+            "name": "Child 2",
+            "annual": 1680
+          }
+        ],
+        "notes": []
+      },
+      "score": 86,
+      "scoreParts": {
+        "coverage": 30,
+        "needs": 16.2,
+        "preExisting": 15,
+        "affordability": 14.3,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Matches your coverage level: Private standard (PKV)"
+      ],
+      "watch": [],
+      "pros": [
+        "Can be cheaper than GKV for young, healthy, high earners",
+        "Faster appointments, broader benefits"
+      ],
+      "cons": [
+        "Each family member pays; children cost extra",
+        "Premiums rise with age; hard to return to GKV after 55"
+      ],
+      "labels": []
+    },
+    {
+      "id": "de-gkv",
+      "name": "Statutory health insurance (GKV)",
+      "kind": "Statutory",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 2,
+      "coverageLabel": "GKV plus supplementary",
+      "siRange": null,
+      "copayPct": 2,
+      "pedWaitMonths": 0,
+      "pedExcluded": false,
+      "underwriting": "None: everyone accepted",
+      "features": {
+        "maternity": 1,
+        "opd": 0.8,
+        "ped_fast": 1,
+        "private_room": 0,
+        "international": 0.3,
+        "mental_health": 0.8,
+        "dental_vision": 0.4,
+        "wellness": 0.6,
+        "high_limit": 1,
+        "chronic": 1,
+        "broad_network": 1
+      },
+      "premium": {
+        "annual": 7394,
+        "low": 5915,
+        "high": 9243,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Jonas",
+            "annual": 7394
+          },
+          {
+            "name": "Lea",
+            "annual": 0
+          },
+          {
+            "name": "Child 1",
+            "annual": 0
+          },
+          {
+            "name": "Child 2",
+            "annual": 0
+          }
+        ],
+        "notes": [
+          "Your share only; the employer pays about the same again",
+          "Dependants without own income are co-insured free"
+        ]
+      },
+      "score": 70,
+      "scoreParts": {
+        "coverage": 19.8,
+        "needs": 5,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [],
+      "watch": [
+        "Below the coverage level you asked for (GKV plus supplementary)",
+        "Weak on private room or choice of hospital"
+      ],
+      "pros": [
+        "Spouse and children without income insured free",
+        "No health questions; contributions follow income, not age"
+      ],
+      "cons": [
+        "Shared rooms, no choice of chief physician",
+        "Contribution near EUR 12,000 a year at the ceiling (employee share smaller)"
+      ],
+      "labels": [
+        "Lowest cost"
+      ]
+    }
+  ],
+  "addOns": [],
+  "baselines": [],
+  "ineligible": [
+    {
+      "id": "de-incoming",
+      "name": "Incoming / expat insurance for new arrivals",
+      "kind": "Visitor plan",
+      "reasons": [
+        "Only for visitors and temporary entrants"
+      ]
+    }
+  ],
+  "strategy": null,
+  "summary": [
+    "Best match for you, your spouse and 2 children in Germany: GKV plus supplementary insurance (score 94/100), about 7.067 € to 11.043 € a year.",
+    "Underwriting looks straightforward for everyone declared."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_about": "Common health conditions sellers ask about, how serious underwriters usually treat them (severity 1 low to 3 high), and the tests they tend to request. Generic market practice, not any one insurer's rules.",
+  "conditions": [
+    { "id": "diabetes", "name": "Diabetes (type 1 or 2)", "severity": 2, "tests": ["Fasting blood sugar", "HbA1c", "Kidney function", "Urine routine"], "note": "Controlled type 2 (HbA1c under about 7.5%) is often accepted with a waiting period or loading; insulin-dependent or with complications is often referred." },
+    { "id": "hypertension", "name": "High blood pressure", "severity": 1, "tests": ["Blood pressure reading", "ECG", "Lipid profile", "Kidney function"], "note": "Controlled on one or two medicines is usually accepted, sometimes with a small loading or waiting period." },
+    { "id": "heart", "name": "Heart disease (angina, heart attack, stent, bypass)", "severity": 3, "tests": ["ECG", "Treadmill test (TMT)", "Echocardiogram", "Lipid profile"], "note": "Frequently excluded or declined in medically underwritten markets, especially within 2 to 5 years of an event." },
+    { "id": "asthma", "name": "Asthma or COPD", "severity": 1, "tests": ["Lung function (spirometry) for moderate cases"], "note": "Mild asthma is usually accepted; COPD is treated more seriously." },
+    { "id": "thyroid", "name": "Thyroid disorder", "severity": 1, "tests": ["TSH, T3, T4"], "note": "Usually accepted, sometimes with a short waiting period." },
+    { "id": "cancer", "name": "Cancer (current or past)", "severity": 3, "tests": ["Treating doctor's report", "Histopathology", "Latest scans"], "note": "Under treatment is usually declined; in remission for 5 or more years may be accepted with an exclusion." },
+    { "id": "kidney", "name": "Chronic kidney disease", "severity": 3, "tests": ["Kidney function", "Urine albumin", "Ultrasound"], "note": "Often declined or permanently excluded." },
+    { "id": "obesity", "name": "Obesity (BMI 35+)", "severity": 1, "tests": ["Measured BMI", "Blood sugar", "Lipid profile"], "note": "Loading is common; BMI 40+ may be referred." },
+    { "id": "mental_health", "name": "Mental-health condition (depression, anxiety, bipolar)", "severity": 2, "tests": ["Treating doctor's report"], "note": "Commonly excluded for a period; parity laws in some countries require cover once insured." },
+    { "id": "pregnancy", "name": "Currently pregnant", "severity": 1, "tests": [], "note": "The current pregnancy is usually excluded; future maternity cover depends on waiting periods." },
+    { "id": "joint_spine", "name": "Joint or spine problem (arthritis, disc)", "severity": 1, "tests": ["X-ray or MRI report if recent"], "note": "Often accepted with an exclusion of the affected joint or a specific-disease waiting period." }
+  ]
+}

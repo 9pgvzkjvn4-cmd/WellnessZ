@@ -1,0 +1,16 @@
+{
+  "name": "findpolicy",
+  "version": "1.0.0",
+  "description": "Health-policy underwriting checklist and plan recommender by country, age and household",
+  "private": true,
+  "license": "UNLICENSED",
+  "bin": { "findpolicy": "cli/findpolicy.js" },
+  "scripts": {
+    "test": "node --test test/engine.test.js",
+    "build": "node build/build.js",
+    "reports": "node cli/findpolicy.js --all --out reports",
+    "workbook": "python3 scripts/make_workbook.py",
+    "package": "bash scripts/package.sh"
+  },
+  "engines": { "node": ">=18" }
+}

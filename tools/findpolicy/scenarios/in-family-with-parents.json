@@ -1,0 +1,9 @@
+{ "title": "India: young family plus parents with diabetes and BP", "country": "IN", "residency": "citizen", "sumInsured": 1500000, "desiredTier": 3, "budget": 90000,
+  "priorities": ["maternity", "ped_fast", "no_copay", "broad_network"],
+  "members": [
+    { "name": "Arjun", "relation": "self", "age": 34 },
+    { "name": "Meera", "relation": "spouse", "age": 31 },
+    { "name": "Kabir", "relation": "child", "age": 4 },
+    { "name": "Father", "relation": "parent", "age": 63, "conditions": ["diabetes", "hypertension"] },
+    { "name": "Mother", "relation": "parent", "age": 59, "conditions": ["thyroid"] }
+  ] }

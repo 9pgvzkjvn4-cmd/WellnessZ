@@ -1,0 +1,489 @@
+{
+  "tool": "FindPolicy",
+  "version": "1.0.0",
+  "dataReviewed": "2026-12",
+  "country": {
+    "code": "CA",
+    "name": "Canada",
+    "currency": "CAD",
+    "locale": "en-CA",
+    "regulator": "Provincial insurance regulators and the Canadian Life and Health Insurance Association (CLHIA) guidelines",
+    "publicSystem": "Provincial and territorial plans cover medically necessary doctor and hospital care for residents. Private supplementary plans cover prescription drugs, dental, vision, paramedical services and private rooms. Some provinces have a waiting period of up to 3 months for new residents.",
+    "keyRules": [
+      "Provincial health cards cover doctors and hospitals; private plans fill gaps (drugs, dental, vision, therapy).",
+      "Leaving an employer plan: apply for a conversion plan quickly to avoid medical underwriting.",
+      "Parents and grandparents on a Super Visa need at least CAD 100,000 of emergency health cover valid for one year from entry.",
+      "New residents in provinces with a waiting period should buy private gap cover from the day they arrive.",
+      "Guaranteed-issue plans suit people with existing conditions; compare drug limits carefully."
+    ],
+    "waiting": {
+      "initialDays": 0,
+      "pedMonths": 0,
+      "specificDiseaseMonths": 0,
+      "maternityMonths": 0,
+      "note": "Underwritten plans can exclude pre-existing drugs and conditions. Guaranteed-issue plans ask no medical questions but have lower limits. Major dental often waits 12 months."
+    },
+    "sources": [
+      {
+        "t": "Government of Canada: health care system",
+        "u": "https://www.canada.ca/en/health-canada/services/canada-health-care-system.html"
+      },
+      {
+        "t": "IRCC: Super Visa insurance requirements",
+        "u": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/parent-grandparent-super-visa.html"
+      },
+      {
+        "t": "Canadian Dental Care Plan",
+        "u": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html"
+      }
+    ],
+    "tiers": [
+      "Basic supplementary",
+      "Standard supplementary",
+      "Enhanced (drugs, dental, vision)",
+      "Premium (high limits, major dental)"
+    ],
+    "coverageModel": "tier"
+  },
+  "input": {
+    "country": "CA",
+    "residency": "visitor",
+    "employment": "employee",
+    "annualIncome": null,
+    "hasPriorCover": false,
+    "newResident": false,
+    "members": [
+      {
+        "name": "Father",
+        "relation": "parent",
+        "age": 69,
+        "smoker": false,
+        "bmi": null,
+        "conditions": [
+          "hypertension"
+        ]
+      },
+      {
+        "name": "Mother",
+        "relation": "parent",
+        "age": 64,
+        "smoker": false,
+        "bmi": null,
+        "conditions": []
+      }
+    ],
+    "desiredTier": 2,
+    "sumInsured": null,
+    "budget": 9000,
+    "priorities": [
+      "ped_fast"
+    ]
+  },
+  "household": {
+    "types": [
+      "seniors",
+      "couple"
+    ],
+    "description": "2 parents",
+    "size": 2
+  },
+  "underwriting": {
+    "members": [
+      {
+        "name": "Father",
+        "relation": "parent",
+        "age": 69,
+        "ageBand": "65+",
+        "riskPoints": 5,
+        "outcome": "Loading, exclusions or extra tests likely",
+        "outcomeLevel": "loading",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [
+          {
+            "id": "hypertension",
+            "name": "High blood pressure",
+            "severity": 1,
+            "sellerResponse": "Usually accepted on underwritten plans",
+            "typicalLoadingPct": 0,
+            "note": "Declare medicines; drug cover may be limited for existing prescriptions. Controlled on one or two medicines is usually accepted, sometimes with a small loading or waiting period."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "name": "Mother",
+        "relation": "parent",
+        "age": 64,
+        "ageBand": "55–64",
+        "riskPoints": 3,
+        "outcome": "Standard acceptance; age-related tests possible",
+        "outcomeLevel": "conditions",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [],
+        "flags": []
+      }
+    ],
+    "checklist": {
+      "factors": [
+        {
+          "id": "residency",
+          "name": "Country of residence and residency status",
+          "relevance": "high",
+          "countryNote": "Province decides public coverage, waiting periods and drug programmes.",
+          "sellerChecks": "That the person lives where the policy is sold, their status (citizen, permanent resident, work-visa holder, visitor) and, in some markets, the city or zone, which sets the price and network.",
+          "evidence": [
+            "Address proof",
+            "Visa or residence permit",
+            "Tax or social-security number where required"
+          ],
+          "impact": "Decides which products can be sold at all (public scheme, local private plan, expat or visitor plan) and the zone price.",
+          "appliesToYou": true
+        },
+        {
+          "id": "pre_existing",
+          "name": "Pre-existing conditions (PED)",
+          "relevance": "high",
+          "countryNote": "Medical questionnaire on underwritten plans; none on guaranteed-issue.",
+          "sellerChecks": "Every diagnosed condition, its date of diagnosis, current medication, hospital stays and surgeries, usually over the last 2 to 5 years, through a health declaration.",
+          "evidence": [
+            "Health declaration form",
+            "Prescriptions",
+            "Discharge summaries",
+            "Recent test reports"
+          ],
+          "impact": "Depending on country: waiting period before the condition is covered, a premium loading, a permanent exclusion, referral to an underwriter, or decline. Community-rated and guaranteed-issue markets cannot price on health but may still apply waiting periods.",
+          "appliesToYou": true
+        },
+        {
+          "id": "prior_cover",
+          "name": "Previous insurance and claims history",
+          "relevance": "high",
+          "countryNote": "Converting from a group plan within 60 to 90 days often avoids medical questions.",
+          "sellerChecks": "Continuous prior cover, its waiting periods already served, and past claims.",
+          "evidence": [
+            "Previous policy schedule",
+            "Claims history",
+            "Portability or transfer form",
+            "Certificate of creditable coverage"
+          ],
+          "impact": "Continuity credit can shorten or remove waiting periods (portability in India, switch terms in UK, transfer certificates in Australia); a gap can add loadings.",
+          "appliesToYou": false
+        },
+        {
+          "id": "age",
+          "name": "Age of each insured member",
+          "relevance": "medium",
+          "countryNote": "Supplementary premiums rise with age bands.",
+          "sellerChecks": "Entry age against the product's minimum and maximum, the age band used for pricing, and whether age triggers a pre-policy medical check.",
+          "evidence": [
+            "Date-of-birth proof (passport, national ID, birth certificate)"
+          ],
+          "impact": "Premium rises by age band; older entrants may need medical tests, co-payment or a senior-specific product.",
+          "appliesToYou": true
+        },
+        {
+          "id": "relationship",
+          "name": "Relationship of each member to the proposer",
+          "relevance": "medium",
+          "countryNote": "Family plans cover spouse and dependent children (usually to 21, or 25 if a student).",
+          "sellerChecks": "Insurable interest: that dependants (spouse, children, parents, in-laws) are allowed on this product, and dependent-child age limits.",
+          "evidence": [
+            "Marriage certificate or partnership proof",
+            "Children's birth certificates"
+          ],
+          "impact": "Some members must go on a separate policy; children usually leave a family policy at a cut-off age (often 18 to 26).",
+          "appliesToYou": true
+        },
+        {
+          "id": "enrolment_window",
+          "name": "Enrolment window",
+          "relevance": "medium",
+          "countryNote": "Group conversion windows; Super Visa requires cover before entry.",
+          "sellerChecks": "Whether the purchase falls inside an open-enrolment or guaranteed-issue window, or a qualifying life event.",
+          "evidence": [
+            "Date of event (move, marriage, birth, loss of cover, turning 65)"
+          ],
+          "impact": "Outside the window you may be refused or medically underwritten (for example US Medigap after the 6-month open-enrolment period).",
+          "appliesToYou": true
+        },
+        {
+          "id": "income_eligibility",
+          "name": "Income and public-scheme eligibility",
+          "relevance": "medium",
+          "countryNote": "Income-based help: provincial drug plans and the Canadian Dental Care Plan.",
+          "sellerChecks": "Income that decides subsidies, public-scheme eligibility or whether private cover is allowed (for example the German statutory threshold or US premium tax credits).",
+          "evidence": [
+            "Tax return",
+            "Payslips"
+          ],
+          "impact": "Changes which option is cheapest or even permitted.",
+          "appliesToYou": false
+        },
+        {
+          "id": "area_of_cover",
+          "name": "Area of cover and travel pattern",
+          "relevance": "medium",
+          "countryNote": "Out-of-province and travel emergency cover vary by plan.",
+          "sellerChecks": "Where treatment will be needed: home country only, a region, worldwide excluding the USA, or worldwide.",
+          "evidence": [
+            "Declaration of country of residence and nationality"
+          ],
+          "impact": "Worldwide cover including the USA typically costs about twice cover that excludes it.",
+          "appliesToYou": false
+        },
+        {
+          "id": "medical_tests",
+          "name": "Pre-policy medical examination",
+          "relevance": "low",
+          "countryNote": "Rare for supplementary health cover.",
+          "sellerChecks": "Whether age, sum insured or a declared condition triggers tests, and the results.",
+          "evidence": [
+            "Tests at an insurer-approved centre (blood sugar, lipids, ECG, kidney and liver function, urine, sometimes TMT or echo)"
+          ],
+          "impact": "Abnormal results lead to loading, exclusion or decline; normal results can remove a condition from the PED list.",
+          "appliesToYou": true
+        },
+        {
+          "id": "occupation",
+          "name": "Occupation and hazardous activities",
+          "relevance": "low",
+          "countryNote": "Not usually priced.",
+          "sellerChecks": "Hazardous jobs (mining, offshore, armed forces, aviation crew) and adventure sports.",
+          "evidence": [
+            "Declaration",
+            "Employer letter"
+          ],
+          "impact": "Exclusion of injuries from the activity or an occupational loading.",
+          "appliesToYou": true
+        },
+        {
+          "id": "family_history",
+          "name": "Family medical history",
+          "relevance": "low",
+          "countryNote": "Not usually priced.",
+          "sellerChecks": "Early heart disease, cancer, diabetes or hereditary conditions in parents and siblings.",
+          "evidence": [
+            "Declaration"
+          ],
+          "impact": "May trigger additional tests; rarely priced on its own where genetic-discrimination rules apply.",
+          "appliesToYou": true
+        },
+        {
+          "id": "kyc",
+          "name": "Identity and know-your-customer checks",
+          "relevance": "low",
+          "countryNote": "Standard identity checks.",
+          "sellerChecks": "Identity of the proposer and payer, and sanctions screening.",
+          "evidence": [
+            "Photo ID",
+            "Tax ID",
+            "Bank account in proposer's name"
+          ],
+          "impact": "Policy cannot be issued without it.",
+          "appliesToYou": true
+        },
+        {
+          "id": "bmi",
+          "name": "Height, weight and BMI",
+          "relevance": "low",
+          "countryNote": "Sometimes asked.",
+          "sellerChecks": "BMI band; very high or very low BMI is treated as a risk factor in medically underwritten markets.",
+          "evidence": [
+            "Self-declared height and weight",
+            "Measured at medical test"
+          ],
+          "impact": "BMI above about 32 to 35 commonly attracts a loading or a test; above about 40 may be referred or declined.",
+          "appliesToYou": false
+        },
+        {
+          "id": "tobacco",
+          "name": "Tobacco, nicotine and alcohol use",
+          "relevance": "low",
+          "countryNote": "Some plans price smokers higher.",
+          "sellerChecks": "Current or recent (usually 12 months) smoking, vaping, chewing tobacco and alcohol consumption.",
+          "evidence": [
+            "Declaration",
+            "Cotinine test in some markets"
+          ],
+          "impact": "Smoker loading where the law allows it (for example up to 1.5x under US ACA rules); false declaration can void a claim.",
+          "appliesToYou": false
+        },
+        {
+          "id": "pregnancy",
+          "name": "Pregnancy or planned pregnancy",
+          "relevance": "low",
+          "countryNote": "Covered by provincial plans.",
+          "sellerChecks": "Whether a member is pregnant at application or plans a pregnancy soon.",
+          "evidence": [
+            "Declaration"
+          ],
+          "impact": "A current pregnancy is usually excluded as pre-existing; maternity benefits normally have a 9 to 48 month waiting period.",
+          "appliesToYou": false
+        },
+        {
+          "id": "sum_insured_income",
+          "name": "Sum insured against income",
+          "relevance": "not used",
+          "countryNote": "Not used.",
+          "sellerChecks": "That a very high sum insured is in line with the proposer's income and lifestyle (financial underwriting).",
+          "evidence": [
+            "Income proof for high cover (salary slips, tax return)"
+          ],
+          "impact": "Cover may be capped or extra tests requested for high sums insured.",
+          "appliesToYou": false
+        }
+      ],
+      "documents": [
+        "Address proof",
+        "Visa or residence permit",
+        "Tax or social-security number where required",
+        "Health declaration form",
+        "Prescriptions",
+        "Discharge summaries",
+        "Recent test reports",
+        "Previous policy schedule",
+        "Claims history",
+        "Portability or transfer form",
+        "Certificate of creditable coverage",
+        "Date-of-birth proof (passport, national ID, birth certificate)",
+        "Marriage certificate or partnership proof",
+        "Children's birth certificates",
+        "Date of event (move, marriage, birth, loss of cover, turning 65)"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "ca-supervisa",
+      "name": "Visitor and Super Visa emergency plan",
+      "kind": "Visitor plan",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 2,
+      "coverageLabel": "Standard supplementary",
+      "siRange": null,
+      "copayPct": 0,
+      "pedWaitMonths": null,
+      "pedExcluded": true,
+      "underwriting": "Medical questions; stable pre-existing conditions optional at extra cost",
+      "features": {
+        "maternity": 0,
+        "opd": 0.4,
+        "ped_fast": 0.4,
+        "private_room": 0.2,
+        "international": 0,
+        "mental_health": 0.1,
+        "dental_vision": 0.1,
+        "wellness": 0,
+        "high_limit": 0.5,
+        "chronic": 0.2,
+        "broad_network": 1
+      },
+      "premium": {
+        "annual": 7560,
+        "low": 6048,
+        "high": 9450,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Father",
+            "annual": 4320
+          },
+          {
+            "name": "Mother",
+            "annual": 3240
+          }
+        ],
+        "notes": []
+      },
+      "score": 75,
+      "scoreParts": {
+        "coverage": 30,
+        "needs": 10,
+        "preExisting": 5.3,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Matches your coverage level: Standard supplementary",
+        "Within your budget"
+      ],
+      "watch": [
+        "Pre-existing conditions only if stable and bought as an option"
+      ],
+      "pros": [
+        "Meets Super Visa minimum of CAD 100,000 for one year",
+        "Refundable if the visa is refused"
+      ],
+      "cons": [
+        "Emergency care only",
+        "Unstable pre-existing conditions excluded"
+      ],
+      "labels": [
+        "Best match"
+      ]
+    }
+  ],
+  "addOns": [],
+  "baselines": [],
+  "ineligible": [
+    {
+      "id": "ca-provincial",
+      "name": "Provincial health plan only",
+      "kind": "Public baseline",
+      "reasons": [
+        "Visitors are not covered by provincial plans; use a visitor plan"
+      ]
+    },
+    {
+      "id": "ca-basic",
+      "name": "Basic supplementary health and dental",
+      "kind": "Supplementary",
+      "reasons": [
+        "Cannot include parent on this plan",
+        "Visitors are not covered by provincial plans; use a visitor plan"
+      ]
+    },
+    {
+      "id": "ca-enhanced",
+      "name": "Enhanced supplementary (drugs, major dental, vision)",
+      "kind": "Supplementary",
+      "reasons": [
+        "Cannot include parent on this plan",
+        "Visitors are not covered by provincial plans; use a visitor plan"
+      ]
+    },
+    {
+      "id": "ca-guaranteed",
+      "name": "Guaranteed-issue supplementary plan",
+      "kind": "Supplementary",
+      "reasons": [
+        "Cannot include parent on this plan",
+        "Visitors are not covered by provincial plans; use a visitor plan"
+      ]
+    },
+    {
+      "id": "ca-newcomer",
+      "name": "Newcomer gap cover (provincial waiting period)",
+      "kind": "Bridge plan",
+      "reasons": [
+        "Only for new residents waiting for a provincial health card"
+      ]
+    }
+  ],
+  "strategy": null,
+  "summary": [
+    "Best match for 2 parents in Canada: Visitor and Super Visa emergency plan (score 75/100), about $6,048 to $9,450 a year.",
+    "Expect loadings, exclusions or tests for at least one member."
+  ]
+}

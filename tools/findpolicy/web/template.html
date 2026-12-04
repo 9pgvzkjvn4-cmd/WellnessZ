@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FindPolicy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision tool a family and an adviser read together
+   IDEA an insurer's underwriting worksheet set beside a comparison sheet
+   PICTURE the ranked options as score bars split into what earned each point, with the premium range beside
+   COLOUR white, ink #101418, one yellow slab #ffd84a behind the recommended premium, slate; night #101418
+   TYPE Manrope 800 for titles and figures, Manrope for text
+   LAYOUT laptop: inputs column left (sticky), results right; phone: title, result, then inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e8ecf0);--mute:light-dark(#5b6672,#9aa5b1);--line:light-dark(#e3e7ec,#2a313a);--panel:light-dark(#f6f7f9,#171c22);--slab:#ffd84a;--slabink:#101418;--c1:light-dark(#1f4fd1,#6d93ff);--c2:light-dark(#12936f,#3fc9a0);--c3:light-dark(#d97706,#f2a541);--c4:light-dark(#64748b,#94a3b8);--c5:light-dark(#b9c0c8,#4b5563);--ok:light-dark(#12936f,#3fc9a0);--warn:light-dark(#b45309,#f2a541);--bad:light-dark(#b91c1c,#f87171)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:24px;margin-bottom:12px}
+h3{font-size:17px}
+p{margin:0 0 10px}
+a{color:var(--c1)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(16px,3vw)}
+header{border-bottom:1px solid var(--line);padding:22px 0 18px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.lede{color:var(--mute);max-width:62ch;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:32px;padding-top:24px;padding-bottom:48px}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.inputs{order:2}.results{order:1}}
+.inputs{align-self:start}
+@media(min-width:981px){.inputs{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:6px}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+label,.lab{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+.hint{font-size:13px;color:var(--mute);font-weight:500}
+select,input[type=number],input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+select:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--c1) 55%,transparent);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.field{margin-bottom:12px}
+button{font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:5px 11px;font-size:14px;font-weight:600;border-radius:999px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.seg button{font-size:14px;padding:6px 8px;line-height:1.2;text-align:left}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.member{border-top:1px solid var(--line);padding:10px 0}
+.member:first-of-type{border-top:0}
+.mtop{display:grid;grid-template-columns:minmax(0,1.2fr) 74px auto;gap:6px;align-items:center}
+.mtop button{padding:6px 10px}
+.health summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--mute);padding:6px 0;min-height:32px}
+.health[open] summary{color:var(--ink)}
+.navme{display:none}
+@media(max-width:980px){.navme{display:inline-block}}
+.mopts{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
+.mopts .chip{min-height:30px;font-size:13px;padding:3px 9px}
+.check{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;min-height:36px}
+.check input{width:20px;height:20px}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;padding:4px 0 18px;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.verdict h2{font-size:clamp(24px,3vw,34px);margin:0 0 8px;text-wrap:balance}
+.slab{background:var(--slab);color:var(--slabink);border-radius:10px;padding:14px 18px;min-width:220px}
+.slab b{display:block;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.1}
+.slab span{font-size:13px;font-weight:600}
+.lines{margin:8px 0 0;padding-left:18px;color:var(--ink)}
+.lines li{margin-bottom:4px}
+.nav{display:flex;gap:4px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 12px;border-radius:8px}
+.nav a:hover{background:var(--panel)}
+section{padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.1fr) max-content;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.opt:first-of-type{border-top:0}
+@media(max-width:700px){.opt{grid-template-columns:28px minmax(0,1fr) max-content}.opt .bar{grid-column:2 / -1;grid-row:2}}
+.rank{font-weight:800;font-size:18px;color:var(--mute)}
+.oname{font-weight:700;line-height:1.3}
+.oname small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--ink);margin:3px 4px 0 0}
+.tag.best{background:var(--slab);color:var(--slabink);border-color:var(--slab)}
+.bar{display:flex;align-items:center;gap:8px}
+.track{flex:1;display:flex;height:16px;border-radius:3px;overflow:hidden;background:var(--panel)}
+.track span{display:block;height:100%}
+.score{font-weight:800;font-variant-numeric:tabular-nums;width:2.2em;text-align:right}
+.price{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+details.more{grid-column:2 / -1;font-size:14px}
+details.more summary{cursor:pointer;color:var(--mute);font-weight:600}
+details.more ul{margin:6px 0;padding-left:18px}
+.cmpbox{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:600}
+.cmpbox input{width:18px;height:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;color:#fff}
+.b-standard{background:var(--ok)}.b-conditions{background:var(--warn)}.b-loading{background:#c2410c}.b-referral{background:var(--bad)}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:800;font-size:13px;color:var(--mute)}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lvl{font-weight:800;font-size:12px;white-space:nowrap}
+.lvl-high{color:var(--bad)}.lvl-medium{color:var(--warn)}.lvl-low{color:var(--mute)}.lvl-not{color:var(--mute);text-decoration:line-through}
+.dots{white-space:nowrap;letter-spacing:2px;color:var(--c2)}
+.docs{columns:2 240px;padding-left:0;list-style:none}
+.docs li{break-inside:avoid;margin-bottom:6px}
+.strategy{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.strategy .card.win{border:2px solid var(--ink)}
+.empty{padding:30px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:340px;overflow:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{font-size:13px;color:var(--mute)}
+footer{padding:24px 0 40px;color:var(--mute);font-size:13px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.track span{transition:width .35s ease}}
+@media print{.inputs,.nav,.btns,.cmpbox{display:none}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <h1>FindPolicy</h1>
+    <p class="lede">What a health-insurance seller will check before issuing a policy, and which plan suits the people you want to insure, by country and age.</p>
+  </div>
+  <div style="min-width:240px">
+    <label for="example">Load an example</label>
+    <select id="example"><option value="">Choose a sample household…</option></select>
+  </div>
+</div></header>
+
+<div class="wrap grid">
+  <aside class="inputs" id="details" aria-label="Your details">
+    <div class="panel">
+      <div class="field"><label for="country">Country of residence</label><select id="country"></select></div>
+      <div class="row" id="resRow">
+        <div><label for="residency">Residency status</label>
+          <select id="residency"><option value="citizen">Citizen</option><option value="permanent_resident">Permanent resident</option><option value="work_visa">Work visa / expat</option><option value="visitor">Visitor</option></select></div>
+        <div id="empWrap"><label for="employment">Work status</label>
+          <select id="employment"><option value="employee">Employee</option><option value="self_employed">Self-employed</option><option value="civil_servant">Civil servant</option><option value="retired">Retired</option><option value="student">Student</option><option value="not_working">Not working</option></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="prior"> Already have continuous health cover</label>
+      <label class="check" id="newResWrap"><input type="checkbox" id="newres"> New resident waiting for public cover</label>
+    </div>
+
+    <div class="panel">
+      <span class="lab">Who is the policy for?</span>
+      <div class="chips" id="presets" style="margin-bottom:10px"></div>
+      <div id="members"></div>
+      <button type="button" id="addMember" style="margin-top:8px;width:100%">Add a person</button>
+    </div>
+
+    <div class="panel">
+      <span class="lab">Coverage you want</span>
+      <div class="seg" id="tiers" role="group" aria-label="Coverage level"></div>
+      <p class="hint" id="tierHint" style="margin-top:6px"></p>
+      <div class="field" id="siWrap"><label for="si">Sum insured (per year)</label><select id="si"></select></div>
+      <div class="row">
+        <div><label for="budget">Budget a year <span class="hint" id="cur1"></span></label><input type="number" id="budget" min="0" step="100" inputmode="numeric"></div>
+        <div><label for="income">Income a year <span class="hint">optional</span></label><input type="number" id="income" min="0" step="1000" inputmode="numeric"></div>
+      </div>
+      <span class="lab">What matters most</span>
+      <div class="chips" id="priorities"></div>
+    </div>
+    <div class="btns"><button type="button" id="reset">Reset</button></div>
+    <p class="small" style="margin-top:12px">Your answers stay in this browser. Nothing is sent anywhere.</p>
+  </aside>
+
+  <main class="results" id="results" aria-live="polite"></main>
+</div>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script id="fp-data" type="application/json">/*DATA*/</script>
+<script>/*ENGINE*/</script>
+<script>/*REPORT*/</script>
+<script>
+{
+const DATA = JSON.parse(document.getElementById('fp-data').textContent);
+const SCEN = DATA.scenarios || [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PRIORITIES = Object.assign({}, DATA.featureKeys, { no_copay: 'No co-pay', low_premium: 'Lowest premium' });
+const REL = { self: 'You', spouse: 'Spouse', child: 'Child', parent: 'Parent' };
+const PRESETS = [
+  ['Myself', [{ relation: 'self', age: 32 }]],
+  ['Couple', [{ relation: 'self', age: 32 }, { relation: 'spouse', age: 30 }]],
+  ['Family', [{ relation: 'self', age: 36 }, { relation: 'spouse', age: 34 }, { relation: 'child', age: 6 }, { relation: 'child', age: 3 }]],
+  ['Parents', [{ relation: 'parent', age: 64 }, { relation: 'parent', age: 60 }]],
+  ['Family + parents', [{ relation: 'self', age: 36 }, { relation: 'spouse', age: 34 }, { relation: 'child', age: 5 }, { relation: 'parent', age: 65 }, { relation: 'parent', age: 61 }]],
+  ['Child only', [{ relation: 'child', age: 8 }]]
+];
+const PARTS = [['coverage', 'Coverage fit', '--c1'], ['needs', 'Your priorities', '--c2'], ['preExisting', 'Pre-existing conditions', '--c3'], ['affordability', 'Affordability', '--c4'], ['suitability', 'Suitability', '--c5']];
+const START = { country: 'IN', residency: 'citizen', employment: 'employee', hasPriorCover: false, newResident: false, desiredTier: 3, sumInsured: 1000000, budget: 60000, annualIncome: '', priorities: ['maternity', 'no_copay', 'broad_network'], members: [{ relation: 'self', age: 34, conditions: [] }, { relation: 'spouse', age: 31, conditions: [] }, { relation: 'child', age: 4, conditions: [] }] };
+let state = load() || JSON.parse(JSON.stringify(START));
+let compare = null;
+let last = null;
+const openM = new Set();
+function healthSummary(m) {
+  const names = (m.conditions || []).map(id => (DATA.conditions.find(c => c.id === id) || { name: id }).name.split(' (')[0]);
+  if (m.smoker) names.push('smoker');
+  return names.length ? names.join(', ') : 'nothing declared';
+}
+
+function load() { try { const s = localStorage.getItem('findpolicy.v1'); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function save() { try { localStorage.setItem('findpolicy.v1', JSON.stringify(state)); } catch (e) {} }
+function C() { return DATA.countries.find(c => c.code === state.country) || DATA.countries[0]; }
+function money(n) { return FindPolicy.money(n, C()); }
+
+function initStatic() {
+  $('country').innerHTML = DATA.countries.map(c => '<option value="' + c.code + '">' + esc(c.name) + '</option>').join('');
+  $('example').innerHTML += SCEN.map((s, i) => '<option value="' + i + '">' + esc(s.title) + '</option>').join('');
+  $('presets').innerHTML = PRESETS.map((p, i) => '<button type="button" class="chip" data-p="' + i + '">' + p[0] + '</button>').join('');
+  $('priorities').innerHTML = Object.keys(PRIORITIES).map(k => '<button type="button" class="chip" data-k="' + k + '" aria-pressed="false">' + esc(PRIORITIES[k]) + '</button>').join('');
+  $('foot').innerHTML = esc(FindPolicyReport.DISCLAIMER) + ' Data reviewed ' + esc(DATA.lastReviewed) + '. Engine ' + esc(FindPolicy.VERSION) + '.';
+}
+
+function renderInputs() {
+  const c = C();
+  $('country').value = state.country;
+  $('residency').value = state.residency;
+  $('employment').value = state.employment;
+  $('empWrap').style.display = c.code === 'DE' ? 'block' : 'none';
+  $('resRow').style.gridTemplateColumns = c.code === 'DE' ? '' : 'minmax(0,1fr)';
+  $('newResWrap').style.display = c.code === 'CA' ? 'flex' : 'none';
+  $('prior').checked = !!state.hasPriorCover;
+  $('newres').checked = !!state.newResident;
+  $('tiers').innerHTML = c.tiers.map((t, i) => '<button type="button" data-t="' + (i + 1) + '" aria-pressed="' + (state.desiredTier === i + 1) + '" title="' + esc(t) + '">' + (i + 1) + '. ' + esc(t.split(' (')[0]) + '</button>').join('');
+  $('tierHint').textContent = c.tiers[state.desiredTier - 1];
+  $('siWrap').style.display = c.coverageModel === 'sum_insured' ? 'block' : 'none';
+  if (c.coverageModel === 'sum_insured') {
+    if (!c.siOptions.includes(Number(state.sumInsured))) state.sumInsured = c.defaultSI;
+    $('si').innerHTML = c.siOptions.map(v => '<option value="' + v + '"' + (v === Number(state.sumInsured) ? ' selected' : '') + '>' + esc(money(v)) + '</option>').join('');
+  }
+  $('cur1').textContent = c.currency;
+  $('budget').value = state.budget || '';
+  $('income').value = state.annualIncome || '';
+  document.querySelectorAll('#priorities .chip').forEach(b => b.setAttribute('aria-pressed', state.priorities.includes(b.dataset.k)));
+  $('members').innerHTML = state.members.map((m, i) => '<div class="member">' +
+    '<div class="mtop"><select data-i="' + i + '" data-f="relation" aria-label="Relationship">' + Object.keys(REL).map(r => '<option value="' + r + '"' + (m.relation === r ? ' selected' : '') + '>' + REL[r] + '</option>').join('') + '</select>' +
+    '<input type="number" min="0" max="110" data-i="' + i + '" data-f="age" value="' + esc(m.age) + '" aria-label="Age">' +
+    '<button type="button" data-rm="' + i + '" aria-label="Remove person"' + (state.members.length < 2 ? ' disabled' : '') + '>✕</button></div>' +
+    '<details class="health" data-open="' + i + '"' + (openM.has(i) ? ' open' : '') + '><summary>Health: ' + esc(healthSummary(m)) + '</summary><div class="mopts">' + DATA.conditions.map(cd => '<button type="button" class="chip" data-i="' + i + '" data-c="' + cd.id + '" aria-pressed="' + (m.conditions || []).includes(cd.id) + '" title="' + esc(cd.name) + '">' + esc(cd.name.split(' (')[0]) + '</button>').join('') +
+    '<button type="button" class="chip" data-i="' + i + '" data-s="1" aria-pressed="' + !!m.smoker + '">Smoker</button></div></details></div>').join('');
+}
+
+function run() {
+  save();
+  const input = Object.assign({}, state, { annualIncome: state.annualIncome === '' ? null : state.annualIncome });
+  try { last = FindPolicy.evaluate(DATA, input); }
+  catch (e) { $('results').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; return; }
+  const base = last.options.filter(o => !o.isAddOn);
+  if (!compare || !compare.every(id => last.options.some(o => o.id === id))) compare = base.slice(0, 3).map(o => o.id);
+  renderResults(last);
+}
+
+function bar(o, max) {
+  return '<div class="bar"><div class="track" role="img" aria-label="Score ' + o.score + ' of 100">' +
+    PARTS.map(p => '<span style="width:' + (o.scoreParts[p[0]]) + '%;background:var(' + p[2] + ')" title="' + p[1] + ': ' + o.scoreParts[p[0]] + '"></span>').join('') +
+    '</div><span class="score">' + o.score + '</span></div>';
+}
+
+function priceCell(o) {
+  if (!o.premium.annual) return '<div class="price">Free<small>no premium</small></div>';
+  return '<div class="price">' + esc(money(o.premium.annual)) + '<small>' + esc(money(o.premium.low)) + ' – ' + esc(money(o.premium.high)) + '</small></div>';
+}
+
+function optRow(o, i) {
+  return '<div class="opt"><div class="rank">' + (i + 1) + '</div>' +
+    '<div class="oname">' + esc(o.name) + '<small>' + esc(o.kind) + (o.eligibility === 'check' ? ' · eligibility to confirm' : '') + '</small>' +
+    o.labels.map(l => '<span class="tag' + (l === 'Best match' ? ' best' : '') + '">' + esc(l) + '</span>').join('') + '</div>' +
+    bar(o) + priceCell(o) +
+    '<details class="more"><summary>Why, watch-outs and details</summary><ul>' +
+    o.why.map(w => '<li>' + esc(w) + '</li>').join('') + o.watch.map(w => '<li><b>Watch:</b> ' + esc(w) + '</li>').join('') +
+    '<li><b>Underwriting:</b> ' + esc(o.underwriting) + '</li>' +
+    '<li><b>Pros:</b> ' + esc(o.pros.join('; ')) + '</li><li><b>Cons:</b> ' + esc(o.cons.join('; ')) + '</li>' +
+    (o.premium.notes.length ? '<li><b>Premium:</b> ' + esc(o.premium.notes.join('; ')) + '</li>' : '') + '</ul>' +
+    '<label class="cmpbox"><input type="checkbox" data-cmp="' + esc(o.id) + '"' + (compare.includes(o.id) ? ' checked' : '') + '> Compare</label></details></div>';
+}
+
+function renderResults(r) {
+  const c = C();
+  const base = r.options.filter(o => !o.isAddOn);
+  const adds = r.options.filter(o => o.isAddOn);
+  const best = base[0];
+  const st = r.strategy;
+  const split = st && st.prefer === 'split' && st.split.every(g => g.plan);
+  let head = '';
+  if (split) head = '<div><h2>Separate policies for ' + esc(r.household.description) + '</h2><ul class="lines">' + r.summary.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>' +
+    '<div class="slab"><span>Total for separate policies, a year</span><b>' + esc(money(st.splitTotal)) + '</b><span>' + (st.combined ? 'One combined policy: ' + esc(money(st.combined.annual)) : 'No single plan covers everyone') + '</span></div>';
+  else if (best) head = '<div><h2>' + esc(best.name) + ' fits best</h2><ul class="lines">' + r.summary.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>' +
+    '<div class="slab"><span>Estimated premium a year</span><b>' + (best.premium.annual ? esc(money(best.premium.low)) + '–' + esc(money(best.premium.high).replace(/^[^\d]*/, '')) : 'Free') + '</b><span>Score ' + best.score + ' of 100 · indicative, not a quote</span></div>';
+  else head = '<div><h2>No plan fits yet</h2><p>' + esc(r.summary[0]) + '</p></div>';
+
+  const m = r.underwriting.members;
+  const cmp = compare.map(id => r.options.find(o => o.id === id)).filter(Boolean);
+  const fk = Object.keys(DATA.featureKeys);
+  const dots = v => '●'.repeat(Math.round(v * 4)) + '<span style="opacity:.25">' + '●'.repeat(4 - Math.round(v * 4)) + '</span>';
+
+  $('results').innerHTML =
+    '<div class="verdict">' + head + '</div>' +
+    '<nav class="nav" aria-label="Sections"><a class="navme" href="#details">Your details</a><a href="#options">Options</a><a href="#checks">Seller checks</a>' + (st ? '<a href="#split">One or separate</a>' : '') + '<a href="#compare">Compare</a><a href="#rules">Country rules</a><a href="#export">Export</a></nav>' +
+
+    '<section id="options"><h2>Options ranked for you</h2><div class="legend">' + PARTS.map(p => '<span><i style="background:var(' + p[2] + ')"></i>' + p[1] + '</span>').join('') + '</div>' +
+    (base.length ? base.map(optRow).join('') : '<div class="empty">No single plan in ' + esc(c.name) + ' covers this whole household. See the separate-policy option below.</div>') +
+    (adds.length ? '<h3 style="margin-top:18px">Add-ons to pair with a base plan</h3>' + adds.map(optRow).join('') : '') +
+    (r.baselines.length ? '<p class="small" style="margin-top:12px"><b>Public baseline:</b> ' + r.baselines.map(b => esc(b.name) + ' (' + esc(b.cons.join('; ')) + ')').join('; ') + '</p>' : '') +
+    (r.ineligible.length ? '<details style="margin-top:12px"><summary class="small" style="cursor:pointer;font-weight:700">Not available to this household (' + r.ineligible.length + ')</summary><ul class="small">' + r.ineligible.map(x => '<li><b>' + esc(x.name) + '</b>: ' + esc(x.reasons.join('; ')) + '</li>').join('') + '</ul></details>' : '') +
+    '</section>' +
+
+    '<section id="checks"><h2>What the seller will check</h2><div class="cards">' + m.map(u => '<div class="card"><h3>' + esc(u.name) + ' · ' + u.age + '</h3><p class="small">' + esc(REL[u.relation] || u.relation) + ' · age band ' + esc(u.ageBand) + '</p>' +
+      '<span class="badge b-' + u.outcomeLevel + '">' + esc({ standard: 'Standard', conditions: 'With conditions', loading: 'Loading likely', referral: 'Referral' }[u.outcomeLevel]) + '</span><p style="margin-top:6px;font-size:14px">' + esc(u.outcome) + '</p>' +
+      '<ul>' + u.conditions.map(cd => '<li><b>' + esc(cd.name) + ':</b> ' + esc(cd.sellerResponse) + (cd.typicalLoadingPct ? ' (about +' + cd.typicalLoadingPct + '%)' : '') + '</li>').join('') +
+      u.flags.map(f => '<li>' + esc(f) + '</li>').join('') +
+      (u.medicalTestsLikely ? '<li><b>Tests likely:</b> ' + esc(u.tests.join(', ')) + '</li>' : '<li>No medical tests expected</li>') + '</ul></div>').join('') + '</div>' +
+      '<h3 style="margin:22px 0 8px">Underwriting factors in ' + esc(c.name) + '</h3><div class="scroll"><table class="stack"><thead><tr><th>Factor</th><th>Weight here</th><th>You</th><th>What the seller checks</th><th>In ' + esc(c.name) + '</th></tr></thead><tbody>' +
+      r.underwriting.checklist.factors.map(f => '<tr><td data-l="Factor"><b>' + esc(f.name) + '</b></td><td data-l="Weight here"><span class="lvl lvl-' + f.relevance.split(' ')[0] + '">' + esc(f.relevance) + '</span></td><td data-l="Applies to you">' + (f.appliesToYou && f.relevance !== 'not used' ? 'Yes' : '–') + '</td><td data-l="Seller checks">' + esc(f.sellerChecks) + '</td><td data-l="Country note">' + esc(f.countryNote) + '</td></tr>').join('') +
+      '</tbody></table></div><h3 style="margin:22px 0 8px">Documents to have ready</h3><ul class="docs">' + r.underwriting.checklist.documents.map((d, i) => '<li><label class="check" style="font-weight:500"><input type="checkbox" id="doc' + i + '"> ' + esc(d) + '</label></li>').join('') + '</ul></section>' +
+
+    (st ? '<section id="split"><h2>One policy or separate policies?</h2><p>' + esc(st.verdict) + '</p><div class="strategy">' +
+      (st.combined ? '<div class="card' + (st.prefer === 'combined' ? ' win' : '') + '"><h3>Everyone on one policy</h3><p>' + esc(st.combined.plan) + '</p><p><b>' + esc(money(st.combined.annual)) + '</b> a year · score ' + st.combined.score + '</p></div>' : '') +
+      '<div class="card' + (st.prefer === 'split' ? ' win' : '') + '"><h3>Separate policies</h3>' + st.split.map(g => '<p><b>' + esc(g.group) + ':</b> ' + esc(g.plan || 'none available') + (g.annual !== null ? ' · ' + esc(money(g.annual)) : '') + '</p>').join('') + '<p><b>Total ' + esc(money(st.splitTotal)) + '</b> a year</p></div></div>' +
+      st.groups.map(g => '<h3 style="margin-top:18px">Best options for ' + esc(g.description) + '</h3>' + g.options.filter(o => !o.isAddOn).slice(0, 3).map((o, i) => optRow(o, i)).join('')).join('') + '</section>' : '') +
+
+    '<section id="compare"><h2>Compare side by side</h2><p class="small">Tick "Compare" under any option to add or remove it (up to 4).</p>' +
+    (cmp.length ? '<div class="scroll"><table><thead><tr><th></th>' + cmp.map(o => '<th>' + esc(o.name) + '</th>').join('') + '</tr></thead><tbody>' +
+      '<tr><th>Score</th>' + cmp.map(o => '<td class="num"><b>' + o.score + '</b>/100</td>').join('') + '</tr>' +
+      '<tr><th>Premium a year</th>' + cmp.map(o => '<td class="num">' + (o.premium.annual ? esc(money(o.premium.low)) + ' – ' + esc(money(o.premium.high)) : 'Free') + '</td>').join('') + '</tr>' +
+      '<tr><th>Coverage level</th>' + cmp.map(o => '<td>' + esc(o.coverageLabel) + '</td>').join('') + '</tr>' +
+      (c.coverageModel === 'sum_insured' ? '<tr><th>Sum insured range</th>' + cmp.map(o => '<td>' + (o.siRange ? esc(money(o.siRange[0])) + ' – ' + esc(money(o.siRange[1])) : '–') + '</td>').join('') + '</tr>' : '') +
+      '<tr><th>Co-pay</th>' + cmp.map(o => '<td class="num">' + o.copayPct + '%</td>').join('') + '</tr>' +
+      '<tr><th>Pre-existing wait</th>' + cmp.map(o => '<td>' + (o.pedExcluded ? 'Excluded' : o.pedWaitMonths + ' months') + '</td>').join('') + '</tr>' +
+      '<tr><th>Underwriting</th>' + cmp.map(o => '<td>' + esc(o.underwriting) + '</td>').join('') + '</tr>' +
+      fk.map(k => '<tr><th>' + esc(DATA.featureKeys[k]) + '</th>' + cmp.map(o => '<td class="dots" title="' + Math.round((o.features[k] || 0) * 100) + '%">' + dots(o.features[k] || 0) + '</td>').join('') + '</tr>').join('') +
+      '<tr><th>Pros</th>' + cmp.map(o => '<td>' + esc(o.pros.join('; ')) + '</td>').join('') + '</tr>' +
+      '<tr><th>Cons</th>' + cmp.map(o => '<td>' + esc(o.cons.join('; ')) + '</td>').join('') + '</tr>' +
+      '</tbody></table></div>' : '<div class="empty">Choose options to compare.</div>') + '</section>' +
+
+    '<section id="rules"><h2>Rules to know in ' + esc(c.name) + '</h2><p>' + esc(c.publicSystem) + '</p><p class="small">Regulator: ' + esc(c.regulator) + '</p><ul>' + c.keyRules.map(k => '<li>' + esc(k) + '</li>').join('') + '<li>' + esc(c.waiting.note) + '</li></ul>' +
+    '<p class="small">Confirm with: ' + c.sources.map(s => '<a href="' + esc(s.u) + '" target="_blank" rel="noopener">' + esc(s.t) + '</a>').join(' · ') + '</p></section>' +
+
+    '<section id="export"><h2>Export for review</h2><p class="small">Copy the full report into an email, a document or a spreadsheet.</p><div class="btns">' +
+    '<button type="button" data-copy="md">Copy report (Markdown)</button><button type="button" data-copy="csv">Copy comparison (CSV)</button><button type="button" data-copy="json">Copy data (JSON)</button>' +
+    (window.self === window.top ? '<button type="button" data-dl="md">Download report</button><button type="button" data-dl="csv">Download CSV</button><button type="button" id="print">Print</button>' : '') +
+    '<span id="copied" class="small" role="status"></span></div><pre id="preview">' + esc(FindPolicyReport.markdown(r).slice(0, 1800)) + '…</pre></section>';
+}
+
+function out(kind) { return kind === 'md' ? FindPolicyReport.markdown(last) : kind === 'csv' ? FindPolicyReport.csv(last) : JSON.stringify(last, null, 2); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,input[type=checkbox]');
+  if (!t) return;
+  if (t.dataset.p !== undefined) { state.members = JSON.parse(JSON.stringify(PRESETS[t.dataset.p][1])).map(m => Object.assign({ conditions: [] }, m)); renderInputs(); run(); }
+  else if (t.dataset.k) { const k = t.dataset.k; state.priorities = state.priorities.includes(k) ? state.priorities.filter(x => x !== k) : state.priorities.concat(k); renderInputs(); run(); }
+  else if (t.dataset.t) { state.desiredTier = Number(t.dataset.t); renderInputs(); run(); }
+  else if (t.dataset.rm !== undefined) { state.members.splice(Number(t.dataset.rm), 1); openM.clear(); renderInputs(); run(); }
+  else if (t.dataset.c) { const m = state.members[t.dataset.i]; m.conditions = m.conditions || []; m.conditions = m.conditions.includes(t.dataset.c) ? m.conditions.filter(x => x !== t.dataset.c) : m.conditions.concat(t.dataset.c); renderInputs(); run(); }
+  else if (t.dataset.s) { const m = state.members[t.dataset.i]; m.smoker = !m.smoker; renderInputs(); run(); }
+  else if (t.id === 'addMember') { state.members.push({ relation: 'child', age: 5, conditions: [] }); renderInputs(); run(); }
+  else if (t.id === 'reset') { state = JSON.parse(JSON.stringify(START)); compare = null; renderInputs(); run(); }
+  else if (t.dataset.cmp) { const id = t.dataset.cmp; compare = compare.includes(id) ? compare.filter(x => x !== id) : compare.concat(id).slice(-4); renderResults(last); }
+  else if (t.dataset.copy) {
+    const msg = $('copied');
+    navigator.clipboard.writeText(out(t.dataset.copy)).then(() => { msg.textContent = 'Copied.'; }, () => { msg.textContent = 'Copy was blocked: select the preview text instead.'; $('preview').textContent = out(t.dataset.copy); });
+  }
+  else if (t.dataset.dl) {
+    const blob = new Blob([out(t.dataset.dl)], { type: t.dataset.dl === 'csv' ? 'text/csv' : 'text/markdown' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'findpolicy-' + state.country.toLowerCase() + '.' + t.dataset.dl; a.click();
+  }
+  else if (t.id === 'print') window.print();
+});
+
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (d.dataset && d.dataset.open !== undefined) { const i = Number(d.dataset.open); if (d.open) openM.add(i); else openM.delete(i); }
+}, true);
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.f) { const m = state.members[t.dataset.i]; m[t.dataset.f] = t.dataset.f === 'age' ? Math.max(0, Math.min(110, Number(t.value) || 0)) : t.value; renderInputs(); run(); return; }
+  switch (t.id) {
+    case 'country': state.country = t.value; state.sumInsured = C().defaultSI; state.budget = null; compare = null; break;
+    case 'residency': state.residency = t.value; break;
+    case 'employment': state.employment = t.value; break;
+    case 'prior': state.hasPriorCover = t.checked; break;
+    case 'newres': state.newResident = t.checked; break;
+    case 'si': state.sumInsured = Number(t.value); break;
+    case 'budget': state.budget = t.value ? Number(t.value) : null; break;
+    case 'income': state.annualIncome = t.value ? Number(t.value) : ''; break;
+    case 'example': if (t.value === '') return; {
+      const s = JSON.parse(JSON.stringify(SCEN[Number(t.value)]));
+      state = Object.assign({}, START, { employment: 'employee', hasPriorCover: false, newResident: false, annualIncome: '', budget: null }, s);
+      state.members = s.members.map(m => Object.assign({ conditions: [] }, m)); compare = null; t.value = '';
+    } break;
+    default: return;
+  }
+  renderInputs(); run();
+});
+
+initStatic();
+renderInputs();
+run();
+}
+</script>
+</body>
+</html>

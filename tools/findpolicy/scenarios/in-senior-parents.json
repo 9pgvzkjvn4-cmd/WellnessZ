@@ -1,0 +1,2 @@
+{ "title": "India: buying for senior parents only", "country": "IN", "residency": "citizen", "sumInsured": 500000, "desiredTier": 2, "budget": 70000, "priorities": ["ped_fast", "chronic"],
+  "members": [ { "name": "Father", "relation": "parent", "age": 72, "conditions": ["heart"] }, { "name": "Mother", "relation": "parent", "age": 68, "conditions": ["hypertension"] } ] }

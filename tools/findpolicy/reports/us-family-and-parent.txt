@@ -1,0 +1,24 @@
+FindPolicy · United States · you, your spouse, 2 children and 1 parent
+
+* Recommended for you, your spouse, 2 children and 1 parent in United States: separate policies, ACA Marketplace Silver plan for you, your spouse and 2 children (about $25,676 a year), and Medicare Advantage (Part C) for 1 parent (about $2,900 a year). Total about $28,576.
+* Underwriting looks straightforward for everyone declared.
+* No single plan covers everyone: buy separate policies.
+
+WHAT THE SELLER WILL CHECK
+  Alex (38): Accepted at standard price: the law does not allow health-based pricing here
+  Sam (36): Accepted at standard price: the law does not allow health-based pricing here
+  Child 1 (9): Accepted at standard price: the law does not allow health-based pricing here
+  Child 2 (6): Accepted at standard price: the law does not allow health-based pricing here
+  Parent (67): Accepted at standard price: the law does not allow health-based pricing here
+
+TOP FACTORS: Age of each insured member; Country of residence and residency status; Tobacco, nicotine and alcohol use; Income and public-scheme eligibility; Enrolment window
+
+OPTIONS (score / est. premium a year)
+
+ONE POLICY OR SEPARATE?  No single plan covers everyone: buy separate policies.
+  you, your spouse and 2 children: ACA Marketplace Silver plan · $25,676
+  1 parent: Medicare Advantage (Part C) · $2,900
+
+NOT AVAILABLE: ACA Marketplace Bronze plan; ACA Marketplace Silver plan; ACA Marketplace Gold plan; ACA Marketplace Platinum plan; ACA Catastrophic plan; Original Medicare + Medigap Plan G + Part D; Medicare Advantage (Part C); Medicaid / CHIP (public, income-based); Short-term health plan (not ACA-compliant)
+
+Indicative guidance only. Premiums are modelled estimates from typical market ranges, not quotes, and rules change every year. Confirm eligibility, price and policy wording with a licensed insurer or adviser before you buy.

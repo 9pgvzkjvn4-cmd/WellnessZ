@@ -1,0 +1,2 @@
+{ "title": "UK: single 42-year-old wanting fast diagnosis and mental-health cover", "country": "GB", "residency": "citizen", "desiredTier": 3, "budget": 1400, "priorities": ["opd", "mental_health"],
+  "members": [ { "name": "Jordan", "relation": "self", "age": 42, "conditions": ["asthma"] } ] }

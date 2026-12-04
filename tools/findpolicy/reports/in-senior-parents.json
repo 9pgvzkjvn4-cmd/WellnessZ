@@ -1,0 +1,859 @@
+{
+  "tool": "FindPolicy",
+  "version": "1.0.0",
+  "dataReviewed": "2026-12",
+  "country": {
+    "code": "IN",
+    "name": "India",
+    "currency": "INR",
+    "locale": "en-IN",
+    "regulator": "Insurance Regulatory and Development Authority of India (IRDAI)",
+    "publicSystem": "Government hospitals plus Ayushman Bharat PM-JAY (cover of INR 5 lakh per family a year for eligible lower-income families, and for every citizen aged 70 or over since 2024). Most middle-income households buy private cover.",
+    "keyRules": [
+      "No upper entry-age limit since April 2024; insurers must offer products for senior citizens.",
+      "PED waiting period capped at 3 years; after a 5-year moratorium a claim cannot be contested for non-disclosure except proven fraud.",
+      "Arogya Sanjeevani is a standard product every general and health insurer must sell (sum insured INR 50,000 to 10 lakh, 5% co-pay).",
+      "Section 80D tax deduction (old regime): up to INR 25,000 for self and family, plus up to INR 50,000 for senior-citizen parents.",
+      "Avoid putting parents in the same floater as young family members: the eldest member's age drives the whole premium."
+    ],
+    "waiting": {
+      "initialDays": 30,
+      "pedMonths": 36,
+      "specificDiseaseMonths": 24,
+      "maternityMonths": 24,
+      "note": "IRDAI caps the PED waiting period at 3 years and the moratorium at 5 years (2024 master circular). Many plans offer shorter waits for an extra premium."
+    },
+    "sources": [
+      {
+        "t": "IRDAI consumer information",
+        "u": "https://irdai.gov.in"
+      },
+      {
+        "t": "IRDAI Bima Bharosa (grievances)",
+        "u": "https://bimabharosa.irdai.gov.in"
+      },
+      {
+        "t": "Ayushman Bharat PM-JAY",
+        "u": "https://pmjay.gov.in"
+      },
+      {
+        "t": "Income Tax Department, Section 80D",
+        "u": "https://www.incometax.gov.in"
+      }
+    ],
+    "tiers": [
+      "Essential",
+      "Standard",
+      "Comprehensive",
+      "Premium"
+    ],
+    "coverageModel": "sum_insured"
+  },
+  "input": {
+    "country": "IN",
+    "residency": "citizen",
+    "employment": "employee",
+    "annualIncome": null,
+    "hasPriorCover": false,
+    "newResident": false,
+    "members": [
+      {
+        "name": "Father",
+        "relation": "parent",
+        "age": 72,
+        "smoker": false,
+        "bmi": null,
+        "conditions": [
+          "heart"
+        ]
+      },
+      {
+        "name": "Mother",
+        "relation": "parent",
+        "age": 68,
+        "smoker": false,
+        "bmi": null,
+        "conditions": [
+          "hypertension"
+        ]
+      }
+    ],
+    "desiredTier": 2,
+    "sumInsured": 500000,
+    "budget": 70000,
+    "priorities": [
+      "ped_fast",
+      "chronic"
+    ]
+  },
+  "household": {
+    "types": [
+      "seniors",
+      "couple"
+    ],
+    "description": "2 parents",
+    "size": 2
+  },
+  "underwriting": {
+    "members": [
+      {
+        "name": "Father",
+        "relation": "parent",
+        "age": 72,
+        "ageBand": "71–75",
+        "riskPoints": 8,
+        "outcome": "Referral to an underwriter; exclusion or decline possible",
+        "outcomeLevel": "referral",
+        "medicalTestsLikely": true,
+        "tests": [
+          "Fasting blood sugar and HbA1c",
+          "Lipid profile",
+          "ECG",
+          "Kidney and liver function",
+          "Urine routine",
+          "Complete blood count",
+          "Treadmill test (TMT)",
+          "Echocardiogram"
+        ],
+        "conditions": [
+          {
+            "id": "heart",
+            "name": "Heart disease (angina, heart attack, stent, bypass)",
+            "severity": 3,
+            "sellerResponse": "Referred to underwriter; exclusion or decline possible",
+            "typicalLoadingPct": 40,
+            "note": "May be declined, permanently excluded, or offered a disease-specific product. Frequently excluded or declined in medically underwritten markets, especially within 2 to 5 years of an event."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "name": "Mother",
+        "relation": "parent",
+        "age": 68,
+        "ageBand": "66–70",
+        "riskPoints": 5,
+        "outcome": "Loading, exclusions or extra tests likely",
+        "outcomeLevel": "loading",
+        "medicalTestsLikely": true,
+        "tests": [
+          "Fasting blood sugar and HbA1c",
+          "Lipid profile",
+          "ECG",
+          "Kidney and liver function",
+          "Urine routine",
+          "Complete blood count",
+          "Blood pressure reading"
+        ],
+        "conditions": [
+          {
+            "id": "hypertension",
+            "name": "High blood pressure",
+            "severity": 1,
+            "sellerResponse": "Accepted with PED waiting period",
+            "typicalLoadingPct": 0,
+            "note": "Covered after the PED waiting period (up to 36 months, often 12 to 24 with an add-on). Controlled on one or two medicines is usually accepted, sometimes with a small loading or waiting period."
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "checklist": {
+      "factors": [
+        {
+          "id": "age",
+          "name": "Age of each insured member",
+          "relevance": "high",
+          "countryNote": "Premium roughly doubles between 35 and 50; tests usually from 45 or 46.",
+          "sellerChecks": "Entry age against the product's minimum and maximum, the age band used for pricing, and whether age triggers a pre-policy medical check.",
+          "evidence": [
+            "Date-of-birth proof (passport, national ID, birth certificate)"
+          ],
+          "impact": "Premium rises by age band; older entrants may need medical tests, co-payment or a senior-specific product.",
+          "appliesToYou": true
+        },
+        {
+          "id": "pre_existing",
+          "name": "Pre-existing conditions (PED)",
+          "relevance": "high",
+          "countryNote": "Full health declaration; PED waiting capped at 36 months.",
+          "sellerChecks": "Every diagnosed condition, its date of diagnosis, current medication, hospital stays and surgeries, usually over the last 2 to 5 years, through a health declaration.",
+          "evidence": [
+            "Health declaration form",
+            "Prescriptions",
+            "Discharge summaries",
+            "Recent test reports"
+          ],
+          "impact": "Depending on country: waiting period before the condition is covered, a premium loading, a permanent exclusion, referral to an underwriter, or decline. Community-rated and guaranteed-issue markets cannot price on health but may still apply waiting periods.",
+          "appliesToYou": true
+        },
+        {
+          "id": "medical_tests",
+          "name": "Pre-policy medical examination",
+          "relevance": "high",
+          "countryNote": "Pre-policy check-up from about 46, at high sums insured, or after a declared condition.",
+          "sellerChecks": "Whether age, sum insured or a declared condition triggers tests, and the results.",
+          "evidence": [
+            "Tests at an insurer-approved centre (blood sugar, lipids, ECG, kidney and liver function, urine, sometimes TMT or echo)"
+          ],
+          "impact": "Abnormal results lead to loading, exclusion or decline; normal results can remove a condition from the PED list.",
+          "appliesToYou": true
+        },
+        {
+          "id": "kyc",
+          "name": "Identity and know-your-customer checks",
+          "relevance": "high",
+          "countryNote": "KYC is mandatory before issue.",
+          "sellerChecks": "Identity of the proposer and payer, and sanctions screening.",
+          "evidence": [
+            "Photo ID",
+            "Tax ID",
+            "Bank account in proposer's name"
+          ],
+          "impact": "Policy cannot be issued without it.",
+          "appliesToYou": true
+        },
+        {
+          "id": "prior_cover",
+          "name": "Previous insurance and claims history",
+          "relevance": "high",
+          "countryNote": "Portability carries waiting periods already served to a new insurer.",
+          "sellerChecks": "Continuous prior cover, its waiting periods already served, and past claims.",
+          "evidence": [
+            "Previous policy schedule",
+            "Claims history",
+            "Portability or transfer form",
+            "Certificate of creditable coverage"
+          ],
+          "impact": "Continuity credit can shorten or remove waiting periods (portability in India, switch terms in UK, transfer certificates in Australia); a gap can add loadings.",
+          "appliesToYou": false
+        },
+        {
+          "id": "residency",
+          "name": "Country of residence and residency status",
+          "relevance": "medium",
+          "countryNote": "City zone pricing (Zone A metros cost about 10 to 20% more).",
+          "sellerChecks": "That the person lives where the policy is sold, their status (citizen, permanent resident, work-visa holder, visitor) and, in some markets, the city or zone, which sets the price and network.",
+          "evidence": [
+            "Address proof",
+            "Visa or residence permit",
+            "Tax or social-security number where required"
+          ],
+          "impact": "Decides which products can be sold at all (public scheme, local private plan, expat or visitor plan) and the zone price.",
+          "appliesToYou": true
+        },
+        {
+          "id": "relationship",
+          "name": "Relationship of each member to the proposer",
+          "relevance": "medium",
+          "countryNote": "Floaters cover self, spouse, children and often parents and in-laws; children usually up to 25.",
+          "sellerChecks": "Insurable interest: that dependants (spouse, children, parents, in-laws) are allowed on this product, and dependent-child age limits.",
+          "evidence": [
+            "Marriage certificate or partnership proof",
+            "Children's birth certificates"
+          ],
+          "impact": "Some members must go on a separate policy; children usually leave a family policy at a cut-off age (often 18 to 26).",
+          "appliesToYou": true
+        },
+        {
+          "id": "bmi",
+          "name": "Height, weight and BMI",
+          "relevance": "medium",
+          "countryNote": "BMI above about 32 often triggers tests or loading.",
+          "sellerChecks": "BMI band; very high or very low BMI is treated as a risk factor in medically underwritten markets.",
+          "evidence": [
+            "Self-declared height and weight",
+            "Measured at medical test"
+          ],
+          "impact": "BMI above about 32 to 35 commonly attracts a loading or a test; above about 40 may be referred or declined.",
+          "appliesToYou": false
+        },
+        {
+          "id": "tobacco",
+          "name": "Tobacco, nicotine and alcohol use",
+          "relevance": "medium",
+          "countryNote": "Smokers often pay about 10 to 25% more.",
+          "sellerChecks": "Current or recent (usually 12 months) smoking, vaping, chewing tobacco and alcohol consumption.",
+          "evidence": [
+            "Declaration",
+            "Cotinine test in some markets"
+          ],
+          "impact": "Smoker loading where the law allows it (for example up to 1.5x under US ACA rules); false declaration can void a claim.",
+          "appliesToYou": false
+        },
+        {
+          "id": "sum_insured_income",
+          "name": "Sum insured against income",
+          "relevance": "medium",
+          "countryNote": "Income proof for cover above about INR 50 lakh.",
+          "sellerChecks": "That a very high sum insured is in line with the proposer's income and lifestyle (financial underwriting).",
+          "evidence": [
+            "Income proof for high cover (salary slips, tax return)"
+          ],
+          "impact": "Cover may be capped or extra tests requested for high sums insured.",
+          "appliesToYou": false
+        },
+        {
+          "id": "pregnancy",
+          "name": "Pregnancy or planned pregnancy",
+          "relevance": "medium",
+          "countryNote": "Maternity waiting 9 to 48 months; current pregnancy excluded.",
+          "sellerChecks": "Whether a member is pregnant at application or plans a pregnancy soon.",
+          "evidence": [
+            "Declaration"
+          ],
+          "impact": "A current pregnancy is usually excluded as pre-existing; maternity benefits normally have a 9 to 48 month waiting period.",
+          "appliesToYou": false
+        },
+        {
+          "id": "occupation",
+          "name": "Occupation and hazardous activities",
+          "relevance": "low",
+          "countryNote": "Rarely priced for health cover.",
+          "sellerChecks": "Hazardous jobs (mining, offshore, armed forces, aviation crew) and adventure sports.",
+          "evidence": [
+            "Declaration",
+            "Employer letter"
+          ],
+          "impact": "Exclusion of injuries from the activity or an occupational loading.",
+          "appliesToYou": true
+        },
+        {
+          "id": "family_history",
+          "name": "Family medical history",
+          "relevance": "low",
+          "countryNote": "May prompt extra tests.",
+          "sellerChecks": "Early heart disease, cancer, diabetes or hereditary conditions in parents and siblings.",
+          "evidence": [
+            "Declaration"
+          ],
+          "impact": "May trigger additional tests; rarely priced on its own where genetic-discrimination rules apply.",
+          "appliesToYou": true
+        },
+        {
+          "id": "income_eligibility",
+          "name": "Income and public-scheme eligibility",
+          "relevance": "low",
+          "countryNote": "Only for PM-JAY eligibility; Section 80D tax deduction applies under the old tax regime.",
+          "sellerChecks": "Income that decides subsidies, public-scheme eligibility or whether private cover is allowed (for example the German statutory threshold or US premium tax credits).",
+          "evidence": [
+            "Tax return",
+            "Payslips"
+          ],
+          "impact": "Changes which option is cheapest or even permitted.",
+          "appliesToYou": false
+        },
+        {
+          "id": "area_of_cover",
+          "name": "Area of cover and travel pattern",
+          "relevance": "low",
+          "countryNote": "Only for plans with global treatment add-ons.",
+          "sellerChecks": "Where treatment will be needed: home country only, a region, worldwide excluding the USA, or worldwide.",
+          "evidence": [
+            "Declaration of country of residence and nationality"
+          ],
+          "impact": "Worldwide cover including the USA typically costs about twice cover that excludes it.",
+          "appliesToYou": false
+        },
+        {
+          "id": "enrolment_window",
+          "name": "Enrolment window",
+          "relevance": "not used",
+          "countryNote": "Policies can be bought any time.",
+          "sellerChecks": "Whether the purchase falls inside an open-enrolment or guaranteed-issue window, or a qualifying life event.",
+          "evidence": [
+            "Date of event (move, marriage, birth, loss of cover, turning 65)"
+          ],
+          "impact": "Outside the window you may be refused or medically underwritten (for example US Medigap after the 6-month open-enrolment period).",
+          "appliesToYou": true
+        }
+      ],
+      "documents": [
+        "Date-of-birth proof (passport, national ID, birth certificate)",
+        "Health declaration form",
+        "Prescriptions",
+        "Discharge summaries",
+        "Recent test reports",
+        "Tests at an insurer-approved centre (blood sugar, lipids, ECG, kidney and liver function, urine, sometimes TMT or echo)",
+        "Photo ID",
+        "Tax ID",
+        "Bank account in proposer's name",
+        "Previous policy schedule",
+        "Claims history",
+        "Portability or transfer form",
+        "Certificate of creditable coverage",
+        "Address proof",
+        "Visa or residence permit",
+        "Tax or social-security number where required",
+        "Marriage certificate or partnership proof",
+        "Children's birth certificates"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "in-senior",
+      "name": "Senior citizen health plan",
+      "kind": "Senior plan",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 2,
+      "coverageLabel": "Standard",
+      "siRange": [
+        300000,
+        2500000
+      ],
+      "copayPct": 20,
+      "pedWaitMonths": 12,
+      "pedExcluded": false,
+      "underwriting": "Medical declaration; pre-policy check-up common",
+      "features": {
+        "maternity": 0,
+        "opd": 0.3,
+        "ped_fast": 0.7,
+        "private_room": 0.5,
+        "international": 0,
+        "mental_health": 0.4,
+        "dental_vision": 0,
+        "wellness": 0.6,
+        "high_limit": 0.4,
+        "chronic": 0.5,
+        "broad_network": 0.75
+      },
+      "premium": {
+        "annual": 86275,
+        "low": 69020,
+        "high": 107844,
+        "sumInsuredPriced": 500000,
+        "perMember": [
+          {
+            "name": "Father",
+            "annual": 53445
+          },
+          {
+            "name": "Mother",
+            "annual": 32830
+          }
+        ],
+        "notes": [
+          "Family floater priced on the eldest member's rate plus about 45% per extra adult and 25% per child"
+        ]
+      },
+      "score": 73,
+      "scoreParts": {
+        "coverage": 30,
+        "needs": 15,
+        "preExisting": 5,
+        "affordability": 13,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Matches your coverage level: Standard",
+        "Designed for older entrants"
+      ],
+      "watch": [
+        "12-month waiting period for pre-existing conditions",
+        "Serious condition: insurer may exclude it or decline",
+        "About 23% over your budget"
+      ],
+      "pros": [
+        "Built for entry after 60, no upper age limit",
+        "Shorter PED waiting (often 12 months)",
+        "Covers cataract, joint replacement after waiting"
+      ],
+      "cons": [
+        "Mandatory co-pay of 10 to 30%",
+        "Sub-limits on common surgeries"
+      ],
+      "labels": [
+        "Best match"
+      ]
+    },
+    {
+      "id": "in-pmjay",
+      "name": "Ayushman Bharat PM-JAY (public scheme)",
+      "kind": "Public scheme",
+      "isAddOn": false,
+      "eligibility": "check",
+      "eligibilityNotes": [
+        "Members aged 70+ qualify; younger members only if the family meets the scheme criteria"
+      ],
+      "coverageLevel": 1,
+      "coverageLabel": "Essential",
+      "siRange": [
+        500000,
+        500000
+      ],
+      "copayPct": 0,
+      "pedWaitMonths": 0,
+      "pedExcluded": false,
+      "underwriting": "None: eligibility check only",
+      "features": {
+        "maternity": 0.3,
+        "opd": 0,
+        "ped_fast": 1,
+        "private_room": 0,
+        "international": 0,
+        "mental_health": 0.3,
+        "dental_vision": 0,
+        "wellness": 0,
+        "high_limit": 0.2,
+        "chronic": 0.3,
+        "broad_network": 0.5
+      },
+      "premium": {
+        "annual": 0,
+        "low": 0,
+        "high": 0,
+        "perMember": [
+          {
+            "name": "Father",
+            "annual": 0
+          },
+          {
+            "name": "Mother",
+            "annual": 0
+          }
+        ],
+        "notes": [
+          "Free or tax-funded"
+        ]
+      },
+      "score": 77,
+      "scoreParts": {
+        "coverage": 19.8,
+        "needs": 16.3,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 6
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Strong on pre-existing conditions covered soon",
+        "No waiting period for pre-existing conditions"
+      ],
+      "watch": [
+        "Below the coverage level you asked for (Essential)",
+        "Weak on chronic-condition management and medicines",
+        "Eligibility must be confirmed"
+      ],
+      "pros": [
+        "Free, INR 5 lakh a family a year",
+        "Pre-existing conditions covered from day one",
+        "Every citizen aged 70+ qualifies whatever their income"
+      ],
+      "cons": [
+        "Under 70: only families meeting the scheme's deprivation criteria",
+        "Only empanelled hospitals; general-ward care"
+      ],
+      "labels": []
+    },
+    {
+      "id": "in-supertopup",
+      "name": "Super top-up (pairs with a base or employer policy)",
+      "kind": "Top-up",
+      "isAddOn": true,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 3,
+      "coverageLabel": "Comprehensive",
+      "siRange": [
+        1000000,
+        10000000
+      ],
+      "copayPct": 0,
+      "pedWaitMonths": 36,
+      "pedExcluded": false,
+      "underwriting": "Medical declaration",
+      "features": {
+        "maternity": 0.1,
+        "opd": 0,
+        "ped_fast": 0.3,
+        "private_room": 0.7,
+        "international": 0,
+        "mental_health": 0.5,
+        "dental_vision": 0,
+        "wellness": 0.2,
+        "high_limit": 1,
+        "chronic": 0.2,
+        "broad_network": 0.85
+      },
+      "premium": {
+        "annual": 18461,
+        "low": 14769,
+        "high": 23076,
+        "sumInsuredPriced": 1000000,
+        "perMember": [
+          {
+            "name": "Father",
+            "annual": 11436
+          },
+          {
+            "name": "Mother",
+            "annual": 7025
+          }
+        ],
+        "notes": [
+          "Priced at the nearest available sum insured",
+          "Family floater priced on the eldest member's rate plus about 45% per extra adult and 25% per child"
+        ]
+      },
+      "score": 54,
+      "scoreParts": {
+        "coverage": 21,
+        "needs": 6.3,
+        "preExisting": 0,
+        "affordability": 20,
+        "suitability": 7
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Above the coverage level you asked for",
+        "Within your budget"
+      ],
+      "watch": [
+        "Add-on: pair it with a base plan",
+        "Weak on pre-existing conditions covered soon, chronic-condition management and medicines",
+        "36-month waiting period for pre-existing conditions",
+        "Serious condition: insurer may exclude it or decline"
+      ],
+      "pros": [
+        "Cheapest way to add high cover",
+        "Deductible can be met by employer cover"
+      ],
+      "cons": [
+        "Pays only after the deductible (typically INR 3 to 10 lakh) in a year",
+        "Not a stand-alone plan"
+      ],
+      "labels": []
+    },
+    {
+      "id": "in-arogya",
+      "name": "Arogya Sanjeevani (standard product)",
+      "kind": "Standard indemnity",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 1,
+      "coverageLabel": "Essential",
+      "siRange": [
+        50000,
+        1000000
+      ],
+      "copayPct": 5,
+      "pedWaitMonths": 36,
+      "pedExcluded": false,
+      "underwriting": "Medical declaration; tests by age",
+      "features": {
+        "maternity": 0,
+        "opd": 0,
+        "ped_fast": 0,
+        "private_room": 0.2,
+        "international": 0,
+        "mental_health": 0.5,
+        "dental_vision": 0,
+        "wellness": 0.2,
+        "high_limit": 0.1,
+        "chronic": 0.2,
+        "broad_network": 0.7
+      },
+      "premium": {
+        "annual": 65975,
+        "low": 52780,
+        "high": 82469,
+        "sumInsuredPriced": 500000,
+        "perMember": [
+          {
+            "name": "Father",
+            "annual": 40869
+          },
+          {
+            "name": "Mother",
+            "annual": 25106
+          }
+        ],
+        "notes": [
+          "Family floater priced on the eldest member's rate plus about 45% per extra adult and 25% per child"
+        ]
+      },
+      "score": 52,
+      "scoreParts": {
+        "coverage": 19.8,
+        "needs": 2.5,
+        "preExisting": 0,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Within your budget"
+      ],
+      "watch": [
+        "Below the coverage level you asked for (Essential)",
+        "Weak on pre-existing conditions covered soon, chronic-condition management and medicines",
+        "36-month waiting period for pre-existing conditions",
+        "Serious condition: insurer may exclude it or decline"
+      ],
+      "pros": [
+        "Same wording at every insurer, so easy to compare",
+        "Low premium",
+        "Covers AYUSH and modern treatments"
+      ],
+      "cons": [
+        "5% co-pay on every claim",
+        "Room rent capped at 2% of sum insured a day",
+        "Sum insured capped at INR 10 lakh"
+      ],
+      "labels": [
+        "Lowest cost"
+      ]
+    }
+  ],
+  "addOns": [
+    {
+      "id": "in-supertopup",
+      "name": "Super top-up (pairs with a base or employer policy)",
+      "kind": "Top-up",
+      "isAddOn": true,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 3,
+      "coverageLabel": "Comprehensive",
+      "siRange": [
+        1000000,
+        10000000
+      ],
+      "copayPct": 0,
+      "pedWaitMonths": 36,
+      "pedExcluded": false,
+      "underwriting": "Medical declaration",
+      "features": {
+        "maternity": 0.1,
+        "opd": 0,
+        "ped_fast": 0.3,
+        "private_room": 0.7,
+        "international": 0,
+        "mental_health": 0.5,
+        "dental_vision": 0,
+        "wellness": 0.2,
+        "high_limit": 1,
+        "chronic": 0.2,
+        "broad_network": 0.85
+      },
+      "premium": {
+        "annual": 18461,
+        "low": 14769,
+        "high": 23076,
+        "sumInsuredPriced": 1000000,
+        "perMember": [
+          {
+            "name": "Father",
+            "annual": 11436
+          },
+          {
+            "name": "Mother",
+            "annual": 7025
+          }
+        ],
+        "notes": [
+          "Priced at the nearest available sum insured",
+          "Family floater priced on the eldest member's rate plus about 45% per extra adult and 25% per child"
+        ]
+      },
+      "score": 54,
+      "scoreParts": {
+        "coverage": 21,
+        "needs": 6.3,
+        "preExisting": 0,
+        "affordability": 20,
+        "suitability": 7
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Above the coverage level you asked for",
+        "Within your budget"
+      ],
+      "watch": [
+        "Add-on: pair it with a base plan",
+        "Weak on pre-existing conditions covered soon, chronic-condition management and medicines",
+        "36-month waiting period for pre-existing conditions",
+        "Serious condition: insurer may exclude it or decline"
+      ],
+      "pros": [
+        "Cheapest way to add high cover",
+        "Deductible can be met by employer cover"
+      ],
+      "cons": [
+        "Pays only after the deductible (typically INR 3 to 10 lakh) in a year",
+        "Not a stand-alone plan"
+      ],
+      "labels": []
+    }
+  ],
+  "baselines": [],
+  "ineligible": [
+    {
+      "id": "in-comprehensive",
+      "name": "Comprehensive indemnity (individual or family floater)",
+      "kind": "Private indemnity",
+      "reasons": [
+        "Entry age 0–65; outside it: Father (72), Mother (68)"
+      ]
+    },
+    {
+      "id": "in-premium",
+      "name": "Premium high-cover plan with global treatment",
+      "kind": "Private indemnity",
+      "reasons": [
+        "Cannot include parent on this plan",
+        "Entry age 0–65; outside it: Father (72), Mother (68)"
+      ]
+    },
+    {
+      "id": "in-chronic",
+      "name": "Chronic-care plan (diabetes and hypertension from day one)",
+      "kind": "Disease-specific",
+      "reasons": [
+        "Entry age 18–70; outside it: Father (72)"
+      ]
+    }
+  ],
+  "strategy": null,
+  "summary": [
+    "Best match for 2 parents in India: Senior citizen health plan (score 73/100), about ₹69,020 to ₹1,07,844 a year.",
+    "At least one member is likely to be referred to an underwriter: apply with full disclosure and medical records ready.",
+    "Pre-policy medical tests likely for: Father, Mother."
+  ]
+}

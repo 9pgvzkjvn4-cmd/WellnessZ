@@ -1,0 +1,2 @@
+{ "title": "Canada: parents visiting on a Super Visa", "country": "CA", "residency": "visitor", "desiredTier": 2, "budget": 9000, "priorities": ["ped_fast"],
+  "members": [ { "name": "Father", "relation": "parent", "age": 69, "conditions": ["hypertension"] }, { "name": "Mother", "relation": "parent", "age": 64 } ] }

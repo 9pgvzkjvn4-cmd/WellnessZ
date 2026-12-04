@@ -1,0 +1,1062 @@
+{
+  "tool": "FindPolicy",
+  "version": "1.0.0",
+  "dataReviewed": "2026-12",
+  "country": {
+    "code": "US",
+    "name": "United States",
+    "currency": "USD",
+    "locale": "en-US",
+    "regulator": "Centers for Medicare & Medicaid Services (CMS) and state insurance departments",
+    "publicSystem": "Medicare from 65 (or with certain disabilities), Medicaid and CHIP by income. Most under-65s are covered through an employer or the ACA Marketplace.",
+    "keyRules": [
+      "ACA plans cannot refuse or price on health; allowed rating factors are age (3:1), tobacco (1.5:1), location and family size.",
+      "Catastrophic plans: under 30 or with a hardship exemption.",
+      "Medicare: enrol in your 7-month Initial Enrollment Period around 65 to avoid lifelong Part B and D penalties.",
+      "Medigap is guaranteed issue for 6 months from the month you are 65 and enrolled in Part B; afterwards most states allow medical underwriting.",
+      "Short-term plans are not ACA-compliant and may exclude pre-existing conditions; federal rules limit their length."
+    ],
+    "waiting": {
+      "initialDays": 0,
+      "pedMonths": 0,
+      "specificDiseaseMonths": 0,
+      "maternityMonths": 0,
+      "note": "ACA plans must cover pre-existing conditions from day one with no waiting period. Medigap bought outside its open-enrolment window can be medically underwritten in most states."
+    },
+    "sources": [
+      {
+        "t": "HealthCare.gov",
+        "u": "https://www.healthcare.gov"
+      },
+      {
+        "t": "Medicare.gov",
+        "u": "https://www.medicare.gov"
+      },
+      {
+        "t": "Medicaid.gov",
+        "u": "https://www.medicaid.gov"
+      },
+      {
+        "t": "CMS market rating reforms",
+        "u": "https://www.cms.gov/cciio"
+      }
+    ],
+    "tiers": [
+      "Bronze-level (about 60% of costs)",
+      "Silver-level (about 70%)",
+      "Gold-level (about 80%)",
+      "Platinum-level (about 90%)"
+    ],
+    "coverageModel": "tier"
+  },
+  "input": {
+    "country": "US",
+    "residency": "citizen",
+    "employment": "employee",
+    "annualIncome": 120000,
+    "hasPriorCover": false,
+    "newResident": false,
+    "members": [
+      {
+        "name": "Alex",
+        "relation": "self",
+        "age": 38,
+        "smoker": true,
+        "bmi": null,
+        "conditions": []
+      },
+      {
+        "name": "Sam",
+        "relation": "spouse",
+        "age": 36,
+        "smoker": false,
+        "bmi": null,
+        "conditions": []
+      },
+      {
+        "name": "Child 1",
+        "relation": "child",
+        "age": 9,
+        "smoker": false,
+        "bmi": null,
+        "conditions": []
+      },
+      {
+        "name": "Child 2",
+        "relation": "child",
+        "age": 6,
+        "smoker": false,
+        "bmi": null,
+        "conditions": []
+      },
+      {
+        "name": "Parent",
+        "relation": "parent",
+        "age": 67,
+        "smoker": false,
+        "bmi": null,
+        "conditions": [
+          "heart"
+        ]
+      }
+    ],
+    "desiredTier": 2,
+    "sumInsured": null,
+    "budget": 24000,
+    "priorities": [
+      "maternity",
+      "broad_network",
+      "chronic"
+    ]
+  },
+  "household": {
+    "types": [
+      "mixed",
+      "family"
+    ],
+    "description": "you, your spouse, 2 children and 1 parent",
+    "size": 5
+  },
+  "underwriting": {
+    "members": [
+      {
+        "name": "Alex",
+        "relation": "self",
+        "age": 38,
+        "ageBand": "35–39",
+        "riskPoints": 2,
+        "outcome": "Accepted at standard price: the law does not allow health-based pricing here",
+        "outcomeLevel": "standard",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [],
+        "flags": [
+          "Tobacco: loading up to 50% where allowed"
+        ]
+      },
+      {
+        "name": "Sam",
+        "relation": "spouse",
+        "age": 36,
+        "ageBand": "35–39",
+        "riskPoints": 1,
+        "outcome": "Accepted at standard price: the law does not allow health-based pricing here",
+        "outcomeLevel": "standard",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [],
+        "flags": []
+      },
+      {
+        "name": "Child 1",
+        "relation": "child",
+        "age": 9,
+        "ageBand": "child rate",
+        "riskPoints": 0,
+        "outcome": "Accepted at standard price: the law does not allow health-based pricing here",
+        "outcomeLevel": "standard",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [],
+        "flags": []
+      },
+      {
+        "name": "Child 2",
+        "relation": "child",
+        "age": 6,
+        "ageBand": "child rate",
+        "riskPoints": 0,
+        "outcome": "Accepted at standard price: the law does not allow health-based pricing here",
+        "outcomeLevel": "standard",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [],
+        "flags": []
+      },
+      {
+        "name": "Parent",
+        "relation": "parent",
+        "age": 67,
+        "ageBand": "65+",
+        "riskPoints": 8,
+        "outcome": "Accepted at standard price: the law does not allow health-based pricing here",
+        "outcomeLevel": "standard",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [
+          {
+            "id": "heart",
+            "name": "Heart disease (angina, heart attack, stent, bypass)",
+            "severity": 3,
+            "sellerResponse": "Accepted, no loading (ACA guaranteed issue)",
+            "typicalLoadingPct": 0,
+            "note": "A higher metal tier usually lowers total yearly cost when care is predictable. Frequently excluded or declined in medically underwritten markets, especially within 2 to 5 years of an event."
+          }
+        ],
+        "flags": [
+          "Medicare-eligible: ACA Marketplace plans are not the route; enrol in Medicare",
+          "Buy Medigap inside the 6-month open-enrolment window (from the month you are 65 and in Part B): afterwards most states let insurers ask health questions"
+        ]
+      }
+    ],
+    "checklist": {
+      "factors": [
+        {
+          "id": "age",
+          "name": "Age of each insured member",
+          "relevance": "high",
+          "countryNote": "Federal age curve: a 64-year-old pays at most 3 times a 21-year-old.",
+          "sellerChecks": "Entry age against the product's minimum and maximum, the age band used for pricing, and whether age triggers a pre-policy medical check.",
+          "evidence": [
+            "Date-of-birth proof (passport, national ID, birth certificate)"
+          ],
+          "impact": "Premium rises by age band; older entrants may need medical tests, co-payment or a senior-specific product.",
+          "appliesToYou": true
+        },
+        {
+          "id": "residency",
+          "name": "Country of residence and residency status",
+          "relevance": "high",
+          "countryNote": "Price set by state and rating area (county or ZIP).",
+          "sellerChecks": "That the person lives where the policy is sold, their status (citizen, permanent resident, work-visa holder, visitor) and, in some markets, the city or zone, which sets the price and network.",
+          "evidence": [
+            "Address proof",
+            "Visa or residence permit",
+            "Tax or social-security number where required"
+          ],
+          "impact": "Decides which products can be sold at all (public scheme, local private plan, expat or visitor plan) and the zone price.",
+          "appliesToYou": true
+        },
+        {
+          "id": "tobacco",
+          "name": "Tobacco, nicotine and alcohol use",
+          "relevance": "high",
+          "countryNote": "Tobacco surcharge up to 50% (some states limit or ban it).",
+          "sellerChecks": "Current or recent (usually 12 months) smoking, vaping, chewing tobacco and alcohol consumption.",
+          "evidence": [
+            "Declaration",
+            "Cotinine test in some markets"
+          ],
+          "impact": "Smoker loading where the law allows it (for example up to 1.5x under US ACA rules); false declaration can void a claim.",
+          "appliesToYou": true
+        },
+        {
+          "id": "income_eligibility",
+          "name": "Income and public-scheme eligibility",
+          "relevance": "high",
+          "countryNote": "Household income decides premium tax credits, cost-sharing reductions, Medicaid or CHIP.",
+          "sellerChecks": "Income that decides subsidies, public-scheme eligibility or whether private cover is allowed (for example the German statutory threshold or US premium tax credits).",
+          "evidence": [
+            "Tax return",
+            "Payslips"
+          ],
+          "impact": "Changes which option is cheapest or even permitted.",
+          "appliesToYou": true
+        },
+        {
+          "id": "enrolment_window",
+          "name": "Enrolment window",
+          "relevance": "high",
+          "countryNote": "Open Enrollment (HealthCare.gov: 1 November to 15 January) or a qualifying life event; Medigap 6-month window from age 65 with Part B.",
+          "sellerChecks": "Whether the purchase falls inside an open-enrolment or guaranteed-issue window, or a qualifying life event.",
+          "evidence": [
+            "Date of event (move, marriage, birth, loss of cover, turning 65)"
+          ],
+          "impact": "Outside the window you may be refused or medically underwritten (for example US Medigap after the 6-month open-enrolment period).",
+          "appliesToYou": true
+        },
+        {
+          "id": "relationship",
+          "name": "Relationship of each member to the proposer",
+          "relevance": "medium",
+          "countryNote": "Children can stay on a parent's plan until 26.",
+          "sellerChecks": "Insurable interest: that dependants (spouse, children, parents, in-laws) are allowed on this product, and dependent-child age limits.",
+          "evidence": [
+            "Marriage certificate or partnership proof",
+            "Children's birth certificates"
+          ],
+          "impact": "Some members must go on a separate policy; children usually leave a family policy at a cut-off age (often 18 to 26).",
+          "appliesToYou": true
+        },
+        {
+          "id": "kyc",
+          "name": "Identity and know-your-customer checks",
+          "relevance": "medium",
+          "countryNote": "Identity and citizenship or lawful-presence verification.",
+          "sellerChecks": "Identity of the proposer and payer, and sanctions screening.",
+          "evidence": [
+            "Photo ID",
+            "Tax ID",
+            "Bank account in proposer's name"
+          ],
+          "impact": "Policy cannot be issued without it.",
+          "appliesToYou": true
+        },
+        {
+          "id": "prior_cover",
+          "name": "Previous insurance and claims history",
+          "relevance": "medium",
+          "countryNote": "Loss of coverage opens a Special Enrollment Period; Medicare Part D and B have late-enrolment penalties.",
+          "sellerChecks": "Continuous prior cover, its waiting periods already served, and past claims.",
+          "evidence": [
+            "Previous policy schedule",
+            "Claims history",
+            "Portability or transfer form",
+            "Certificate of creditable coverage"
+          ],
+          "impact": "Continuity credit can shorten or remove waiting periods (portability in India, switch terms in UK, transfer certificates in Australia); a gap can add loadings.",
+          "appliesToYou": false
+        },
+        {
+          "id": "area_of_cover",
+          "name": "Area of cover and travel pattern",
+          "relevance": "medium",
+          "countryNote": "HMO and EPO plans pay only in-network except emergencies.",
+          "sellerChecks": "Where treatment will be needed: home country only, a region, worldwide excluding the USA, or worldwide.",
+          "evidence": [
+            "Declaration of country of residence and nationality"
+          ],
+          "impact": "Worldwide cover including the USA typically costs about twice cover that excludes it.",
+          "appliesToYou": false
+        },
+        {
+          "id": "pre_existing",
+          "name": "Pre-existing conditions (PED)",
+          "relevance": "not used",
+          "countryNote": "Not allowed in ACA pricing or acceptance; relevant for Medigap outside open enrolment and for short-term plans.",
+          "sellerChecks": "Every diagnosed condition, its date of diagnosis, current medication, hospital stays and surgeries, usually over the last 2 to 5 years, through a health declaration.",
+          "evidence": [
+            "Health declaration form",
+            "Prescriptions",
+            "Discharge summaries",
+            "Recent test reports"
+          ],
+          "impact": "Depending on country: waiting period before the condition is covered, a premium loading, a permanent exclusion, referral to an underwriter, or decline. Community-rated and guaranteed-issue markets cannot price on health but may still apply waiting periods.",
+          "appliesToYou": true
+        },
+        {
+          "id": "medical_tests",
+          "name": "Pre-policy medical examination",
+          "relevance": "not used",
+          "countryNote": "No medical exams for ACA plans.",
+          "sellerChecks": "Whether age, sum insured or a declared condition triggers tests, and the results.",
+          "evidence": [
+            "Tests at an insurer-approved centre (blood sugar, lipids, ECG, kidney and liver function, urine, sometimes TMT or echo)"
+          ],
+          "impact": "Abnormal results lead to loading, exclusion or decline; normal results can remove a condition from the PED list.",
+          "appliesToYou": true
+        },
+        {
+          "id": "occupation",
+          "name": "Occupation and hazardous activities",
+          "relevance": "not used",
+          "countryNote": "Not used in ACA pricing.",
+          "sellerChecks": "Hazardous jobs (mining, offshore, armed forces, aviation crew) and adventure sports.",
+          "evidence": [
+            "Declaration",
+            "Employer letter"
+          ],
+          "impact": "Exclusion of injuries from the activity or an occupational loading.",
+          "appliesToYou": true
+        },
+        {
+          "id": "family_history",
+          "name": "Family medical history",
+          "relevance": "not used",
+          "countryNote": "Not used.",
+          "sellerChecks": "Early heart disease, cancer, diabetes or hereditary conditions in parents and siblings.",
+          "evidence": [
+            "Declaration"
+          ],
+          "impact": "May trigger additional tests; rarely priced on its own where genetic-discrimination rules apply.",
+          "appliesToYou": true
+        },
+        {
+          "id": "pregnancy",
+          "name": "Pregnancy or planned pregnancy",
+          "relevance": "not used",
+          "countryNote": "Maternity is an essential health benefit with no waiting period.",
+          "sellerChecks": "Whether a member is pregnant at application or plans a pregnancy soon.",
+          "evidence": [
+            "Declaration"
+          ],
+          "impact": "A current pregnancy is usually excluded as pre-existing; maternity benefits normally have a 9 to 48 month waiting period.",
+          "appliesToYou": true
+        },
+        {
+          "id": "bmi",
+          "name": "Height, weight and BMI",
+          "relevance": "not used",
+          "countryNote": "Not allowed in ACA pricing.",
+          "sellerChecks": "BMI band; very high or very low BMI is treated as a risk factor in medically underwritten markets.",
+          "evidence": [
+            "Self-declared height and weight",
+            "Measured at medical test"
+          ],
+          "impact": "BMI above about 32 to 35 commonly attracts a loading or a test; above about 40 may be referred or declined.",
+          "appliesToYou": false
+        },
+        {
+          "id": "sum_insured_income",
+          "name": "Sum insured against income",
+          "relevance": "not used",
+          "countryNote": "ACA plans have no lifetime or annual dollar limits on essential benefits.",
+          "sellerChecks": "That a very high sum insured is in line with the proposer's income and lifestyle (financial underwriting).",
+          "evidence": [
+            "Income proof for high cover (salary slips, tax return)"
+          ],
+          "impact": "Cover may be capped or extra tests requested for high sums insured.",
+          "appliesToYou": false
+        }
+      ],
+      "documents": [
+        "Date-of-birth proof (passport, national ID, birth certificate)",
+        "Address proof",
+        "Visa or residence permit",
+        "Tax or social-security number where required",
+        "Declaration",
+        "Cotinine test in some markets",
+        "Tax return",
+        "Payslips",
+        "Date of event (move, marriage, birth, loss of cover, turning 65)",
+        "Marriage certificate or partnership proof",
+        "Children's birth certificates",
+        "Photo ID",
+        "Tax ID",
+        "Bank account in proposer's name"
+      ]
+    }
+  },
+  "options": [],
+  "addOns": [],
+  "baselines": [],
+  "ineligible": [
+    {
+      "id": "us-bronze",
+      "name": "ACA Marketplace Bronze plan",
+      "kind": "ACA metal plan",
+      "reasons": [
+        "Cannot include parent on this plan",
+        "Entry age 0–64; outside it: Parent (67)"
+      ]
+    },
+    {
+      "id": "us-silver",
+      "name": "ACA Marketplace Silver plan",
+      "kind": "ACA metal plan",
+      "reasons": [
+        "Cannot include parent on this plan",
+        "Entry age 0–64; outside it: Parent (67)"
+      ]
+    },
+    {
+      "id": "us-gold",
+      "name": "ACA Marketplace Gold plan",
+      "kind": "ACA metal plan",
+      "reasons": [
+        "Cannot include parent on this plan",
+        "Entry age 0–64; outside it: Parent (67)"
+      ]
+    },
+    {
+      "id": "us-platinum",
+      "name": "ACA Marketplace Platinum plan",
+      "kind": "ACA metal plan",
+      "reasons": [
+        "Cannot include parent on this plan",
+        "Entry age 0–64; outside it: Parent (67)"
+      ]
+    },
+    {
+      "id": "us-catastrophic",
+      "name": "ACA Catastrophic plan",
+      "kind": "ACA catastrophic",
+      "reasons": [
+        "Cannot include parent on this plan",
+        "Entry age 0–29; outside it: Alex (38), Sam (36), Parent (67)",
+        "Everyone must be under 30 (or hold a hardship exemption)"
+      ]
+    },
+    {
+      "id": "us-medigap",
+      "name": "Original Medicare + Medigap Plan G + Part D",
+      "kind": "Medicare",
+      "reasons": [
+        "Not sold for this kind of household (mixed, family)",
+        "Cannot include child on this plan",
+        "Entry age 65–120; outside it: Alex (38), Sam (36), Child 1 (9), Child 2 (6)"
+      ]
+    },
+    {
+      "id": "us-advantage",
+      "name": "Medicare Advantage (Part C)",
+      "kind": "Medicare",
+      "reasons": [
+        "Not sold for this kind of household (mixed, family)",
+        "Cannot include child on this plan",
+        "Entry age 65–120; outside it: Alex (38), Sam (36), Child 1 (9), Child 2 (6)"
+      ]
+    },
+    {
+      "id": "us-medicaid",
+      "name": "Medicaid / CHIP (public, income-based)",
+      "kind": "Public scheme",
+      "reasons": [
+        "Household income above about 138% of the poverty level (51957 USD for 5)"
+      ]
+    },
+    {
+      "id": "us-shortterm",
+      "name": "Short-term health plan (not ACA-compliant)",
+      "kind": "Non-ACA",
+      "reasons": [
+        "Not sold for this kind of household (mixed, family)",
+        "Cannot include child, parent on this plan",
+        "Entry age 18–64; outside it: Child 1 (9), Child 2 (6), Parent (67)"
+      ]
+    }
+  ],
+  "strategy": {
+    "verdict": "No single plan covers everyone: buy separate policies.",
+    "prefer": "split",
+    "combined": null,
+    "split": [
+      {
+        "group": "you, your spouse and 2 children",
+        "members": [
+          "Alex",
+          "Sam",
+          "Child 1",
+          "Child 2"
+        ],
+        "plan": "ACA Marketplace Silver plan",
+        "id": "us-silver",
+        "annual": 25676,
+        "score": 90
+      },
+      {
+        "group": "1 parent",
+        "members": [
+          "Parent"
+        ],
+        "plan": "Medicare Advantage (Part C)",
+        "id": "us-advantage",
+        "annual": 2900,
+        "score": 82
+      }
+    ],
+    "splitTotal": 28576,
+    "splitScore": 88,
+    "groups": [
+      {
+        "description": "you, your spouse and 2 children",
+        "options": [
+          {
+            "id": "us-silver",
+            "name": "ACA Marketplace Silver plan",
+            "kind": "ACA metal plan",
+            "isAddOn": false,
+            "eligibility": "eligible",
+            "eligibilityNotes": [],
+            "coverageLevel": 2,
+            "coverageLabel": "Silver-level (about 70%)",
+            "siRange": null,
+            "copayPct": 30,
+            "pedWaitMonths": 0,
+            "pedExcluded": false,
+            "underwriting": "Guaranteed issue (no health questions)",
+            "features": {
+              "maternity": 1,
+              "opd": 0.6,
+              "ped_fast": 1,
+              "private_room": 0,
+              "international": 0,
+              "mental_health": 0.8,
+              "dental_vision": 0.2,
+              "wellness": 1,
+              "high_limit": 0.9,
+              "chronic": 0.6,
+              "broad_network": 0.55
+            },
+            "premium": {
+              "annual": 25676,
+              "low": 20541,
+              "high": 32095,
+              "sumInsuredPriced": null,
+              "perMember": [
+                {
+                  "name": "Alex",
+                  "annual": 10265
+                },
+                {
+                  "name": "Sam",
+                  "annual": 6843
+                },
+                {
+                  "name": "Child 1",
+                  "annual": 4284
+                },
+                {
+                  "name": "Child 2",
+                  "annual": 4284
+                }
+              ],
+              "notes": [
+                "Before premium tax credits; credits can lower this a lot at moderate incomes"
+              ]
+            },
+            "score": 90,
+            "scoreParts": {
+              "coverage": 30,
+              "needs": 17.9,
+              "preExisting": 15,
+              "affordability": 17.3,
+              "suitability": 10
+            },
+            "weights": {
+              "coverage": 30,
+              "needs": 25,
+              "preExisting": 15,
+              "affordability": 20,
+              "suitability": 10
+            },
+            "why": [
+              "Matches your coverage level: Silver-level (about 70%)",
+              "Strong on maternity and newborn"
+            ],
+            "watch": [],
+            "pros": [
+              "Benchmark plan for premium tax credits",
+              "Cost-sharing reductions lower deductibles at lower incomes (Silver only)"
+            ],
+            "cons": [
+              "Moderate deductible",
+              "Networks can be narrow"
+            ],
+            "labels": [
+              "Best match"
+            ]
+          },
+          {
+            "id": "us-gold",
+            "name": "ACA Marketplace Gold plan",
+            "kind": "ACA metal plan",
+            "isAddOn": false,
+            "eligibility": "eligible",
+            "eligibilityNotes": [],
+            "coverageLevel": 3,
+            "coverageLabel": "Gold-level (about 80%)",
+            "siRange": null,
+            "copayPct": 20,
+            "pedWaitMonths": 0,
+            "pedExcluded": false,
+            "underwriting": "Guaranteed issue (no health questions)",
+            "features": {
+              "maternity": 1,
+              "opd": 0.8,
+              "ped_fast": 1,
+              "private_room": 0,
+              "international": 0,
+              "mental_health": 0.9,
+              "dental_vision": 0.2,
+              "wellness": 1,
+              "high_limit": 0.9,
+              "chronic": 0.8,
+              "broad_network": 0.65
+            },
+            "premium": {
+              "annual": 28886,
+              "low": 23109,
+              "high": 36108,
+              "sumInsuredPriced": null,
+              "perMember": [
+                {
+                  "name": "Alex",
+                  "annual": 11548
+                },
+                {
+                  "name": "Sam",
+                  "annual": 7699
+                },
+                {
+                  "name": "Child 1",
+                  "annual": 4820
+                },
+                {
+                  "name": "Child 2",
+                  "annual": 4820
+                }
+              ],
+              "notes": [
+                "Before premium tax credits; credits can lower this a lot at moderate incomes"
+              ]
+            },
+            "score": 89,
+            "scoreParts": {
+              "coverage": 27,
+              "needs": 20.4,
+              "preExisting": 15,
+              "affordability": 16.3,
+              "suitability": 10
+            },
+            "weights": {
+              "coverage": 30,
+              "needs": 25,
+              "preExisting": 15,
+              "affordability": 20,
+              "suitability": 10
+            },
+            "why": [
+              "Above the coverage level you asked for",
+              "Strong on maternity and newborn, chronic-condition management and medicines"
+            ],
+            "watch": [],
+            "pros": [
+              "Low deductible; good for regular care or chronic conditions",
+              "Predictable copays"
+            ],
+            "cons": [
+              "Higher monthly premium"
+            ],
+            "labels": []
+          },
+          {
+            "id": "us-platinum",
+            "name": "ACA Marketplace Platinum plan",
+            "kind": "ACA metal plan",
+            "isAddOn": false,
+            "eligibility": "eligible",
+            "eligibilityNotes": [],
+            "coverageLevel": 4,
+            "coverageLabel": "Platinum-level (about 90%)",
+            "siRange": null,
+            "copayPct": 10,
+            "pedWaitMonths": 0,
+            "pedExcluded": false,
+            "underwriting": "Guaranteed issue (no health questions)",
+            "features": {
+              "maternity": 1,
+              "opd": 0.95,
+              "ped_fast": 1,
+              "private_room": 0.1,
+              "international": 0,
+              "mental_health": 0.9,
+              "dental_vision": 0.2,
+              "wellness": 1,
+              "high_limit": 0.9,
+              "chronic": 0.95,
+              "broad_network": 0.7
+            },
+            "premium": {
+              "annual": 36680,
+              "low": 29344,
+              "high": 45850,
+              "sumInsuredPriced": null,
+              "perMember": [
+                {
+                  "name": "Alex",
+                  "annual": 14664
+                },
+                {
+                  "name": "Sam",
+                  "annual": 9776
+                },
+                {
+                  "name": "Child 1",
+                  "annual": 6120
+                },
+                {
+                  "name": "Child 2",
+                  "annual": 6120
+                }
+              ],
+              "notes": [
+                "Before premium tax credits; credits can lower this a lot at moderate incomes"
+              ]
+            },
+            "score": 86,
+            "scoreParts": {
+              "coverage": 24,
+              "needs": 22.1,
+              "preExisting": 15,
+              "affordability": 14.5,
+              "suitability": 10
+            },
+            "weights": {
+              "coverage": 30,
+              "needs": 25,
+              "preExisting": 15,
+              "affordability": 20,
+              "suitability": 10
+            },
+            "why": [
+              "Above the coverage level you asked for",
+              "Strong on maternity and newborn, chronic-condition management and medicines"
+            ],
+            "watch": [],
+            "pros": [
+              "Lowest out-of-pocket costs",
+              "Best for heavy, predictable care"
+            ],
+            "cons": [
+              "Highest premium",
+              "Not offered in every area"
+            ],
+            "labels": [
+              "Most comprehensive"
+            ]
+          },
+          {
+            "id": "us-bronze",
+            "name": "ACA Marketplace Bronze plan",
+            "kind": "ACA metal plan",
+            "isAddOn": false,
+            "eligibility": "eligible",
+            "eligibilityNotes": [],
+            "coverageLevel": 1,
+            "coverageLabel": "Bronze-level (about 60% of costs)",
+            "siRange": null,
+            "copayPct": 40,
+            "pedWaitMonths": 0,
+            "pedExcluded": false,
+            "underwriting": "Guaranteed issue (no health questions)",
+            "features": {
+              "maternity": 1,
+              "opd": 0.4,
+              "ped_fast": 1,
+              "private_room": 0,
+              "international": 0,
+              "mental_health": 0.8,
+              "dental_vision": 0.2,
+              "wellness": 1,
+              "high_limit": 0.9,
+              "chronic": 0.4,
+              "broad_network": 0.5
+            },
+            "premium": {
+              "annual": 19257,
+              "low": 15406,
+              "high": 24071,
+              "sumInsuredPriced": null,
+              "perMember": [
+                {
+                  "name": "Alex",
+                  "annual": 7699
+                },
+                {
+                  "name": "Sam",
+                  "annual": 5132
+                },
+                {
+                  "name": "Child 1",
+                  "annual": 3213
+                },
+                {
+                  "name": "Child 2",
+                  "annual": 3213
+                }
+              ],
+              "notes": [
+                "Before premium tax credits; credits can lower this a lot at moderate incomes"
+              ]
+            },
+            "score": 81,
+            "scoreParts": {
+              "coverage": 19.8,
+              "needs": 15.8,
+              "preExisting": 15,
+              "affordability": 20,
+              "suitability": 10
+            },
+            "weights": {
+              "coverage": 30,
+              "needs": 25,
+              "preExisting": 15,
+              "affordability": 20,
+              "suitability": 10
+            },
+            "why": [
+              "Strong on maternity and newborn"
+            ],
+            "watch": [
+              "Below the coverage level you asked for (Bronze-level (about 60% of costs))"
+            ],
+            "pros": [
+              "Lowest premium of the metal tiers",
+              "Free preventive care",
+              "HSA-eligible versions available"
+            ],
+            "cons": [
+              "High deductible, often over USD 7,000",
+              "You pay about 40% of costs on average"
+            ],
+            "labels": [
+              "Lowest cost"
+            ]
+          }
+        ]
+      },
+      {
+        "description": "1 parent",
+        "options": [
+          {
+            "id": "us-advantage",
+            "name": "Medicare Advantage (Part C)",
+            "kind": "Medicare",
+            "isAddOn": false,
+            "eligibility": "eligible",
+            "eligibilityNotes": [],
+            "coverageLevel": 3,
+            "coverageLabel": "Gold-level (about 80%)",
+            "siRange": null,
+            "copayPct": 15,
+            "pedWaitMonths": 0,
+            "pedExcluded": false,
+            "underwriting": "Guaranteed issue during enrolment periods",
+            "features": {
+              "maternity": 0,
+              "opd": 0.75,
+              "ped_fast": 1,
+              "private_room": 0,
+              "international": 0.1,
+              "mental_health": 0.7,
+              "dental_vision": 0.6,
+              "wellness": 0.9,
+              "high_limit": 0.8,
+              "chronic": 0.75,
+              "broad_network": 0.4
+            },
+            "premium": {
+              "annual": 2900,
+              "low": 2320,
+              "high": 3625,
+              "sumInsuredPriced": null,
+              "perMember": [
+                {
+                  "name": "Parent",
+                  "annual": 2900
+                }
+              ],
+              "notes": []
+            },
+            "score": 82,
+            "scoreParts": {
+              "coverage": 27,
+              "needs": 9.6,
+              "preExisting": 15,
+              "affordability": 20,
+              "suitability": 10
+            },
+            "weights": {
+              "coverage": 30,
+              "needs": 25,
+              "preExisting": 15,
+              "affordability": 20,
+              "suitability": 10
+            },
+            "why": [
+              "Above the coverage level you asked for",
+              "Strong on chronic-condition management and medicines",
+              "No waiting period for pre-existing conditions"
+            ],
+            "watch": [
+              "Weak on maternity and newborn"
+            ],
+            "pros": [
+              "Low or zero plan premium on top of Part B",
+              "Often includes dental, vision and drug cover"
+            ],
+            "cons": [
+              "Network restrictions and prior authorisation",
+              "Switching to Medigap later may need medical underwriting"
+            ],
+            "labels": [
+              "Best match"
+            ]
+          },
+          {
+            "id": "us-medigap",
+            "name": "Original Medicare + Medigap Plan G + Part D",
+            "kind": "Medicare",
+            "isAddOn": false,
+            "eligibility": "eligible",
+            "eligibilityNotes": [],
+            "coverageLevel": 4,
+            "coverageLabel": "Platinum-level (about 90%)",
+            "siRange": null,
+            "copayPct": 2,
+            "pedWaitMonths": 0,
+            "pedExcluded": false,
+            "underwriting": "Medigap guaranteed issue in the 6-month open-enrolment window; medical questions afterwards in most states",
+            "features": {
+              "maternity": 0,
+              "opd": 0.95,
+              "ped_fast": 0.9,
+              "private_room": 0.2,
+              "international": 0.4,
+              "mental_health": 0.8,
+              "dental_vision": 0.05,
+              "wellness": 0.8,
+              "high_limit": 1,
+              "chronic": 0.9,
+              "broad_network": 1
+            },
+            "premium": {
+              "annual": 5400,
+              "low": 4320,
+              "high": 6750,
+              "sumInsuredPriced": null,
+              "perMember": [
+                {
+                  "name": "Parent",
+                  "annual": 5400
+                }
+              ],
+              "notes": []
+            },
+            "score": 79,
+            "scoreParts": {
+              "coverage": 24,
+              "needs": 15.8,
+              "preExisting": 14.3,
+              "affordability": 14.7,
+              "suitability": 10
+            },
+            "weights": {
+              "coverage": 30,
+              "needs": 25,
+              "preExisting": 15,
+              "affordability": 20,
+              "suitability": 10
+            },
+            "why": [
+              "Above the coverage level you asked for",
+              "Strong on wide hospital and doctor network, chronic-condition management and medicines",
+              "No waiting period for pre-existing conditions"
+            ],
+            "watch": [
+              "Weak on maternity and newborn"
+            ],
+            "pros": [
+              "Any doctor or hospital that accepts Medicare, nationwide",
+              "Very low out-of-pocket costs",
+              "Foreign travel emergency benefit"
+            ],
+            "cons": [
+              "Three premiums to pay (Part B, Medigap, Part D)",
+              "No routine dental or vision"
+            ],
+            "labels": [
+              "Most comprehensive"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "summary": [
+    "Recommended for you, your spouse, 2 children and 1 parent in United States: separate policies, ACA Marketplace Silver plan for you, your spouse and 2 children (about $25,676 a year), and Medicare Advantage (Part C) for 1 parent (about $2,900 a year). Total about $28,576.",
+    "Underwriting looks straightforward for everyone declared.",
+    "No single plan covers everyone: buy separate policies."
+  ]
+}

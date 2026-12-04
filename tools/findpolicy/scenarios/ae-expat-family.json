@@ -1,0 +1,6 @@
+{ "title": "UAE: expat family in Dubai sponsoring a parent", "country": "AE", "residency": "work_visa", "annualIncome": 420000, "sumInsured": 1000000, "desiredTier": 3, "budget": 40000,
+  "priorities": ["maternity", "international", "broad_network"],
+  "members": [
+    { "name": "Ravi", "relation": "self", "age": 40 }, { "name": "Anita", "relation": "spouse", "age": 37 },
+    { "name": "Child", "relation": "child", "age": 8 }, { "name": "Mother", "relation": "parent", "age": 66, "conditions": ["diabetes"] }
+  ] }

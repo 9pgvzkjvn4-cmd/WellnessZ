@@ -1,0 +1,850 @@
+{
+  "tool": "FindPolicy",
+  "version": "1.0.0",
+  "dataReviewed": "2026-12",
+  "country": {
+    "code": "AU",
+    "name": "Australia",
+    "currency": "AUD",
+    "locale": "en-AU",
+    "regulator": "Australian Prudential Regulation Authority (APRA), Department of Health, Disability and Ageing, and the Private Health Insurance Ombudsman",
+    "publicSystem": "Medicare covers public hospital treatment and subsidises doctor visits. Private hospital cover is community rated: insurers cannot price on health or claims. Government settings (rebate, Lifetime Health Cover loading, Medicare Levy Surcharge) push people to buy hospital cover by 31.",
+    "keyRules": [
+      "Community rating: everyone pays the same price for the same policy, whatever their health.",
+      "Lifetime Health Cover: 2% loading per year over 30 when hospital cover starts, capped at 70%, removed after 10 continuous years.",
+      "Medicare Levy Surcharge (1 to 1.5% of income) applies to higher earners without appropriate hospital cover.",
+      "Hospital tiers Gold, Silver, Bronze and Basic set minimum clinical categories; extras cover is separate.",
+      "Young adults aged 18 to 29 can get an age-based discount of up to 10%."
+    ],
+    "waiting": {
+      "initialDays": 0,
+      "pedMonths": 12,
+      "specificDiseaseMonths": 2,
+      "maternityMonths": 12,
+      "note": "Maximum waiting periods: 12 months for pre-existing conditions and pregnancy, 2 months for psychiatric, rehabilitation and palliative care and other hospital treatment, 1 day for accidents. Waiting periods already served transfer when you switch."
+    },
+    "sources": [
+      {
+        "t": "privatehealth.gov.au (government comparison)",
+        "u": "https://www.privatehealth.gov.au"
+      },
+      {
+        "t": "Australian Taxation Office: Medicare Levy Surcharge",
+        "u": "https://www.ato.gov.au"
+      },
+      {
+        "t": "Private Health Insurance Ombudsman",
+        "u": "https://www.ombudsman.gov.au"
+      }
+    ],
+    "tiers": [
+      "Basic hospital",
+      "Bronze hospital",
+      "Silver hospital",
+      "Gold hospital"
+    ],
+    "coverageModel": "tier"
+  },
+  "input": {
+    "country": "AU",
+    "residency": "citizen",
+    "employment": "employee",
+    "annualIncome": null,
+    "hasPriorCover": false,
+    "newResident": false,
+    "members": [
+      {
+        "name": "Sam",
+        "relation": "self",
+        "age": 33,
+        "smoker": false,
+        "bmi": null,
+        "conditions": []
+      },
+      {
+        "name": "Kim",
+        "relation": "spouse",
+        "age": 29,
+        "smoker": false,
+        "bmi": null,
+        "conditions": []
+      }
+    ],
+    "desiredTier": 4,
+    "sumInsured": null,
+    "budget": 7000,
+    "priorities": [
+      "maternity",
+      "private_room"
+    ]
+  },
+  "household": {
+    "types": [
+      "couple"
+    ],
+    "description": "you and your spouse",
+    "size": 2
+  },
+  "underwriting": {
+    "members": [
+      {
+        "name": "Sam",
+        "relation": "self",
+        "age": 33,
+        "ageBand": "not age-rated",
+        "riskPoints": 0,
+        "outcome": "Accepted at standard price: the law does not allow health-based pricing here",
+        "outcomeLevel": "standard",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [],
+        "flags": [
+          "Lifetime Health Cover loading about 6% on hospital cover"
+        ]
+      },
+      {
+        "name": "Kim",
+        "relation": "spouse",
+        "age": 29,
+        "ageBand": "not age-rated",
+        "riskPoints": 0,
+        "outcome": "Accepted at standard price: the law does not allow health-based pricing here",
+        "outcomeLevel": "standard",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [],
+        "flags": []
+      }
+    ],
+    "checklist": {
+      "factors": [
+        {
+          "id": "residency",
+          "name": "Country of residence and residency status",
+          "relevance": "high",
+          "countryNote": "Medicare eligibility; overseas visitors need Overseas Visitors or Overseas Student Health Cover.",
+          "sellerChecks": "That the person lives where the policy is sold, their status (citizen, permanent resident, work-visa holder, visitor) and, in some markets, the city or zone, which sets the price and network.",
+          "evidence": [
+            "Address proof",
+            "Visa or residence permit",
+            "Tax or social-security number where required"
+          ],
+          "impact": "Decides which products can be sold at all (public scheme, local private plan, expat or visitor plan) and the zone price.",
+          "appliesToYou": true
+        },
+        {
+          "id": "pregnancy",
+          "name": "Pregnancy or planned pregnancy",
+          "relevance": "high",
+          "countryNote": "12-month waiting period; only Gold must include pregnancy and birth.",
+          "sellerChecks": "Whether a member is pregnant at application or plans a pregnancy soon.",
+          "evidence": [
+            "Declaration"
+          ],
+          "impact": "A current pregnancy is usually excluded as pre-existing; maternity benefits normally have a 9 to 48 month waiting period.",
+          "appliesToYou": true
+        },
+        {
+          "id": "prior_cover",
+          "name": "Previous insurance and claims history",
+          "relevance": "high",
+          "countryNote": "Transfer certificates keep waiting periods served and LHC status.",
+          "sellerChecks": "Continuous prior cover, its waiting periods already served, and past claims.",
+          "evidence": [
+            "Previous policy schedule",
+            "Claims history",
+            "Portability or transfer form",
+            "Certificate of creditable coverage"
+          ],
+          "impact": "Continuity credit can shorten or remove waiting periods (portability in India, switch terms in UK, transfer certificates in Australia); a gap can add loadings.",
+          "appliesToYou": false
+        },
+        {
+          "id": "income_eligibility",
+          "name": "Income and public-scheme eligibility",
+          "relevance": "high",
+          "countryNote": "Income decides the rebate tier and whether the Medicare Levy Surcharge applies without hospital cover.",
+          "sellerChecks": "Income that decides subsidies, public-scheme eligibility or whether private cover is allowed (for example the German statutory threshold or US premium tax credits).",
+          "evidence": [
+            "Tax return",
+            "Payslips"
+          ],
+          "impact": "Changes which option is cheapest or even permitted.",
+          "appliesToYou": false
+        },
+        {
+          "id": "age",
+          "name": "Age of each insured member",
+          "relevance": "medium",
+          "countryNote": "Not priced directly; Lifetime Health Cover loading of 2% a year over 30 if hospital cover is first taken after 31; 18 to 29s can get up to 10% age discount.",
+          "sellerChecks": "Entry age against the product's minimum and maximum, the age band used for pricing, and whether age triggers a pre-policy medical check.",
+          "evidence": [
+            "Date-of-birth proof (passport, national ID, birth certificate)"
+          ],
+          "impact": "Premium rises by age band; older entrants may need medical tests, co-payment or a senior-specific product.",
+          "appliesToYou": true
+        },
+        {
+          "id": "relationship",
+          "name": "Relationship of each member to the proposer",
+          "relevance": "medium",
+          "countryNote": "Singles, couples, families (children usually to 21 or 31 as students or non-students), single-parent policies.",
+          "sellerChecks": "Insurable interest: that dependants (spouse, children, parents, in-laws) are allowed on this product, and dependent-child age limits.",
+          "evidence": [
+            "Marriage certificate or partnership proof",
+            "Children's birth certificates"
+          ],
+          "impact": "Some members must go on a separate policy; children usually leave a family policy at a cut-off age (often 18 to 26).",
+          "appliesToYou": true
+        },
+        {
+          "id": "enrolment_window",
+          "name": "Enrolment window",
+          "relevance": "medium",
+          "countryNote": "Take hospital cover by 1 July after your 31st birthday to avoid LHC loading.",
+          "sellerChecks": "Whether the purchase falls inside an open-enrolment or guaranteed-issue window, or a qualifying life event.",
+          "evidence": [
+            "Date of event (move, marriage, birth, loss of cover, turning 65)"
+          ],
+          "impact": "Outside the window you may be refused or medically underwritten (for example US Medigap after the 6-month open-enrolment period).",
+          "appliesToYou": true
+        },
+        {
+          "id": "pre_existing",
+          "name": "Pre-existing conditions (PED)",
+          "relevance": "medium",
+          "countryNote": "Cannot change price; triggers the 12-month waiting period.",
+          "sellerChecks": "Every diagnosed condition, its date of diagnosis, current medication, hospital stays and surgeries, usually over the last 2 to 5 years, through a health declaration.",
+          "evidence": [
+            "Health declaration form",
+            "Prescriptions",
+            "Discharge summaries",
+            "Recent test reports"
+          ],
+          "impact": "Depending on country: waiting period before the condition is covered, a premium loading, a permanent exclusion, referral to an underwriter, or decline. Community-rated and guaranteed-issue markets cannot price on health but may still apply waiting periods.",
+          "appliesToYou": false
+        },
+        {
+          "id": "kyc",
+          "name": "Identity and know-your-customer checks",
+          "relevance": "low",
+          "countryNote": "Standard identity checks.",
+          "sellerChecks": "Identity of the proposer and payer, and sanctions screening.",
+          "evidence": [
+            "Photo ID",
+            "Tax ID",
+            "Bank account in proposer's name"
+          ],
+          "impact": "Policy cannot be issued without it.",
+          "appliesToYou": true
+        },
+        {
+          "id": "area_of_cover",
+          "name": "Area of cover and travel pattern",
+          "relevance": "low",
+          "countryNote": "Australian treatment only.",
+          "sellerChecks": "Where treatment will be needed: home country only, a region, worldwide excluding the USA, or worldwide.",
+          "evidence": [
+            "Declaration of country of residence and nationality"
+          ],
+          "impact": "Worldwide cover including the USA typically costs about twice cover that excludes it.",
+          "appliesToYou": false
+        },
+        {
+          "id": "occupation",
+          "name": "Occupation and hazardous activities",
+          "relevance": "not used",
+          "countryNote": "Not allowed.",
+          "sellerChecks": "Hazardous jobs (mining, offshore, armed forces, aviation crew) and adventure sports.",
+          "evidence": [
+            "Declaration",
+            "Employer letter"
+          ],
+          "impact": "Exclusion of injuries from the activity or an occupational loading.",
+          "appliesToYou": true
+        },
+        {
+          "id": "family_history",
+          "name": "Family medical history",
+          "relevance": "not used",
+          "countryNote": "Not allowed.",
+          "sellerChecks": "Early heart disease, cancer, diabetes or hereditary conditions in parents and siblings.",
+          "evidence": [
+            "Declaration"
+          ],
+          "impact": "May trigger additional tests; rarely priced on its own where genetic-discrimination rules apply.",
+          "appliesToYou": true
+        },
+        {
+          "id": "medical_tests",
+          "name": "Pre-policy medical examination",
+          "relevance": "not used",
+          "countryNote": "Not allowed.",
+          "sellerChecks": "Whether age, sum insured or a declared condition triggers tests, and the results.",
+          "evidence": [
+            "Tests at an insurer-approved centre (blood sugar, lipids, ECG, kidney and liver function, urine, sometimes TMT or echo)"
+          ],
+          "impact": "Abnormal results lead to loading, exclusion or decline; normal results can remove a condition from the PED list.",
+          "appliesToYou": false
+        },
+        {
+          "id": "bmi",
+          "name": "Height, weight and BMI",
+          "relevance": "not used",
+          "countryNote": "Not allowed.",
+          "sellerChecks": "BMI band; very high or very low BMI is treated as a risk factor in medically underwritten markets.",
+          "evidence": [
+            "Self-declared height and weight",
+            "Measured at medical test"
+          ],
+          "impact": "BMI above about 32 to 35 commonly attracts a loading or a test; above about 40 may be referred or declined.",
+          "appliesToYou": false
+        },
+        {
+          "id": "tobacco",
+          "name": "Tobacco, nicotine and alcohol use",
+          "relevance": "not used",
+          "countryNote": "Not allowed.",
+          "sellerChecks": "Current or recent (usually 12 months) smoking, vaping, chewing tobacco and alcohol consumption.",
+          "evidence": [
+            "Declaration",
+            "Cotinine test in some markets"
+          ],
+          "impact": "Smoker loading where the law allows it (for example up to 1.5x under US ACA rules); false declaration can void a claim.",
+          "appliesToYou": false
+        },
+        {
+          "id": "sum_insured_income",
+          "name": "Sum insured against income",
+          "relevance": "not used",
+          "countryNote": "Not used.",
+          "sellerChecks": "That a very high sum insured is in line with the proposer's income and lifestyle (financial underwriting).",
+          "evidence": [
+            "Income proof for high cover (salary slips, tax return)"
+          ],
+          "impact": "Cover may be capped or extra tests requested for high sums insured.",
+          "appliesToYou": false
+        }
+      ],
+      "documents": [
+        "Address proof",
+        "Visa or residence permit",
+        "Tax or social-security number where required",
+        "Declaration",
+        "Previous policy schedule",
+        "Claims history",
+        "Portability or transfer form",
+        "Certificate of creditable coverage",
+        "Tax return",
+        "Payslips",
+        "Date-of-birth proof (passport, national ID, birth certificate)",
+        "Marriage certificate or partnership proof",
+        "Children's birth certificates",
+        "Date of event (move, marriage, birth, loss of cover, turning 65)"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "au-gold",
+      "name": "Gold hospital cover",
+      "kind": "Private hospital",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 4,
+      "coverageLabel": "Gold hospital",
+      "siRange": null,
+      "copayPct": 5,
+      "pedWaitMonths": 12,
+      "pedExcluded": false,
+      "underwriting": "Community rated: no health questions",
+      "features": {
+        "maternity": 1,
+        "opd": 0,
+        "ped_fast": 0.5,
+        "private_room": 1,
+        "international": 0,
+        "mental_health": 1,
+        "dental_vision": 0,
+        "wellness": 0,
+        "high_limit": 1,
+        "chronic": 1,
+        "broad_network": 0.9
+      },
+      "premium": {
+        "annual": 6526,
+        "low": 5221,
+        "high": 8158,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Sam",
+            "annual": 3263
+          },
+          {
+            "name": "Kim",
+            "annual": 3263
+          }
+        ],
+        "notes": [
+          "Lifetime Health Cover loading about 3% included",
+          "Age-based discount about 1% included",
+          "Community rated: health and age (beyond LHC) do not change the price; before the government rebate"
+        ]
+      },
+      "score": 100,
+      "scoreParts": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Matches your coverage level: Gold hospital",
+        "Strong on maternity and newborn, private room or choice of hospital",
+        "Within your budget"
+      ],
+      "watch": [],
+      "pros": [
+        "All clinical categories including pregnancy, joint replacement, dialysis, IVF"
+      ],
+      "cons": [
+        "Most expensive hospital tier"
+      ],
+      "labels": [
+        "Best match"
+      ]
+    },
+    {
+      "id": "au-silver",
+      "name": "Silver hospital cover",
+      "kind": "Private hospital",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 3,
+      "coverageLabel": "Silver hospital",
+      "siRange": null,
+      "copayPct": 10,
+      "pedWaitMonths": 12,
+      "pedExcluded": false,
+      "underwriting": "Community rated: no health questions",
+      "features": {
+        "maternity": 0.2,
+        "opd": 0,
+        "ped_fast": 0.5,
+        "private_room": 0.8,
+        "international": 0,
+        "mental_health": 0.7,
+        "dental_vision": 0,
+        "wellness": 0,
+        "high_limit": 0.7,
+        "chronic": 0.6,
+        "broad_network": 0.85
+      },
+      "premium": {
+        "annual": 4691,
+        "low": 3753,
+        "high": 5864,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Sam",
+            "annual": 2345
+          },
+          {
+            "name": "Kim",
+            "annual": 2345
+          }
+        ],
+        "notes": [
+          "Lifetime Health Cover loading about 3% included",
+          "Age-based discount about 1% included",
+          "Community rated: health and age (beyond LHC) do not change the price; before the government rebate"
+        ]
+      },
+      "score": 77,
+      "scoreParts": {
+        "coverage": 19.8,
+        "needs": 12.5,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Strong on private room or choice of hospital",
+        "Within your budget"
+      ],
+      "watch": [
+        "Below the coverage level you asked for (Silver hospital)",
+        "Weak on maternity and newborn"
+      ],
+      "pros": [
+        "Adds heart, kidney, lung and stroke care"
+      ],
+      "cons": [
+        "Pregnancy and joint replacement usually only on Silver Plus or Gold"
+      ],
+      "labels": []
+    },
+    {
+      "id": "au-bronze",
+      "name": "Bronze hospital cover",
+      "kind": "Private hospital",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 2,
+      "coverageLabel": "Bronze hospital",
+      "siRange": null,
+      "copayPct": 15,
+      "pedWaitMonths": 12,
+      "pedExcluded": false,
+      "underwriting": "Community rated: no health questions",
+      "features": {
+        "maternity": 0,
+        "opd": 0,
+        "ped_fast": 0.5,
+        "private_room": 0.6,
+        "international": 0,
+        "mental_health": 0.4,
+        "dental_vision": 0,
+        "wellness": 0,
+        "high_limit": 0.5,
+        "chronic": 0.3,
+        "broad_network": 0.8
+      },
+      "premium": {
+        "annual": 3161,
+        "low": 2529,
+        "high": 3951,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Sam",
+            "annual": 1581
+          },
+          {
+            "name": "Kim",
+            "annual": 1581
+          }
+        ],
+        "notes": [
+          "Lifetime Health Cover loading about 3% included",
+          "Age-based discount about 1% included",
+          "Community rated: health and age (beyond LHC) do not change the price; before the government rebate"
+        ]
+      },
+      "score": 62,
+      "scoreParts": {
+        "coverage": 9.6,
+        "needs": 7.5,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Within your budget"
+      ],
+      "watch": [
+        "Below the coverage level you asked for (Bronze hospital)",
+        "Weak on maternity and newborn"
+      ],
+      "pros": [
+        "Covers common procedures (joint reconstructions, tonsils, back surgery)"
+      ],
+      "cons": [
+        "No pregnancy, joint replacement or cardiac cover"
+      ],
+      "labels": [
+        "Lowest cost"
+      ]
+    },
+    {
+      "id": "au-basic",
+      "name": "Basic hospital cover",
+      "kind": "Private hospital",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 1,
+      "coverageLabel": "Basic hospital",
+      "siRange": null,
+      "copayPct": 20,
+      "pedWaitMonths": 12,
+      "pedExcluded": false,
+      "underwriting": "Community rated: no health questions",
+      "features": {
+        "maternity": 0,
+        "opd": 0,
+        "ped_fast": 0.5,
+        "private_room": 0.3,
+        "international": 0,
+        "mental_health": 0.3,
+        "dental_vision": 0,
+        "wellness": 0,
+        "high_limit": 0.3,
+        "chronic": 0.1,
+        "broad_network": 0.7
+      },
+      "premium": {
+        "annual": 2345,
+        "low": 1876,
+        "high": 2931,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Sam",
+            "annual": 1173
+          },
+          {
+            "name": "Kim",
+            "annual": 1173
+          }
+        ],
+        "notes": [
+          "Lifetime Health Cover loading about 3% included",
+          "Age-based discount about 1% included",
+          "Community rated: health and age (beyond LHC) do not change the price; before the government rebate"
+        ]
+      },
+      "score": 49,
+      "scoreParts": {
+        "coverage": 0,
+        "needs": 3.8,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Within your budget"
+      ],
+      "watch": [
+        "Below the coverage level you asked for (Basic hospital)",
+        "Weak on maternity and newborn, private room or choice of hospital"
+      ],
+      "pros": [
+        "Cheapest way to avoid the Medicare Levy Surcharge (with the right excess)",
+        "Stops LHC loading accruing"
+      ],
+      "cons": [
+        "Very limited clinical categories; mostly public-hospital private-patient cover"
+      ],
+      "labels": []
+    },
+    {
+      "id": "au-extras",
+      "name": "Extras cover (dental, optical, physio)",
+      "kind": "Extras add-on",
+      "isAddOn": true,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 1,
+      "coverageLabel": "Basic hospital",
+      "siRange": null,
+      "copayPct": 30,
+      "pedWaitMonths": 12,
+      "pedExcluded": false,
+      "underwriting": "Community rated: no health questions",
+      "features": {
+        "maternity": 0,
+        "opd": 0.6,
+        "ped_fast": 0.5,
+        "private_room": 0,
+        "international": 0,
+        "mental_health": 0.3,
+        "dental_vision": 1,
+        "wellness": 0.7,
+        "high_limit": 0,
+        "chronic": 0.2,
+        "broad_network": 0.9
+      },
+      "premium": {
+        "annual": 1560,
+        "low": 1248,
+        "high": 1950,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Sam",
+            "annual": 780
+          },
+          {
+            "name": "Kim",
+            "annual": 780
+          }
+        ],
+        "notes": [
+          "Community rated: health and age (beyond LHC) do not change the price; before the government rebate"
+        ]
+      },
+      "score": 42,
+      "scoreParts": {
+        "coverage": 0,
+        "needs": 0,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 7
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Within your budget"
+      ],
+      "watch": [
+        "Below the coverage level you asked for (Basic hospital)",
+        "Add-on: pair it with a base plan",
+        "Weak on maternity and newborn, private room or choice of hospital"
+      ],
+      "pros": [
+        "Money back on dental, optical and allied health"
+      ],
+      "cons": [
+        "Annual limits per service; 12-month wait for major dental"
+      ],
+      "labels": []
+    }
+  ],
+  "addOns": [
+    {
+      "id": "au-extras",
+      "name": "Extras cover (dental, optical, physio)",
+      "kind": "Extras add-on",
+      "isAddOn": true,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 1,
+      "coverageLabel": "Basic hospital",
+      "siRange": null,
+      "copayPct": 30,
+      "pedWaitMonths": 12,
+      "pedExcluded": false,
+      "underwriting": "Community rated: no health questions",
+      "features": {
+        "maternity": 0,
+        "opd": 0.6,
+        "ped_fast": 0.5,
+        "private_room": 0,
+        "international": 0,
+        "mental_health": 0.3,
+        "dental_vision": 1,
+        "wellness": 0.7,
+        "high_limit": 0,
+        "chronic": 0.2,
+        "broad_network": 0.9
+      },
+      "premium": {
+        "annual": 1560,
+        "low": 1248,
+        "high": 1950,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Sam",
+            "annual": 780
+          },
+          {
+            "name": "Kim",
+            "annual": 780
+          }
+        ],
+        "notes": [
+          "Community rated: health and age (beyond LHC) do not change the price; before the government rebate"
+        ]
+      },
+      "score": 42,
+      "scoreParts": {
+        "coverage": 0,
+        "needs": 0,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 7
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Within your budget"
+      ],
+      "watch": [
+        "Below the coverage level you asked for (Basic hospital)",
+        "Add-on: pair it with a base plan",
+        "Weak on maternity and newborn, private room or choice of hospital"
+      ],
+      "pros": [
+        "Money back on dental, optical and allied health"
+      ],
+      "cons": [
+        "Annual limits per service; 12-month wait for major dental"
+      ],
+      "labels": []
+    }
+  ],
+  "baselines": [
+    {
+      "id": "au-medicare",
+      "name": "Medicare only (public)",
+      "pros": [
+        "Free public hospital care"
+      ],
+      "cons": [
+        "Waiting lists for elective surgery",
+        "Medicare Levy Surcharge and LHC loading if you later buy cover"
+      ]
+    }
+  ],
+  "ineligible": [
+    {
+      "id": "au-ovhc",
+      "name": "Overseas Visitors Health Cover",
+      "kind": "Visitor plan",
+      "reasons": [
+        "For temporary visa holders without Medicare"
+      ]
+    }
+  ],
+  "strategy": null,
+  "summary": [
+    "Best match for you and your spouse in Australia: Gold hospital cover (score 100/100), about $5,221 to $8,158 a year.",
+    "Underwriting looks straightforward for everyone declared."
+  ]
+}

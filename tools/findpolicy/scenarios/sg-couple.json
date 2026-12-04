@@ -1,0 +1,2 @@
+{ "title": "Singapore: citizen couple in their 50s", "country": "SG", "residency": "citizen", "desiredTier": 4, "budget": 5000, "priorities": ["private_room", "no_copay"],
+  "members": [ { "name": "Wei", "relation": "self", "age": 54 }, { "name": "Lin", "relation": "spouse", "age": 51, "conditions": ["hypertension"] } ] }

@@ -1,0 +1,9 @@
+{ "title": "US: couple with two children and a 67-year-old parent", "country": "US", "residency": "citizen", "desiredTier": 2, "budget": 24000, "annualIncome": 120000,
+  "priorities": ["maternity", "broad_network", "chronic"],
+  "members": [
+    { "name": "Alex", "relation": "self", "age": 38, "smoker": true },
+    { "name": "Sam", "relation": "spouse", "age": 36 },
+    { "name": "Child 1", "relation": "child", "age": 9 },
+    { "name": "Child 2", "relation": "child", "age": 6 },
+    { "name": "Parent", "relation": "parent", "age": 67, "conditions": ["heart"] }
+  ] }

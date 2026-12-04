@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FindPolicy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision tool a family and an adviser read together
+   IDEA an insurer's underwriting worksheet set beside a comparison sheet
+   PICTURE the ranked options as score bars split into what earned each point, with the premium range beside
+   COLOUR white, ink #101418, one yellow slab #ffd84a behind the recommended premium, slate; night #101418
+   TYPE Manrope 800 for titles and figures, Manrope for text
+   LAYOUT laptop: inputs column left (sticky), results right; phone: title, result, then inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e8ecf0);--mute:light-dark(#5b6672,#9aa5b1);--line:light-dark(#e3e7ec,#2a313a);--panel:light-dark(#f6f7f9,#171c22);--slab:#ffd84a;--slabink:#101418;--c1:light-dark(#1f4fd1,#6d93ff);--c2:light-dark(#12936f,#3fc9a0);--c3:light-dark(#d97706,#f2a541);--c4:light-dark(#64748b,#94a3b8);--c5:light-dark(#b9c0c8,#4b5563);--ok:light-dark(#12936f,#3fc9a0);--warn:light-dark(#b45309,#f2a541);--bad:light-dark(#b91c1c,#f87171)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:24px;margin-bottom:12px}
+h3{font-size:17px}
+p{margin:0 0 10px}
+a{color:var(--c1)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(16px,3vw)}
+header{border-bottom:1px solid var(--line);padding:22px 0 18px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.lede{color:var(--mute);max-width:62ch;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:32px;padding-top:24px;padding-bottom:48px}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.inputs{order:2}.results{order:1}}
+.inputs{align-self:start}
+@media(min-width:981px){.inputs{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:6px}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+label,.lab{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+.hint{font-size:13px;color:var(--mute);font-weight:500}
+select,input[type=number],input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+select:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--c1) 55%,transparent);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.field{margin-bottom:12px}
+button{font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:5px 11px;font-size:14px;font-weight:600;border-radius:999px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.seg button{font-size:14px;padding:6px 8px;line-height:1.2;text-align:left}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.member{border-top:1px solid var(--line);padding:10px 0}
+.member:first-of-type{border-top:0}
+.mtop{display:grid;grid-template-columns:minmax(0,1.2fr) 74px auto;gap:6px;align-items:center}
+.mtop button{padding:6px 10px}
+.health summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--mute);padding:6px 0;min-height:32px}
+.health[open] summary{color:var(--ink)}
+.navme{display:none}
+@media(max-width:980px){.navme{display:inline-block}}
+.mopts{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
+.mopts .chip{min-height:30px;font-size:13px;padding:3px 9px}
+.check{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;min-height:36px}
+.check input{width:20px;height:20px}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;padding:4px 0 18px;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.verdict h2{font-size:clamp(24px,3vw,34px);margin:0 0 8px;text-wrap:balance}
+.slab{background:var(--slab);color:var(--slabink);border-radius:10px;padding:14px 18px;min-width:220px}
+.slab b{display:block;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.1}
+.slab span{font-size:13px;font-weight:600}
+.lines{margin:8px 0 0;padding-left:18px;color:var(--ink)}
+.lines li{margin-bottom:4px}
+.nav{display:flex;gap:4px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 12px;border-radius:8px}
+.nav a:hover{background:var(--panel)}
+section{padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.1fr) max-content;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.opt:first-of-type{border-top:0}
+@media(max-width:700px){.opt{grid-template-columns:28px minmax(0,1fr) max-content}.opt .bar{grid-column:2 / -1;grid-row:2}}
+.rank{font-weight:800;font-size:18px;color:var(--mute)}
+.oname{font-weight:700;line-height:1.3}
+.oname small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--ink);margin:3px 4px 0 0}
+.tag.best{background:var(--slab);color:var(--slabink);border-color:var(--slab)}
+.bar{display:flex;align-items:center;gap:8px}
+.track{flex:1;display:flex;height:16px;border-radius:3px;overflow:hidden;background:var(--panel)}
+.track span{display:block;height:100%}
+.score{font-weight:800;font-variant-numeric:tabular-nums;width:2.2em;text-align:right}
+.price{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+details.more{grid-column:2 / -1;font-size:14px}
+details.more summary{cursor:pointer;color:var(--mute);font-weight:600}
+details.more ul{margin:6px 0;padding-left:18px}
+.cmpbox{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:600}
+.cmpbox input{width:18px;height:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;color:#fff}
+.b-standard{background:var(--ok)}.b-conditions{background:var(--warn)}.b-loading{background:#c2410c}.b-referral{background:var(--bad)}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:800;font-size:13px;color:var(--mute)}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lvl{font-weight:800;font-size:12px;white-space:nowrap}
+.lvl-high{color:var(--bad)}.lvl-medium{color:var(--warn)}.lvl-low{color:var(--mute)}.lvl-not{color:var(--mute);text-decoration:line-through}
+.dots{white-space:nowrap;letter-spacing:2px;color:var(--c2)}
+.docs{columns:2 240px;padding-left:0;list-style:none}
+.docs li{break-inside:avoid;margin-bottom:6px}
+.strategy{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.strategy .card.win{border:2px solid var(--ink)}
+.empty{padding:30px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:340px;overflow:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{font-size:13px;color:var(--mute)}
+footer{padding:24px 0 40px;color:var(--mute);font-size:13px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.track span{transition:width .35s ease}}
+@media print{.inputs,.nav,.btns,.cmpbox{display:none}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <h1>FindPolicy</h1>
+    <p class="lede">What a health-insurance seller will check before issuing a policy, and which plan suits the people you want to insure, by country and age.</p>
+  </div>
+  <div style="min-width:240px">
+    <label for="example">Load an example</label>
+    <select id="example"><option value="">Choose a sample household…</option></select>
+  </div>
+</div></header>
+
+<div class="wrap grid">
+  <aside class="inputs" id="details" aria-label="Your details">
+    <div class="panel">
+      <div class="field"><label for="country">Country of residence</label><select id="country"></select></div>
+      <div class="row" id="resRow">
+        <div><label for="residency">Residency status</label>
+          <select id="residency"><option value="citizen">Citizen</option><option value="permanent_resident">Permanent resident</option><option value="work_visa">Work visa / expat</option><option value="visitor">Visitor</option></select></div>
+        <div id="empWrap"><label for="employment">Work status</label>
+          <select id="employment"><option value="employee">Employee</option><option value="self_employed">Self-employed</option><option value="civil_servant">Civil servant</option><option value="retired">Retired</option><option value="student">Student</option><option value="not_working">Not working</option></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="prior"> Already have continuous health cover</label>
+      <label class="check" id="newResWrap"><input type="checkbox" id="newres"> New resident waiting for public cover</label>
+    </div>
+
+    <div class="panel">
+      <span class="lab">Who is the policy for?</span>
+      <div class="chips" id="presets" style="margin-bottom:10px"></div>
+      <div id="members"></div>
+      <button type="button" id="addMember" style="margin-top:8px;width:100%">Add a person</button>
+    </div>
+
+    <div class="panel">
+      <span class="lab">Coverage you want</span>
+      <div class="seg" id="tiers" role="group" aria-label="Coverage level"></div>
+      <p class="hint" id="tierHint" style="margin-top:6px"></p>
+      <div class="field" id="siWrap"><label for="si">Sum insured (per year)</label><select id="si"></select></div>
+      <div class="row">
+        <div><label for="budget">Budget a year <span class="hint" id="cur1"></span></label><input type="number" id="budget" min="0" step="100" inputmode="numeric"></div>
+        <div><label for="income">Income a year <span class="hint">optional</span></label><input type="number" id="income" min="0" step="1000" inputmode="numeric"></div>
+      </div>
+      <span class="lab">What matters most</span>
+      <div class="chips" id="priorities"></div>
+    </div>
+    <div class="btns"><button type="button" id="reset">Reset</button></div>
+    <p class="small" style="margin-top:12px">Your answers stay in this browser. Nothing is sent anywhere.</p>
+  </aside>
+
+  <main class="results" id="results" aria-live="polite"></main>
+</div>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script id="fp-data" type="application/json">{"lastReviewed":"2026-12","countries":[{"code":"IN","name":"India","currency":"INR","locale":"en-IN","regulator":"Insurance Regulatory and Development Authority of India (IRDAI)","publicSystem":"Government hospitals plus Ayushman Bharat PM-JAY (cover of INR 5 lakh per family a year for eligible lower-income families, and for every citizen aged 70 or over since 2024). Most middle-income households buy private cover.","ratingModel":"age_rated","healthRating":"full","smokerLoading":1.15,"childFactor":0.45,"floaterModel":{"type":"eldest","perExtraAdult":0.45,"perChild":0.25,"note":"Family floater priced on the eldest member's rate plus about 45% per extra adult and 25% per child"},"ageBands":[[18,25,0.85],[26,35,1],[36,40,1.2],[41,45,1.45],[46,50,1.8],[51,55,2.3],[56,60,2.9],[61,65,3.6],[66,70,4.3],[71,75,5],[76,120,5.8]],"coverageModel":"sum_insured","siOptions":[300000,500000,1000000,1500000,2500000,5000000,10000000],"defaultSI":1000000,"tiers":["Essential","Standard","Comprehensive","Premium"],"medicalTest":{"age":46,"si":2500000,"tests":["Fasting blood sugar and HbA1c","Lipid profile","ECG","Kidney and liver function","Urine routine","Complete blood count"]},"waiting":{"initialDays":30,"pedMonths":36,"specificDiseaseMonths":24,"maternityMonths":24,"note":"IRDAI caps the PED waiting period at 3 years and the moratorium at 5 years (2024 master circular). Many plans offer shorter waits for an extra premium."},"pedHandling":{"1":{"action":"Accepted with PED waiting period","loadingPct":0,"note":"Covered after the PED waiting period (up to 36 months, often 12 to 24 with an add-on)."},"2":{"action":"Accepted with loading and waiting period","loadingPct":20,"note":"Typical loading 10 to 30% plus PED waiting; some insurers offer day-1 diabetes or BP cover at a higher price."},"3":{"action":"Referred to underwriter; exclusion or decline possible","loadingPct":40,"note":"May be declined, permanently excluded, or offered a disease-specific product."}},"factorRelevance":{"age":["high","Premium roughly doubles between 35 and 50; tests usually from 45 or 46."],"residency":["medium","City zone pricing (Zone A metros cost about 10 to 20% more)."],"relationship":["medium","Floaters cover self, spouse, children and often parents and in-laws; children usually up to 25."],"pre_existing":["high","Full health declaration; PED waiting capped at 36 months."],"medical_tests":["high","Pre-policy check-up from about 46, at high sums insured, or after a declared condition."],"bmi":["medium","BMI above about 32 often triggers tests or loading."],"tobacco":["medium","Smokers often pay about 10 to 25% more."],"occupation":["low","Rarely priced for health cover."],"family_history":["low","May prompt extra tests."],"prior_cover":["high","Portability carries waiting periods already served to a new insurer."],"sum_insured_income":["medium","Income proof for cover above about INR 50 lakh."],"pregnancy":["medium","Maternity waiting 9 to 48 months; current pregnancy excluded."],"income_eligibility":["low","Only for PM-JAY eligibility; Section 80D tax deduction applies under the old tax regime."],"enrolment_window":["not used","Policies can be bought any time."],"kyc":["high","KYC is mandatory before issue."],"area_of_cover":["low","Only for plans with global treatment add-ons."]},"keyRules":["No upper entry-age limit since April 2024; insurers must offer products for senior citizens.","PED waiting period capped at 3 years; after a 5-year moratorium a claim cannot be contested for non-disclosure except proven fraud.","Arogya Sanjeevani is a standard product every general and health insurer must sell (sum insured INR 50,000 to 10 lakh, 5% co-pay).","Section 80D tax deduction (old regime): up to INR 25,000 for self and family, plus up to INR 50,000 for senior-citizen parents.","Avoid putting parents in the same floater as young family members: the eldest member's age drives the whole premium."],"sources":[{"t":"IRDAI consumer information","u":"https://irdai.gov.in"},{"t":"IRDAI Bima Bharosa (grievances)","u":"https://bimabharosa.irdai.gov.in"},{"t":"Ayushman Bharat PM-JAY","u":"https://pmjay.gov.in"},{"t":"Income Tax Department, Section 80D","u":"https://www.incometax.gov.in"}]},{"code":"US","name":"United States","currency":"USD","locale":"en-US","regulator":"Centers for Medicare & Medicaid Services (CMS) and state insurance departments","publicSystem":"Medicare from 65 (or with certain disabilities), Medicaid and CHIP by income. Most under-65s are covered through an employer or the ACA Marketplace.","ratingModel":"aca","healthRating":"none","smokerLoading":1.5,"childFactor":0.635,"ageBands":[[0,14,0.765],[15,20,0.833],[21,24,1],[25,29,1.04],[30,34,1.135],[35,39,1.222],[40,44,1.278],[45,49,1.536],[50,54,1.786],[55,59,2.23],[60,64,2.714],[65,120,3]],"coverageModel":"tier","siOptions":[],"defaultSI":0,"tiers":["Bronze-level (about 60% of costs)","Silver-level (about 70%)","Gold-level (about 80%)","Platinum-level (about 90%)"],"medicalTest":{"age":999,"si":0,"tests":[]},"waiting":{"initialDays":0,"pedMonths":0,"specificDiseaseMonths":0,"maternityMonths":0,"note":"ACA plans must cover pre-existing conditions from day one with no waiting period. Medigap bought outside its open-enrolment window can be medically underwritten in most states."},"pedHandling":{"1":{"action":"Accepted, no loading (ACA guaranteed issue)","loadingPct":0,"note":"Health status cannot affect ACA price or acceptance."},"2":{"action":"Accepted, no loading (ACA guaranteed issue)","loadingPct":0,"note":"Choose a plan whose network and drug list cover your doctors and medicines."},"3":{"action":"Accepted, no loading (ACA guaranteed issue)","loadingPct":0,"note":"A higher metal tier usually lowers total yearly cost when care is predictable."}},"factorRelevance":{"age":["high","Federal age curve: a 64-year-old pays at most 3 times a 21-year-old."],"residency":["high","Price set by state and rating area (county or ZIP)."],"relationship":["medium","Children can stay on a parent's plan until 26."],"pre_existing":["not used","Not allowed in ACA pricing or acceptance; relevant for Medigap outside open enrolment and for short-term plans."],"medical_tests":["not used","No medical exams for ACA plans."],"bmi":["not used","Not allowed in ACA pricing."],"tobacco":["high","Tobacco surcharge up to 50% (some states limit or ban it)."],"occupation":["not used","Not used in ACA pricing."],"family_history":["not used","Not used."],"prior_cover":["medium","Loss of coverage opens a Special Enrollment Period; Medicare Part D and B have late-enrolment penalties."],"sum_insured_income":["not used","ACA plans have no lifetime or annual dollar limits on essential benefits."],"pregnancy":["not used","Maternity is an essential health benefit with no waiting period."],"income_eligibility":["high","Household income decides premium tax credits, cost-sharing reductions, Medicaid or CHIP."],"enrolment_window":["high","Open Enrollment (HealthCare.gov: 1 November to 15 January) or a qualifying life event; Medigap 6-month window from age 65 with Part B."],"kyc":["medium","Identity and citizenship or lawful-presence verification."],"area_of_cover":["medium","HMO and EPO plans pay only in-network except emergencies."]},"keyRules":["ACA plans cannot refuse or price on health; allowed rating factors are age (3:1), tobacco (1.5:1), location and family size.","Catastrophic plans: under 30 or with a hardship exemption.","Medicare: enrol in your 7-month Initial Enrollment Period around 65 to avoid lifelong Part B and D penalties.","Medigap is guaranteed issue for 6 months from the month you are 65 and enrolled in Part B; afterwards most states allow medical underwriting.","Short-term plans are not ACA-compliant and may exclude pre-existing conditions; federal rules limit their length."],"sources":[{"t":"HealthCare.gov","u":"https://www.healthcare.gov"},{"t":"Medicare.gov","u":"https://www.medicare.gov"},{"t":"Medicaid.gov","u":"https://www.medicaid.gov"},{"t":"CMS market rating reforms","u":"https://www.cms.gov/cciio"}]},{"code":"GB","name":"United Kingdom","currency":"GBP","locale":"en-GB","regulator":"Financial Conduct Authority (FCA) and Prudential Regulation Authority (PRA)","publicSystem":"The NHS is free at the point of use for residents. Private medical insurance (PMI) buys faster access, choice of consultant and private rooms; chronic and emergency care stay with the NHS.","ratingModel":"age_rated","healthRating":"full","smokerLoading":1.1,"childFactor":0.4,"ageBands":[[18,29,0.8],[30,39,1],[40,49,1.35],[50,59,1.9],[60,64,2.6],[65,69,3.2],[70,74,4],[75,120,5]],"coverageModel":"tier","siOptions":[],"defaultSI":0,"tiers":["Budget (in-patient only, six-week option)","Standard (in-patient plus limited out-patient)","Comprehensive (full out-patient, therapies)","Premium (full cover, mental health, wider hospital list)"],"medicalTest":{"age":999,"si":0,"tests":[]},"waiting":{"initialDays":0,"pedMonths":24,"specificDiseaseMonths":0,"maternityMonths":0,"note":"Moratorium underwriting excludes conditions from the last 5 years until you go 2 continuous years symptom- and treatment-free. Full medical underwriting lists exclusions up front. Chronic conditions are excluded long term."},"pedHandling":{"1":{"action":"Excluded under moratorium until 2 clear years","loadingPct":0,"note":"Under full medical underwriting it may be accepted or given a named exclusion."},"2":{"action":"Likely permanent exclusion of the condition","loadingPct":0,"note":"Chronic conditions such as diabetes stay with the NHS; acute flare-ups may be covered."},"3":{"action":"Condition and related conditions excluded","loadingPct":0,"note":"PMI does not cover chronic or pre-existing serious illness; consider a plan with Medical History Disregarded through an employer."}},"factorRelevance":{"age":["high","Main pricing factor; premiums rise each year at renewal."],"residency":["medium","Postcode and hospital list (central London lists cost more)."],"relationship":["low","Partner and children can be added; children are cheaper."],"pre_existing":["high","Moratorium or full medical underwriting decides exclusions."],"medical_tests":["low","Rare for individual PMI."],"bmi":["low","Not usually priced."],"tobacco":["medium","Some insurers charge smokers more."],"occupation":["low","Rarely used."],"family_history":["low","Not priced."],"prior_cover":["high","Switching on Continued Personal Medical Exclusions (CPME) keeps your existing terms."],"sum_insured_income":["not used","Not used."],"pregnancy":["low","Routine maternity is generally not covered by individual PMI."],"income_eligibility":["not used","Not used; Insurance Premium Tax of 12% is added."],"enrolment_window":["not used","Buy any time."],"kyc":["medium","Standard identity checks."],"area_of_cover":["low","UK only unless you add travel cover."]},"keyRules":["Two underwriting routes: moratorium (quick, no forms) or full medical underwriting (clear exclusions from day one).","Chronic conditions are excluded; PMI covers acute conditions that respond to treatment.","A higher excess and a six-week option (NHS treatment if it is available within six weeks) cut the premium sharply.","Insurance Premium Tax at 12% applies to all premiums.","Employer schemes with 20 or more members often offer Medical History Disregarded underwriting."],"sources":[{"t":"NHS: your health services","u":"https://www.nhs.uk"},{"t":"FCA consumer information on insurance","u":"https://www.fca.org.uk/consumers"},{"t":"MoneyHelper: private medical insurance","u":"https://www.moneyhelper.org.uk"}]},{"code":"AE","name":"United Arab Emirates","currency":"AED","locale":"en-AE","regulator":"Dubai Health Authority (DHA), Department of Health Abu Dhabi (DoH) and the Insurance Authority (Central Bank of the UAE)","publicSystem":"Health insurance is mandatory. Employers must insure employees; sponsors must insure their dependants. Nationals are covered by state programmes (for example Thiqa in Abu Dhabi). Mandatory cover reached private-sector employees and domestic workers in all emirates from January 2025.","ratingModel":"age_rated","healthRating":"limited","smokerLoading":1.1,"childFactor":0.6,"ageBands":[[0,17,0.6],[18,35,1],[36,45,1.25],[46,55,1.8],[56,64,2.6],[65,120,3.5]],"coverageModel":"sum_insured","siOptions":[150000,500000,1000000,2500000,5000000],"defaultSI":1000000,"tiers":["Essential (mandatory minimum)","Enhanced local","Comprehensive regional","International (worldwide)"],"medicalTest":{"age":60,"si":2500000,"tests":["Medical declaration form","Blood sugar","Blood pressure","ECG for older applicants"]},"waiting":{"initialDays":0,"pedMonths":6,"specificDiseaseMonths":0,"maternityMonths":0,"note":"Basic mandatory plans cover pre-existing conditions; a waiting period of about 6 months can apply when there was no previous continuous UAE cover. Enhanced plans may apply loadings or exclusions."},"pedHandling":{"1":{"action":"Accepted; may have a short waiting period","loadingPct":0,"note":"Mandatory basic plans may not decline for pre-existing conditions."},"2":{"action":"Accepted on basic plan; loading possible on enhanced plans","loadingPct":15,"note":"Ask for the condition to be covered from day one if you had continuous UAE cover."},"3":{"action":"Basic plan accepts; enhanced plans may exclude or load","loadingPct":35,"note":"Compare the inner limit for the condition and the drug list."}},"factorRelevance":{"age":["high","Premiums rise steeply after about 45; some enhanced plans cap entry around 65 to 70."],"residency":["high","Emirate of visa decides the mandatory scheme (Dubai, Abu Dhabi or the other emirates)."],"relationship":["high","Sponsor must insure spouse, children and sponsored parents to issue or renew visas."],"pre_existing":["medium","Medical declaration form; basic mandatory plans must accept."],"medical_tests":["low","Usually a declaration only; tests for older or high-cover applicants."],"bmi":["low","Asked on the declaration."],"tobacco":["low","Sometimes priced on enhanced plans."],"occupation":["low","Rarely priced."],"family_history":["low","Not usually priced."],"prior_cover":["medium","Continuous UAE cover shortens or removes PED waiting periods."],"sum_insured_income":["medium","Salary at or below AED 4,000 a month qualifies for the Essential Benefits Plan in Dubai."],"pregnancy":["medium","Maternity is a mandatory benefit on Dubai basic plans for eligible women."],"income_eligibility":["medium","Salary band decides the minimum plan an employer must provide."],"enrolment_window":["medium","Cover must be in place for visa issue and renewal; fines apply for gaps."],"kyc":["high","Emirates ID and visa required."],"area_of_cover":["high","Local, regional (for example Indian subcontinent), worldwide excluding or including the USA."]},"keyRules":["Health insurance is mandatory for residents; visas are not issued or renewed without it.","Dubai Essential Benefits Plan: minimum cover for employees earning AED 4,000 a month or less, annual limit about AED 150,000.","Sponsors are responsible for insuring their dependants, including parents on a family visa.","Check the network tier (which hospitals), co-pay on outpatient visits and the annual limit.","Older parents may need a specialised senior plan; prices rise sharply after 60."],"sources":[{"t":"Dubai Health Authority: health insurance","u":"https://www.dha.gov.ae"},{"t":"Department of Health Abu Dhabi","u":"https://www.doh.gov.ae"},{"t":"UAE Government portal: health insurance","u":"https://u.ae/en/information-and-services/health-and-fitness"}]},{"code":"SG","name":"Singapore","currency":"SGD","locale":"en-SG","regulator":"Ministry of Health (MOH) and Monetary Authority of Singapore (MAS)","publicSystem":"MediShield Life covers every citizen and permanent resident for life, including pre-existing conditions. Integrated Shield Plans (IPs) add private-insurer cover for higher ward classes and private hospitals; MediSave can pay part of the premium.","ratingModel":"age_rated","healthRating":"full","smokerLoading":1,"childFactor":0.5,"ageBands":[[0,20,0.5],[21,30,0.8],[31,40,1],[41,50,1.6],[51,60,2.6],[61,70,4.2],[71,80,6.5],[81,120,9]],"coverageModel":"tier","siOptions":[],"defaultSI":0,"tiers":["MediShield Life only (B2/C wards)","Public hospital B1 ward","Public hospital A ward","Private hospital"],"medicalTest":{"age":999,"si":0,"tests":[]},"waiting":{"initialDays":0,"pedMonths":0,"specificDiseaseMonths":0,"maternityMonths":0,"note":"MediShield Life covers pre-existing conditions (serious ones may carry a 30% additional premium for 10 years). The private part of an Integrated Shield Plan is underwritten and can exclude pre-existing conditions."},"pedHandling":{"1":{"action":"MediShield Life covers it; IP may add an exclusion","loadingPct":0,"note":"Declare it; minor conditions are often accepted by the private insurer."},"2":{"action":"IP private component likely excludes the condition","loadingPct":0,"note":"MediShield Life still pays for it at subsidised wards."},"3":{"action":"IP may decline; MediShield Life covers with additional premium","loadingPct":30,"note":"Serious pre-existing conditions: 30% additional MediShield Life premium for 10 years."}},"factorRelevance":{"age":["high","IP premiums climb steeply after 50 and are mostly paid from MediSave up to withdrawal limits."],"residency":["high","Citizens and PRs get MediShield Life; foreigners need private or employer cover."],"relationship":["low","Each person holds their own plan; parents can pay for children's IPs."],"pre_existing":["high","Private IP component is fully underwritten."],"medical_tests":["low","Usually declaration only."],"bmi":["low","Asked on the proposal."],"tobacco":["low","Not usually priced for IPs."],"occupation":["low","Rarely used."],"family_history":["low","Not priced."],"prior_cover":["medium","Switching IP insurer means new underwriting: existing conditions may become exclusions."],"sum_insured_income":["not used","Not used."],"pregnancy":["medium","Maternity complications only after a waiting period on some plans."],"income_eligibility":["medium","Premium subsidies for MediShield Life by income."],"enrolment_window":["not used","Buy any time; entry-age limits apply on some IPs (often 75)."],"kyc":["medium","NRIC or FIN."],"area_of_cover":["low","Singapore treatment; overseas emergencies on some riders."]},"keyRules":["MediShield Life is compulsory for citizens and PRs and cannot exclude pre-existing conditions.","Integrated Shield Plan riders sold since April 2019 must have at least 5% co-payment.","MediSave can pay the MediShield Life premium and part of the IP premium (Additional Withdrawal Limits apply).","Do not cancel an existing IP before the new one confirms terms: existing conditions may be excluded on the new plan.","Foreigners on Work Permits or S Passes must have employer-provided medical insurance meeting MOM minimums."],"sources":[{"t":"MOH: MediShield Life","u":"https://www.moh.gov.sg/managing-expenses/schemes-and-subsidies/medishield-life"},{"t":"CPF Board: MediSave and IPs","u":"https://www.cpf.gov.sg"},{"t":"compareFIRST (MAS-backed comparison)","u":"https://www.comparefirst.sg"}]},{"code":"CA","name":"Canada","currency":"CAD","locale":"en-CA","regulator":"Provincial insurance regulators and the Canadian Life and Health Insurance Association (CLHIA) guidelines","publicSystem":"Provincial and territorial plans cover medically necessary doctor and hospital care for residents. Private supplementary plans cover prescription drugs, dental, vision, paramedical services and private rooms. Some provinces have a waiting period of up to 3 months for new residents.","ratingModel":"age_rated","healthRating":"full","smokerLoading":1.1,"childFactor":0.5,"ageBands":[[0,17,0.5],[18,34,0.9],[35,44,1],[45,54,1.25],[55,64,1.6],[65,120,2]],"coverageModel":"tier","siOptions":[],"defaultSI":0,"tiers":["Basic supplementary","Standard supplementary","Enhanced (drugs, dental, vision)","Premium (high limits, major dental)"],"medicalTest":{"age":999,"si":0,"tests":[]},"waiting":{"initialDays":0,"pedMonths":0,"specificDiseaseMonths":0,"maternityMonths":0,"note":"Underwritten plans can exclude pre-existing drugs and conditions. Guaranteed-issue plans ask no medical questions but have lower limits. Major dental often waits 12 months."},"pedHandling":{"1":{"action":"Usually accepted on underwritten plans","loadingPct":0,"note":"Declare medicines; drug cover may be limited for existing prescriptions."},"2":{"action":"Choose a guaranteed-issue plan or accept drug exclusions","loadingPct":0,"note":"Guaranteed-issue plans cover existing medicines up to lower annual limits."},"3":{"action":"Underwritten plans likely decline; guaranteed-issue available","loadingPct":0,"note":"Provincial drug programmes and the national pharmacare measures may help."}},"factorRelevance":{"age":["medium","Supplementary premiums rise with age bands."],"residency":["high","Province decides public coverage, waiting periods and drug programmes."],"relationship":["medium","Family plans cover spouse and dependent children (usually to 21, or 25 if a student)."],"pre_existing":["high","Medical questionnaire on underwritten plans; none on guaranteed-issue."],"medical_tests":["low","Rare for supplementary health cover."],"bmi":["low","Sometimes asked."],"tobacco":["low","Some plans price smokers higher."],"occupation":["low","Not usually priced."],"family_history":["low","Not usually priced."],"prior_cover":["high","Converting from a group plan within 60 to 90 days often avoids medical questions."],"sum_insured_income":["not used","Not used."],"pregnancy":["low","Covered by provincial plans."],"income_eligibility":["medium","Income-based help: provincial drug plans and the Canadian Dental Care Plan."],"enrolment_window":["medium","Group conversion windows; Super Visa requires cover before entry."],"kyc":["low","Standard identity checks."],"area_of_cover":["medium","Out-of-province and travel emergency cover vary by plan."]},"keyRules":["Provincial health cards cover doctors and hospitals; private plans fill gaps (drugs, dental, vision, therapy).","Leaving an employer plan: apply for a conversion plan quickly to avoid medical underwriting.","Parents and grandparents on a Super Visa need at least CAD 100,000 of emergency health cover valid for one year from entry.","New residents in provinces with a waiting period should buy private gap cover from the day they arrive.","Guaranteed-issue plans suit people with existing conditions; compare drug limits carefully."],"sources":[{"t":"Government of Canada: health care system","u":"https://www.canada.ca/en/health-canada/services/canada-health-care-system.html"},{"t":"IRCC: Super Visa insurance requirements","u":"https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/parent-grandparent-super-visa.html"},{"t":"Canadian Dental Care Plan","u":"https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html"}]},{"code":"AU","name":"Australia","currency":"AUD","locale":"en-AU","regulator":"Australian Prudential Regulation Authority (APRA), Department of Health, Disability and Ageing, and the Private Health Insurance Ombudsman","publicSystem":"Medicare covers public hospital treatment and subsidises doctor visits. Private hospital cover is community rated: insurers cannot price on health or claims. Government settings (rebate, Lifetime Health Cover loading, Medicare Levy Surcharge) push people to buy hospital cover by 31.","ratingModel":"community","healthRating":"none","smokerLoading":1,"childFactor":0,"ageBands":[[0,120,1]],"coverageModel":"tier","siOptions":[],"defaultSI":0,"tiers":["Basic hospital","Bronze hospital","Silver hospital","Gold hospital"],"medicalTest":{"age":999,"si":0,"tests":[]},"waiting":{"initialDays":0,"pedMonths":12,"specificDiseaseMonths":2,"maternityMonths":12,"note":"Maximum waiting periods: 12 months for pre-existing conditions and pregnancy, 2 months for psychiatric, rehabilitation and palliative care and other hospital treatment, 1 day for accidents. Waiting periods already served transfer when you switch."},"pedHandling":{"1":{"action":"Accepted at the same price; 12-month PED wait","loadingPct":0,"note":"Community rating: no health questions affect price."},"2":{"action":"Accepted at the same price; 12-month PED wait","loadingPct":0,"note":"Make sure the tier includes the clinical category you need."},"3":{"action":"Accepted at the same price; 12-month PED wait","loadingPct":0,"note":"Gold is the only tier guaranteed to include all clinical categories (for example cardiac or dialysis)."}},"factorRelevance":{"age":["medium","Not priced directly; Lifetime Health Cover loading of 2% a year over 30 if hospital cover is first taken after 31; 18 to 29s can get up to 10% age discount."],"residency":["high","Medicare eligibility; overseas visitors need Overseas Visitors or Overseas Student Health Cover."],"relationship":["medium","Singles, couples, families (children usually to 21 or 31 as students or non-students), single-parent policies."],"pre_existing":["medium","Cannot change price; triggers the 12-month waiting period."],"medical_tests":["not used","Not allowed."],"bmi":["not used","Not allowed."],"tobacco":["not used","Not allowed."],"occupation":["not used","Not allowed."],"family_history":["not used","Not allowed."],"prior_cover":["high","Transfer certificates keep waiting periods served and LHC status."],"sum_insured_income":["not used","Not used."],"pregnancy":["high","12-month waiting period; only Gold must include pregnancy and birth."],"income_eligibility":["high","Income decides the rebate tier and whether the Medicare Levy Surcharge applies without hospital cover."],"enrolment_window":["medium","Take hospital cover by 1 July after your 31st birthday to avoid LHC loading."],"kyc":["low","Standard identity checks."],"area_of_cover":["low","Australian treatment only."]},"keyRules":["Community rating: everyone pays the same price for the same policy, whatever their health.","Lifetime Health Cover: 2% loading per year over 30 when hospital cover starts, capped at 70%, removed after 10 continuous years.","Medicare Levy Surcharge (1 to 1.5% of income) applies to higher earners without appropriate hospital cover.","Hospital tiers Gold, Silver, Bronze and Basic set minimum clinical categories; extras cover is separate.","Young adults aged 18 to 29 can get an age-based discount of up to 10%."],"sources":[{"t":"privatehealth.gov.au (government comparison)","u":"https://www.privatehealth.gov.au"},{"t":"Australian Taxation Office: Medicare Levy Surcharge","u":"https://www.ato.gov.au"},{"t":"Private Health Insurance Ombudsman","u":"https://www.ombudsman.gov.au"}]},{"code":"DE","name":"Germany","currency":"EUR","locale":"de-DE","regulator":"Federal Ministry of Health (BMG) and Federal Financial Supervisory Authority (BaFin)","publicSystem":"Health insurance is mandatory. About 90% are in statutory insurance (GKV), with income-based contributions and free family co-insurance for dependants without income. Self-employed people, civil servants and employees above the compulsory-insurance income threshold may choose private insurance (PKV).","ratingModel":"age_rated","healthRating":"full","smokerLoading":1,"childFactor":0.35,"ageBands":[[18,25,0.8],[26,35,1],[36,45,1.3],[46,55,1.7],[56,120,2.3]],"coverageModel":"tier","siOptions":[],"defaultSI":0,"tiers":["Statutory standard (GKV)","GKV plus supplementary","Private standard (PKV)","Private premium (PKV)"],"medicalTest":{"age":999,"si":0,"tests":[]},"waiting":{"initialDays":0,"pedMonths":0,"specificDiseaseMonths":0,"maternityMonths":8,"note":"GKV accepts everyone with no waiting periods. PKV asks detailed health questions (often 3 to 10 years back) and can add risk surcharges or exclusions; general waiting 3 months, 8 months for childbirth, dental and psychotherapy, unless waived."},"pedHandling":{"1":{"action":"GKV: accepted. PKV: small risk surcharge possible","loadingPct":10,"note":"PKV surcharges are permanent unless the insurer agrees to review them."},"2":{"action":"GKV: accepted. PKV: risk surcharge or exclusion","loadingPct":30,"note":"Compare the GKV route; PKV is a long-term decision that is hard to reverse after 55."},"3":{"action":"GKV: accepted. PKV: likely decline (Basic tariff only)","loadingPct":60,"note":"The PKV Basic tariff must accept you but costs about the GKV maximum."}},"factorRelevance":{"age":["high","PKV premium depends on entry age (ageing reserves); GKV does not price on age."],"residency":["high","Residence in Germany creates the duty to insure."],"relationship":["high","GKV family co-insurance covers spouse and children without own income free; PKV charges each person."],"pre_existing":["high","PKV only: detailed health questions decide surcharges and exclusions."],"medical_tests":["low","Rare; PKV may ask for doctor reports."],"bmi":["medium","PKV may surcharge high BMI."],"tobacco":["low","Not usually priced."],"occupation":["high","Employee, self-employed or civil servant decides GKV or PKV access."],"family_history":["low","Not priced."],"prior_cover":["medium","Proof of previous cover; gaps cause back-payments."],"sum_insured_income":["not used","Not used."],"pregnancy":["medium","GKV covers fully; PKV after waiting period."],"income_eligibility":["high","Compulsory-insurance threshold (about EUR 77,400 a year in 2026) decides whether employees can leave GKV; contributions are a share of income up to a ceiling."],"enrolment_window":["low","Returning from PKV to GKV is very limited after 55."],"kyc":["low","Standard identity checks."],"area_of_cover":["low","EU cover through the European Health Insurance Card in GKV."]},"keyRules":["Health insurance is compulsory for all residents.","GKV contribution: 14.6% of gross income plus an insurer-specific additional rate (average about 2.9% in 2026), split with the employer, up to the contribution ceiling (about EUR 69,750 a year in 2026).","GKV family co-insurance covers dependants without income at no extra cost: a strong reason for families to stay in GKV.","PKV premiums are set at entry age with ageing reserves and include a statutory 10% surcharge from 21 to 60.","Switching from PKV back to GKV after 55 is almost impossible: treat PKV as a lifelong decision."],"sources":[{"t":"Federal Ministry of Health: health insurance","u":"https://www.bundesgesundheitsministerium.de"},{"t":"GKV-Spitzenverband","u":"https://www.gkv-spitzenverband.de"},{"t":"Verband der Privaten Krankenversicherung","u":"https://www.pkv.de"}]},{"code":"XX","name":"Other country or expatriate (international plans)","currency":"USD","locale":"en-US","regulator":"Depends on where the insurer is licensed; check that the plan meets your host country's legal minimum","publicSystem":"Varies. International private medical insurance (IPMI) is used by expatriates, globally mobile families and residents of countries with limited public care.","ratingModel":"age_rated","healthRating":"full","smokerLoading":1.15,"childFactor":0.5,"ageBands":[[0,17,0.5],[18,29,0.85],[30,39,1],[40,49,1.35],[50,59,1.95],[60,64,2.6],[65,69,3.2],[70,74,4],[75,120,5]],"coverageModel":"sum_insured","siOptions":[250000,500000,1000000,2000000,3000000],"defaultSI":1000000,"tiers":["In-patient only (regional)","Standard (in- and out-patient)","Comprehensive worldwide excluding USA","Comprehensive worldwide including USA"],"medicalTest":{"age":65,"si":3000000,"tests":["Full medical questionnaire","Doctor's report","Blood tests and ECG for older applicants"]},"waiting":{"initialDays":0,"pedMonths":24,"specificDiseaseMonths":0,"maternityMonths":10,"note":"Full medical underwriting (named exclusions) or moratorium (conditions from the last 5 years excluded for 24 months). Maternity usually waits 10 to 12 months."},"pedHandling":{"1":{"action":"Accepted, possibly with a named exclusion","loadingPct":0,"note":"Full medical underwriting gives certainty up front."},"2":{"action":"Loading or exclusion likely","loadingPct":25,"note":"Some insurers offer cover with a loading instead of exclusion."},"3":{"action":"Exclusion or decline likely","loadingPct":50,"note":"Group schemes through an employer may waive underwriting."}},"factorRelevance":{"age":["high","Priced by age band; entry often closes at 70 to 75."],"residency":["high","Country of residence and nationality set price and legal eligibility."],"relationship":["medium","Dependants added individually."],"pre_existing":["high","Full medical underwriting or moratorium."],"medical_tests":["medium","Doctor reports for older applicants or declared conditions."],"bmi":["medium","Asked on the questionnaire."],"tobacco":["medium","Smoker loading common."],"occupation":["medium","Hazardous roles and war-zone travel excluded or loaded."],"family_history":["low","Asked by some insurers."],"prior_cover":["medium","Continued Personal Medical Exclusions when switching."],"sum_insured_income":["low","Rare."],"pregnancy":["medium","Maternity often an option with a 10 to 12 month wait."],"income_eligibility":["not used","Not used."],"enrolment_window":["not used","Buy any time."],"kyc":["high","Identity, nationality and sanctions checks."],"area_of_cover":["high","Area of cover is the largest price driver after age."]},"keyRules":["Check that the plan satisfies the host country's mandatory insurance rules (some countries require a locally licensed insurer).","Excluding the USA from the area of cover roughly halves the premium.","Choose full medical underwriting if you have any history, so exclusions are clear before you pay.","Look for guaranteed lifetime renewability and the right to convert to an individual plan when leaving an employer scheme."],"sources":[{"t":"WHO: health systems by country","u":"https://www.who.int/data/gho"},{"t":"OECD Health Statistics","u":"https://www.oecd.org/health/health-data.htm"}]}],"plans":[{"id":"in-arogya","country":"IN","name":"Arogya Sanjeevani (standard product)","kind":"Standard indemnity","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,120],"coverageLevel":1,"siRange":[50000,1000000],"refSI":500000,"basePremium":6500,"floaterDiscount":0.3,"pricing":"age","copayPct":5,"pedWaitMonths":36,"underwriting":"Medical declaration; tests by age","features":{"maternity":0,"opd":0,"ped_fast":0,"private_room":0.2,"international":0,"mental_health":0.5,"dental_vision":0,"wellness":0.2,"high_limit":0.1,"chronic":0.2,"broad_network":0.7},"pros":["Same wording at every insurer, so easy to compare","Low premium","Covers AYUSH and modern treatments"],"cons":["5% co-pay on every claim","Room rent capped at 2% of sum insured a day","Sum insured capped at INR 10 lakh"]},{"id":"in-comprehensive","country":"IN","name":"Comprehensive indemnity (individual or family floater)","kind":"Private indemnity","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,65],"coverageLevel":3,"siRange":[500000,10000000],"refSI":1000000,"basePremium":11000,"floaterDiscount":0.35,"pricing":"age","copayPct":0,"pedWaitMonths":36,"pedWaitBuydownMonths":12,"underwriting":"Medical declaration; tests from about 46","features":{"maternity":0.5,"opd":0.2,"ped_fast":0.35,"private_room":0.8,"international":0.1,"mental_health":0.6,"dental_vision":0.1,"wellness":0.7,"high_limit":0.8,"chronic":0.3,"broad_network":0.85},"pros":["No room-rent cap on most variants","Restoration of sum insured and no-claim bonus","Optional add-on cuts PED wait to 1 year"],"cons":["Maternity is an add-on with a 2 to 4 year wait","Premium rises sharply after 45"]},{"id":"in-premium","country":"IN","name":"Premium high-cover plan with global treatment","kind":"Private indemnity","forWhom":["individual","couple","family"],"members":["self","spouse","child"],"entryAge":[0,65],"coverageLevel":4,"siRange":[1000000,20000000],"refSI":2500000,"basePremium":19000,"floaterDiscount":0.35,"pricing":"age","copayPct":0,"pedWaitMonths":24,"underwriting":"Medical declaration; tests from about 46 or at high cover","features":{"maternity":1,"opd":0.7,"ped_fast":0.5,"private_room":1,"international":0.8,"mental_health":0.8,"dental_vision":0.3,"wellness":1,"high_limit":1,"chronic":0.4,"broad_network":0.9},"pros":["Very high sum insured","Maternity and newborn cover included","Planned treatment abroad on many variants"],"cons":["Expensive","Global cover often excludes the USA or has a waiting period"]},{"id":"in-senior","country":"IN","name":"Senior citizen health plan","kind":"Senior plan","forWhom":["seniors","mixed"],"members":["self","spouse","parent"],"entryAge":[60,120],"coverageLevel":2,"siRange":[300000,2500000],"refSI":500000,"basePremium":8500,"floaterDiscount":0.2,"pricing":"age","copayPct":20,"pedWaitMonths":12,"underwriting":"Medical declaration; pre-policy check-up common","features":{"maternity":0,"opd":0.3,"ped_fast":0.7,"private_room":0.5,"international":0,"mental_health":0.4,"dental_vision":0,"wellness":0.6,"high_limit":0.4,"chronic":0.5,"broad_network":0.75},"pros":["Built for entry after 60, no upper age limit","Shorter PED waiting (often 12 months)","Covers cataract, joint replacement after waiting"],"cons":["Mandatory co-pay of 10 to 30%","Sub-limits on common surgeries"]},{"id":"in-supertopup","country":"IN","name":"Super top-up (pairs with a base or employer policy)","kind":"Top-up","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,75],"coverageLevel":3,"siRange":[1000000,10000000],"refSI":2000000,"basePremium":2400,"floaterDiscount":0.3,"pricing":"age","copayPct":0,"pedWaitMonths":36,"underwriting":"Medical declaration","isAddOn":true,"features":{"maternity":0.1,"opd":0,"ped_fast":0.3,"private_room":0.7,"international":0,"mental_health":0.5,"dental_vision":0,"wellness":0.2,"high_limit":1,"chronic":0.2,"broad_network":0.85},"pros":["Cheapest way to add high cover","Deductible can be met by employer cover"],"cons":["Pays only after the deductible (typically INR 3 to 10 lakh) in a year","Not a stand-alone plan"]},{"id":"in-chronic","country":"IN","name":"Chronic-care plan (diabetes and hypertension from day one)","kind":"Disease-specific","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","parent"],"entryAge":[18,70],"coverageLevel":2,"siRange":[300000,2500000],"refSI":500000,"basePremium":12500,"floaterDiscount":0.2,"pricing":"age","copayPct":10,"pedWaitMonths":0,"pedConditions":["diabetes","hypertension","obesity","thyroid"],"underwriting":"Medical tests; designed for declared chronic conditions","features":{"maternity":0,"opd":0.5,"ped_fast":1,"private_room":0.4,"international":0,"mental_health":0.3,"dental_vision":0,"wellness":0.8,"high_limit":0.3,"chronic":1,"broad_network":0.7},"pros":["Diabetes and blood-pressure complications covered from day one","Disease-management programme and tests"],"cons":["Higher premium than a standard plan","Other pre-existing conditions still wait"]},{"id":"in-pmjay","country":"IN","name":"Ayushman Bharat PM-JAY (public scheme)","kind":"Public scheme","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,120],"coverageLevel":1,"siRange":[500000,500000],"refSI":500000,"basePremium":0,"pricing":"free","copayPct":0,"pedWaitMonths":0,"rule":"pmjay","underwriting":"None: eligibility check only","features":{"maternity":0.3,"opd":0,"ped_fast":1,"private_room":0,"international":0,"mental_health":0.3,"dental_vision":0,"wellness":0,"high_limit":0.2,"chronic":0.3,"broad_network":0.5},"pros":["Free, INR 5 lakh a family a year","Pre-existing conditions covered from day one","Every citizen aged 70+ qualifies whatever their income"],"cons":["Under 70: only families meeting the scheme's deprivation criteria","Only empanelled hospitals; general-ward care"]},{"id":"us-bronze","country":"US","name":"ACA Marketplace Bronze plan","kind":"ACA metal plan","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child"],"entryAge":[0,64],"coverageLevel":1,"basePremium":4200,"pricing":"aca","copayPct":40,"pedWaitMonths":0,"underwriting":"Guaranteed issue (no health questions)","features":{"maternity":1,"opd":0.4,"ped_fast":1,"private_room":0,"international":0,"mental_health":0.8,"dental_vision":0.2,"wellness":1,"high_limit":0.9,"chronic":0.4,"broad_network":0.5},"pros":["Lowest premium of the metal tiers","Free preventive care","HSA-eligible versions available"],"cons":["High deductible, often over USD 7,000","You pay about 40% of costs on average"]},{"id":"us-silver","country":"US","name":"ACA Marketplace Silver plan","kind":"ACA metal plan","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child"],"entryAge":[0,64],"coverageLevel":2,"basePremium":5600,"pricing":"aca","copayPct":30,"pedWaitMonths":0,"underwriting":"Guaranteed issue (no health questions)","features":{"maternity":1,"opd":0.6,"ped_fast":1,"private_room":0,"international":0,"mental_health":0.8,"dental_vision":0.2,"wellness":1,"high_limit":0.9,"chronic":0.6,"broad_network":0.55},"pros":["Benchmark plan for premium tax credits","Cost-sharing reductions lower deductibles at lower incomes (Silver only)"],"cons":["Moderate deductible","Networks can be narrow"]},{"id":"us-gold","country":"US","name":"ACA Marketplace Gold plan","kind":"ACA metal plan","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child"],"entryAge":[0,64],"coverageLevel":3,"basePremium":6300,"pricing":"aca","copayPct":20,"pedWaitMonths":0,"underwriting":"Guaranteed issue (no health questions)","features":{"maternity":1,"opd":0.8,"ped_fast":1,"private_room":0,"international":0,"mental_health":0.9,"dental_vision":0.2,"wellness":1,"high_limit":0.9,"chronic":0.8,"broad_network":0.65},"pros":["Low deductible; good for regular care or chronic conditions","Predictable copays"],"cons":["Higher monthly premium"]},{"id":"us-platinum","country":"US","name":"ACA Marketplace Platinum plan","kind":"ACA metal plan","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child"],"entryAge":[0,64],"coverageLevel":4,"basePremium":8000,"pricing":"aca","copayPct":10,"pedWaitMonths":0,"underwriting":"Guaranteed issue (no health questions)","features":{"maternity":1,"opd":0.95,"ped_fast":1,"private_room":0.1,"international":0,"mental_health":0.9,"dental_vision":0.2,"wellness":1,"high_limit":0.9,"chronic":0.95,"broad_network":0.7},"pros":["Lowest out-of-pocket costs","Best for heavy, predictable care"],"cons":["Highest premium","Not offered in every area"]},{"id":"us-catastrophic","country":"US","name":"ACA Catastrophic plan","kind":"ACA catastrophic","forWhom":["individual","couple","family"],"members":["self","spouse","child"],"entryAge":[0,29],"coverageLevel":1,"basePremium":3300,"pricing":"aca","copayPct":50,"pedWaitMonths":0,"rule":"catastrophic","underwriting":"Guaranteed issue; under 30 or hardship exemption","features":{"maternity":1,"opd":0.2,"ped_fast":1,"private_room":0,"international":0,"mental_health":0.6,"dental_vision":0,"wellness":1,"high_limit":0.9,"chronic":0.2,"broad_network":0.45},"pros":["Cheapest compliant plan","Three primary-care visits before the deductible"],"cons":["Deductible equals the out-of-pocket maximum","Premium tax credits cannot be used"]},{"id":"us-medigap","country":"US","name":"Original Medicare + Medigap Plan G + Part D","kind":"Medicare","forWhom":["individual","couple","seniors"],"members":["self","spouse","parent"],"entryAge":[65,120],"coverageLevel":4,"basePremium":5400,"pricing":"age","ageCurve":[[65,69,1],[70,74,1.12],[75,79,1.25],[80,120,1.4]],"copayPct":2,"pedWaitMonths":0,"rule":"medicare","underwriting":"Medigap guaranteed issue in the 6-month open-enrolment window; medical questions afterwards in most states","features":{"maternity":0,"opd":0.95,"ped_fast":0.9,"private_room":0.2,"international":0.4,"mental_health":0.8,"dental_vision":0.05,"wellness":0.8,"high_limit":1,"chronic":0.9,"broad_network":1},"pros":["Any doctor or hospital that accepts Medicare, nationwide","Very low out-of-pocket costs","Foreign travel emergency benefit"],"cons":["Three premiums to pay (Part B, Medigap, Part D)","No routine dental or vision"]},{"id":"us-advantage","country":"US","name":"Medicare Advantage (Part C)","kind":"Medicare","forWhom":["individual","couple","seniors"],"members":["self","spouse","parent"],"entryAge":[65,120],"coverageLevel":3,"basePremium":2900,"pricing":"age","ageCurve":[[65,120,1]],"copayPct":15,"pedWaitMonths":0,"rule":"medicare","underwriting":"Guaranteed issue during enrolment periods","features":{"maternity":0,"opd":0.75,"ped_fast":1,"private_room":0,"international":0.1,"mental_health":0.7,"dental_vision":0.6,"wellness":0.9,"high_limit":0.8,"chronic":0.75,"broad_network":0.4},"pros":["Low or zero plan premium on top of Part B","Often includes dental, vision and drug cover"],"cons":["Network restrictions and prior authorisation","Switching to Medigap later may need medical underwriting"]},{"id":"us-medicaid","country":"US","name":"Medicaid / CHIP (public, income-based)","kind":"Public scheme","forWhom":["individual","couple","family","seniors","mixed","child"],"members":["self","spouse","child","parent"],"entryAge":[0,120],"coverageLevel":3,"basePremium":0,"pricing":"free","copayPct":2,"pedWaitMonths":0,"rule":"medicaid","underwriting":"None: income and residency check","features":{"maternity":1,"opd":0.8,"ped_fast":1,"private_room":0,"international":0,"mental_health":0.8,"dental_vision":0.4,"wellness":1,"high_limit":0.9,"chronic":0.8,"broad_network":0.4},"pros":["Free or almost free comprehensive care","Enrol any time of year"],"cons":["Income limits (about 138% of the poverty level in expansion states); rules vary by state","Fewer doctors accept it"]},{"id":"us-shortterm","country":"US","name":"Short-term health plan (not ACA-compliant)","kind":"Non-ACA","forWhom":["individual","couple"],"members":["self","spouse"],"entryAge":[18,64],"coverageLevel":1,"basePremium":2000,"pricing":"aca","copayPct":30,"pedWaitMonths":999,"underwriting":"Medical questions; pre-existing conditions excluded","features":{"maternity":0,"opd":0.3,"ped_fast":0,"private_room":0,"international":0,"mental_health":0.1,"dental_vision":0,"wellness":0.2,"high_limit":0.3,"chronic":0,"broad_network":0.5},"pros":["Cheap stop-gap between other cover"],"cons":["Excludes pre-existing conditions and often maternity and mental health","Federal limits on duration; can be refused"]},{"id":"gb-nhs","country":"GB","name":"NHS only (no private cover)","kind":"Public baseline","baseline":true,"forWhom":["individual","couple","family","seniors","mixed","child"],"members":["self","spouse","child","parent"],"entryAge":[0,120],"coverageLevel":2,"basePremium":0,"pricing":"free","copayPct":0,"pedWaitMonths":0,"underwriting":"None","features":{"maternity":1,"opd":0.7,"ped_fast":1,"private_room":0,"international":0.2,"mental_health":0.6,"dental_vision":0.3,"wellness":0.6,"high_limit":1,"chronic":1,"broad_network":1},"pros":["Free at point of use","Chronic and emergency care"],"cons":["Waiting lists for planned treatment","No choice of consultant or private room"]},{"id":"gb-budget","country":"GB","name":"Budget PMI (in-patient, six-week option, high excess)","kind":"Private medical insurance","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,79],"coverageLevel":1,"basePremium":380,"floaterDiscount":0.05,"pricing":"age","copayPct":15,"pedWaitMonths":24,"underwriting":"Moratorium or full medical underwriting","features":{"maternity":0,"opd":0,"ped_fast":0,"private_room":1,"international":0,"mental_health":0,"dental_vision":0,"wellness":0.1,"high_limit":0.8,"chronic":0,"broad_network":0.5},"pros":["Cheapest route to private surgery","Private room when treated privately"],"cons":["NHS used if it can treat within six weeks","No out-patient diagnostics","Excess often GBP 250 to 1,000"]},{"id":"gb-standard","country":"GB","name":"Standard PMI (in-patient plus limited out-patient)","kind":"Private medical insurance","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,79],"coverageLevel":2,"basePremium":650,"floaterDiscount":0.05,"pricing":"age","copayPct":8,"pedWaitMonths":24,"underwriting":"Moratorium or full medical underwriting","features":{"maternity":0,"opd":0.5,"ped_fast":0,"private_room":1,"international":0,"mental_health":0.3,"dental_vision":0,"wellness":0.3,"high_limit":0.9,"chronic":0,"broad_network":0.65},"pros":["Faster diagnosis with an out-patient allowance","Cancer cover usually included"],"cons":["Out-patient limit (often GBP 500 to 1,500)","Guided consultant list"]},{"id":"gb-comprehensive","country":"GB","name":"Comprehensive PMI (full out-patient and therapies)","kind":"Private medical insurance","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,79],"coverageLevel":3,"basePremium":950,"floaterDiscount":0.05,"pricing":"age","copayPct":5,"pedWaitMonths":24,"underwriting":"Moratorium or full medical underwriting","features":{"maternity":0.1,"opd":1,"ped_fast":0,"private_room":1,"international":0.1,"mental_health":0.6,"dental_vision":0.2,"wellness":0.5,"high_limit":1,"chronic":0.1,"broad_network":0.8},"pros":["Full out-patient diagnostics and therapies","Comprehensive cancer cover"],"cons":["Premium rises steeply with age"]},{"id":"gb-premium","country":"GB","name":"Premium PMI (mental health, wide hospital list)","kind":"Private medical insurance","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,79],"coverageLevel":4,"basePremium":1350,"floaterDiscount":0.05,"pricing":"age","copayPct":0,"pedWaitMonths":24,"underwriting":"Moratorium or full medical underwriting","features":{"maternity":0.2,"opd":1,"ped_fast":0.1,"private_room":1,"international":0.3,"mental_health":1,"dental_vision":0.5,"wellness":0.8,"high_limit":1,"chronic":0.2,"broad_network":1},"pros":["Full mental-health cover","Central London hospitals included","Dental and optical options"],"cons":["Highest premium"]},{"id":"gb-cashplan","country":"GB","name":"Health cash plan (money back on everyday care)","kind":"Cash plan","isAddOn":true,"forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[16,120],"coverageLevel":1,"basePremium":200,"pricing":"age","ageCurve":[[0,64,1],[65,120,1.3]],"childFree":true,"copayPct":0,"pedWaitMonths":0,"underwriting":"None: no medical questions","features":{"maternity":0.2,"opd":0.4,"ped_fast":0.8,"private_room":0,"international":0,"mental_health":0.3,"dental_vision":1,"wellness":0.6,"high_limit":0,"chronic":0.1,"broad_network":1},"pros":["Money back on dental, optical, physio","No medical questions; children often free"],"cons":["Fixed annual limits per benefit","Does not pay for surgery"]},{"id":"ae-ebp","country":"AE","name":"Essential Benefits Plan (mandatory minimum, Dubai)","kind":"Mandatory basic","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,64],"coverageLevel":1,"siRange":[150000,150000],"refSI":150000,"basePremium":900,"floaterDiscount":0,"pricing":"age","copayPct":20,"pedWaitMonths":6,"rule":"ae_ebp","underwriting":"Medical declaration; cannot be refused","features":{"maternity":0.6,"opd":0.4,"ped_fast":0.7,"private_room":0,"international":0,"mental_health":0.2,"dental_vision":0,"wellness":0.2,"high_limit":0,"chronic":0.4,"broad_network":0.3},"pros":["Meets the legal minimum for visas","Lowest premium"],"cons":["Annual limit about AED 150,000","20% co-pay on many services; restricted network"]},{"id":"ae-enhanced","country":"AE","name":"Enhanced local plan (UAE network)","kind":"Private local","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,70],"coverageLevel":2,"siRange":[500000,1000000],"refSI":1000000,"basePremium":4200,"floaterDiscount":0,"pricing":"age","copayPct":10,"pedWaitMonths":6,"underwriting":"Medical declaration form","features":{"maternity":0.8,"opd":0.7,"ped_fast":0.6,"private_room":0.5,"international":0.1,"mental_health":0.4,"dental_vision":0.2,"wellness":0.5,"high_limit":0.6,"chronic":0.5,"broad_network":0.65},"pros":["Wider hospital network","Lower co-pays"],"cons":["UAE-only cover","Inner limits on maternity and chronic medicines"]},{"id":"ae-regional","country":"AE","name":"Comprehensive regional plan (UAE plus home region)","kind":"Private regional","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,70],"coverageLevel":3,"siRange":[1000000,5000000],"refSI":2500000,"basePremium":7500,"floaterDiscount":0,"pricing":"age","copayPct":0,"pedWaitMonths":6,"underwriting":"Medical declaration; full underwriting for high limits","features":{"maternity":0.9,"opd":0.9,"ped_fast":0.6,"private_room":0.9,"international":0.5,"mental_health":0.5,"dental_vision":0.5,"wellness":0.7,"high_limit":0.85,"chronic":0.6,"broad_network":0.9},"pros":["Top-tier UAE hospitals","Treatment in the home region (for example South Asia, MENA)"],"cons":["Excludes USA and often Europe"]},{"id":"ae-international","country":"AE","name":"International worldwide plan","kind":"International","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,74],"coverageLevel":4,"siRange":[2500000,5000000],"refSI":5000000,"basePremium":16000,"floaterDiscount":0,"pricing":"age","copayPct":0,"pedWaitMonths":12,"underwriting":"Full medical underwriting","features":{"maternity":1,"opd":1,"ped_fast":0.4,"private_room":1,"international":1,"mental_health":0.8,"dental_vision":0.7,"wellness":0.9,"high_limit":1,"chronic":0.7,"broad_network":1},"pros":["Worldwide treatment, portable if you move","Highest limits"],"cons":["Expensive, especially with USA cover","Pre-existing conditions underwritten"]},{"id":"ae-senior","country":"AE","name":"Senior parents plan","kind":"Senior plan","forWhom":["seniors","mixed"],"members":["self","spouse","parent"],"entryAge":[60,120],"coverageLevel":2,"siRange":[150000,500000],"refSI":300000,"basePremium":4600,"floaterDiscount":0,"pricing":"age","copayPct":20,"pedWaitMonths":6,"underwriting":"Medical declaration; tests may be requested","features":{"maternity":0,"opd":0.5,"ped_fast":0.6,"private_room":0.3,"international":0,"mental_health":0.2,"dental_vision":0,"wellness":0.4,"high_limit":0.3,"chronic":0.6,"broad_network":0.5},"pros":["Accepts parents over 60 for family visas","Covers chronic medicines up to an inner limit"],"cons":["Co-pay and inner limits","Premium high relative to cover"]},{"id":"sg-msl","country":"SG","name":"MediShield Life only","kind":"Public scheme","forWhom":["individual","couple","family","seniors","mixed","child"],"members":["self","spouse","child","parent"],"entryAge":[0,120],"coverageLevel":1,"basePremium":400,"pricing":"age","ageCurve":[[0,20,0.55],[21,30,0.75],[31,40,1],[41,50,1.45],[51,60,2.2],[61,65,2.7],[66,70,3.3],[71,75,4],[76,80,4.6],[81,120,5.2]],"copayPct":10,"pedWaitMonths":0,"rule":"sg_citizen_pr","underwriting":"None: automatic for citizens and PRs","features":{"maternity":0.2,"opd":0.2,"ped_fast":1,"private_room":0,"international":0,"mental_health":0.4,"dental_vision":0,"wellness":0,"high_limit":0.6,"chronic":0.5,"broad_network":0.6},"pros":["Lifelong cover, pre-existing conditions included","Payable fully from MediSave"],"cons":["Sized for B2/C wards; deductible and co-insurance apply"]},{"id":"sg-ip-b1","country":"SG","name":"Integrated Shield Plan (public hospital B1 ward)","kind":"Integrated Shield Plan","forWhom":["individual","couple","family","seniors","mixed","child"],"members":["self","spouse","child","parent"],"entryAge":[0,75],"coverageLevel":2,"basePremium":560,"pricing":"age","copayPct":10,"pedWaitMonths":0,"rule":"sg_citizen_pr","underwriting":"Medical declaration; pre-existing conditions may be excluded","features":{"maternity":0.2,"opd":0.3,"ped_fast":0.3,"private_room":0.3,"international":0,"mental_health":0.5,"dental_vision":0,"wellness":0.1,"high_limit":0.7,"chronic":0.5,"broad_network":0.7},"pros":["Low cost upgrade over MediShield Life","Mostly payable from MediSave"],"cons":["Deductible and co-insurance unless you add a rider"]},{"id":"sg-ip-a","country":"SG","name":"Integrated Shield Plan (public hospital A ward)","kind":"Integrated Shield Plan","forWhom":["individual","couple","family","seniors","mixed","child"],"members":["self","spouse","child","parent"],"entryAge":[0,75],"coverageLevel":3,"basePremium":760,"pricing":"age","copayPct":10,"pedWaitMonths":0,"rule":"sg_citizen_pr","underwriting":"Medical declaration; pre-existing conditions may be excluded","features":{"maternity":0.3,"opd":0.4,"ped_fast":0.3,"private_room":0.7,"international":0,"mental_health":0.5,"dental_vision":0,"wellness":0.2,"high_limit":0.8,"chronic":0.5,"broad_network":0.75},"pros":["Single room in public hospitals with choice of doctor"],"cons":["Premiums rise steeply after 60"]},{"id":"sg-ip-private","country":"SG","name":"Integrated Shield Plan (private hospital)","kind":"Integrated Shield Plan","forWhom":["individual","couple","family","seniors","mixed","child"],"members":["self","spouse","child","parent"],"entryAge":[0,75],"coverageLevel":4,"basePremium":1050,"pricing":"age","copayPct":10,"pedWaitMonths":0,"rule":"sg_citizen_pr","underwriting":"Medical declaration; pre-existing conditions may be excluded","features":{"maternity":0.3,"opd":0.5,"ped_fast":0.3,"private_room":1,"international":0.1,"mental_health":0.5,"dental_vision":0,"wellness":0.3,"high_limit":0.9,"chronic":0.5,"broad_network":0.9},"pros":["Private hospitals and specialist of your choice"],"cons":["Cash portion above MediSave limits grows with age","Panel doctors required for best terms"]},{"id":"sg-ip-rider","country":"SG","name":"Private-hospital Integrated Shield Plan with rider","kind":"Integrated Shield Plan","forWhom":["individual","couple","family","seniors","mixed","child"],"members":["self","spouse","child","parent"],"entryAge":[0,75],"coverageLevel":4,"basePremium":1750,"pricing":"age","copayPct":5,"pedWaitMonths":0,"rule":"sg_citizen_pr","underwriting":"Medical declaration; pre-existing conditions may be excluded","features":{"maternity":0.4,"opd":0.6,"ped_fast":0.3,"private_room":1,"international":0.2,"mental_health":0.6,"dental_vision":0,"wellness":0.4,"high_limit":1,"chronic":0.6,"broad_network":0.9},"pros":["Out-of-pocket capped at 5% co-payment (usually with an annual cap on panel)"],"cons":["Rider premium is cash only, not MediSave","Expensive after 60"]},{"id":"sg-foreigner","country":"SG","name":"Local medical plan for foreigners","kind":"Private local","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,74],"coverageLevel":3,"basePremium":1300,"pricing":"age","copayPct":10,"pedWaitMonths":12,"rule":"foreigner","underwriting":"Full medical underwriting","features":{"maternity":0.5,"opd":0.6,"ped_fast":0.2,"private_room":0.8,"international":0.2,"mental_health":0.4,"dental_vision":0.3,"wellness":0.4,"high_limit":0.8,"chronic":0.4,"broad_network":0.8},"pros":["Fills the gap for non-residents who cannot get MediShield Life"],"cons":["Pre-existing conditions underwritten","Foreigner hospital rates are unsubsidised"]},{"id":"ca-provincial","country":"CA","name":"Provincial health plan only","kind":"Public baseline","baseline":true,"forWhom":["individual","couple","family","seniors","mixed","child"],"members":["self","spouse","child","parent"],"entryAge":[0,120],"coverageLevel":1,"basePremium":0,"pricing":"free","copayPct":0,"pedWaitMonths":0,"rule":"resident_only","underwriting":"None","features":{"maternity":1,"opd":0.7,"ped_fast":1,"private_room":0,"international":0.1,"mental_health":0.3,"dental_vision":0.1,"wellness":0.5,"high_limit":1,"chronic":0.4,"broad_network":1},"pros":["Doctors and hospitals covered"],"cons":["Prescription drugs, dental, vision and therapy mostly not covered for working-age adults"]},{"id":"ca-basic","country":"CA","name":"Basic supplementary health and dental","kind":"Supplementary","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child"],"entryAge":[0,70],"coverageLevel":1,"basePremium":900,"floaterDiscount":0.1,"pricing":"age","copayPct":30,"pedWaitMonths":0,"rule":"resident_only","underwriting":"Short medical questionnaire","features":{"maternity":0,"opd":0.4,"ped_fast":0.3,"private_room":0.3,"international":0.3,"mental_health":0.3,"dental_vision":0.4,"wellness":0.3,"high_limit":0.2,"chronic":0.4,"broad_network":1},"pros":["Low cost drug and basic dental cover"],"cons":["Low annual maximums","Existing prescriptions may be excluded"]},{"id":"ca-enhanced","country":"CA","name":"Enhanced supplementary (drugs, major dental, vision)","kind":"Supplementary","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child"],"entryAge":[0,70],"coverageLevel":3,"basePremium":2300,"floaterDiscount":0.1,"pricing":"age","copayPct":20,"pedWaitMonths":0,"rule":"resident_only","underwriting":"Medical questionnaire","features":{"maternity":0,"opd":0.8,"ped_fast":0.3,"private_room":0.8,"international":0.7,"mental_health":0.6,"dental_vision":0.85,"wellness":0.6,"high_limit":0.6,"chronic":0.7,"broad_network":1},"pros":["Higher drug and dental limits, travel emergency included"],"cons":["Medical questions; major dental often waits 12 months"]},{"id":"ca-guaranteed","country":"CA","name":"Guaranteed-issue supplementary plan","kind":"Supplementary","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child"],"entryAge":[0,80],"coverageLevel":2,"basePremium":1700,"floaterDiscount":0.1,"pricing":"age","copayPct":30,"pedWaitMonths":0,"rule":"resident_only","underwriting":"No medical questions","features":{"maternity":0,"opd":0.5,"ped_fast":1,"private_room":0.4,"international":0.3,"mental_health":0.4,"dental_vision":0.5,"wellness":0.3,"high_limit":0.2,"chronic":0.7,"broad_network":1},"pros":["Cannot be declined for health","Existing medicines covered up to the limit"],"cons":["Lower drug maximums than underwritten plans"]},{"id":"ca-supervisa","country":"CA","name":"Visitor and Super Visa emergency plan","kind":"Visitor plan","forWhom":["individual","couple","seniors"],"members":["self","spouse","parent"],"entryAge":[0,89],"coverageLevel":2,"basePremium":1800,"pricing":"age","ageCurve":[[0,39,0.7],[40,54,1],[55,59,1.4],[60,64,1.8],[65,69,2.4],[70,74,3.4],[75,79,4.6],[80,120,7]],"copayPct":0,"pedWaitMonths":999,"pedStableOption":true,"rule":"visitor","underwriting":"Medical questions; stable pre-existing conditions optional at extra cost","features":{"maternity":0,"opd":0.4,"ped_fast":0.4,"private_room":0.2,"international":0,"mental_health":0.1,"dental_vision":0.1,"wellness":0,"high_limit":0.5,"chronic":0.2,"broad_network":1},"pros":["Meets Super Visa minimum of CAD 100,000 for one year","Refundable if the visa is refused"],"cons":["Emergency care only","Unstable pre-existing conditions excluded"]},{"id":"ca-newcomer","country":"CA","name":"Newcomer gap cover (provincial waiting period)","kind":"Bridge plan","isAddOn":true,"forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,85],"coverageLevel":1,"basePremium":350,"floaterDiscount":0.1,"pricing":"age","copayPct":0,"pedWaitMonths":999,"rule":"newcomer","underwriting":"Short medical questions","features":{"maternity":0,"opd":0.6,"ped_fast":0,"private_room":0.2,"international":0,"mental_health":0.2,"dental_vision":0,"wellness":0,"high_limit":0.6,"chronic":0.1,"broad_network":1},"pros":["Covers the up-to-3-month wait before a provincial card"],"cons":["Short term only; pre-existing conditions excluded"]},{"id":"au-medicare","country":"AU","name":"Medicare only (public)","kind":"Public baseline","baseline":true,"forWhom":["individual","couple","family","seniors","mixed","child"],"members":["self","spouse","child","parent"],"entryAge":[0,120],"coverageLevel":1,"basePremium":0,"pricing":"free","copayPct":0,"pedWaitMonths":0,"rule":"au_resident","underwriting":"None","features":{"maternity":1,"opd":0.7,"ped_fast":1,"private_room":0,"international":0,"mental_health":0.5,"dental_vision":0.1,"wellness":0.5,"high_limit":1,"chronic":0.8,"broad_network":1},"pros":["Free public hospital care"],"cons":["Waiting lists for elective surgery","Medicare Levy Surcharge and LHC loading if you later buy cover"]},{"id":"au-basic","country":"AU","name":"Basic hospital cover","kind":"Private hospital","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child"],"entryAge":[0,120],"coverageLevel":1,"basePremium":1150,"pricing":"community","copayPct":20,"pedWaitMonths":12,"rule":"au_resident","underwriting":"Community rated: no health questions","features":{"maternity":0,"opd":0,"ped_fast":0.5,"private_room":0.3,"international":0,"mental_health":0.3,"dental_vision":0,"wellness":0,"high_limit":0.3,"chronic":0.1,"broad_network":0.7},"pros":["Cheapest way to avoid the Medicare Levy Surcharge (with the right excess)","Stops LHC loading accruing"],"cons":["Very limited clinical categories; mostly public-hospital private-patient cover"]},{"id":"au-bronze","country":"AU","name":"Bronze hospital cover","kind":"Private hospital","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child"],"entryAge":[0,120],"coverageLevel":2,"basePremium":1550,"pricing":"community","copayPct":15,"pedWaitMonths":12,"rule":"au_resident","underwriting":"Community rated: no health questions","features":{"maternity":0,"opd":0,"ped_fast":0.5,"private_room":0.6,"international":0,"mental_health":0.4,"dental_vision":0,"wellness":0,"high_limit":0.5,"chronic":0.3,"broad_network":0.8},"pros":["Covers common procedures (joint reconstructions, tonsils, back surgery)"],"cons":["No pregnancy, joint replacement or cardiac cover"]},{"id":"au-silver","country":"AU","name":"Silver hospital cover","kind":"Private hospital","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child"],"entryAge":[0,120],"coverageLevel":3,"basePremium":2300,"pricing":"community","copayPct":10,"pedWaitMonths":12,"rule":"au_resident","underwriting":"Community rated: no health questions","features":{"maternity":0.2,"opd":0,"ped_fast":0.5,"private_room":0.8,"international":0,"mental_health":0.7,"dental_vision":0,"wellness":0,"high_limit":0.7,"chronic":0.6,"broad_network":0.85},"pros":["Adds heart, kidney, lung and stroke care"],"cons":["Pregnancy and joint replacement usually only on Silver Plus or Gold"]},{"id":"au-gold","country":"AU","name":"Gold hospital cover","kind":"Private hospital","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child"],"entryAge":[0,120],"coverageLevel":4,"basePremium":3200,"pricing":"community","copayPct":5,"pedWaitMonths":12,"rule":"au_resident","underwriting":"Community rated: no health questions","features":{"maternity":1,"opd":0,"ped_fast":0.5,"private_room":1,"international":0,"mental_health":1,"dental_vision":0,"wellness":0,"high_limit":1,"chronic":1,"broad_network":0.9},"pros":["All clinical categories including pregnancy, joint replacement, dialysis, IVF"],"cons":["Most expensive hospital tier"]},{"id":"au-extras","country":"AU","name":"Extras cover (dental, optical, physio)","kind":"Extras add-on","isAddOn":true,"forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child"],"entryAge":[0,120],"coverageLevel":1,"basePremium":780,"pricing":"community","copayPct":30,"pedWaitMonths":12,"rule":"au_resident","underwriting":"Community rated: no health questions","features":{"maternity":0,"opd":0.6,"ped_fast":0.5,"private_room":0,"international":0,"mental_health":0.3,"dental_vision":1,"wellness":0.7,"high_limit":0,"chronic":0.2,"broad_network":0.9},"pros":["Money back on dental, optical and allied health"],"cons":["Annual limits per service; 12-month wait for major dental"]},{"id":"au-ovhc","country":"AU","name":"Overseas Visitors Health Cover","kind":"Visitor plan","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,120],"coverageLevel":3,"basePremium":2100,"pricing":"community","copayPct":10,"pedWaitMonths":12,"rule":"au_visa","underwriting":"No health pricing; waiting periods apply","features":{"maternity":0.5,"opd":0.7,"ped_fast":0.4,"private_room":0.7,"international":0,"mental_health":0.5,"dental_vision":0.2,"wellness":0.3,"high_limit":0.8,"chronic":0.5,"broad_network":0.85},"pros":["Meets visa condition 8501 for many temporary visas","Covers GP visits and public hospitals"],"cons":["Not needed if Medicare-eligible (reciprocal agreements)"]},{"id":"de-gkv","country":"DE","name":"Statutory health insurance (GKV)","kind":"Statutory","forWhom":["individual","couple","family","seniors","mixed","child"],"members":["self","spouse","child"],"entryAge":[0,120],"coverageLevel":2,"basePremium":0,"pricing":"income_pct","copayPct":2,"pedWaitMonths":0,"rule":"de_gkv","underwriting":"None: everyone accepted","features":{"maternity":1,"opd":0.8,"ped_fast":1,"private_room":0,"international":0.3,"mental_health":0.8,"dental_vision":0.4,"wellness":0.6,"high_limit":1,"chronic":1,"broad_network":1},"pros":["Spouse and children without income insured free","No health questions; contributions follow income, not age"],"cons":["Shared rooms, no choice of chief physician","Contribution near EUR 12,000 a year at the ceiling (employee share smaller)"]},{"id":"de-gkv-plus","country":"DE","name":"GKV plus supplementary insurance","kind":"Statutory plus private top-up","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child"],"entryAge":[0,120],"coverageLevel":3,"basePremium":480,"pricing":"income_pct","addOnPerPerson":true,"copayPct":1,"pedWaitMonths":8,"rule":"de_gkv","underwriting":"GKV none; supplementary has health questions","features":{"maternity":1,"opd":0.85,"ped_fast":0.8,"private_room":0.8,"international":0.5,"mental_health":0.8,"dental_vision":0.85,"wellness":0.7,"high_limit":1,"chronic":1,"broad_network":1},"pros":["Private room and chief physician in hospital","Dental implants and glasses topped up"],"cons":["Supplementary part can exclude existing conditions"]},{"id":"de-pkv","country":"DE","name":"Private full insurance (PKV) standard","kind":"Private full","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child"],"entryAge":[0,65],"coverageLevel":3,"basePremium":4800,"pricing":"age","copayPct":5,"pedWaitMonths":3,"rule":"de_pkv","underwriting":"Detailed health questionnaire (3 to 10 years); surcharges or exclusions","features":{"maternity":0.8,"opd":0.9,"ped_fast":0.2,"private_room":0.7,"international":0.6,"mental_health":0.6,"dental_vision":0.6,"wellness":0.6,"high_limit":1,"chronic":0.8,"broad_network":1},"pros":["Can be cheaper than GKV for young, healthy, high earners","Faster appointments, broader benefits"],"cons":["Each family member pays; children cost extra","Premiums rise with age; hard to return to GKV after 55"]},{"id":"de-pkv-premium","country":"DE","name":"Private full insurance (PKV) premium","kind":"Private full","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child"],"entryAge":[0,65],"coverageLevel":4,"basePremium":6600,"pricing":"age","copayPct":0,"pedWaitMonths":3,"rule":"de_pkv","underwriting":"Detailed health questionnaire (3 to 10 years); surcharges or exclusions","features":{"maternity":1,"opd":1,"ped_fast":0.2,"private_room":1,"international":0.8,"mental_health":0.8,"dental_vision":0.9,"wellness":0.8,"high_limit":1,"chronic":0.9,"broad_network":1},"pros":["Single room, chief physician, high dental refunds, worldwide cover"],"cons":["Highest cost; same long-term lock-in as standard PKV"]},{"id":"de-incoming","country":"DE","name":"Incoming / expat insurance for new arrivals","kind":"Visitor plan","forWhom":["individual","couple","family","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,74],"coverageLevel":1,"basePremium":1200,"pricing":"age","copayPct":10,"pedWaitMonths":999,"rule":"visitor","underwriting":"Short health questions; pre-existing conditions excluded","features":{"maternity":0,"opd":0.6,"ped_fast":0,"private_room":0,"international":0.2,"mental_health":0.1,"dental_vision":0.1,"wellness":0,"high_limit":0.5,"chronic":0,"broad_network":0.9},"pros":["Accepted for many visa applications (visitors, language students, job seekers)"],"cons":["Usually not accepted once you start employment; up to 5 years only"]},{"id":"xx-regional","country":"XX","name":"Regional in-patient plan","kind":"International","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,74],"coverageLevel":1,"siRange":[250000,1000000],"refSI":500000,"basePremium":1500,"pricing":"age","copayPct":10,"pedWaitMonths":24,"underwriting":"Moratorium or full medical underwriting","features":{"maternity":0,"opd":0.1,"ped_fast":0.1,"private_room":0.7,"international":0.4,"mental_health":0.2,"dental_vision":0,"wellness":0.1,"high_limit":0.6,"chronic":0.2,"broad_network":0.6},"pros":["Affordable cover for hospital stays and evacuation"],"cons":["No routine out-patient care"]},{"id":"xx-standard","country":"XX","name":"Standard international (in- and out-patient, excluding USA)","kind":"International","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,74],"coverageLevel":2,"siRange":[500000,2000000],"refSI":1000000,"basePremium":3200,"pricing":"age","copayPct":10,"pedWaitMonths":24,"underwriting":"Moratorium or full medical underwriting","features":{"maternity":0.3,"opd":0.7,"ped_fast":0.2,"private_room":0.8,"international":0.7,"mental_health":0.4,"dental_vision":0.2,"wellness":0.4,"high_limit":0.75,"chronic":0.4,"broad_network":0.8},"pros":["Covers day-to-day care and hospital"],"cons":["Maternity and dental often optional modules"]},{"id":"xx-comp-exusa","country":"XX","name":"Comprehensive worldwide excluding USA","kind":"International","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,74],"coverageLevel":3,"siRange":[1000000,3000000],"refSI":2000000,"basePremium":4600,"pricing":"age","copayPct":0,"pedWaitMonths":24,"underwriting":"Full medical underwriting recommended","features":{"maternity":0.9,"opd":0.95,"ped_fast":0.3,"private_room":1,"international":0.85,"mental_health":0.7,"dental_vision":0.7,"wellness":0.8,"high_limit":0.9,"chronic":0.6,"broad_network":0.9},"pros":["Everything except US treatment, at about half the US-inclusive price"],"cons":["No cover in the USA except short emergency trips on some plans"]},{"id":"xx-comp-usa","country":"XX","name":"Comprehensive worldwide including USA","kind":"International","forWhom":["individual","couple","family","seniors","mixed"],"members":["self","spouse","child","parent"],"entryAge":[0,74],"coverageLevel":4,"siRange":[2000000,3000000],"refSI":3000000,"basePremium":9000,"pricing":"age","copayPct":0,"pedWaitMonths":24,"underwriting":"Full medical underwriting recommended","features":{"maternity":1,"opd":1,"ped_fast":0.3,"private_room":1,"international":1,"mental_health":0.8,"dental_vision":0.8,"wellness":0.9,"high_limit":1,"chronic":0.7,"broad_network":1},"pros":["Treatment anywhere, including the USA"],"cons":["Roughly double the price of cover excluding the USA"]}],"featureKeys":{"maternity":"Maternity and newborn","opd":"Out-patient, GP and specialist visits","ped_fast":"Pre-existing conditions covered soon","private_room":"Private room or choice of hospital","international":"Treatment abroad","mental_health":"Mental-health care","dental_vision":"Dental and vision","wellness":"Preventive check-ups and wellness","high_limit":"High limits and restoration of cover","chronic":"Chronic-condition management and medicines","broad_network":"Wide hospital and doctor network"},"factors":[{"id":"age","name":"Age of each insured member","sellerChecks":"Entry age against the product's minimum and maximum, the age band used for pricing, and whether age triggers a pre-policy medical check.","evidence":["Date-of-birth proof (passport, national ID, birth certificate)"],"impact":"Premium rises by age band; older entrants may need medical tests, co-payment or a senior-specific product."},{"id":"residency","name":"Country of residence and residency status","sellerChecks":"That the person lives where the policy is sold, their status (citizen, permanent resident, work-visa holder, visitor) and, in some markets, the city or zone, which sets the price and network.","evidence":["Address proof","Visa or residence permit","Tax or social-security number where required"],"impact":"Decides which products can be sold at all (public scheme, local private plan, expat or visitor plan) and the zone price."},{"id":"relationship","name":"Relationship of each member to the proposer","sellerChecks":"Insurable interest: that dependants (spouse, children, parents, in-laws) are allowed on this product, and dependent-child age limits.","evidence":["Marriage certificate or partnership proof","Children's birth certificates"],"impact":"Some members must go on a separate policy; children usually leave a family policy at a cut-off age (often 18 to 26)."},{"id":"pre_existing","name":"Pre-existing conditions (PED)","sellerChecks":"Every diagnosed condition, its date of diagnosis, current medication, hospital stays and surgeries, usually over the last 2 to 5 years, through a health declaration.","evidence":["Health declaration form","Prescriptions","Discharge summaries","Recent test reports"],"impact":"Depending on country: waiting period before the condition is covered, a premium loading, a permanent exclusion, referral to an underwriter, or decline. Community-rated and guaranteed-issue markets cannot price on health but may still apply waiting periods."},{"id":"medical_tests","name":"Pre-policy medical examination","sellerChecks":"Whether age, sum insured or a declared condition triggers tests, and the results.","evidence":["Tests at an insurer-approved centre (blood sugar, lipids, ECG, kidney and liver function, urine, sometimes TMT or echo)"],"impact":"Abnormal results lead to loading, exclusion or decline; normal results can remove a condition from the PED list."},{"id":"bmi","name":"Height, weight and BMI","sellerChecks":"BMI band; very high or very low BMI is treated as a risk factor in medically underwritten markets.","evidence":["Self-declared height and weight","Measured at medical test"],"impact":"BMI above about 32 to 35 commonly attracts a loading or a test; above about 40 may be referred or declined."},{"id":"tobacco","name":"Tobacco, nicotine and alcohol use","sellerChecks":"Current or recent (usually 12 months) smoking, vaping, chewing tobacco and alcohol consumption.","evidence":["Declaration","Cotinine test in some markets"],"impact":"Smoker loading where the law allows it (for example up to 1.5x under US ACA rules); false declaration can void a claim."},{"id":"occupation","name":"Occupation and hazardous activities","sellerChecks":"Hazardous jobs (mining, offshore, armed forces, aviation crew) and adventure sports.","evidence":["Declaration","Employer letter"],"impact":"Exclusion of injuries from the activity or an occupational loading."},{"id":"family_history","name":"Family medical history","sellerChecks":"Early heart disease, cancer, diabetes or hereditary conditions in parents and siblings.","evidence":["Declaration"],"impact":"May trigger additional tests; rarely priced on its own where genetic-discrimination rules apply."},{"id":"prior_cover","name":"Previous insurance and claims history","sellerChecks":"Continuous prior cover, its waiting periods already served, and past claims.","evidence":["Previous policy schedule","Claims history","Portability or transfer form","Certificate of creditable coverage"],"impact":"Continuity credit can shorten or remove waiting periods (portability in India, switch terms in UK, transfer certificates in Australia); a gap can add loadings."},{"id":"sum_insured_income","name":"Sum insured against income","sellerChecks":"That a very high sum insured is in line with the proposer's income and lifestyle (financial underwriting).","evidence":["Income proof for high cover (salary slips, tax return)"],"impact":"Cover may be capped or extra tests requested for high sums insured."},{"id":"pregnancy","name":"Pregnancy or planned pregnancy","sellerChecks":"Whether a member is pregnant at application or plans a pregnancy soon.","evidence":["Declaration"],"impact":"A current pregnancy is usually excluded as pre-existing; maternity benefits normally have a 9 to 48 month waiting period."},{"id":"income_eligibility","name":"Income and public-scheme eligibility","sellerChecks":"Income that decides subsidies, public-scheme eligibility or whether private cover is allowed (for example the German statutory threshold or US premium tax credits).","evidence":["Tax return","Payslips"],"impact":"Changes which option is cheapest or even permitted."},{"id":"enrolment_window","name":"Enrolment window","sellerChecks":"Whether the purchase falls inside an open-enrolment or guaranteed-issue window, or a qualifying life event.","evidence":["Date of event (move, marriage, birth, loss of cover, turning 65)"],"impact":"Outside the window you may be refused or medically underwritten (for example US Medigap after the 6-month open-enrolment period)."},{"id":"kyc","name":"Identity and know-your-customer checks","sellerChecks":"Identity of the proposer and payer, and sanctions screening.","evidence":["Photo ID","Tax ID","Bank account in proposer's name"],"impact":"Policy cannot be issued without it."},{"id":"area_of_cover","name":"Area of cover and travel pattern","sellerChecks":"Where treatment will be needed: home country only, a region, worldwide excluding the USA, or worldwide.","evidence":["Declaration of country of residence and nationality"],"impact":"Worldwide cover including the USA typically costs about twice cover that excludes it."}],"conditions":[{"id":"diabetes","name":"Diabetes (type 1 or 2)","severity":2,"tests":["Fasting blood sugar","HbA1c","Kidney function","Urine routine"],"note":"Controlled type 2 (HbA1c under about 7.5%) is often accepted with a waiting period or loading; insulin-dependent or with complications is often referred."},{"id":"hypertension","name":"High blood pressure","severity":1,"tests":["Blood pressure reading","ECG","Lipid profile","Kidney function"],"note":"Controlled on one or two medicines is usually accepted, sometimes with a small loading or waiting period."},{"id":"heart","name":"Heart disease (angina, heart attack, stent, bypass)","severity":3,"tests":["ECG","Treadmill test (TMT)","Echocardiogram","Lipid profile"],"note":"Frequently excluded or declined in medically underwritten markets, especially within 2 to 5 years of an event."},{"id":"asthma","name":"Asthma or COPD","severity":1,"tests":["Lung function (spirometry) for moderate cases"],"note":"Mild asthma is usually accepted; COPD is treated more seriously."},{"id":"thyroid","name":"Thyroid disorder","severity":1,"tests":["TSH, T3, T4"],"note":"Usually accepted, sometimes with a short waiting period."},{"id":"cancer","name":"Cancer (current or past)","severity":3,"tests":["Treating doctor's report","Histopathology","Latest scans"],"note":"Under treatment is usually declined; in remission for 5 or more years may be accepted with an exclusion."},{"id":"kidney","name":"Chronic kidney disease","severity":3,"tests":["Kidney function","Urine albumin","Ultrasound"],"note":"Often declined or permanently excluded."},{"id":"obesity","name":"Obesity (BMI 35+)","severity":1,"tests":["Measured BMI","Blood sugar","Lipid profile"],"note":"Loading is common; BMI 40+ may be referred."},{"id":"mental_health","name":"Mental-health condition (depression, anxiety, bipolar)","severity":2,"tests":["Treating doctor's report"],"note":"Commonly excluded for a period; parity laws in some countries require cover once insured."},{"id":"pregnancy","name":"Currently pregnant","severity":1,"tests":[],"note":"The current pregnancy is usually excluded; future maternity cover depends on waiting periods."},{"id":"joint_spine","name":"Joint or spine problem (arthritis, disc)","severity":1,"tests":["X-ray or MRI report if recent"],"note":"Often accepted with an exclusion of the affected joint or a specific-disease waiting period."}],"scenarios":[{"title":"UAE: expat family in Dubai sponsoring a parent","country":"AE","residency":"work_visa","annualIncome":420000,"sumInsured":1000000,"desiredTier":3,"budget":40000,"priorities":["maternity","international","broad_network"],"members":[{"name":"Ravi","relation":"self","age":40},{"name":"Anita","relation":"spouse","age":37},{"name":"Child","relation":"child","age":8},{"name":"Mother","relation":"parent","age":66,"conditions":["diabetes"]}]},{"title":"Australia: couple aged 33 and 29 planning a baby","country":"AU","residency":"citizen","desiredTier":4,"budget":7000,"hasPriorCover":false,"priorities":["maternity","private_room"],"members":[{"name":"Sam","relation":"self","age":33},{"name":"Kim","relation":"spouse","age":29}]},{"title":"Canada: parents visiting on a Super Visa","country":"CA","residency":"visitor","desiredTier":2,"budget":9000,"priorities":["ped_fast"],"members":[{"name":"Father","relation":"parent","age":69,"conditions":["hypertension"]},{"name":"Mother","relation":"parent","age":64}]},{"title":"Germany: employee earning EUR 95,000, spouse without income, two children","country":"DE","residency":"citizen","employment":"employee","annualIncome":95000,"desiredTier":3,"priorities":["private_room","dental_vision"],"members":[{"name":"Jonas","relation":"self","age":36},{"name":"Lea","relation":"spouse","age":34},{"name":"Child 1","relation":"child","age":5},{"name":"Child 2","relation":"child","age":2}]},{"title":"UK: single 42-year-old wanting fast diagnosis and mental-health cover","country":"GB","residency":"citizen","desiredTier":3,"budget":1400,"priorities":["opd","mental_health"],"members":[{"name":"Jordan","relation":"self","age":42,"conditions":["asthma"]}]},{"title":"India: young family plus parents with diabetes and BP","country":"IN","residency":"citizen","sumInsured":1500000,"desiredTier":3,"budget":90000,"priorities":["maternity","ped_fast","no_copay","broad_network"],"members":[{"name":"Arjun","relation":"self","age":34},{"name":"Meera","relation":"spouse","age":31},{"name":"Kabir","relation":"child","age":4},{"name":"Father","relation":"parent","age":63,"conditions":["diabetes","hypertension"]},{"name":"Mother","relation":"parent","age":59,"conditions":["thyroid"]}]},{"title":"India: buying for senior parents only","country":"IN","residency":"citizen","sumInsured":500000,"desiredTier":2,"budget":70000,"priorities":["ped_fast","chronic"],"members":[{"name":"Father","relation":"parent","age":72,"conditions":["heart"]},{"name":"Mother","relation":"parent","age":68,"conditions":["hypertension"]}]},{"title":"Singapore: citizen couple in their 50s","country":"SG","residency":"citizen","desiredTier":4,"budget":5000,"priorities":["private_room","no_copay"],"members":[{"name":"Wei","relation":"self","age":54},{"name":"Lin","relation":"spouse","age":51,"conditions":["hypertension"]}]},{"title":"US: couple with two children and a 67-year-old parent","country":"US","residency":"citizen","desiredTier":2,"budget":24000,"annualIncome":120000,"priorities":["maternity","broad_network","chronic"],"members":[{"name":"Alex","relation":"self","age":38,"smoker":true},{"name":"Sam","relation":"spouse","age":36},{"name":"Child 1","relation":"child","age":9},{"name":"Child 2","relation":"child","age":6},{"name":"Parent","relation":"parent","age":67,"conditions":["heart"]}]},{"title":"Expatriate: 45-year-old moving abroad, wants cover outside the USA","country":"XX","residency":"work_visa","sumInsured":2000000,"desiredTier":3,"budget":8000,"priorities":["international","opd","dental_vision"],"members":[{"name":"Chris","relation":"self","age":45,"smoker":false,"bmi":31}]}]}</script>
+<script>/*
+ * FindPolicy engine: one implementation shared by the command line (Node) and the web app (browser).
+ *
+ *   const result = FindPolicy.evaluate(data, input)
+ *
+ * data  = { countries, plans, factors, conditions, featureKeys }   (from /data/*.json)
+ * input = see docs/METHODOLOGY.md and scenarios/*.json
+ *
+ * Everything is deterministic: the same data and input always give the same output, so reviewers can
+ * rerun a scenario and get identical numbers.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.FindPolicy = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const VERSION = '1.0.0';
+  const SI_EXPONENT = 0.4;           // doubling the sum insured raises premium by about 32%
+  const ESTIMATE_LOW = 0.8;          // indicative range shown around the point estimate
+  const ESTIMATE_HIGH = 1.25;
+  const US_FPL_FIRST = 15650;        // HHS poverty guideline, 48 states (2025), used for the Medicaid screen
+  const US_FPL_EXTRA = 5500;
+  const DE = { threshold: 77400, ceiling: 69750, floor: 14980, employeeRate: 0.106, fullRate: 0.211, assumedIncome: 50000 };
+  const IN_PMJAY_INCOME = 250000;
+  const AE_EBP_SALARY = 48000;       // AED 4,000 a month
+
+  const LEVEL_ORDER = { high: 0, medium: 1, low: 2, 'not used': 3 };
+  const RESIDENT = ['citizen', 'permanent_resident'];
+
+  function bandFactor(bands, age) {
+    for (const b of bands) if (age >= b[0] && age <= b[1]) return b[2];
+    return bands[bands.length - 1][2];
+  }
+
+  function relationOf(m) {
+    const r = (m.relation || 'self').toLowerCase();
+    if (r === 'parent_in_law' || r === 'parent-in-law' || r === 'grandparent') return 'parent';
+    if (r === 'partner') return 'spouse';
+    return r;
+  }
+
+  function isChild(m) { return relationOf(m) === 'child' && m.age < 18; }
+
+  function normaliseInput(input, country) {
+    const raw = input.members || [];
+    const relCount = {}, relSeen = {};
+    raw.forEach(m => { const r = relationOf(m); relCount[r] = (relCount[r] || 0) + 1; });
+    const members = raw.map(m => ({
+      name: m.name || defaultName(relationOf(m), relCount, relSeen),
+      relation: relationOf(m),
+      age: Math.max(0, Math.round(Number(m.age) || 0)),
+      smoker: !!m.smoker,
+      bmi: m.bmi ? Number(m.bmi) : null,
+      conditions: (m.conditions || []).filter(c => c && c !== 'none')
+    }));
+    const tier = Math.min(4, Math.max(1, Number(input.desiredTier) || 2));
+    return {
+      country: country.code,
+      residency: input.residency || (country.code === 'XX' ? 'work_visa' : 'citizen'),
+      employment: input.employment || 'employee',
+      annualIncome: input.annualIncome === undefined || input.annualIncome === null || input.annualIncome === '' ? null : Number(input.annualIncome),
+      hasPriorCover: !!input.hasPriorCover,
+      newResident: !!input.newResident,
+      members,
+      desiredTier: tier,
+      sumInsured: country.coverageModel === 'sum_insured' ? (Number(input.sumInsured) || country.defaultSI) : null,
+      budget: input.budget ? Number(input.budget) : null,
+      priorities: (input.priorities || []).filter(Boolean)
+    };
+  }
+
+  function defaultName(rel, count, seen) {
+    seen[rel] = (seen[rel] || 0) + 1;
+    const base = { self: 'You', spouse: 'Spouse', child: 'Child', parent: 'Parent' }[rel] || rel;
+    return count[rel] > 1 ? base + ' ' + seen[rel] : base;
+  }
+
+  function householdTypes(members) {
+    const t = new Set();
+    const adults = members.filter(m => !isChild(m));
+    const kids = members.filter(isChild);
+    const parents = members.filter(m => m.relation === 'parent');
+    const others = members.filter(m => m.relation !== 'parent');
+    if (members.length && members.every(m => m.age >= 60)) t.add('seniors');
+    if (parents.length && others.length) t.add('mixed');
+    if (members.length === 1) t.add(kids.length ? 'child' : 'individual');
+    else if (kids.length && adults.length) t.add('family');
+    else if (!kids.length && adults.length === 2) t.add('couple');
+    else if (!adults.length) t.add('child');
+    else t.add('family');
+    if (parents.length === members.length && members.length > 0) { t.add(members.length === 1 ? 'individual' : 'couple'); }
+    return [...t];
+  }
+
+  function describeHousehold(members) {
+    const n = { self: 0, spouse: 0, child: 0, parent: 0 };
+    members.forEach(m => { n[m.relation] = (n[m.relation] || 0) + 1; });
+    const parts = [];
+    if (n.self) parts.push('you');
+    if (n.spouse) parts.push('your spouse');
+    if (n.child) parts.push(n.child === 1 ? '1 child' : n.child + ' children');
+    if (n.parent) parts.push(n.parent === 1 ? '1 parent' : n.parent + ' parents');
+    if (!parts.length) return 'no members';
+    return parts.length === 1 ? parts[0] : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
+  }
+
+  function conditionMap(data) { const m = {}; data.conditions.forEach(c => { m[c.id] = c; }); return m; }
+
+  function memberSeverity(m, cmap) {
+    let s = 0;
+    m.conditions.forEach(c => { if (cmap[c]) s = Math.max(s, cmap[c].severity); });
+    if (m.bmi && m.bmi >= 35) s = Math.max(s, 1);
+    return s;
+  }
+
+  // ---------- underwriting: what the seller checks ----------
+
+  function ageBandLabel(country, age, m) {
+    if (isChild(m)) return 'child rate';
+    if (!country.ageBands || country.ageBands.length === 1) return 'not age-rated';
+    for (const b of country.ageBands) if (age >= b[0] && age <= b[1]) return b[1] >= 120 ? b[0] + '+' : b[0] + '–' + b[1];
+    return '';
+  }
+
+  function assessMember(m, country, input, cmap) {
+    const sev = memberSeverity(m, cmap);
+    let points = m.age < 35 ? 0 : m.age < 45 ? 1 : m.age < 55 ? 2 : m.age < 65 ? 3 : m.age < 75 ? 4 : 5;
+    m.conditions.forEach(c => { const cc = cmap[c]; if (cc) points += cc.severity === 3 ? 4 : cc.severity; });
+    if (m.smoker) points += 1;
+    if (m.bmi && m.bmi >= 40) points += 2; else if (m.bmi && m.bmi >= 35) points += 1;
+
+    let outcome, level;
+    if (country.healthRating === 'none') {
+      outcome = 'Accepted at standard price: the law does not allow health-based pricing here';
+      if (m.conditions.length && country.waiting.pedMonths > 0) outcome += '; ' + country.waiting.pedMonths + '-month waiting period for pre-existing conditions';
+      level = 'standard';
+    } else if (points <= 1) { outcome = 'Standard acceptance'; level = 'standard'; }
+    else if (points <= 3) { outcome = sev ? 'Accepted with waiting period or exclusion for declared conditions' : 'Standard acceptance; age-related tests possible'; level = 'conditions'; }
+    else if (points <= 5) { outcome = 'Loading, exclusions or extra tests likely'; level = 'loading'; }
+    else { outcome = 'Referral to an underwriter; exclusion or decline possible'; level = 'referral'; }
+    if (country.healthRating === 'limited' && level !== 'standard') outcome += ' (mandatory basic plans must still accept)';
+
+    const mt = country.medicalTest;
+    const needTests = country.healthRating !== 'none' && !isChild(m) &&
+      (m.age >= mt.age || (input.sumInsured && mt.si && input.sumInsured >= mt.si) || sev >= 2);
+    const tests = new Set();
+    if (needTests) {
+      mt.tests.forEach(t => tests.add(t));
+      m.conditions.forEach(c => (cmap[c] ? cmap[c].tests : []).forEach(t => {
+        const words = t.toLowerCase().split(/\W+/).filter(w => w.length > 2);
+        if (![...tests].some(x => words.every(w => x.toLowerCase().includes(w)))) tests.add(t);
+      }));
+    }
+    const conds = m.conditions.map(c => {
+      const cc = cmap[c] || { name: c, severity: 1, note: '' };
+      const h = country.pedHandling[String(cc.severity)];
+      return { id: c, name: cc.name, severity: cc.severity, sellerResponse: h.action, typicalLoadingPct: country.healthRating === 'none' ? 0 : h.loadingPct, note: h.note + (cc.note ? ' ' + cc.note : '') };
+    });
+    const flags = [];
+    if (m.smoker && country.smokerLoading > 1) flags.push('Tobacco: loading up to ' + Math.round((country.smokerLoading - 1) * 100) + '% where allowed');
+    if (m.smoker && country.smokerLoading <= 1) flags.push('Tobacco: declare it, although it is not priced here');
+    if (m.bmi && m.bmi >= 35 && country.healthRating !== 'none') flags.push('BMI ' + m.bmi + ': loading or tests likely');
+    if (m.conditions.includes('pregnancy')) flags.push('Current pregnancy is normally excluded; maternity cover waits ' + (country.waiting.maternityMonths ? country.waiting.maternityMonths + ' months' : 'per plan'));
+    if (m.relation === 'child' && m.age >= 18) flags.push('Adult child: check the dependent-child age limit (often 18 to 26)');
+    if (country.code === 'US' && m.age >= 65) flags.push('Medicare-eligible: ACA Marketplace plans are not the route; enrol in Medicare');
+    if (country.code === 'US' && m.age >= 65 && m.conditions.length) flags.push('Buy Medigap inside the 6-month open-enrolment window (from the month you are 65 and in Part B): afterwards most states let insurers ask health questions');
+    if (country.code === 'US' && m.age >= 63 && m.age < 65) flags.push('Turns 65 soon: plan the Medicare Initial Enrollment Period and Medigap window');
+    if (country.code === 'AU' && !isChild(m) && m.age > 30 && !input.hasPriorCover) flags.push('Lifetime Health Cover loading about ' + Math.min(70, 2 * (m.age - 30)) + '% on hospital cover');
+    if (country.code === 'DE' && m.age >= 55) flags.push('Over 55: moving from private back to statutory insurance is almost impossible');
+
+    return {
+      name: m.name, relation: m.relation, age: m.age, ageBand: ageBandLabel(country, m.age, m),
+      riskPoints: points, outcome, outcomeLevel: level,
+      medicalTestsLikely: needTests, tests: [...tests], conditions: conds, flags
+    };
+  }
+
+  function sellerChecklist(data, country, input) {
+    const fmap = {}; data.factors.forEach(f => { fmap[f.id] = f; });
+    const rows = Object.keys(country.factorRelevance).map(id => {
+      const [level, note] = country.factorRelevance[id];
+      const f = fmap[id];
+      return { id, name: f.name, relevance: level, countryNote: note, sellerChecks: f.sellerChecks, evidence: f.evidence, impact: f.impact, appliesToYou: appliesToYou(id, input, country) };
+    }).sort((a, b) => LEVEL_ORDER[a.relevance] - LEVEL_ORDER[b.relevance] || (b.appliesToYou ? 1 : 0) - (a.appliesToYou ? 1 : 0));
+    const docs = new Set();
+    rows.filter(r => r.relevance === 'high' || (r.relevance === 'medium' && r.appliesToYou)).forEach(r => r.evidence.forEach(e => docs.add(e)));
+    return { factors: rows, documents: [...docs] };
+  }
+
+  function appliesToYou(id, input, country) {
+    const ms = input.members;
+    switch (id) {
+      case 'pre_existing': return ms.some(m => m.conditions.length);
+      case 'medical_tests': return ms.some(m => m.age >= country.medicalTest.age) || (input.sumInsured && country.medicalTest.si && input.sumInsured >= country.medicalTest.si) || ms.some(m => m.conditions.length);
+      case 'tobacco': return ms.some(m => m.smoker);
+      case 'bmi': return ms.some(m => m.bmi && m.bmi >= 30);
+      case 'pregnancy': return ms.some(m => m.conditions.includes('pregnancy')) || input.priorities.includes('maternity');
+      case 'relationship': return ms.length > 1;
+      case 'prior_cover': return input.hasPriorCover;
+      case 'income_eligibility': return input.annualIncome !== null;
+      case 'area_of_cover': return input.priorities.includes('international');
+      case 'sum_insured_income': return !!(input.sumInsured && country.siOptions.length && input.sumInsured >= country.siOptions[Math.max(0, country.siOptions.length - 2)]);
+      default: return true;
+    }
+  }
+
+  // ---------- eligibility ----------
+
+  function eligibility(plan, country, input, hhTypes) {
+    const reasons = [];
+    let status = 'eligible';
+    const ms = input.members;
+    if (!plan.forWhom.some(t => hhTypes.includes(t))) reasons.push('Not sold for this kind of household (' + hhTypes.join(', ') + ')');
+    const badRel = ms.filter(m => !plan.members.includes(m.relation));
+    if (badRel.length) reasons.push('Cannot include ' + [...new Set(badRel.map(m => m.relation))].join(', ') + ' on this plan');
+    const badAge = ms.filter(m => m.age < plan.entryAge[0] || m.age > plan.entryAge[1]);
+    if (badAge.length) reasons.push('Entry age ' + plan.entryAge[0] + '–' + plan.entryAge[1] + '; outside it: ' + badAge.map(m => m.name + ' (' + m.age + ')').join(', '));
+
+    const res = input.residency;
+    const n = ms.length;
+    const inc = input.annualIncome;
+    switch (plan.rule) {
+      case 'pmjay':
+        if (ms.every(m => m.age >= 70)) { /* eligible: every member 70+ */ }
+        else if (ms.some(m => m.age >= 70)) { status = 'check'; reasons.push('Members aged 70+ qualify; younger members only if the family meets the scheme criteria'); }
+        else if (inc !== null && inc <= IN_PMJAY_INCOME) { status = 'check'; reasons.push('May qualify on the scheme\'s deprivation criteria: check your name on the beneficiary list'); }
+        else reasons.push('Under 70 and not shown as a low-income household');
+        if (!RESIDENT.includes(res)) reasons.push('Citizens only');
+        break;
+      case 'catastrophic':
+        if (!ms.every(m => m.age < 30)) reasons.push('Everyone must be under 30 (or hold a hardship exemption)');
+        break;
+      case 'medicare':
+        if (!RESIDENT.includes(res)) reasons.push('Citizens and permanent residents (5+ years) only');
+        break;
+      case 'medicaid': {
+        const limit = 1.38 * (US_FPL_FIRST + US_FPL_EXTRA * Math.max(0, n - 1));
+        if (inc === null) { status = 'check'; reasons.push('Enter household income to screen; limit about ' + Math.round(limit) + ' USD for ' + n + ' people in expansion states'); }
+        else if (inc > limit) reasons.push('Household income above about 138% of the poverty level (' + Math.round(limit) + ' USD for ' + n + ')');
+        if (!RESIDENT.includes(res)) reasons.push('Most non-citizens need 5 years of qualified status');
+        break;
+      }
+      case 'ae_ebp':
+        if (inc !== null && inc > AE_EBP_SALARY) reasons.push('Meant for salaries up to AED 4,000 a month; higher earners need an enhanced plan');
+        break;
+      case 'sg_citizen_pr':
+        if (!RESIDENT.includes(res)) reasons.push('Citizens and permanent residents only');
+        break;
+      case 'foreigner':
+        if (RESIDENT.includes(res)) reasons.push('For foreigners; citizens and PRs use MediShield Life and Integrated Shield Plans');
+        break;
+      case 'resident_only':
+        if (res === 'visitor') reasons.push('Visitors are not covered by provincial plans; use a visitor plan');
+        break;
+      case 'visitor':
+        if (res !== 'visitor') reasons.push('Only for visitors and temporary entrants');
+        break;
+      case 'newcomer':
+        if (res === 'visitor' || res === 'citizen' || !input.newResident) reasons.push('Only for new residents waiting for a provincial health card');
+        break;
+      case 'au_resident':
+        if (!RESIDENT.includes(res)) reasons.push('Needs Medicare eligibility (citizens and permanent residents)');
+        break;
+      case 'au_visa':
+        if (RESIDENT.includes(res)) reasons.push('For temporary visa holders without Medicare');
+        break;
+      case 'de_gkv':
+        if (res === 'visitor') reasons.push('Visitors cannot join statutory insurance');
+        break;
+      case 'de_pkv': {
+        const emp = input.employment;
+        if (emp === 'self_employed' || emp === 'civil_servant') { /* free choice */ }
+        else if (emp === 'employee' && inc !== null && inc >= DE.threshold) { /* above threshold */ }
+        else if (emp === 'employee' && inc === null) { status = 'check'; reasons.push('Employees need income above about EUR 77,400 (2026); enter income to confirm'); }
+        else reasons.push('Employees need income above about EUR 77,400 (2026); otherwise only self-employed people and civil servants may choose PKV');
+        if (res === 'visitor') reasons.push('Residents only');
+        break;
+      }
+      default: break;
+    }
+    if (country.code === 'US' && plan.pricing === 'aca' && res === 'visitor') reasons.push('Marketplace plans need lawful presence in the US');
+
+    if (reasons.length && status === 'check') {
+      // a "check" plan only keeps that status when every reason is a soft one
+      const hard = reasons.filter(r => !/qualify|screen|confirm/.test(r));
+      if (hard.length) status = 'ineligible';
+    } else if (reasons.length) status = 'ineligible';
+    return { status, reasons };
+  }
+
+  // ---------- premium ----------
+
+  function premium(plan, country, input, cmap) {
+    const notes = [];
+    const ms = input.members;
+    if (plan.pricing === 'free') return { annual: 0, low: 0, high: 0, perMember: ms.map(m => ({ name: m.name, annual: 0 })), notes: ['Free or tax-funded'] };
+
+    let siF = 1;
+    let siUsed = null;
+    if (country.coverageModel === 'sum_insured' && plan.siRange) {
+      siUsed = Math.min(plan.siRange[1], Math.max(plan.siRange[0], input.sumInsured));
+      siF = Math.pow(siUsed / plan.refSI, SI_EXPONENT);
+      if (siUsed !== input.sumInsured) notes.push('Priced at the nearest available sum insured');
+    }
+    const loadAllowed = country.healthRating !== 'none' && ['age'].includes(plan.pricing) && !['ae_ebp', 'medicare', 'visitor', 'newcomer'].includes(plan.rule);
+
+    function loadingFor(m) {
+      if (!loadAllowed) return 1;
+      let l = 1;
+      if (m.smoker) l *= country.smokerLoading;
+      const covered = plan.pedConditions && m.conditions.length && m.conditions.every(c => plan.pedConditions.includes(c));
+      if (!covered) {
+        const sev = memberSeverity(m, cmap);
+        if (sev) l *= 1 + country.pedHandling[String(sev)].loadingPct / 100;
+      }
+      if (m.bmi && m.bmi >= 40) l *= 1.3; else if (m.bmi && m.bmi >= 35 && !m.conditions.includes('obesity')) l *= 1.15;
+      return l;
+    }
+
+    let per = [];
+    if (plan.pricing === 'age') {
+      per = ms.map(m => {
+        let af;
+        if (plan.childFree && m.age < 18) af = 0;
+        else if (plan.ageCurve) af = bandFactor(plan.ageCurve, m.age);
+        else af = isChild(m) ? country.childFactor : bandFactor(country.ageBands, m.age);
+        return { name: m.name, annual: plan.basePremium * af * siF * loadingFor(m) };
+      });
+      const fm = country.floaterModel;
+      if (ms.length > 1 && plan.floaterDiscount && fm && fm.type === 'eldest') {
+        // floater: the eldest (most expensive) member's rate, plus a share for each extra adult and child
+        const top = per.reduce((a, b) => (b.annual > a.annual ? b : a));
+        const extraAdults = ms.filter(m => !isChild(m)).length - (isChild(ms[per.indexOf(top)]) ? 0 : 1);
+        const kids = ms.filter(isChild).length;
+        const total = top.annual * (1 + fm.perExtraAdult * Math.max(0, extraAdults) + fm.perChild * kids);
+        const sum = per.reduce((s, p) => s + p.annual, 0) || 1;
+        per = per.map(p => ({ name: p.name, annual: total * p.annual / sum }));
+        notes.push(fm.note);
+      } else if (ms.length > 1 && plan.floaterDiscount) {
+        per = per.map(p => ({ name: p.name, annual: p.annual * (1 - plan.floaterDiscount) }));
+        notes.push('Family/floater discount of ' + Math.round(plan.floaterDiscount * 100) + '% applied');
+      }
+    } else if (plan.pricing === 'aca') {
+      const kids = ms.filter(m => m.age < 21).sort((a, b) => b.age - a.age);
+      const charged = new Set(kids.slice(0, 3));
+      if (kids.length > 3) notes.push('ACA rule: only the 3 oldest children under 21 are charged');
+      per = ms.map(m => {
+        if (m.age < 21 && !charged.has(m)) return { name: m.name, annual: 0 };
+        const af = bandFactor(country.ageBands, m.age);
+        const tob = m.smoker && m.age >= 18 ? country.smokerLoading : 1;
+        const pedExcl = plan.pedWaitMonths === 999 ? 1 : 1;
+        return { name: m.name, annual: plan.basePremium * af * tob * pedExcl };
+      });
+      notes.push('Before premium tax credits; credits can lower this a lot at moderate incomes');
+    } else if (plan.pricing === 'community') {
+      const adults = ms.filter(m => !isChild(m));
+      const kids = ms.filter(isChild);
+      const mult = adults.length >= 2 ? 2 : (kids.length ? 1.7 : 1);
+      const hospital = !plan.isAddOn && plan.rule !== 'au_visa';
+      let lhc = 0, youth = 0;
+      if (hospital && adults.length) {
+        lhc = adults.reduce((s, m) => s + (!input.hasPriorCover && m.age > 30 ? Math.min(70, 2 * (m.age - 30)) : 0), 0) / adults.length;
+        youth = adults.reduce((s, m) => s + (m.age >= 18 && m.age <= 29 ? Math.min(10, 2 * (30 - m.age)) : 0), 0) / adults.length;
+        if (lhc) notes.push('Lifetime Health Cover loading about ' + Math.round(lhc) + '% included');
+        if (youth) notes.push('Age-based discount about ' + Math.round(youth) + '% included');
+      }
+      const total = plan.basePremium * mult * (1 + lhc / 100) * (1 - youth / 100);
+      notes.push('Community rated: health and age (beyond LHC) do not change the price; before the government rebate');
+      per = ms.map(m => ({ name: m.name, annual: isChild(m) ? 0 : total / Math.max(1, adults.length) }));
+    } else if (plan.pricing === 'income_pct') {
+      const incKnown = input.annualIncome !== null;
+      const income = incKnown ? input.annualIncome : DE.assumedIncome;
+      if (!incKnown) notes.push('Income not given: assumed EUR ' + DE.assumedIncome.toLocaleString('en') + ' a year');
+      const rate = input.employment === 'self_employed' ? DE.fullRate : DE.employeeRate;
+      const base = Math.min(DE.ceiling, Math.max(DE.floor, income));
+      const contrib = base * rate;
+      notes.push(input.employment === 'self_employed' ? 'Self-employed pay the full rate (health plus long-term care)' : 'Your share only; the employer pays about the same again');
+      notes.push('Dependants without own income are co-insured free');
+      per = ms.map((m, i) => ({ name: m.name, annual: i === 0 ? contrib : 0 }));
+      if (plan.addOnPerPerson) per = per.map((p, i) => ({ name: p.name, annual: p.annual + plan.basePremium * (isChild(ms[i]) ? 0.5 : 1) * loadingFor(ms[i]) }));
+    }
+    const annual = Math.round(per.reduce((s, p) => s + p.annual, 0));
+    return {
+      annual,
+      low: Math.round(annual * ESTIMATE_LOW),
+      high: Math.round(annual * ESTIMATE_HIGH),
+      sumInsuredPriced: siUsed,
+      perMember: per.map(p => ({ name: p.name, annual: Math.round(p.annual) })),
+      notes
+    };
+  }
+
+  // ---------- scoring ----------
+
+  function featureValue(plan, key, input, cmap) {
+    if (key === 'no_copay') return 1 - Math.min(40, plan.copayPct) / 40;
+    if (key === 'ped_fast' && plan.pedConditions) {
+      const withPed = input.members.filter(m => m.conditions.length);
+      if (withPed.length && withPed.every(m => m.conditions.every(c => plan.pedConditions.includes(c)))) return 1;
+    }
+    return plan.features[key] !== undefined ? plan.features[key] : 0;
+  }
+
+  function scorePlan(plan, country, input, prem, cheapest, elig, cmap) {
+    const lowFirst = input.priorities.includes('low_premium');
+    const W = lowFirst ? { coverage: 25, needs: 20, preExisting: 15, affordability: 30, suitability: 10 } : { coverage: 30, needs: 25, preExisting: 15, affordability: 20, suitability: 10 };
+    const why = [], watch = [];
+
+    // coverage
+    const diff = plan.coverageLevel - input.desiredTier;
+    let cov = diff >= 0 ? 1 - 0.1 * diff : Math.max(0, 1 + 0.34 * diff);
+    if (diff < 0) watch.push('Below the coverage level you asked for (' + country.tiers[plan.coverageLevel - 1] + ')');
+    if (diff === 0) why.push('Matches your coverage level: ' + country.tiers[plan.coverageLevel - 1]);
+    if (diff > 0) why.push('Above the coverage level you asked for');
+    if (country.coverageModel === 'sum_insured' && plan.siRange && input.sumInsured > plan.siRange[1]) {
+      cov = Math.max(0, cov - 0.3);
+      watch.push('Maximum cover ' + plan.siRange[1].toLocaleString('en') + ' is below the ' + input.sumInsured.toLocaleString('en') + ' you want');
+    }
+    if (plan.isAddOn) { cov = Math.max(0, cov - 0.2); watch.push('Add-on: pair it with a base plan'); }
+
+    // needs
+    const wanted = input.priorities.filter(p => p !== 'low_premium');
+    let needs;
+    if (wanted.length) {
+      const vals = wanted.map(k => ({ k, v: featureValue(plan, k, input, cmap) }));
+      needs = vals.reduce((s, x) => s + x.v, 0) / vals.length;
+      const strong = vals.filter(x => x.v >= 0.75).map(x => label(x.k));
+      const weak = vals.filter(x => x.v < 0.35).map(x => label(x.k));
+      if (strong.length) why.push('Strong on ' + strong.join(', '));
+      if (weak.length) watch.push('Weak on ' + weak.join(', '));
+    } else {
+      needs = (featureValue(plan, 'high_limit', input, cmap) + featureValue(plan, 'broad_network', input, cmap) + featureValue(plan, 'wellness', input, cmap)) / 3;
+    }
+
+    // pre-existing conditions
+    const withPed = input.members.filter(m => m.conditions.length);
+    let ped = 1;
+    if (withPed.length) {
+      const wait = plan.pedWaitMonths;
+      const covers = plan.pedConditions && withPed.every(m => m.conditions.every(c => plan.pedConditions.includes(c)));
+      if (covers) { ped = 1; why.push('Covers the declared conditions from day one'); }
+      else if (wait >= 999) { ped = plan.pedStableOption ? 0.35 : 0; watch.push(plan.pedStableOption ? 'Pre-existing conditions only if stable and bought as an option' : 'Pre-existing conditions are excluded'); }
+      else {
+        const effWait = plan.pedWaitBuydownMonths && input.priorities.includes('ped_fast') ? plan.pedWaitBuydownMonths : wait;
+        ped = 0.5 * featureValue(plan, 'ped_fast', input, cmap) + 0.5 * (1 - Math.min(36, effWait) / 36);
+        if (effWait === 0) why.push('No waiting period for pre-existing conditions');
+        else watch.push(effWait + '-month waiting period for pre-existing conditions');
+      }
+      const maxSev = Math.max(...withPed.map(m => memberSeverity(m, cmap)));
+      if (maxSev >= 3 && country.healthRating === 'full' && /underwriting|questionnaire|declaration|Moratorium/i.test(plan.underwriting) && wait < 999 && !covers) {
+        ped = Math.max(0, ped - 0.35);
+        watch.push('Serious condition: insurer may exclude it or decline');
+      }
+    }
+
+    // affordability
+    let afford;
+    if (prem.annual === 0) afford = 1;
+    else if (input.budget) {
+      const r = prem.annual / input.budget;
+      afford = r <= 1 ? 1 : Math.max(0, 1 - (r - 1) * 1.5);
+      if (r <= 1) why.push('Within your budget'); else watch.push('About ' + Math.round((r - 1) * 100) + '% over your budget');
+    } else afford = Math.sqrt(Math.min(1, (cheapest || prem.annual) / prem.annual));
+
+    // fit
+    let fit = 1;
+    if (elig.status === 'check') { fit -= 0.4; watch.push('Eligibility must be confirmed'); }
+    if (plan.isAddOn) fit -= 0.3;
+    if (input.members.some(m => m.age >= 60) && plan.copayPct >= 20 && plan.kind !== 'Senior plan') watch.push(plan.copayPct + '% co-pay on claims');
+    if (plan.kind === 'Senior plan' && input.members.every(m => m.age >= 60)) why.push('Designed for older entrants');
+    if (plan.kind === 'Non-ACA') { fit -= 0.6; watch.push('Not ACA-compliant: limited protection'); }
+    fit = Math.max(0, fit);
+
+    const parts = {
+      coverage: round1(cov * W.coverage), needs: round1(needs * W.needs), preExisting: round1(ped * W.preExisting),
+      affordability: round1(afford * W.affordability), suitability: round1(fit * W.suitability)
+    };
+    const total = Math.round(parts.coverage + parts.needs + parts.preExisting + parts.affordability + parts.suitability);
+    return { total, parts, weights: W, why, watch };
+  }
+
+  let FEATURE_LABELS = {};
+  function label(k) { return k === 'no_copay' ? 'no co-pay' : (FEATURE_LABELS[k] || k).toLowerCase(); }
+  function round1(x) { return Math.round(x * 10) / 10; }
+
+  // ---------- main ----------
+
+  function evaluate(data, rawInput, opts) {
+    opts = opts || {};
+    const country = data.countries.find(c => c.code === rawInput.country);
+    if (!country) throw new Error('Unknown country code: ' + rawInput.country);
+    FEATURE_LABELS = Object.assign({}, data.featureKeys || {});
+    const input = normaliseInput(rawInput, country);
+    if (!input.members.length) throw new Error('Add at least one person to insure');
+    const cmap = conditionMap(data);
+    const hh = householdTypes(input.members);
+
+    const plans = data.plans.filter(p => p.country === country.code);
+    const evaluated = plans.map(p => {
+      const elig = eligibility(p, country, input, hh);
+      const prem = premium(p, country, input, cmap);
+      return { plan: p, elig, prem };
+    });
+    const rankable = evaluated.filter(e => e.elig.status !== 'ineligible' && !e.plan.baseline);
+    const paid = rankable.filter(e => e.prem.annual > 0).map(e => e.prem.annual);
+    const cheapest = paid.length ? Math.min(...paid) : 0;
+
+    const options = rankable.map(e => {
+      const s = scorePlan(e.plan, country, input, e.prem, cheapest, e.elig, cmap);
+      return summarise(e, s, country);
+    }).sort((a, b) => b.score - a.score || (a.eligibility === 'eligible' ? 0 : 1) - (b.eligibility === 'eligible' ? 0 : 1) || a.premium.annual - b.premium.annual);
+
+    labelOptions(options);
+
+    const baselines = evaluated.filter(e => e.plan.baseline && e.elig.status !== 'ineligible').map(e => ({ id: e.plan.id, name: e.plan.name, pros: e.plan.pros, cons: e.plan.cons }));
+    const ineligible = evaluated.filter(e => e.elig.status === 'ineligible').map(e => ({ id: e.plan.id, name: e.plan.name, kind: e.plan.kind, reasons: e.elig.reasons }));
+
+    const result = {
+      tool: 'FindPolicy', version: VERSION, dataReviewed: data.lastReviewed || country.lastReviewed || '2026-12',
+      country: { code: country.code, name: country.name, currency: country.currency, locale: country.locale, regulator: country.regulator, publicSystem: country.publicSystem, keyRules: country.keyRules, waiting: country.waiting, sources: country.sources, tiers: country.tiers, coverageModel: country.coverageModel },
+      input,
+      household: { types: hh, description: describeHousehold(input.members), size: input.members.length },
+      underwriting: {
+        members: input.members.map(m => assessMember(m, country, input, cmap)),
+        checklist: sellerChecklist(data, country, input)
+      },
+      options,
+      addOns: options.filter(o => o.isAddOn),
+      baselines,
+      ineligible,
+      strategy: null,
+      summary: []
+    };
+
+    if (!opts.noSplit) result.strategy = splitStrategy(data, rawInput, input, options);
+    result.summary = summaryLines(result, country);
+    return result;
+  }
+
+  function summarise(e, s, country) {
+    const p = e.plan;
+    return {
+      id: p.id, name: p.name, kind: p.kind, isAddOn: !!p.isAddOn, eligibility: e.elig.status, eligibilityNotes: e.elig.reasons,
+      coverageLevel: p.coverageLevel, coverageLabel: country.tiers[p.coverageLevel - 1], siRange: p.siRange || null,
+      copayPct: p.copayPct, pedWaitMonths: p.pedWaitMonths >= 999 ? null : p.pedWaitMonths, pedExcluded: p.pedWaitMonths >= 999,
+      underwriting: p.underwriting, features: p.features,
+      premium: e.prem, score: s.total, scoreParts: s.parts, weights: s.weights,
+      why: s.why, watch: s.watch, pros: p.pros, cons: p.cons, labels: []
+    };
+  }
+
+  function labelOptions(options) {
+    const base = options.filter(o => !o.isAddOn);
+    if (!base.length) return;
+    const firm = base.find(o => o.eligibility === 'eligible');
+    if (firm && firm !== base[0] && firm.score >= base[0].score - 5) { base.splice(base.indexOf(firm), 1); base.unshift(firm); options.splice(options.indexOf(firm), 1); options.unshift(firm); }
+    base[0].labels.push('Best match');
+    const top = base.slice(0, Math.min(5, base.length));
+    const comp = top.slice().sort((a, b) => b.coverageLevel - a.coverageLevel || b.score - a.score)[0];
+    if (comp && comp.coverageLevel > base[0].coverageLevel) comp.labels.push('Most comprehensive');
+    const decent = base.filter(o => o.score >= 50 && o.premium.annual > 0);
+    if (decent.length) {
+      const low = decent.slice().sort((a, b) => a.premium.annual - b.premium.annual)[0];
+      if (low !== base[0]) low.labels.push('Lowest cost');
+      const val = decent.slice().sort((a, b) => (b.score / b.premium.annual) - (a.score / a.premium.annual))[0];
+      if (val !== base[0] && val !== low) val.labels.push('Best value');
+    }
+    base.filter(o => o.premium.annual === 0 && o.eligibility === 'eligible').forEach(o => o.labels.push('Free public option'));
+  }
+
+  function splitStrategy(data, rawInput, input, options) {
+    const ms = rawInput.members || [];
+    const older = ms.filter(m => Number(m.age) >= 60 || relationOf(m) === 'parent' && Number(m.age) >= 55);
+    const younger = ms.filter(m => !older.includes(m));
+    if (!older.length || !younger.length) return null;
+    const sub = members => evaluate(data, Object.assign({}, rawInput, { members, budget: null }), { noSplit: true });
+    const a = sub(younger), b = sub(older);
+    const pick = r => r.options.find(o => !o.isAddOn) || null;
+    const pa = pick(a), pb = pick(b), pc = options.find(o => !o.isAddOn) || null;
+    const splitTotal = (pa ? pa.premium.annual : 0) + (pb ? pb.premium.annual : 0);
+    const splitScore = pa && pb ? Math.round((pa.score * younger.length + pb.score * older.length) / ms.length) : null;
+    let verdict, prefer = 'combined';
+    if (!pc && pa && pb) { verdict = 'No single plan covers everyone: buy separate policies.'; prefer = 'split'; }
+    else if (pa && pb && pc) {
+      if (splitTotal < pc.premium.annual * 0.97 || (splitScore !== null && splitScore > pc.score + 3)) prefer = 'split';
+      if (prefer === 'split') verdict = 'Separate policies are better: ' + (splitTotal < pc.premium.annual ? 'cheaper in total' : 'better fit') + ', and the older members\' claims will not use up the family\'s cover.';
+      else verdict = 'One combined policy is reasonable here; separate policies do not save money.';
+    } else verdict = 'Check the options for each group below.';
+    return {
+      verdict, prefer,
+      combined: pc ? { plan: pc.name, id: pc.id, annual: pc.premium.annual, score: pc.score } : null,
+      split: [
+        { group: a.household.description, members: younger.map(m => m.name || relationOf(m)), plan: pa ? pa.name : null, id: pa ? pa.id : null, annual: pa ? pa.premium.annual : null, score: pa ? pa.score : null },
+        { group: b.household.description, members: older.map(m => m.name || relationOf(m)), plan: pb ? pb.name : null, id: pb ? pb.id : null, annual: pb ? pb.premium.annual : null, score: pb ? pb.score : null }
+      ],
+      splitTotal, splitScore,
+      groups: [a, b].map(r => ({ description: r.household.description, options: r.options.slice(0, 4) }))
+    };
+  }
+
+  function money(n, c) {
+    try { return new Intl.NumberFormat(c.locale, { style: 'currency', currency: c.currency, maximumFractionDigits: 0 }).format(n); }
+    catch (e) { return c.currency + ' ' + Math.round(n).toLocaleString('en'); }
+  }
+
+  function summaryLines(r, country) {
+    const out = [];
+    const best = r.options.find(o => !o.isAddOn);
+    const st = r.strategy;
+    if (st && st.prefer === 'split' && st.split.every(g => g.plan)) {
+      out.push('Recommended for ' + r.household.description + ' in ' + country.name + ': separate policies, ' + st.split.map(g => g.plan + ' for ' + g.group + ' (about ' + money(g.annual, country) + ' a year)').join(', and ') +
+        '. Total about ' + money(st.splitTotal, country) + (st.combined ? ' against ' + money(st.combined.annual, country) + ' for one combined policy.' : '.'));
+    } else if (best) {
+      out.push('Best match for ' + r.household.description + ' in ' + country.name + ': ' + best.name + ' (score ' + best.score + '/100), about ' +
+        (best.premium.annual ? money(best.premium.low, country) + ' to ' + money(best.premium.high, country) + ' a year' : 'no premium') + '.');
+    } else out.push('No plan in the catalogue fits this household; see the ineligible list for reasons.');
+    const levels = r.underwriting.members.map(m => m.outcomeLevel);
+    if (levels.includes('referral')) out.push('At least one member is likely to be referred to an underwriter: apply with full disclosure and medical records ready.');
+    else if (levels.includes('loading')) out.push('Expect loadings, exclusions or tests for at least one member.');
+    else out.push('Underwriting looks straightforward for everyone declared.');
+    const tests = r.underwriting.members.filter(m => m.medicalTestsLikely).map(m => m.name);
+    if (tests.length) out.push('Pre-policy medical tests likely for: ' + tests.join(', ') + '.');
+    if (st && st.prefer !== 'split') out.push(st.verdict);
+    else if (st) out.push(st.verdict.replace(/^Separate policies are better: /, 'Why separate: '));
+    return out;
+  }
+
+  return { VERSION, evaluate, money, householdTypes, _internal: { premium, eligibility, scorePlan, normaliseInput, assessMember } };
+});
+</script>
+<script>// Turns an engine result into Markdown, CSV and plain text for review (Node and browser).
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./engine.js'));
+  else root.FindPolicyReport = factory(root.FindPolicy);
+})(typeof self !== 'undefined' ? self : this, function (FP) {
+  'use strict';
+
+  const DISCLAIMER = 'Indicative guidance only. Premiums are modelled estimates from typical market ranges, not quotes, and rules change every year. Confirm eligibility, price and policy wording with a licensed insurer or adviser before you buy.';
+
+  function m(n, r) { return FP.money(n, r.country); }
+  function prem(o, r) { return o.premium.annual ? m(o.premium.low, r) + ' – ' + m(o.premium.high, r) : 'Free'; }
+  function cell(s) { return String(s === null || s === undefined ? '' : s).replace(/\|/g, '/').replace(/\n/g, ' '); }
+
+  function markdown(r, title) {
+    const L = [];
+    L.push('# FindPolicy report' + (title ? ': ' + title : ''));
+    L.push('');
+    L.push('Country: **' + r.country.name + '** · Household: **' + r.household.description + '** · Data reviewed ' + r.dataReviewed + ' · Engine ' + r.version);
+    L.push('');
+    L.push('> ' + DISCLAIMER);
+    L.push('');
+    L.push('## Recommendation');
+    r.summary.forEach(s => L.push('- ' + s));
+    L.push('');
+    L.push('## What you asked for');
+    const inp = r.input;
+    L.push('| Item | Value |', '|---|---|');
+    L.push('| Residency | ' + inp.residency.replace('_', ' ') + ' |');
+    L.push('| Coverage level | ' + r.country.tiers[inp.desiredTier - 1] + ' |');
+    if (inp.sumInsured) L.push('| Sum insured | ' + m(inp.sumInsured, r) + ' |');
+    L.push('| Budget a year | ' + (inp.budget ? m(inp.budget, r) : 'not set') + ' |');
+    L.push('| Priorities | ' + (inp.priorities.length ? inp.priorities.join(', ') : 'none') + ' |');
+    if (inp.annualIncome !== null) L.push('| Income | ' + m(inp.annualIncome, r) + ' |');
+    L.push('');
+    L.push('## People to insure and what the seller will check');
+    L.push('| Name | Relation | Age | Age band | Declared | Likely underwriting outcome | Medical tests |', '|---|---|---:|---|---|---|---|');
+    r.underwriting.members.forEach(u => {
+      L.push('| ' + [u.name, u.relation, u.age, u.ageBand, u.conditions.map(c => c.name).join(', ') || 'none', u.outcome, u.medicalTestsLikely ? 'Likely: ' + u.tests.join(', ') : 'Not expected'].map(cell).join(' | ') + ' |');
+    });
+    r.underwriting.members.forEach(u => {
+      if (!u.conditions.length && !u.flags.length) return;
+      L.push('', '**' + u.name + '**');
+      u.conditions.forEach(c => L.push('- ' + c.name + ': ' + c.sellerResponse + (c.typicalLoadingPct ? ' (typical loading ' + c.typicalLoadingPct + '%)' : '') + '. ' + c.note));
+      u.flags.forEach(f => L.push('- ' + f));
+    });
+    L.push('');
+    L.push('### Underwriting factors in ' + r.country.name);
+    L.push('| Factor | Weight here | Applies to you | What the seller checks | Country note |', '|---|---|---|---|---|');
+    r.underwriting.checklist.factors.forEach(f => L.push('| ' + [f.name, f.relevance, f.appliesToYou ? 'Yes' : '–', f.sellerChecks, f.countryNote].map(cell).join(' | ') + ' |'));
+    L.push('', '### Documents to have ready');
+    r.underwriting.checklist.documents.forEach(d => L.push('- [ ] ' + d));
+    L.push('');
+    L.push('## Options compared');
+    L.push('| Rank | Plan | Type | Score | Est. premium a year | Coverage | Co-pay | PED wait | Labels |', '|---:|---|---|---:|---|---|---:|---|---|');
+    r.options.forEach((o, i) => L.push('| ' + [i + 1, o.name, o.kind + (o.isAddOn ? ' (add-on)' : ''), o.score, prem(o, r), o.coverageLabel, o.copayPct + '%', o.pedExcluded ? 'Excluded' : o.pedWaitMonths + ' mo', o.labels.join(', ')].map(cell).join(' | ') + ' |'));
+    L.push('');
+    L.push('### Score breakdown');
+    L.push('| Plan | Coverage | Needs | Pre-existing | Affordability | Suitability | Total |', '|---|---:|---:|---:|---:|---:|---:|');
+    r.options.forEach(o => { const p = o.scoreParts; L.push('| ' + [o.name, p.coverage, p.needs, p.preExisting, p.affordability, p.suitability, o.score].map(cell).join(' | ') + ' |'); });
+    r.options.slice(0, 5).forEach(o => {
+      L.push('', '#### ' + o.name + (o.labels.length ? ' (' + o.labels.join(', ') + ')' : ''));
+      if (o.why.length) L.push('- Why: ' + o.why.join('; '));
+      if (o.watch.length) L.push('- Watch: ' + o.watch.join('; '));
+      L.push('- Pros: ' + o.pros.join('; '));
+      L.push('- Cons: ' + o.cons.join('; '));
+      L.push('- Underwriting: ' + o.underwriting);
+      if (o.premium.notes.length) L.push('- Premium notes: ' + o.premium.notes.join('; '));
+    });
+    if (r.strategy) {
+      L.push('', '## One policy or separate policies?', '', r.strategy.verdict, '');
+      L.push('| Option | Plan | Est. premium a year | Score |', '|---|---|---|---:|');
+      if (r.strategy.combined) L.push('| Everyone together | ' + r.strategy.combined.plan + ' | ' + m(r.strategy.combined.annual, r) + ' | ' + r.strategy.combined.score + ' |');
+      r.strategy.split.forEach(g => L.push('| Separate: ' + g.group + ' | ' + (g.plan || 'none') + ' | ' + (g.annual !== null ? m(g.annual, r) : '–') + ' | ' + (g.score === null ? '–' : g.score) + ' |'));
+      L.push('| Separate: total |  | ' + m(r.strategy.splitTotal, r) + ' | ' + (r.strategy.splitScore === null ? '–' : r.strategy.splitScore) + ' |');
+    }
+    if (r.baselines.length) {
+      L.push('', '## Public baseline you already have');
+      r.baselines.forEach(b => L.push('- **' + b.name + '**: ' + b.pros.join('; ') + '. Limits: ' + b.cons.join('; ')));
+    }
+    if (r.ineligible.length) {
+      L.push('', '## Not available to this household');
+      r.ineligible.forEach(x => L.push('- ' + x.name + ': ' + x.reasons.join('; ')));
+    }
+    L.push('', '## Country rules to know');
+    r.country.keyRules.forEach(k => L.push('- ' + k));
+    L.push('- Waiting periods: ' + r.country.waiting.note);
+    L.push('', '## Sources to confirm');
+    r.country.sources.forEach(s => L.push('- [' + s.t + '](' + s.u + ')'));
+    L.push('');
+    return L.join('\n');
+  }
+
+  function csv(r) {
+    const head = ['rank', 'plan_id', 'plan', 'type', 'add_on', 'eligibility', 'score', 'coverage', 'needs', 'pre_existing', 'affordability', 'suitability', 'premium_estimate', 'premium_low', 'premium_high', 'currency', 'coverage_level', 'copay_pct', 'ped_wait_months', 'labels', 'why', 'watch'];
+    const q = v => { const s = String(v === null || v === undefined ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const rows = r.options.map((o, i) => [i + 1, o.id, o.name, o.kind, o.isAddOn ? 'yes' : 'no', o.eligibility, o.score, o.scoreParts.coverage, o.scoreParts.needs, o.scoreParts.preExisting, o.scoreParts.affordability, o.scoreParts.suitability, o.premium.annual, o.premium.low, o.premium.high, r.country.currency, o.coverageLabel, o.copayPct, o.pedExcluded ? 'excluded' : o.pedWaitMonths, o.labels.join('; '), o.why.join('; '), o.watch.join('; ')]);
+    return [head].concat(rows).map(row => row.map(q).join(',')).join('\n') + '\n';
+  }
+
+  function text(r) {
+    const L = [];
+    L.push('FindPolicy · ' + r.country.name + ' · ' + r.household.description);
+    L.push('');
+    r.summary.forEach(s => L.push('* ' + s));
+    L.push('', 'WHAT THE SELLER WILL CHECK');
+    r.underwriting.members.forEach(u => L.push('  ' + u.name + ' (' + u.age + '): ' + u.outcome + (u.medicalTestsLikely ? ' · tests: ' + u.tests.join(', ') : '')));
+    L.push('', 'TOP FACTORS: ' + r.underwriting.checklist.factors.filter(f => f.relevance === 'high').map(f => f.name).join('; '));
+    L.push('', 'OPTIONS (score / est. premium a year)');
+    r.options.forEach((o, i) => L.push('  ' + String(i + 1).padStart(2) + '. ' + String(o.score).padStart(3) + '  ' + prem(o, r).padEnd(26) + ' ' + o.name + (o.labels.length ? '  [' + o.labels.join(', ') + ']' : '')));
+    if (r.strategy) {
+      L.push('', 'ONE POLICY OR SEPARATE?  ' + r.strategy.verdict);
+      r.strategy.split.forEach(g => L.push('  ' + g.group + ': ' + (g.plan || 'none') + (g.annual !== null ? ' · ' + m(g.annual, r) : '')));
+    }
+    if (r.ineligible.length) L.push('', 'NOT AVAILABLE: ' + r.ineligible.map(x => x.name).join('; '));
+    L.push('', DISCLAIMER);
+    return L.join('\n') + '\n';
+  }
+
+  return { markdown, csv, text, DISCLAIMER };
+});
+</script>
+<script>
+{
+const DATA = JSON.parse(document.getElementById('fp-data').textContent);
+const SCEN = DATA.scenarios || [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PRIORITIES = Object.assign({}, DATA.featureKeys, { no_copay: 'No co-pay', low_premium: 'Lowest premium' });
+const REL = { self: 'You', spouse: 'Spouse', child: 'Child', parent: 'Parent' };
+const PRESETS = [
+  ['Myself', [{ relation: 'self', age: 32 }]],
+  ['Couple', [{ relation: 'self', age: 32 }, { relation: 'spouse', age: 30 }]],
+  ['Family', [{ relation: 'self', age: 36 }, { relation: 'spouse', age: 34 }, { relation: 'child', age: 6 }, { relation: 'child', age: 3 }]],
+  ['Parents', [{ relation: 'parent', age: 64 }, { relation: 'parent', age: 60 }]],
+  ['Family + parents', [{ relation: 'self', age: 36 }, { relation: 'spouse', age: 34 }, { relation: 'child', age: 5 }, { relation: 'parent', age: 65 }, { relation: 'parent', age: 61 }]],
+  ['Child only', [{ relation: 'child', age: 8 }]]
+];
+const PARTS = [['coverage', 'Coverage fit', '--c1'], ['needs', 'Your priorities', '--c2'], ['preExisting', 'Pre-existing conditions', '--c3'], ['affordability', 'Affordability', '--c4'], ['suitability', 'Suitability', '--c5']];
+const START = { country: 'IN', residency: 'citizen', employment: 'employee', hasPriorCover: false, newResident: false, desiredTier: 3, sumInsured: 1000000, budget: 60000, annualIncome: '', priorities: ['maternity', 'no_copay', 'broad_network'], members: [{ relation: 'self', age: 34, conditions: [] }, { relation: 'spouse', age: 31, conditions: [] }, { relation: 'child', age: 4, conditions: [] }] };
+let state = load() || JSON.parse(JSON.stringify(START));
+let compare = null;
+let last = null;
+const openM = new Set();
+function healthSummary(m) {
+  const names = (m.conditions || []).map(id => (DATA.conditions.find(c => c.id === id) || { name: id }).name.split(' (')[0]);
+  if (m.smoker) names.push('smoker');
+  return names.length ? names.join(', ') : 'nothing declared';
+}
+
+function load() { try { const s = localStorage.getItem('findpolicy.v1'); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function save() { try { localStorage.setItem('findpolicy.v1', JSON.stringify(state)); } catch (e) {} }
+function C() { return DATA.countries.find(c => c.code === state.country) || DATA.countries[0]; }
+function money(n) { return FindPolicy.money(n, C()); }
+
+function initStatic() {
+  $('country').innerHTML = DATA.countries.map(c => '<option value="' + c.code + '">' + esc(c.name) + '</option>').join('');
+  $('example').innerHTML += SCEN.map((s, i) => '<option value="' + i + '">' + esc(s.title) + '</option>').join('');
+  $('presets').innerHTML = PRESETS.map((p, i) => '<button type="button" class="chip" data-p="' + i + '">' + p[0] + '</button>').join('');
+  $('priorities').innerHTML = Object.keys(PRIORITIES).map(k => '<button type="button" class="chip" data-k="' + k + '" aria-pressed="false">' + esc(PRIORITIES[k]) + '</button>').join('');
+  $('foot').innerHTML = esc(FindPolicyReport.DISCLAIMER) + ' Data reviewed ' + esc(DATA.lastReviewed) + '. Engine ' + esc(FindPolicy.VERSION) + '.';
+}
+
+function renderInputs() {
+  const c = C();
+  $('country').value = state.country;
+  $('residency').value = state.residency;
+  $('employment').value = state.employment;
+  $('empWrap').style.display = c.code === 'DE' ? 'block' : 'none';
+  $('resRow').style.gridTemplateColumns = c.code === 'DE' ? '' : 'minmax(0,1fr)';
+  $('newResWrap').style.display = c.code === 'CA' ? 'flex' : 'none';
+  $('prior').checked = !!state.hasPriorCover;
+  $('newres').checked = !!state.newResident;
+  $('tiers').innerHTML = c.tiers.map((t, i) => '<button type="button" data-t="' + (i + 1) + '" aria-pressed="' + (state.desiredTier === i + 1) + '" title="' + esc(t) + '">' + (i + 1) + '. ' + esc(t.split(' (')[0]) + '</button>').join('');
+  $('tierHint').textContent = c.tiers[state.desiredTier - 1];
+  $('siWrap').style.display = c.coverageModel === 'sum_insured' ? 'block' : 'none';
+  if (c.coverageModel === 'sum_insured') {
+    if (!c.siOptions.includes(Number(state.sumInsured))) state.sumInsured = c.defaultSI;
+    $('si').innerHTML = c.siOptions.map(v => '<option value="' + v + '"' + (v === Number(state.sumInsured) ? ' selected' : '') + '>' + esc(money(v)) + '</option>').join('');
+  }
+  $('cur1').textContent = c.currency;
+  $('budget').value = state.budget || '';
+  $('income').value = state.annualIncome || '';
+  document.querySelectorAll('#priorities .chip').forEach(b => b.setAttribute('aria-pressed', state.priorities.includes(b.dataset.k)));
+  $('members').innerHTML = state.members.map((m, i) => '<div class="member">' +
+    '<div class="mtop"><select data-i="' + i + '" data-f="relation" aria-label="Relationship">' + Object.keys(REL).map(r => '<option value="' + r + '"' + (m.relation === r ? ' selected' : '') + '>' + REL[r] + '</option>').join('') + '</select>' +
+    '<input type="number" min="0" max="110" data-i="' + i + '" data-f="age" value="' + esc(m.age) + '" aria-label="Age">' +
+    '<button type="button" data-rm="' + i + '" aria-label="Remove person"' + (state.members.length < 2 ? ' disabled' : '') + '>✕</button></div>' +
+    '<details class="health" data-open="' + i + '"' + (openM.has(i) ? ' open' : '') + '><summary>Health: ' + esc(healthSummary(m)) + '</summary><div class="mopts">' + DATA.conditions.map(cd => '<button type="button" class="chip" data-i="' + i + '" data-c="' + cd.id + '" aria-pressed="' + (m.conditions || []).includes(cd.id) + '" title="' + esc(cd.name) + '">' + esc(cd.name.split(' (')[0]) + '</button>').join('') +
+    '<button type="button" class="chip" data-i="' + i + '" data-s="1" aria-pressed="' + !!m.smoker + '">Smoker</button></div></details></div>').join('');
+}
+
+function run() {
+  save();
+  const input = Object.assign({}, state, { annualIncome: state.annualIncome === '' ? null : state.annualIncome });
+  try { last = FindPolicy.evaluate(DATA, input); }
+  catch (e) { $('results').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; return; }
+  const base = last.options.filter(o => !o.isAddOn);
+  if (!compare || !compare.every(id => last.options.some(o => o.id === id))) compare = base.slice(0, 3).map(o => o.id);
+  renderResults(last);
+}
+
+function bar(o, max) {
+  return '<div class="bar"><div class="track" role="img" aria-label="Score ' + o.score + ' of 100">' +
+    PARTS.map(p => '<span style="width:' + (o.scoreParts[p[0]]) + '%;background:var(' + p[2] + ')" title="' + p[1] + ': ' + o.scoreParts[p[0]] + '"></span>').join('') +
+    '</div><span class="score">' + o.score + '</span></div>';
+}
+
+function priceCell(o) {
+  if (!o.premium.annual) return '<div class="price">Free<small>no premium</small></div>';
+  return '<div class="price">' + esc(money(o.premium.annual)) + '<small>' + esc(money(o.premium.low)) + ' – ' + esc(money(o.premium.high)) + '</small></div>';
+}
+
+function optRow(o, i) {
+  return '<div class="opt"><div class="rank">' + (i + 1) + '</div>' +
+    '<div class="oname">' + esc(o.name) + '<small>' + esc(o.kind) + (o.eligibility === 'check' ? ' · eligibility to confirm' : '') + '</small>' +
+    o.labels.map(l => '<span class="tag' + (l === 'Best match' ? ' best' : '') + '">' + esc(l) + '</span>').join('') + '</div>' +
+    bar(o) + priceCell(o) +
+    '<details class="more"><summary>Why, watch-outs and details</summary><ul>' +
+    o.why.map(w => '<li>' + esc(w) + '</li>').join('') + o.watch.map(w => '<li><b>Watch:</b> ' + esc(w) + '</li>').join('') +
+    '<li><b>Underwriting:</b> ' + esc(o.underwriting) + '</li>' +
+    '<li><b>Pros:</b> ' + esc(o.pros.join('; ')) + '</li><li><b>Cons:</b> ' + esc(o.cons.join('; ')) + '</li>' +
+    (o.premium.notes.length ? '<li><b>Premium:</b> ' + esc(o.premium.notes.join('; ')) + '</li>' : '') + '</ul>' +
+    '<label class="cmpbox"><input type="checkbox" data-cmp="' + esc(o.id) + '"' + (compare.includes(o.id) ? ' checked' : '') + '> Compare</label></details></div>';
+}
+
+function renderResults(r) {
+  const c = C();
+  const base = r.options.filter(o => !o.isAddOn);
+  const adds = r.options.filter(o => o.isAddOn);
+  const best = base[0];
+  const st = r.strategy;
+  const split = st && st.prefer === 'split' && st.split.every(g => g.plan);
+  let head = '';
+  if (split) head = '<div><h2>Separate policies for ' + esc(r.household.description) + '</h2><ul class="lines">' + r.summary.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>' +
+    '<div class="slab"><span>Total for separate policies, a year</span><b>' + esc(money(st.splitTotal)) + '</b><span>' + (st.combined ? 'One combined policy: ' + esc(money(st.combined.annual)) : 'No single plan covers everyone') + '</span></div>';
+  else if (best) head = '<div><h2>' + esc(best.name) + ' fits best</h2><ul class="lines">' + r.summary.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>' +
+    '<div class="slab"><span>Estimated premium a year</span><b>' + (best.premium.annual ? esc(money(best.premium.low)) + '–' + esc(money(best.premium.high).replace(/^[^\d]*/, '')) : 'Free') + '</b><span>Score ' + best.score + ' of 100 · indicative, not a quote</span></div>';
+  else head = '<div><h2>No plan fits yet</h2><p>' + esc(r.summary[0]) + '</p></div>';
+
+  const m = r.underwriting.members;
+  const cmp = compare.map(id => r.options.find(o => o.id === id)).filter(Boolean);
+  const fk = Object.keys(DATA.featureKeys);
+  const dots = v => '●'.repeat(Math.round(v * 4)) + '<span style="opacity:.25">' + '●'.repeat(4 - Math.round(v * 4)) + '</span>';
+
+  $('results').innerHTML =
+    '<div class="verdict">' + head + '</div>' +
+    '<nav class="nav" aria-label="Sections"><a class="navme" href="#details">Your details</a><a href="#options">Options</a><a href="#checks">Seller checks</a>' + (st ? '<a href="#split">One or separate</a>' : '') + '<a href="#compare">Compare</a><a href="#rules">Country rules</a><a href="#export">Export</a></nav>' +
+
+    '<section id="options"><h2>Options ranked for you</h2><div class="legend">' + PARTS.map(p => '<span><i style="background:var(' + p[2] + ')"></i>' + p[1] + '</span>').join('') + '</div>' +
+    (base.length ? base.map(optRow).join('') : '<div class="empty">No single plan in ' + esc(c.name) + ' covers this whole household. See the separate-policy option below.</div>') +
+    (adds.length ? '<h3 style="margin-top:18px">Add-ons to pair with a base plan</h3>' + adds.map(optRow).join('') : '') +
+    (r.baselines.length ? '<p class="small" style="margin-top:12px"><b>Public baseline:</b> ' + r.baselines.map(b => esc(b.name) + ' (' + esc(b.cons.join('; ')) + ')').join('; ') + '</p>' : '') +
+    (r.ineligible.length ? '<details style="margin-top:12px"><summary class="small" style="cursor:pointer;font-weight:700">Not available to this household (' + r.ineligible.length + ')</summary><ul class="small">' + r.ineligible.map(x => '<li><b>' + esc(x.name) + '</b>: ' + esc(x.reasons.join('; ')) + '</li>').join('') + '</ul></details>' : '') +
+    '</section>' +
+
+    '<section id="checks"><h2>What the seller will check</h2><div class="cards">' + m.map(u => '<div class="card"><h3>' + esc(u.name) + ' · ' + u.age + '</h3><p class="small">' + esc(REL[u.relation] || u.relation) + ' · age band ' + esc(u.ageBand) + '</p>' +
+      '<span class="badge b-' + u.outcomeLevel + '">' + esc({ standard: 'Standard', conditions: 'With conditions', loading: 'Loading likely', referral: 'Referral' }[u.outcomeLevel]) + '</span><p style="margin-top:6px;font-size:14px">' + esc(u.outcome) + '</p>' +
+      '<ul>' + u.conditions.map(cd => '<li><b>' + esc(cd.name) + ':</b> ' + esc(cd.sellerResponse) + (cd.typicalLoadingPct ? ' (about +' + cd.typicalLoadingPct + '%)' : '') + '</li>').join('') +
+      u.flags.map(f => '<li>' + esc(f) + '</li>').join('') +
+      (u.medicalTestsLikely ? '<li><b>Tests likely:</b> ' + esc(u.tests.join(', ')) + '</li>' : '<li>No medical tests expected</li>') + '</ul></div>').join('') + '</div>' +
+      '<h3 style="margin:22px 0 8px">Underwriting factors in ' + esc(c.name) + '</h3><div class="scroll"><table class="stack"><thead><tr><th>Factor</th><th>Weight here</th><th>You</th><th>What the seller checks</th><th>In ' + esc(c.name) + '</th></tr></thead><tbody>' +
+      r.underwriting.checklist.factors.map(f => '<tr><td data-l="Factor"><b>' + esc(f.name) + '</b></td><td data-l="Weight here"><span class="lvl lvl-' + f.relevance.split(' ')[0] + '">' + esc(f.relevance) + '</span></td><td data-l="Applies to you">' + (f.appliesToYou && f.relevance !== 'not used' ? 'Yes' : '–') + '</td><td data-l="Seller checks">' + esc(f.sellerChecks) + '</td><td data-l="Country note">' + esc(f.countryNote) + '</td></tr>').join('') +
+      '</tbody></table></div><h3 style="margin:22px 0 8px">Documents to have ready</h3><ul class="docs">' + r.underwriting.checklist.documents.map((d, i) => '<li><label class="check" style="font-weight:500"><input type="checkbox" id="doc' + i + '"> ' + esc(d) + '</label></li>').join('') + '</ul></section>' +
+
+    (st ? '<section id="split"><h2>One policy or separate policies?</h2><p>' + esc(st.verdict) + '</p><div class="strategy">' +
+      (st.combined ? '<div class="card' + (st.prefer === 'combined' ? ' win' : '') + '"><h3>Everyone on one policy</h3><p>' + esc(st.combined.plan) + '</p><p><b>' + esc(money(st.combined.annual)) + '</b> a year · score ' + st.combined.score + '</p></div>' : '') +
+      '<div class="card' + (st.prefer === 'split' ? ' win' : '') + '"><h3>Separate policies</h3>' + st.split.map(g => '<p><b>' + esc(g.group) + ':</b> ' + esc(g.plan || 'none available') + (g.annual !== null ? ' · ' + esc(money(g.annual)) : '') + '</p>').join('') + '<p><b>Total ' + esc(money(st.splitTotal)) + '</b> a year</p></div></div>' +
+      st.groups.map(g => '<h3 style="margin-top:18px">Best options for ' + esc(g.description) + '</h3>' + g.options.filter(o => !o.isAddOn).slice(0, 3).map((o, i) => optRow(o, i)).join('')).join('') + '</section>' : '') +
+
+    '<section id="compare"><h2>Compare side by side</h2><p class="small">Tick "Compare" under any option to add or remove it (up to 4).</p>' +
+    (cmp.length ? '<div class="scroll"><table><thead><tr><th></th>' + cmp.map(o => '<th>' + esc(o.name) + '</th>').join('') + '</tr></thead><tbody>' +
+      '<tr><th>Score</th>' + cmp.map(o => '<td class="num"><b>' + o.score + '</b>/100</td>').join('') + '</tr>' +
+      '<tr><th>Premium a year</th>' + cmp.map(o => '<td class="num">' + (o.premium.annual ? esc(money(o.premium.low)) + ' – ' + esc(money(o.premium.high)) : 'Free') + '</td>').join('') + '</tr>' +
+      '<tr><th>Coverage level</th>' + cmp.map(o => '<td>' + esc(o.coverageLabel) + '</td>').join('') + '</tr>' +
+      (c.coverageModel === 'sum_insured' ? '<tr><th>Sum insured range</th>' + cmp.map(o => '<td>' + (o.siRange ? esc(money(o.siRange[0])) + ' – ' + esc(money(o.siRange[1])) : '–') + '</td>').join('') + '</tr>' : '') +
+      '<tr><th>Co-pay</th>' + cmp.map(o => '<td class="num">' + o.copayPct + '%</td>').join('') + '</tr>' +
+      '<tr><th>Pre-existing wait</th>' + cmp.map(o => '<td>' + (o.pedExcluded ? 'Excluded' : o.pedWaitMonths + ' months') + '</td>').join('') + '</tr>' +
+      '<tr><th>Underwriting</th>' + cmp.map(o => '<td>' + esc(o.underwriting) + '</td>').join('') + '</tr>' +
+      fk.map(k => '<tr><th>' + esc(DATA.featureKeys[k]) + '</th>' + cmp.map(o => '<td class="dots" title="' + Math.round((o.features[k] || 0) * 100) + '%">' + dots(o.features[k] || 0) + '</td>').join('') + '</tr>').join('') +
+      '<tr><th>Pros</th>' + cmp.map(o => '<td>' + esc(o.pros.join('; ')) + '</td>').join('') + '</tr>' +
+      '<tr><th>Cons</th>' + cmp.map(o => '<td>' + esc(o.cons.join('; ')) + '</td>').join('') + '</tr>' +
+      '</tbody></table></div>' : '<div class="empty">Choose options to compare.</div>') + '</section>' +
+
+    '<section id="rules"><h2>Rules to know in ' + esc(c.name) + '</h2><p>' + esc(c.publicSystem) + '</p><p class="small">Regulator: ' + esc(c.regulator) + '</p><ul>' + c.keyRules.map(k => '<li>' + esc(k) + '</li>').join('') + '<li>' + esc(c.waiting.note) + '</li></ul>' +
+    '<p class="small">Confirm with: ' + c.sources.map(s => '<a href="' + esc(s.u) + '" target="_blank" rel="noopener">' + esc(s.t) + '</a>').join(' · ') + '</p></section>' +
+
+    '<section id="export"><h2>Export for review</h2><p class="small">Copy the full report into an email, a document or a spreadsheet.</p><div class="btns">' +
+    '<button type="button" data-copy="md">Copy report (Markdown)</button><button type="button" data-copy="csv">Copy comparison (CSV)</button><button type="button" data-copy="json">Copy data (JSON)</button>' +
+    (window.self === window.top ? '<button type="button" data-dl="md">Download report</button><button type="button" data-dl="csv">Download CSV</button><button type="button" id="print">Print</button>' : '') +
+    '<span id="copied" class="small" role="status"></span></div><pre id="preview">' + esc(FindPolicyReport.markdown(r).slice(0, 1800)) + '…</pre></section>';
+}
+
+function out(kind) { return kind === 'md' ? FindPolicyReport.markdown(last) : kind === 'csv' ? FindPolicyReport.csv(last) : JSON.stringify(last, null, 2); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,input[type=checkbox]');
+  if (!t) return;
+  if (t.dataset.p !== undefined) { state.members = JSON.parse(JSON.stringify(PRESETS[t.dataset.p][1])).map(m => Object.assign({ conditions: [] }, m)); renderInputs(); run(); }
+  else if (t.dataset.k) { const k = t.dataset.k; state.priorities = state.priorities.includes(k) ? state.priorities.filter(x => x !== k) : state.priorities.concat(k); renderInputs(); run(); }
+  else if (t.dataset.t) { state.desiredTier = Number(t.dataset.t); renderInputs(); run(); }
+  else if (t.dataset.rm !== undefined) { state.members.splice(Number(t.dataset.rm), 1); openM.clear(); renderInputs(); run(); }
+  else if (t.dataset.c) { const m = state.members[t.dataset.i]; m.conditions = m.conditions || []; m.conditions = m.conditions.includes(t.dataset.c) ? m.conditions.filter(x => x !== t.dataset.c) : m.conditions.concat(t.dataset.c); renderInputs(); run(); }
+  else if (t.dataset.s) { const m = state.members[t.dataset.i]; m.smoker = !m.smoker; renderInputs(); run(); }
+  else if (t.id === 'addMember') { state.members.push({ relation: 'child', age: 5, conditions: [] }); renderInputs(); run(); }
+  else if (t.id === 'reset') { state = JSON.parse(JSON.stringify(START)); compare = null; renderInputs(); run(); }
+  else if (t.dataset.cmp) { const id = t.dataset.cmp; compare = compare.includes(id) ? compare.filter(x => x !== id) : compare.concat(id).slice(-4); renderResults(last); }
+  else if (t.dataset.copy) {
+    const msg = $('copied');
+    navigator.clipboard.writeText(out(t.dataset.copy)).then(() => { msg.textContent = 'Copied.'; }, () => { msg.textContent = 'Copy was blocked: select the preview text instead.'; $('preview').textContent = out(t.dataset.copy); });
+  }
+  else if (t.dataset.dl) {
+    const blob = new Blob([out(t.dataset.dl)], { type: t.dataset.dl === 'csv' ? 'text/csv' : 'text/markdown' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'findpolicy-' + state.country.toLowerCase() + '.' + t.dataset.dl; a.click();
+  }
+  else if (t.id === 'print') window.print();
+});
+
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (d.dataset && d.dataset.open !== undefined) { const i = Number(d.dataset.open); if (d.open) openM.add(i); else openM.delete(i); }
+}, true);
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.f) { const m = state.members[t.dataset.i]; m[t.dataset.f] = t.dataset.f === 'age' ? Math.max(0, Math.min(110, Number(t.value) || 0)) : t.value; renderInputs(); run(); return; }
+  switch (t.id) {
+    case 'country': state.country = t.value; state.sumInsured = C().defaultSI; state.budget = null; compare = null; break;
+    case 'residency': state.residency = t.value; break;
+    case 'employment': state.employment = t.value; break;
+    case 'prior': state.hasPriorCover = t.checked; break;
+    case 'newres': state.newResident = t.checked; break;
+    case 'si': state.sumInsured = Number(t.value); break;
+    case 'budget': state.budget = t.value ? Number(t.value) : null; break;
+    case 'income': state.annualIncome = t.value ? Number(t.value) : ''; break;
+    case 'example': if (t.value === '') return; {
+      const s = JSON.parse(JSON.stringify(SCEN[Number(t.value)]));
+      state = Object.assign({}, START, { employment: 'employee', hasPriorCover: false, newResident: false, annualIncome: '', budget: null }, s);
+      state.members = s.members.map(m => Object.assign({ conditions: [] }, m)); compare = null; t.value = '';
+    } break;
+    default: return;
+  }
+  renderInputs(); run();
+});
+
+initStatic();
+renderInputs();
+run();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+rank,plan_id,plan,type,add_on,eligibility,score,coverage,needs,pre_existing,affordability,suitability,premium_estimate,premium_low,premium_high,currency,coverage_level,copay_pct,ped_wait_months,labels,why,watch
+1,ca-supervisa,Visitor and Super Visa emergency plan,Visitor plan,no,eligible,75,30,10,5.3,20,10,7560,6048,9450,CAD,Standard supplementary,0,excluded,Best match,Matches your coverage level: Standard supplementary; Within your budget,Pre-existing conditions only if stable and bought as an option

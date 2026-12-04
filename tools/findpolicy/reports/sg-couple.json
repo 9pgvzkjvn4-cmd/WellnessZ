@@ -1,0 +1,757 @@
+{
+  "tool": "FindPolicy",
+  "version": "1.0.0",
+  "dataReviewed": "2026-12",
+  "country": {
+    "code": "SG",
+    "name": "Singapore",
+    "currency": "SGD",
+    "locale": "en-SG",
+    "regulator": "Ministry of Health (MOH) and Monetary Authority of Singapore (MAS)",
+    "publicSystem": "MediShield Life covers every citizen and permanent resident for life, including pre-existing conditions. Integrated Shield Plans (IPs) add private-insurer cover for higher ward classes and private hospitals; MediSave can pay part of the premium.",
+    "keyRules": [
+      "MediShield Life is compulsory for citizens and PRs and cannot exclude pre-existing conditions.",
+      "Integrated Shield Plan riders sold since April 2019 must have at least 5% co-payment.",
+      "MediSave can pay the MediShield Life premium and part of the IP premium (Additional Withdrawal Limits apply).",
+      "Do not cancel an existing IP before the new one confirms terms: existing conditions may be excluded on the new plan.",
+      "Foreigners on Work Permits or S Passes must have employer-provided medical insurance meeting MOM minimums."
+    ],
+    "waiting": {
+      "initialDays": 0,
+      "pedMonths": 0,
+      "specificDiseaseMonths": 0,
+      "maternityMonths": 0,
+      "note": "MediShield Life covers pre-existing conditions (serious ones may carry a 30% additional premium for 10 years). The private part of an Integrated Shield Plan is underwritten and can exclude pre-existing conditions."
+    },
+    "sources": [
+      {
+        "t": "MOH: MediShield Life",
+        "u": "https://www.moh.gov.sg/managing-expenses/schemes-and-subsidies/medishield-life"
+      },
+      {
+        "t": "CPF Board: MediSave and IPs",
+        "u": "https://www.cpf.gov.sg"
+      },
+      {
+        "t": "compareFIRST (MAS-backed comparison)",
+        "u": "https://www.comparefirst.sg"
+      }
+    ],
+    "tiers": [
+      "MediShield Life only (B2/C wards)",
+      "Public hospital B1 ward",
+      "Public hospital A ward",
+      "Private hospital"
+    ],
+    "coverageModel": "tier"
+  },
+  "input": {
+    "country": "SG",
+    "residency": "citizen",
+    "employment": "employee",
+    "annualIncome": null,
+    "hasPriorCover": false,
+    "newResident": false,
+    "members": [
+      {
+        "name": "Wei",
+        "relation": "self",
+        "age": 54,
+        "smoker": false,
+        "bmi": null,
+        "conditions": []
+      },
+      {
+        "name": "Lin",
+        "relation": "spouse",
+        "age": 51,
+        "smoker": false,
+        "bmi": null,
+        "conditions": [
+          "hypertension"
+        ]
+      }
+    ],
+    "desiredTier": 4,
+    "sumInsured": null,
+    "budget": 5000,
+    "priorities": [
+      "private_room",
+      "no_copay"
+    ]
+  },
+  "household": {
+    "types": [
+      "couple"
+    ],
+    "description": "you and your spouse",
+    "size": 2
+  },
+  "underwriting": {
+    "members": [
+      {
+        "name": "Wei",
+        "relation": "self",
+        "age": 54,
+        "ageBand": "51–60",
+        "riskPoints": 2,
+        "outcome": "Standard acceptance; age-related tests possible",
+        "outcomeLevel": "conditions",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [],
+        "flags": []
+      },
+      {
+        "name": "Lin",
+        "relation": "spouse",
+        "age": 51,
+        "ageBand": "51–60",
+        "riskPoints": 3,
+        "outcome": "Accepted with waiting period or exclusion for declared conditions",
+        "outcomeLevel": "conditions",
+        "medicalTestsLikely": false,
+        "tests": [],
+        "conditions": [
+          {
+            "id": "hypertension",
+            "name": "High blood pressure",
+            "severity": 1,
+            "sellerResponse": "MediShield Life covers it; IP may add an exclusion",
+            "typicalLoadingPct": 0,
+            "note": "Declare it; minor conditions are often accepted by the private insurer. Controlled on one or two medicines is usually accepted, sometimes with a small loading or waiting period."
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "checklist": {
+      "factors": [
+        {
+          "id": "age",
+          "name": "Age of each insured member",
+          "relevance": "high",
+          "countryNote": "IP premiums climb steeply after 50 and are mostly paid from MediSave up to withdrawal limits.",
+          "sellerChecks": "Entry age against the product's minimum and maximum, the age band used for pricing, and whether age triggers a pre-policy medical check.",
+          "evidence": [
+            "Date-of-birth proof (passport, national ID, birth certificate)"
+          ],
+          "impact": "Premium rises by age band; older entrants may need medical tests, co-payment or a senior-specific product.",
+          "appliesToYou": true
+        },
+        {
+          "id": "residency",
+          "name": "Country of residence and residency status",
+          "relevance": "high",
+          "countryNote": "Citizens and PRs get MediShield Life; foreigners need private or employer cover.",
+          "sellerChecks": "That the person lives where the policy is sold, their status (citizen, permanent resident, work-visa holder, visitor) and, in some markets, the city or zone, which sets the price and network.",
+          "evidence": [
+            "Address proof",
+            "Visa or residence permit",
+            "Tax or social-security number where required"
+          ],
+          "impact": "Decides which products can be sold at all (public scheme, local private plan, expat or visitor plan) and the zone price.",
+          "appliesToYou": true
+        },
+        {
+          "id": "pre_existing",
+          "name": "Pre-existing conditions (PED)",
+          "relevance": "high",
+          "countryNote": "Private IP component is fully underwritten.",
+          "sellerChecks": "Every diagnosed condition, its date of diagnosis, current medication, hospital stays and surgeries, usually over the last 2 to 5 years, through a health declaration.",
+          "evidence": [
+            "Health declaration form",
+            "Prescriptions",
+            "Discharge summaries",
+            "Recent test reports"
+          ],
+          "impact": "Depending on country: waiting period before the condition is covered, a premium loading, a permanent exclusion, referral to an underwriter, or decline. Community-rated and guaranteed-issue markets cannot price on health but may still apply waiting periods.",
+          "appliesToYou": true
+        },
+        {
+          "id": "kyc",
+          "name": "Identity and know-your-customer checks",
+          "relevance": "medium",
+          "countryNote": "NRIC or FIN.",
+          "sellerChecks": "Identity of the proposer and payer, and sanctions screening.",
+          "evidence": [
+            "Photo ID",
+            "Tax ID",
+            "Bank account in proposer's name"
+          ],
+          "impact": "Policy cannot be issued without it.",
+          "appliesToYou": true
+        },
+        {
+          "id": "prior_cover",
+          "name": "Previous insurance and claims history",
+          "relevance": "medium",
+          "countryNote": "Switching IP insurer means new underwriting: existing conditions may become exclusions.",
+          "sellerChecks": "Continuous prior cover, its waiting periods already served, and past claims.",
+          "evidence": [
+            "Previous policy schedule",
+            "Claims history",
+            "Portability or transfer form",
+            "Certificate of creditable coverage"
+          ],
+          "impact": "Continuity credit can shorten or remove waiting periods (portability in India, switch terms in UK, transfer certificates in Australia); a gap can add loadings.",
+          "appliesToYou": false
+        },
+        {
+          "id": "pregnancy",
+          "name": "Pregnancy or planned pregnancy",
+          "relevance": "medium",
+          "countryNote": "Maternity complications only after a waiting period on some plans.",
+          "sellerChecks": "Whether a member is pregnant at application or plans a pregnancy soon.",
+          "evidence": [
+            "Declaration"
+          ],
+          "impact": "A current pregnancy is usually excluded as pre-existing; maternity benefits normally have a 9 to 48 month waiting period.",
+          "appliesToYou": false
+        },
+        {
+          "id": "income_eligibility",
+          "name": "Income and public-scheme eligibility",
+          "relevance": "medium",
+          "countryNote": "Premium subsidies for MediShield Life by income.",
+          "sellerChecks": "Income that decides subsidies, public-scheme eligibility or whether private cover is allowed (for example the German statutory threshold or US premium tax credits).",
+          "evidence": [
+            "Tax return",
+            "Payslips"
+          ],
+          "impact": "Changes which option is cheapest or even permitted.",
+          "appliesToYou": false
+        },
+        {
+          "id": "relationship",
+          "name": "Relationship of each member to the proposer",
+          "relevance": "low",
+          "countryNote": "Each person holds their own plan; parents can pay for children's IPs.",
+          "sellerChecks": "Insurable interest: that dependants (spouse, children, parents, in-laws) are allowed on this product, and dependent-child age limits.",
+          "evidence": [
+            "Marriage certificate or partnership proof",
+            "Children's birth certificates"
+          ],
+          "impact": "Some members must go on a separate policy; children usually leave a family policy at a cut-off age (often 18 to 26).",
+          "appliesToYou": true
+        },
+        {
+          "id": "medical_tests",
+          "name": "Pre-policy medical examination",
+          "relevance": "low",
+          "countryNote": "Usually declaration only.",
+          "sellerChecks": "Whether age, sum insured or a declared condition triggers tests, and the results.",
+          "evidence": [
+            "Tests at an insurer-approved centre (blood sugar, lipids, ECG, kidney and liver function, urine, sometimes TMT or echo)"
+          ],
+          "impact": "Abnormal results lead to loading, exclusion or decline; normal results can remove a condition from the PED list.",
+          "appliesToYou": true
+        },
+        {
+          "id": "occupation",
+          "name": "Occupation and hazardous activities",
+          "relevance": "low",
+          "countryNote": "Rarely used.",
+          "sellerChecks": "Hazardous jobs (mining, offshore, armed forces, aviation crew) and adventure sports.",
+          "evidence": [
+            "Declaration",
+            "Employer letter"
+          ],
+          "impact": "Exclusion of injuries from the activity or an occupational loading.",
+          "appliesToYou": true
+        },
+        {
+          "id": "family_history",
+          "name": "Family medical history",
+          "relevance": "low",
+          "countryNote": "Not priced.",
+          "sellerChecks": "Early heart disease, cancer, diabetes or hereditary conditions in parents and siblings.",
+          "evidence": [
+            "Declaration"
+          ],
+          "impact": "May trigger additional tests; rarely priced on its own where genetic-discrimination rules apply.",
+          "appliesToYou": true
+        },
+        {
+          "id": "bmi",
+          "name": "Height, weight and BMI",
+          "relevance": "low",
+          "countryNote": "Asked on the proposal.",
+          "sellerChecks": "BMI band; very high or very low BMI is treated as a risk factor in medically underwritten markets.",
+          "evidence": [
+            "Self-declared height and weight",
+            "Measured at medical test"
+          ],
+          "impact": "BMI above about 32 to 35 commonly attracts a loading or a test; above about 40 may be referred or declined.",
+          "appliesToYou": false
+        },
+        {
+          "id": "tobacco",
+          "name": "Tobacco, nicotine and alcohol use",
+          "relevance": "low",
+          "countryNote": "Not usually priced for IPs.",
+          "sellerChecks": "Current or recent (usually 12 months) smoking, vaping, chewing tobacco and alcohol consumption.",
+          "evidence": [
+            "Declaration",
+            "Cotinine test in some markets"
+          ],
+          "impact": "Smoker loading where the law allows it (for example up to 1.5x under US ACA rules); false declaration can void a claim.",
+          "appliesToYou": false
+        },
+        {
+          "id": "area_of_cover",
+          "name": "Area of cover and travel pattern",
+          "relevance": "low",
+          "countryNote": "Singapore treatment; overseas emergencies on some riders.",
+          "sellerChecks": "Where treatment will be needed: home country only, a region, worldwide excluding the USA, or worldwide.",
+          "evidence": [
+            "Declaration of country of residence and nationality"
+          ],
+          "impact": "Worldwide cover including the USA typically costs about twice cover that excludes it.",
+          "appliesToYou": false
+        },
+        {
+          "id": "enrolment_window",
+          "name": "Enrolment window",
+          "relevance": "not used",
+          "countryNote": "Buy any time; entry-age limits apply on some IPs (often 75).",
+          "sellerChecks": "Whether the purchase falls inside an open-enrolment or guaranteed-issue window, or a qualifying life event.",
+          "evidence": [
+            "Date of event (move, marriage, birth, loss of cover, turning 65)"
+          ],
+          "impact": "Outside the window you may be refused or medically underwritten (for example US Medigap after the 6-month open-enrolment period).",
+          "appliesToYou": true
+        },
+        {
+          "id": "sum_insured_income",
+          "name": "Sum insured against income",
+          "relevance": "not used",
+          "countryNote": "Not used.",
+          "sellerChecks": "That a very high sum insured is in line with the proposer's income and lifestyle (financial underwriting).",
+          "evidence": [
+            "Income proof for high cover (salary slips, tax return)"
+          ],
+          "impact": "Cover may be capped or extra tests requested for high sums insured.",
+          "appliesToYou": false
+        }
+      ],
+      "documents": [
+        "Date-of-birth proof (passport, national ID, birth certificate)",
+        "Address proof",
+        "Visa or residence permit",
+        "Tax or social-security number where required",
+        "Health declaration form",
+        "Prescriptions",
+        "Discharge summaries",
+        "Recent test reports",
+        "Photo ID",
+        "Tax ID",
+        "Bank account in proposer's name"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "sg-ip-private",
+      "name": "Integrated Shield Plan (private hospital)",
+      "kind": "Integrated Shield Plan",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 4,
+      "coverageLabel": "Private hospital",
+      "siRange": null,
+      "copayPct": 10,
+      "pedWaitMonths": 0,
+      "pedExcluded": false,
+      "underwriting": "Medical declaration; pre-existing conditions may be excluded",
+      "features": {
+        "maternity": 0.3,
+        "opd": 0.5,
+        "ped_fast": 0.3,
+        "private_room": 1,
+        "international": 0.1,
+        "mental_health": 0.5,
+        "dental_vision": 0,
+        "wellness": 0.3,
+        "high_limit": 0.9,
+        "chronic": 0.5,
+        "broad_network": 0.9
+      },
+      "premium": {
+        "annual": 5460,
+        "low": 4368,
+        "high": 6825,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Wei",
+            "annual": 2730
+          },
+          {
+            "name": "Lin",
+            "annual": 2730
+          }
+        ],
+        "notes": []
+      },
+      "score": 89,
+      "scoreParts": {
+        "coverage": 30,
+        "needs": 21.9,
+        "preExisting": 9.8,
+        "affordability": 17.2,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Matches your coverage level: Private hospital",
+        "Strong on private room or choice of hospital, no co-pay",
+        "No waiting period for pre-existing conditions"
+      ],
+      "watch": [
+        "About 9% over your budget"
+      ],
+      "pros": [
+        "Private hospitals and specialist of your choice"
+      ],
+      "cons": [
+        "Cash portion above MediSave limits grows with age",
+        "Panel doctors required for best terms"
+      ],
+      "labels": [
+        "Best match"
+      ]
+    },
+    {
+      "id": "sg-ip-a",
+      "name": "Integrated Shield Plan (public hospital A ward)",
+      "kind": "Integrated Shield Plan",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 3,
+      "coverageLabel": "Public hospital A ward",
+      "siRange": null,
+      "copayPct": 10,
+      "pedWaitMonths": 0,
+      "pedExcluded": false,
+      "underwriting": "Medical declaration; pre-existing conditions may be excluded",
+      "features": {
+        "maternity": 0.3,
+        "opd": 0.4,
+        "ped_fast": 0.3,
+        "private_room": 0.7,
+        "international": 0,
+        "mental_health": 0.5,
+        "dental_vision": 0,
+        "wellness": 0.2,
+        "high_limit": 0.8,
+        "chronic": 0.5,
+        "broad_network": 0.75
+      },
+      "premium": {
+        "annual": 3952,
+        "low": 3162,
+        "high": 4940,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Wei",
+            "annual": 1976
+          },
+          {
+            "name": "Lin",
+            "annual": 1976
+          }
+        ],
+        "notes": []
+      },
+      "score": 78,
+      "scoreParts": {
+        "coverage": 19.8,
+        "needs": 18.1,
+        "preExisting": 9.8,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Strong on no co-pay",
+        "No waiting period for pre-existing conditions",
+        "Within your budget"
+      ],
+      "watch": [
+        "Below the coverage level you asked for (Public hospital A ward)"
+      ],
+      "pros": [
+        "Single room in public hospitals with choice of doctor"
+      ],
+      "cons": [
+        "Premiums rise steeply after 60"
+      ],
+      "labels": []
+    },
+    {
+      "id": "sg-ip-rider",
+      "name": "Private-hospital Integrated Shield Plan with rider",
+      "kind": "Integrated Shield Plan",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 4,
+      "coverageLabel": "Private hospital",
+      "siRange": null,
+      "copayPct": 5,
+      "pedWaitMonths": 0,
+      "pedExcluded": false,
+      "underwriting": "Medical declaration; pre-existing conditions may be excluded",
+      "features": {
+        "maternity": 0.4,
+        "opd": 0.6,
+        "ped_fast": 0.3,
+        "private_room": 1,
+        "international": 0.2,
+        "mental_health": 0.6,
+        "dental_vision": 0,
+        "wellness": 0.4,
+        "high_limit": 1,
+        "chronic": 0.6,
+        "broad_network": 0.9
+      },
+      "premium": {
+        "annual": 9100,
+        "low": 7280,
+        "high": 11375,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Wei",
+            "annual": 4550
+          },
+          {
+            "name": "Lin",
+            "annual": 4550
+          }
+        ],
+        "notes": []
+      },
+      "score": 73,
+      "scoreParts": {
+        "coverage": 30,
+        "needs": 23.4,
+        "preExisting": 9.8,
+        "affordability": 0,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Matches your coverage level: Private hospital",
+        "Strong on private room or choice of hospital, no co-pay",
+        "No waiting period for pre-existing conditions"
+      ],
+      "watch": [
+        "About 82% over your budget"
+      ],
+      "pros": [
+        "Out-of-pocket capped at 5% co-payment (usually with an annual cap on panel)"
+      ],
+      "cons": [
+        "Rider premium is cash only, not MediSave",
+        "Expensive after 60"
+      ],
+      "labels": []
+    },
+    {
+      "id": "sg-ip-b1",
+      "name": "Integrated Shield Plan (public hospital B1 ward)",
+      "kind": "Integrated Shield Plan",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 2,
+      "coverageLabel": "Public hospital B1 ward",
+      "siRange": null,
+      "copayPct": 10,
+      "pedWaitMonths": 0,
+      "pedExcluded": false,
+      "underwriting": "Medical declaration; pre-existing conditions may be excluded",
+      "features": {
+        "maternity": 0.2,
+        "opd": 0.3,
+        "ped_fast": 0.3,
+        "private_room": 0.3,
+        "international": 0,
+        "mental_health": 0.5,
+        "dental_vision": 0,
+        "wellness": 0.1,
+        "high_limit": 0.7,
+        "chronic": 0.5,
+        "broad_network": 0.7
+      },
+      "premium": {
+        "annual": 2912,
+        "low": 2330,
+        "high": 3640,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Wei",
+            "annual": 1456
+          },
+          {
+            "name": "Lin",
+            "annual": 1456
+          }
+        ],
+        "notes": []
+      },
+      "score": 63,
+      "scoreParts": {
+        "coverage": 9.6,
+        "needs": 13.1,
+        "preExisting": 9.8,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Strong on no co-pay",
+        "No waiting period for pre-existing conditions",
+        "Within your budget"
+      ],
+      "watch": [
+        "Below the coverage level you asked for (Public hospital B1 ward)",
+        "Weak on private room or choice of hospital"
+      ],
+      "pros": [
+        "Low cost upgrade over MediShield Life",
+        "Mostly payable from MediSave"
+      ],
+      "cons": [
+        "Deductible and co-insurance unless you add a rider"
+      ],
+      "labels": []
+    },
+    {
+      "id": "sg-msl",
+      "name": "MediShield Life only",
+      "kind": "Public scheme",
+      "isAddOn": false,
+      "eligibility": "eligible",
+      "eligibilityNotes": [],
+      "coverageLevel": 1,
+      "coverageLabel": "MediShield Life only (B2/C wards)",
+      "siRange": null,
+      "copayPct": 10,
+      "pedWaitMonths": 0,
+      "pedExcluded": false,
+      "underwriting": "None: automatic for citizens and PRs",
+      "features": {
+        "maternity": 0.2,
+        "opd": 0.2,
+        "ped_fast": 1,
+        "private_room": 0,
+        "international": 0,
+        "mental_health": 0.4,
+        "dental_vision": 0,
+        "wellness": 0,
+        "high_limit": 0.6,
+        "chronic": 0.5,
+        "broad_network": 0.6
+      },
+      "premium": {
+        "annual": 1760,
+        "low": 1408,
+        "high": 2200,
+        "sumInsuredPriced": null,
+        "perMember": [
+          {
+            "name": "Wei",
+            "annual": 880
+          },
+          {
+            "name": "Lin",
+            "annual": 880
+          }
+        ],
+        "notes": []
+      },
+      "score": 54,
+      "scoreParts": {
+        "coverage": 0,
+        "needs": 9.4,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "weights": {
+        "coverage": 30,
+        "needs": 25,
+        "preExisting": 15,
+        "affordability": 20,
+        "suitability": 10
+      },
+      "why": [
+        "Strong on no co-pay",
+        "No waiting period for pre-existing conditions",
+        "Within your budget"
+      ],
+      "watch": [
+        "Below the coverage level you asked for (MediShield Life only (B2/C wards))",
+        "Weak on private room or choice of hospital"
+      ],
+      "pros": [
+        "Lifelong cover, pre-existing conditions included",
+        "Payable fully from MediSave"
+      ],
+      "cons": [
+        "Sized for B2/C wards; deductible and co-insurance apply"
+      ],
+      "labels": [
+        "Lowest cost"
+      ]
+    }
+  ],
+  "addOns": [],
+  "baselines": [],
+  "ineligible": [
+    {
+      "id": "sg-foreigner",
+      "name": "Local medical plan for foreigners",
+      "kind": "Private local",
+      "reasons": [
+        "For foreigners; citizens and PRs use MediShield Life and Integrated Shield Plans"
+      ]
+    }
+  ],
+  "strategy": null,
+  "summary": [
+    "Best match for you and your spouse in Singapore: Integrated Shield Plan (private hospital) (score 89/100), about $4,368 to $6,825 a year.",
+    "Underwriting looks straightforward for everyone declared."
+  ]
+}

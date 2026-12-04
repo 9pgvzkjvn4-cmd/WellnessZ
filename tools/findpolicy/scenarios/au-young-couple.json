@@ -1,0 +1,2 @@
+{ "title": "Australia: couple aged 33 and 29 planning a baby", "country": "AU", "residency": "citizen", "desiredTier": 4, "budget": 7000, "hasPriorCover": false, "priorities": ["maternity", "private_room"],
+  "members": [ { "name": "Sam", "relation": "self", "age": 33 }, { "name": "Kim", "relation": "spouse", "age": 29 } ] }

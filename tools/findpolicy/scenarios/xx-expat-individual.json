@@ -1,0 +1,2 @@
+{ "title": "Expatriate: 45-year-old moving abroad, wants cover outside the USA", "country": "XX", "residency": "work_visa", "sumInsured": 2000000, "desiredTier": 3, "budget": 8000, "priorities": ["international", "opd", "dental_vision"],
+  "members": [ { "name": "Chris", "relation": "self", "age": 45, "smoker": false, "bmi": 31 } ] }

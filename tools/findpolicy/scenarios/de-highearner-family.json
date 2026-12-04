@@ -1,0 +1,3 @@
+{ "title": "Germany: employee earning EUR 95,000, spouse without income, two children", "country": "DE", "residency": "citizen", "employment": "employee", "annualIncome": 95000, "desiredTier": 3,
+  "priorities": ["private_room", "dental_vision"],
+  "members": [ { "name": "Jonas", "relation": "self", "age": 36 }, { "name": "Lea", "relation": "spouse", "age": 34 }, { "name": "Child 1", "relation": "child", "age": 5 }, { "name": "Child 2", "relation": "child", "age": 2 } ] }

@@ -1,0 +1,117 @@
+{
+  "_about": "Underwriting factors a health-policy seller (insurer, broker or agent) checks before issuing a policy. Countries in countries.json say how much each factor matters there. Last reviewed 2026-12.",
+  "factors": [
+    {
+      "id": "age",
+      "name": "Age of each insured member",
+      "sellerChecks": "Entry age against the product's minimum and maximum, the age band used for pricing, and whether age triggers a pre-policy medical check.",
+      "evidence": ["Date-of-birth proof (passport, national ID, birth certificate)"],
+      "impact": "Premium rises by age band; older entrants may need medical tests, co-payment or a senior-specific product."
+    },
+    {
+      "id": "residency",
+      "name": "Country of residence and residency status",
+      "sellerChecks": "That the person lives where the policy is sold, their status (citizen, permanent resident, work-visa holder, visitor) and, in some markets, the city or zone, which sets the price and network.",
+      "evidence": ["Address proof", "Visa or residence permit", "Tax or social-security number where required"],
+      "impact": "Decides which products can be sold at all (public scheme, local private plan, expat or visitor plan) and the zone price."
+    },
+    {
+      "id": "relationship",
+      "name": "Relationship of each member to the proposer",
+      "sellerChecks": "Insurable interest: that dependants (spouse, children, parents, in-laws) are allowed on this product, and dependent-child age limits.",
+      "evidence": ["Marriage certificate or partnership proof", "Children's birth certificates"],
+      "impact": "Some members must go on a separate policy; children usually leave a family policy at a cut-off age (often 18 to 26)."
+    },
+    {
+      "id": "pre_existing",
+      "name": "Pre-existing conditions (PED)",
+      "sellerChecks": "Every diagnosed condition, its date of diagnosis, current medication, hospital stays and surgeries, usually over the last 2 to 5 years, through a health declaration.",
+      "evidence": ["Health declaration form", "Prescriptions", "Discharge summaries", "Recent test reports"],
+      "impact": "Depending on country: waiting period before the condition is covered, a premium loading, a permanent exclusion, referral to an underwriter, or decline. Community-rated and guaranteed-issue markets cannot price on health but may still apply waiting periods."
+    },
+    {
+      "id": "medical_tests",
+      "name": "Pre-policy medical examination",
+      "sellerChecks": "Whether age, sum insured or a declared condition triggers tests, and the results.",
+      "evidence": ["Tests at an insurer-approved centre (blood sugar, lipids, ECG, kidney and liver function, urine, sometimes TMT or echo)"],
+      "impact": "Abnormal results lead to loading, exclusion or decline; normal results can remove a condition from the PED list."
+    },
+    {
+      "id": "bmi",
+      "name": "Height, weight and BMI",
+      "sellerChecks": "BMI band; very high or very low BMI is treated as a risk factor in medically underwritten markets.",
+      "evidence": ["Self-declared height and weight", "Measured at medical test"],
+      "impact": "BMI above about 32 to 35 commonly attracts a loading or a test; above about 40 may be referred or declined."
+    },
+    {
+      "id": "tobacco",
+      "name": "Tobacco, nicotine and alcohol use",
+      "sellerChecks": "Current or recent (usually 12 months) smoking, vaping, chewing tobacco and alcohol consumption.",
+      "evidence": ["Declaration", "Cotinine test in some markets"],
+      "impact": "Smoker loading where the law allows it (for example up to 1.5x under US ACA rules); false declaration can void a claim."
+    },
+    {
+      "id": "occupation",
+      "name": "Occupation and hazardous activities",
+      "sellerChecks": "Hazardous jobs (mining, offshore, armed forces, aviation crew) and adventure sports.",
+      "evidence": ["Declaration", "Employer letter"],
+      "impact": "Exclusion of injuries from the activity or an occupational loading."
+    },
+    {
+      "id": "family_history",
+      "name": "Family medical history",
+      "sellerChecks": "Early heart disease, cancer, diabetes or hereditary conditions in parents and siblings.",
+      "evidence": ["Declaration"],
+      "impact": "May trigger additional tests; rarely priced on its own where genetic-discrimination rules apply."
+    },
+    {
+      "id": "prior_cover",
+      "name": "Previous insurance and claims history",
+      "sellerChecks": "Continuous prior cover, its waiting periods already served, and past claims.",
+      "evidence": ["Previous policy schedule", "Claims history", "Portability or transfer form", "Certificate of creditable coverage"],
+      "impact": "Continuity credit can shorten or remove waiting periods (portability in India, switch terms in UK, transfer certificates in Australia); a gap can add loadings."
+    },
+    {
+      "id": "sum_insured_income",
+      "name": "Sum insured against income",
+      "sellerChecks": "That a very high sum insured is in line with the proposer's income and lifestyle (financial underwriting).",
+      "evidence": ["Income proof for high cover (salary slips, tax return)"],
+      "impact": "Cover may be capped or extra tests requested for high sums insured."
+    },
+    {
+      "id": "pregnancy",
+      "name": "Pregnancy or planned pregnancy",
+      "sellerChecks": "Whether a member is pregnant at application or plans a pregnancy soon.",
+      "evidence": ["Declaration"],
+      "impact": "A current pregnancy is usually excluded as pre-existing; maternity benefits normally have a 9 to 48 month waiting period."
+    },
+    {
+      "id": "income_eligibility",
+      "name": "Income and public-scheme eligibility",
+      "sellerChecks": "Income that decides subsidies, public-scheme eligibility or whether private cover is allowed (for example the German statutory threshold or US premium tax credits).",
+      "evidence": ["Tax return", "Payslips"],
+      "impact": "Changes which option is cheapest or even permitted."
+    },
+    {
+      "id": "enrolment_window",
+      "name": "Enrolment window",
+      "sellerChecks": "Whether the purchase falls inside an open-enrolment or guaranteed-issue window, or a qualifying life event.",
+      "evidence": ["Date of event (move, marriage, birth, loss of cover, turning 65)"],
+      "impact": "Outside the window you may be refused or medically underwritten (for example US Medigap after the 6-month open-enrolment period)."
+    },
+    {
+      "id": "kyc",
+      "name": "Identity and know-your-customer checks",
+      "sellerChecks": "Identity of the proposer and payer, and sanctions screening.",
+      "evidence": ["Photo ID", "Tax ID", "Bank account in proposer's name"],
+      "impact": "Policy cannot be issued without it."
+    },
+    {
+      "id": "area_of_cover",
+      "name": "Area of cover and travel pattern",
+      "sellerChecks": "Where treatment will be needed: home country only, a region, worldwide excluding the USA, or worldwide.",
+      "evidence": ["Declaration of country of residence and nationality"],
+      "impact": "Worldwide cover including the USA typically costs about twice cover that excludes it."
+    }
+  ]
+}
