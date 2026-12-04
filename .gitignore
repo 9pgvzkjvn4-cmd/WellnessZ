@@ -31,3 +31,6 @@ tools/e2e/shots/
 
 # Terraform plan files (may contain secrets)
 *.tfplan
+
+# MyShop sandbox deliverable zip (built by packaging; contents are committed as source)
+MyShop_V_Sandbox.zip
