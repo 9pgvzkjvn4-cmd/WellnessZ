@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<span th:fragment="status(s)" class="badge status-badge"
+      th:classappend="${s == 'IN_SERVICE' or s == 'CLOSED' or s == 'APPROVED' or s == 'VERIFIED' or s == 'LIVE' or s == 'PASS' or s == 'RECEIVED' or s == 'WRITTEN_OFF'} ? 'text-bg-success'
+        : (${s == 'UNDER_REPAIR' or s == 'AWAITING_SIGNOFF' or s == 'PENDING_APPROVAL' or s == 'ACTIONING' or s == 'IN_PROGRESS' or s == 'REQUESTED' or s == 'SUBMITTED' or s == 'CONFIGURING'} ? 'text-bg-warning'
+        : (${s == 'OUT_OF_SERVICE' or s == 'QUARANTINED' or s == 'RECALLED' or s == 'FAIL' or s == 'REJECTED' or s == 'SUSPENDED'} ? 'text-bg-danger'
+        : (${s == 'DISPOSED' or s == 'CANCELLED' or s == 'ARCHIVED'} ? 'text-bg-dark' : 'text-bg-secondary')))"
+      th:text="${s}">STATUS</span>
+
+<nav th:fragment="pager(page, pages)" class="ms-auto" aria-label="pages" th:if="${pages > 1}">
+  <ul class="pagination pagination-sm mb-0">
+    <li class="page-item" th:classappend="${page == 0} ? 'disabled'">
+      <a class="page-link" th:href="@{''(page=${page - 1}, q=${param.q}, site=${param.site}, status=${param.status}, capability=${param.capability}, kind=${param.kind}, view=${param.view}, overdue=${param.overdue}, entity=${param.entity}, action=${param.action})}">&laquo;</a></li>
+    <li class="page-item disabled"><span class="page-link" th:text="${page + 1} + ' / ' + ${pages}">1 / 1</span></li>
+    <li class="page-item" th:classappend="${page + 1 >= pages} ? 'disabled'">
+      <a class="page-link" th:href="@{''(page=${page + 1}, q=${param.q}, site=${param.site}, status=${param.status}, capability=${param.capability}, kind=${param.kind}, view=${param.view}, overdue=${param.overdue}, entity=${param.entity}, action=${param.action})}">&raquo;</a></li>
+  </ul>
+</nav>
+</body>
+</html>

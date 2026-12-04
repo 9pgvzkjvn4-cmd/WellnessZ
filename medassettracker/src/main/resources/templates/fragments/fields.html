@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Editable input for one configurable field (E09-02). Params: f (FieldService.Field), v (current value), locked (boolean) -->
+<div th:fragment="input(f, v, locked)" class="col-md-6 col-lg-4 mb-3">
+  <label class="form-label" th:for="'f_' + ${f.code}">
+    <span th:text="${#messages.msgOrNull(f.labelKey) ?: f.name}">Field</span>
+    <span class="text-danger" th:if="${f.mandatory}">*</span>
+  </label>
+  <th:block th:switch="${locked ? 'LOCKED' : f.type}">
+    <input th:case="'LOCKED'" class="form-control readonly-field" readonly th:value="${v}">
+    <input th:case="'NUMBER'" type="number" step="any" class="form-control" th:id="'f_' + ${f.code}" th:name="${f.code}" th:value="${v}" th:required="${f.mandatory}">
+    <input th:case="'DATE'" type="date" class="form-control" th:id="'f_' + ${f.code}" th:name="${f.code}" th:value="${v}" th:required="${f.mandatory}">
+    <div th:case="'BOOLEAN'" class="form-check mt-2">
+      <input type="checkbox" class="form-check-input" value="true" th:id="'f_' + ${f.code}" th:name="${f.code}" th:checked="${v == true or v == 'true'}">
+    </div>
+    <select th:case="'LIST'" class="form-select" th:id="'f_' + ${f.code}" th:name="${f.code}" th:required="${f.mandatory}">
+      <option value="">-</option>
+      <option th:each="o : ${f.listValues}" th:value="${o}" th:text="${o}" th:selected="${o == v}">o</option>
+    </select>
+    <th:block th:case="'LOOKUP'">
+      <select th:if="${f.lookup == 'SITE'}" class="form-select" th:id="'f_' + ${f.code}" th:name="${f.code}" required data-rooms-for="f_room">
+        <option value="">-</option>
+        <option th:each="s : ${sites}" th:value="${s.id}" th:text="${s.code} + ' - ' + ${s.name}" th:selected="${v != null and s.id == v}">site</option>
+      </select>
+      <select th:if="${f.lookup == 'ROOM'}" class="form-select" th:id="'f_' + ${f.code}" th:name="${f.code}">
+        <option value="">-</option>
+        <option th:each="r : ${rooms}" th:value="${r.id}" th:attr="data-site=${r.site_id}" th:text="${r.code} + ' ' + ${r.name}" th:selected="${v != null and r.id == v}">room</option>
+      </select>
+      <select th:if="${f.lookup == 'USER'}" class="form-select" th:id="'f_' + ${f.code}" th:name="${f.code}">
+        <option value="">-</option>
+        <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.display_name}" th:selected="${v != null and u.id == v}">user</option>
+      </select>
+      <input th:if="${f.lookup == 'DEVICE_TYPE'}" class="form-control readonly-field" readonly th:value="${deviceTypeName}">
+    </th:block>
+    <input th:case="*" type="text" class="form-control" maxlength="500" th:id="'f_' + ${f.code}" th:name="${f.code}" th:value="${v}" th:required="${f.mandatory and f.code != 'asset_tag'}">
+  </th:block>
+</div>
+
+<!-- Read-only display of one field on the asset page -->
+<div th:fragment="show(f, v, a)" class="col-md-6 col-lg-4 mb-2">
+  <div class="small text-muted" th:text="${#messages.msgOrNull(f.labelKey) ?: f.name}">Field</div>
+  <div th:switch="${f.lookup}">
+    <span th:case="'SITE'" th:text="${a.site_code} + ' - ' + ${a.site_name}">site</span>
+    <span th:case="'ROOM'" th:text="${a.room_code != null} ? ${a.room_code} + ' ' + ${a.room_name} : '-'">room</span>
+    <span th:case="'USER'" th:text="${a.custodian_name} ?: '-'">user</span>
+    <span th:case="'DEVICE_TYPE'" th:text="${a.device_type_name} + ' (' + ${a.device_type_code} + ')'">type</span>
+    <span th:case="*" th:text="${v == null or v == ''} ? '-' : (${v == true} ? '✓' : ${v})">value</span>
+  </div>
+</div>
+</body>
+</html>

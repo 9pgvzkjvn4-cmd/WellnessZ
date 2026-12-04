@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.documents}">Documents</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center mb-3 gap-2">
+    <h1 class="h4 mb-0" th:text="#{nav.documents}">Documents</h1>
+    <a class="btn btn-outline-secondary btn-sm ms-auto" th:if="${me.has('DOC_MANAGE')}" th:href="@{/documents/upload(entity='TENANT', entityId=${me.tenantId})}"><i class="bi bi-upload"></i> <span th:text="#{doc.uploadfacility}">Upload facility document</span></a>
+  </div>
+  <ul class="nav nav-pills mb-2">
+    <li class="nav-item"><a class="nav-link py-1" th:classappend="${view == 'expiring'} ? 'active'" th:href="@{/documents(view='expiring')}" th:text="#{doc.expiring}">Expiring (90 days)</a></li>
+    <li class="nav-item"><a class="nav-link py-1" th:classappend="${view == 'all'} ? 'active'" th:href="@{/documents(view='all')}" th:text="#{doc.all}">All</a></li>
+  </ul>
+  <div class="card"><table class="table table-sm table-hover mb-0">
+    <thead><tr><th th:text="#{title}">Title</th><th th:text="#{doc.type}">Type</th><th th:text="#{doc.linked}">Linked to</th><th th:text="#{doc.expiry}">Expiry</th><th th:text="#{doc.version}">Version</th><th></th></tr></thead>
+    <tr th:each="d : ${rows}">
+      <td th:text="${d.title}">t</td><td th:text="${d.type_name}">type</td><td th:text="${d.entity} + ' #' + ${d.entity_id}">e</td>
+      <td th:classappend="${d.expired} ? 'text-danger fw-semibold' : (${d.days_left != null and d.days_left < 30} ? 'text-warning' : '')"
+          th:text="${d.expiry_date != null} ? ${#dates.format(d.expiry_date, 'yyyy-MM-dd')} : '-'">e</td>
+      <td th:text="${d.versions > 0} ? 'v' + ${d.current_version} : #{doc.metadataonly}">v</td>
+      <td class="text-nowrap">
+        <a th:if="${d.versions > 0}" th:href="@{/documents/{id}/download(id=${d.id})}"><i class="bi bi-download"></i></a>
+        <a th:if="${me.has('DOC_MANAGE')}" class="ms-2" th:href="@{/documents/upload(entity=${d.entity}, entityId=${d.entity_id}, documentId=${d.id})}" th:title="#{doc.newversion}"><i class="bi bi-arrow-repeat"></i></a>
+      </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(rows)}"><td colspan="6" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+  </table></div>
+</section>
+</body>
+</html>

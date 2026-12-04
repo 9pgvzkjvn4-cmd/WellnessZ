@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.apikeys}">API keys</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{nav.apikeys}">API keys</h1>
+  <p class="small text-muted">REST API: <a th:href="@{/swagger-ui/index.html}">OpenAPI documentation</a>. Send the key in the <code>X-API-Key</code> header.
+    Keys are stored as SHA-256 hashes only.</p>
+  <div class="card mb-3"><table class="table table-sm mb-0 align-middle">
+    <thead><tr><th>Name</th><th>Prefix</th><th>Permissions</th><th>Created</th><th>Expires</th><th>Last used</th><th th:text="#{status}">Status</th><th></th></tr></thead>
+    <tr th:each="k : ${rows}">
+      <td th:text="${k.name}">n</td><td><code th:text="${k.key_prefix}">p</code></td><td class="small" th:text="${k.permissions}">p</td>
+      <td class="small" th:text="${#dates.format(k.created_at, 'yyyy-MM-dd')} + ' ' + ${k.created_by_name ?: ''}">d</td>
+      <td class="small" th:text="${k.expires_at == null} ? '-' : ${#dates.format(k.expires_at, 'yyyy-MM-dd')}">-</td>
+      <td class="small" th:text="${k.last_used_at == null} ? '-' : ${#dates.format(k.last_used_at, 'yyyy-MM-dd HH:mm')}">-</td>
+      <td><span class="badge" th:classappend="${k.revoked_at == null} ? 'text-bg-success' : 'text-bg-dark'" th:text="${k.revoked_at == null} ? 'ACTIVE' : 'REVOKED'">s</span></td>
+      <td class="text-end"><form th:if="${k.revoked_at == null}" th:action="@{/admin/api-keys/{id}/revoke(id=${k.id})}" method="post" data-confirm="Revoke this key?">
+        <button class="btn btn-outline-danger btn-sm">Revoke</button></form></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(rows)}"><td colspan="8" class="text-muted p-3" th:text="#{none}">None</td></tr>
+  </table></div>
+  <form class="card card-body mb-4" th:action="@{/admin/api-keys}" method="post" style="max-width: 50rem">
+    <h2 class="h6">New API key</h2>
+    <div class="row g-2 align-items-end">
+      <div class="col-md-5"><label class="form-label" for="kname">Name</label><input class="form-control" id="kname" name="name" required maxlength="100"></div>
+      <div class="col-md-3"><label class="form-label" for="kexp">Expires</label><input class="form-control" type="date" id="kexp" name="expires"></div>
+      <div class="col-md-2"><div class="form-check"><input class="form-check-input" type="checkbox" name="write" value="true" id="kw">
+        <label class="form-check-label" for="kw">Write</label></div></div>
+      <div class="col-md-2"><button class="btn btn-mat w-100">Create</button></div>
+    </div>
+  </form>
+  <h2 class="h5">Webhooks</h2>
+  <div class="card mb-3"><table class="table table-sm mb-0 align-middle">
+    <thead><tr><th>Name</th><th>URL</th><th>Events</th><th>Delivered</th><th>Failed / pending</th><th th:text="#{status}">Status</th><th></th></tr></thead>
+    <tr th:each="h : ${hooks}">
+      <td th:text="${h.name}">n</td><td class="small text-break" th:text="${h.url}">u</td><td class="small" th:text="${h.events}">e</td>
+      <td th:text="${h.delivered}">0</td><td th:text="${h.failed}">0</td>
+      <td><span class="badge" th:classappend="${h.active} ? 'text-bg-success' : 'text-bg-secondary'" th:text="${h.active} ? 'ACTIVE' : 'INACTIVE'">s</span></td>
+      <td class="text-end"><form th:action="@{/admin/webhooks/{id}/toggle(id=${h.id})}" method="post">
+        <button class="btn btn-outline-secondary btn-sm" th:text="${h.active} ? 'Disable' : 'Enable'">Toggle</button></form></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(hooks)}"><td colspan="7" class="text-muted p-3" th:text="#{none}">None</td></tr>
+  </table></div>
+  <form class="card card-body" th:action="@{/admin/webhooks}" method="post" style="max-width: 50rem">
+    <h2 class="h6">New webhook</h2>
+    <div class="row g-2">
+      <div class="col-md-4"><label class="form-label" for="hname">Name</label><input class="form-control" id="hname" name="name" required></div>
+      <div class="col-md-8"><label class="form-label" for="hurl">URL</label><input class="form-control" type="url" id="hurl" name="url" required placeholder="https://erp.example.org/hooks/mat"></div>
+      <div class="col-12">
+        <label class="form-check form-check-inline" th:each="e : ${ {'workorder.closed', 'po.created', 'recall.created', 'fault.reported'} }">
+          <input class="form-check-input" type="checkbox" name="events" th:value="${e}" checked> <span class="form-check-label" th:text="${e}">e</span></label>
+      </div>
+      <div class="col-12"><button class="btn btn-mat">Create webhook</button></div>
+    </div>
+  </form>
+</section>
+</body>
+</html>

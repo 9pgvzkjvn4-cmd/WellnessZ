@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="${d.disposal_no}">Disposal</title></head>
+<body>
+<section>
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <a th:href="@{/disposals}"><i class="bi bi-arrow-left"></i></a>
+    <h1 class="h4 mb-0" th:text="${d.disposal_no}">DSP</h1>
+    <span th:replace="~{fragments/bits :: status(${d.status})}">s</span>
+    <a th:href="@{/assets/{id}(id=${d.asset_id})}" th:text="${d.asset_tag} + ' · ' + ${d.device_type_name}">asset</a>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-5"><div class="card card-body small">
+      <dl class="row mb-0">
+        <dt class="col-5" th:text="#{reason}">Reason</dt><dd class="col-7" th:text="${d.reason_code}">r</dd>
+        <dt class="col-5" th:text="#{request.justification}">Justification</dt><dd class="col-7" th:text="${d.justification}">j</dd>
+        <dt class="col-5" th:text="#{request.requester}">Requester</dt><dd class="col-7" th:text="${d.requester}">u</dd>
+        <dt class="col-5" th:text="#{disposal.approver}">Approver</dt><dd class="col-7" th:text="${d.approver} ?: '-'">a</dd>
+        <dt class="col-5" th:text="#{disposal.databearing}">Data-bearing</dt><dd class="col-7" th:text="${d.data_bearing} ? #{yes} : #{no}">y</dd>
+        <dt class="col-5" th:text="#{disposal.envcert}">Environmental certificate</dt><dd class="col-7" th:text="${d.env_doc_title} ?: '-'">e</dd>
+        <dt class="col-5" th:text="#{disposal.wipecert}">Data-wipe certificate</dt><dd class="col-7" th:text="${d.wipe_doc_title} ?: '-'">w</dd>
+        <dt class="col-5" th:text="#{disposal.method}">Method</dt><dd class="col-7" th:text="${d.disposal_method} ?: '-'">m</dd>
+      </dl>
+      <div class="mt-2" th:if="${writeOff}"><b th:text="#{disposal.writtenoff}">Written off</b>:
+        <span th:text="${writeOff.book_value} + ' ' + ${writeOff.currency_code} + ' · ' + ${writeOff.finance_reference} + ' · ' + ${writeOff.display_name} + ' · ' + #{disposal.retain} + ' ' + ${#dates.format(writeOff.retention_until, 'yyyy-MM-dd')}">w</span></div>
+    </div></div>
+    <div class="col-lg-7">
+      <form th:if="${d.status == 'REQUESTED' and me.has('DISPOSAL_APPROVE')}" method="post" class="card card-body mb-3" th:action="@{/disposals/{id}/decide(id=${d.id})}">
+        <h2 class="h6" th:text="#{disposal.decide}">Decision</h2>
+        <input name="comment" class="form-control form-control-sm mb-2" th:placeholder="#{comment}">
+        <div><button class="btn btn-success btn-sm" name="approve" value="true" th:text="#{approve}">Approve</button>
+          <button class="btn btn-outline-danger btn-sm" name="approve" value="false" th:text="#{reject}">Reject</button></div>
+      </form>
+      <div th:if="${d.status == 'APPROVED'}" class="card card-body mb-3">
+        <h2 class="h6" th:text="#{disposal.evidence}">Evidence</h2>
+        <a class="btn btn-outline-secondary btn-sm mb-2 align-self-start" th:if="${me.has('DOC_MANAGE')}" th:href="@{/documents/upload(entity='DISPOSAL', entityId=${d.id})}"><i class="bi bi-upload"></i> <span th:text="#{doc.upload}">Upload certificate</span></a>
+        <form method="post" th:action="@{/disposals/{id}/evidence(id=${d.id})}" th:if="${!#lists.isEmpty(docs)}">
+          <label class="form-label small" th:text="#{disposal.envcert}">Environmental certificate</label>
+          <select name="environmentalDocId" class="form-select form-select-sm mb-2" required>
+            <option th:each="x : ${docs}" th:value="${x.id}" th:text="${x.title} + ' (' + ${x.document_type_code} + ')'">doc</option></select>
+          <label class="form-label small" th:text="#{disposal.wipecert}">Data-wipe certificate</label>
+          <select name="wipeDocId" class="form-select form-select-sm mb-2"><option value="">-</option>
+            <option th:each="x : ${docs}" th:value="${x.id}" th:text="${x.title} + ' (' + ${x.document_type_code} + ')'">doc</option></select>
+          <input name="method" class="form-control form-control-sm mb-2" required th:placeholder="#{disposal.method}">
+          <button class="btn btn-outline-primary btn-sm" type="submit" th:text="#{save}">Save</button>
+        </form>
+      </div>
+      <form th:if="${d.status == 'EVIDENCED' and me.has('FINANCE_WRITEOFF')}" method="post" class="card card-body" th:action="@{/disposals/{id}/writeoff(id=${d.id})}"
+            data-confirm="Write off and dispose of this asset? This cannot be undone.">
+        <h2 class="h6" th:text="#{disposal.writeoff}">Finance write-off</h2>
+        <input name="bookValue" type="number" step="any" min="0" class="form-control form-control-sm mb-2" required th:placeholder="#{disposal.bookvalue}">
+        <input name="financeReference" class="form-control form-control-sm mb-2" required th:placeholder="#{disposal.financeref}">
+        <button class="btn btn-danger btn-sm" type="submit" th:text="#{disposal.writeoff}">Write off</button>
+      </form>
+    </div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{audit.verify}">Verify</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{audit.verify}">Verify hash chain</h1>
+  <p class="text-muted small" th:text="#{audit.verify.help}">Each audit record contains the SHA-256 hash of the previous one. Any change, deletion or insertion breaks the chain.</p>
+  <div class="card"><table class="table table-sm mb-0">
+    <thead><tr><th th:text="#{audit.tenant}">Tenant</th><th th:text="#{audit.rows}">Records</th><th th:text="#{audit.range}">Sequence</th><th th:text="#{audit.lasthash}">Last hash</th><th th:text="#{status}">Result</th></tr></thead>
+    <tr th:each="r : ${results}">
+      <td th:text="${r.code}">T</td><td th:text="${r.rows_checked}">0</td><td th:text="${r.first_seq} + ' - ' + ${r.last_seq}">1-2</td>
+      <td class="font-monospace small text-break" th:text="${r.last_hash}">h</td>
+      <td><span th:if="${r.chain_ok}" class="badge text-bg-success"><i class="bi bi-shield-check"></i> <span th:text="#{audit.intact}">Intact</span></span>
+        <span th:unless="${r.chain_ok}" class="badge text-bg-danger" th:text="#{audit.broken} + ' ' + ${r.break_seq} + ': ' + ${r.break_reason}">Broken</span></td>
+    </tr>
+  </table></div>
+</section>
+</body>
+</html>

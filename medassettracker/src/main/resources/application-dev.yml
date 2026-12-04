@@ -1,0 +1,13 @@
+# dev: the shared single-developer environment (docker compose stack). Demo tenants GEMS / SAMC / SOLO loaded.
+spring:
+  datasource:
+    password: ${MAT_DB_APP_PASSWORD:app_dev_pw}
+  flyway:
+    password: ${MAT_DB_OWNER_PASSWORD:owner_dev_pw}
+    locations: classpath:db/migration,classpath:db/demo
+  thymeleaf:
+    cache: false
+mat:
+  environment: dev
+  mail:
+    enabled: ${MAT_MAIL_ENABLED:true}

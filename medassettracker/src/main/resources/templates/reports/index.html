@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.reports}">Reports</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center mb-3 gap-2">
+    <h1 class="h4 mb-0" th:text="#{nav.reports}">Reports</h1>
+    <div class="ms-auto d-flex gap-2" th:if="${me.has('REPORT_EXPORT')}">
+      <a class="btn btn-outline-secondary btn-sm" th:href="@{/reports/assets.xlsx}"><i class="bi bi-file-earmark-excel"></i> <span th:text="#{report.register}">Asset register</span></a>
+      <a class="btn btn-outline-secondary btn-sm" th:href="@{/reports/compliance.csv}"><i class="bi bi-filetype-csv"></i> <span th:text="#{report.compliance}">Compliance</span></a>
+      <a class="btn btn-outline-secondary btn-sm" th:href="@{/reports/replacement.xlsx}"><i class="bi bi-file-earmark-excel"></i> <span th:text="#{report.replacement}">Replacement plan</span></a>
+    </div>
+  </div>
+
+  <div class="card mb-3"><div class="card-header bg-white fw-semibold" th:text="#{report.compliance.title}">Compliance by site</div>
+    <div class="table-responsive" style="max-height: 420px"><table class="table table-sm table-hover mb-0">
+      <thead class="sticky-top bg-white"><tr><th th:text="#{site}">Site</th><th th:text="#{report.country}">Country</th><th th:text="#{report.sitetype}">Type</th>
+        <th th:text="#{home.kpi.assets}">Assets</th><th th:text="#{home.kpi.availability}">Availability</th><th th:text="#{home.kpi.pm}">On time</th>
+        <th th:text="#{home.kpi.overdue}">Overdue</th><th th:text="#{home.kpi.open}">Open</th><th th:text="#{nav.recalls}">Recalls</th><th th:text="#{report.avgrisk}">Avg risk</th></tr></thead>
+      <tr th:each="c : ${compliance}">
+        <td><a th:href="@{/assets(site=${c.site_id})}" th:text="${c.site_code} + ' ' + ${c.site_name}">s</a></td>
+        <td th:text="${c.country_code}">QA</td><td th:text="${c.site_type}">t</td><td th:text="${c.assets}">0</td>
+        <td th:classappend="${c.availability_pct != null and c.availability_pct < 90} ? 'text-danger'" th:text="${c.availability_pct} != null ? ${c.availability_pct} + '%' : '-'">%</td>
+        <td th:classappend="${c.pm_on_time_pct != null and c.pm_on_time_pct < 85} ? 'text-danger'" th:text="${c.pm_on_time_pct} != null ? ${c.pm_on_time_pct} + '%' : '-'">%</td>
+        <td th:text="${c.overdue_work}">0</td><td th:text="${c.open_work}">0</td><td th:text="${c.open_recall_matches}">0</td><td th:text="${c.avg_risk}">0</td>
+      </tr>
+    </table></div></div>
+
+  <div class="card mb-3"><div class="card-header bg-white fw-semibold" th:text="#{report.heatmap}">Overdue work heatmap (site × capability)</div>
+    <div class="table-responsive" style="max-height: 420px"><table class="table table-sm table-bordered mb-0 small text-center">
+      <thead class="sticky-top bg-white"><tr><th></th><th th:each="c : ${heatCaps}" th:text="${c}">CAP</th></tr></thead>
+      <tr th:each="row : ${heatGrid}">
+        <th class="text-start" th:text="${row.key}">G001</th>
+        <td th:each="c : ${heatCaps}" th:with="cell=${row.value[c]}"
+            th:classappend="${cell == null} ? '' : (${cell.overdue_work == 0} ? 'heat-0' : (${cell.overdue_work < 3} ? 'heat-1' : (${cell.overdue_work < 6} ? 'heat-2' : 'heat-3')))"
+            th:title="${cell != null} ? ${cell.assets} + ' assets, risk ' + ${cell.avg_risk} : ''"
+            th:text="${cell != null} ? ${cell.overdue_work} : ''">0</td>
+      </tr>
+    </table></div>
+    <div class="card-footer bg-white small text-muted" th:text="#{report.heatmap.help}">Cell = overdue work orders; hover for asset count and average risk.</div>
+  </div>
+
+  <div class="card"><div class="card-header bg-white fw-semibold" th:text="#{report.replacement.title}">Replacement priorities (top 25)</div>
+    <div class="table-responsive"><table class="table table-sm table-hover mb-0">
+      <thead><tr><th th:text="#{asset.tag}">Asset</th><th th:text="#{asset.type}">Type</th><th th:text="#{site}">Site</th><th th:text="#{report.age}">Age / life</th>
+        <th th:text="#{report.risk}">Risk</th><th th:text="#{report.repairs}">Repairs 24m</th><th th:text="#{report.partscost}">Parts 24m</th><th th:text="#{report.score}">Score</th><th></th></tr></thead>
+      <tr th:each="r : ${replacement}">
+        <td><a th:href="@{/assets/{id}(id=${r.asset_id})}" th:text="${r.asset_tag}">a</a></td><td th:text="${r.device_type_name}">t</td><td th:text="${r.site_code}">s</td>
+        <td th:text="${r.age_years} + ' / ' + ${r.expected_life_years}">a</td><td th:text="${r.risk_score}">r</td><td th:text="${r.corrective_24m}">c</td>
+        <td th:text="${r.parts_cost_24m}">p</td><td><b th:text="${r.priority_score}">s</b></td>
+        <td><a class="btn btn-outline-primary btn-sm py-0" th:if="${me.has('REQUEST_CREATE')}" th:href="@{/requests/new(replaces=${r.asset_id})}" th:text="#{report.requestreplacement}">Request</a></td>
+      </tr>
+    </table></div>
+    <div class="card-footer bg-white small text-muted" th:text="#{report.score.help}">Score = 40 age/life + 30 risk + 20 repairs + 10 parts cost vs purchase price.</div>
+  </div>
+</section>
+</body>
+</html>

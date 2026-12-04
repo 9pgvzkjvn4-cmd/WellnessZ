@@ -1,0 +1,99 @@
+# MedAssetTracker - shared configuration. Secrets always come from environment variables.
+# Profiles: local | dev | sandbox | preprod  (set SPRING_PROFILES_ACTIVE)
+spring:
+  application:
+    name: medassettracker
+  profiles:
+    default: dev
+  datasource:
+    url: ${MAT_DB_URL:jdbc:postgresql://localhost:5432/medassettracker}
+    username: ${MAT_DB_APP_USER:mat_app}
+    password: ${MAT_DB_APP_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${MAT_DB_POOL_SIZE:10}
+      minimum-idle: 2
+      connection-timeout: 10000
+      data-source-properties:
+        ApplicationName: medassettracker
+  flyway:
+    enabled: ${MAT_FLYWAY_ENABLED:true}
+    url: ${MAT_DB_URL:jdbc:postgresql://localhost:5432/medassettracker}
+    user: ${MAT_DB_OWNER_USER:mat_owner}
+    password: ${MAT_DB_OWNER_PASSWORD:}
+    schemas: mat
+    default-schema: mat
+    create-schemas: true
+    locations: classpath:db/migration
+    placeholder-replacement: false
+    validate-migration-naming: true
+  thymeleaf:
+    cache: true
+  messages:
+    basename: messages
+    fallback-to-system-locale: false
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 26MB
+  mail:
+    host: ${MAT_SMTP_HOST:localhost}
+    port: ${MAT_SMTP_PORT:1025}
+    username: ${MAT_SMTP_USER:}
+    password: ${MAT_SMTP_PASSWORD:}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  servlet:
+    context-path: /medassettracker
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+  error:
+    include-stacktrace: never
+    include-message: never
+  forward-headers-strategy: native
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  paths-to-match: /api/**
+
+mat:
+  environment: ${MAT_ENVIRONMENT:dev}
+  security:
+    max-failed-attempts: 5
+    lock-minutes: 15
+    idle-timeout-minutes: 30
+    login-rate-per-minute: 20
+    min-password-length: 12
+  storage:
+    backend: ${MAT_STORAGE_BACKEND:FS}
+    fs-root: ${MAT_STORAGE_FS_ROOT:./data/documents}
+  mail:
+    enabled: ${MAT_MAIL_ENABLED:false}
+    from: ${MAT_MAIL_FROM:no-reply@medassettracker.local}
+    base-url: ${MAT_BASE_URL:http://localhost:8080/medassettracker}
+  jobs:
+    enabled: ${MAT_JOBS_ENABLED:true}
+
+logging:
+  level:
+    root: INFO
+    com.medassettracker: INFO
+    org.flywaydb: INFO

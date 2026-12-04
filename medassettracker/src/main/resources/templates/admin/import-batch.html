@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.import}">Import</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center mb-3 gap-2">
+    <h1 class="h4 mb-0" th:text="'Import ' + ${b.id} + ' - ' + ${b.filename}">Import</h1>
+    <span th:replace="~{fragments/bits :: status(${b.status})}">s</span>
+    <span class="ms-auto small" th:text="${b.ok_rows} + ' ready, ' + ${b.error_rows} + ' with errors'">counts</span>
+    <th:block th:if="${b.status == 'VALIDATED'}">
+      <form th:action="@{/admin/import/{id}/commit(id=${b.id})}" method="post" data-confirm="Create assets for all confirmed rows without errors?">
+        <button class="btn btn-mat btn-sm">Commit</button></form>
+      <form th:action="@{/admin/import/{id}/discard(id=${b.id})}" method="post"><button class="btn btn-outline-secondary btn-sm">Discard</button></form>
+    </th:block>
+  </div>
+  <form th:action="@{/admin/import/{id}/confirm(id=${b.id})}" method="post">
+    <div class="card"><div class="table-responsive"><table class="table table-sm mb-0 align-middle">
+      <thead><tr><th>Row</th><th th:text="#{asset.tag}">Tag</th><th>Device (file)</th><th th:text="#{site}">Site</th><th>Serial</th>
+        <th>Catalogue match</th><th>Score</th><th>Confirm / change</th><th>Errors</th></tr></thead>
+      <tr th:each="r : ${rows}" th:classappend="${r.errors != ''} ? 'table-danger' : (${!r.confirmed} ? 'table-warning' : '')">
+        <td th:text="${r.row_no}">1</td><td th:text="${r.asset_tag}">t</td><td th:text="${r.device_text}">d</td>
+        <td th:text="${r.site_code}">s</td><td th:text="${r.serial_no}">s</td>
+        <td><span th:text="${r.matched_name}">m</span> <small class="text-muted" th:text="${r.matched_device_type_code}">DT</small>
+          <i class="bi bi-check-circle text-success" th:if="${r.confirmed}"></i>
+          <a th:if="${r.created_entity_id != null}" th:href="@{/assets/{id}(id=${r.created_entity_id})}">asset</a></td>
+        <td th:text="${r.match_confidence}">0.9</td>
+        <td><select class="form-select form-select-sm" th:name="'type_' + ${r.id}" th:if="${b.status == 'VALIDATED' and r.created_entity_id == null and !r.confirmed}">
+            <option value="">-</option>
+            <option th:each="t : ${types}" th:value="${t.code}" th:text="${t.name}">type</option>
+          </select></td>
+        <td class="small text-danger" th:text="${r.errors}">e</td>
+      </tr>
+    </table></div></div>
+    <button class="btn btn-outline-primary btn-sm mt-2" th:if="${b.status == 'VALIDATED'}">Save confirmations</button>
+  </form>
+</section>
+</body>
+</html>

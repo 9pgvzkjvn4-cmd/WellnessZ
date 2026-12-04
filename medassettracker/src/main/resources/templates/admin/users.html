@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.users}">Users</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center mb-3">
+    <h1 class="h4 mb-0" th:text="#{nav.users}">Users</h1>
+    <a class="btn btn-mat btn-sm ms-auto" th:href="@{/admin/users/new}"><i class="bi bi-person-plus"></i> New user</a>
+  </div>
+  <div class="card"><div class="table-responsive"><table class="table table-sm table-hover mb-0 align-middle">
+    <thead><tr><th>Login</th><th>Name</th><th>Roles</th><th>Sites</th><th th:text="#{status}">Status</th><th>Last sign-in</th><th></th></tr></thead>
+    <tr th:each="u : ${rows}">
+      <td><a th:href="@{/admin/users/{id}(id=${u.id})}" th:text="${u.username} + '@' + ${me.tenantCode}">user</a>
+        <span class="badge text-bg-warning" th:if="${u.is_demo}">demo</span></td>
+      <td th:text="${u.display_name}">n</td>
+      <td class="small" th:text="${u.roles}">roles</td>
+      <td th:text="${u.all_sites} ? 'All' : ${u.site_count}">1</td>
+      <td><span th:replace="~{fragments/bits :: status(${u.status})}">s</span>
+        <span class="badge text-bg-danger" th:if="${u.locked}">locked</span></td>
+      <td class="small" th:text="${u.last_login_at == null} ? '-' : ${#dates.format(u.last_login_at, 'yyyy-MM-dd HH:mm')}">d</td>
+      <td class="text-end text-nowrap">
+        <form class="d-inline" th:if="${u.locked}" th:action="@{/admin/users/{id}/unlock(id=${u.id})}" method="post">
+          <button class="btn btn-outline-secondary btn-sm">Unlock</button></form>
+        <form class="d-inline" th:action="@{/admin/users/{id}/reset(id=${u.id})}" method="post" data-confirm="Reset this user's password?">
+          <button class="btn btn-outline-secondary btn-sm">Reset password</button></form>
+      </td>
+    </tr>
+  </table></div></div>
+</section>
+</body>
+</html>

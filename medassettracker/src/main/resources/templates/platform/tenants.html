@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.tenants}">Tenants</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{nav.tenants}">Tenants</h1>
+  <div class="card mb-4"><div class="table-responsive"><table class="table table-sm mb-0 align-middle">
+    <thead><tr><th>Code</th><th>Name</th><th>Country</th><th>Registration</th><th th:text="#{status}">Status</th><th>Verification</th>
+      <th>Wizard</th><th>Sites</th><th>Assets</th><th>Users</th><th></th></tr></thead>
+    <tr th:each="t : ${rows}">
+      <td><strong th:text="${t.code}">C</strong> <span class="badge text-bg-warning" th:if="${t.is_demo}">demo</span></td>
+      <td th:text="${t.name}">n</td><td th:text="${t.country_code}">cc</td>
+      <td class="small"><span th:text="${t.authority_name}">a</span><br><code th:text="${t.registration_no}">no</code></td>
+      <td><span th:replace="~{fragments/bits :: status(${t.status})}">s</span></td>
+      <td><span th:replace="~{fragments/bits :: status(${t.verification_status})}">v</span>
+        <div class="small text-muted" th:if="${t.verification_note}" th:text="${t.verification_note}">note</div></td>
+      <td th:text="${t.steps_done} + '/6'">0/6</td><td th:text="${t.sites}">0</td><td th:text="${t.assets}">0</td><td th:text="${t.users}">0</td>
+      <td class="text-nowrap">
+        <th:block th:if="${me.has('PLATFORM_VERIFY') and t.verification_status != 'VERIFIED'}">
+          <form class="d-inline" th:action="@{/platform/tenants/{id}/verify(id=${t.id})}" method="post">
+            <input type="hidden" name="approve" value="true"><button class="btn btn-outline-success btn-sm">Verify</button></form>
+          <form class="d-inline" th:action="@{/platform/tenants/{id}/verify(id=${t.id})}" method="post">
+            <input type="hidden" name="approve" value="false">
+            <input class="form-control form-control-sm d-inline-block w-auto" name="note" placeholder="Rejection note" required>
+            <button class="btn btn-outline-danger btn-sm">Reject</button></form>
+        </th:block>
+        <th:block th:if="${me.has('PLATFORM_TENANT_MANAGE')}">
+          <form class="d-inline" th:if="${t.status == 'LIVE'}" th:action="@{/platform/tenants/{id}/status(id=${t.id})}" method="post" data-confirm="Suspend this tenant? Its users can no longer sign in.">
+            <input type="hidden" name="status" value="SUSPENDED"><button class="btn btn-outline-danger btn-sm">Suspend</button></form>
+          <form class="d-inline" th:if="${t.status == 'SUSPENDED'}" th:action="@{/platform/tenants/{id}/status(id=${t.id})}" method="post">
+            <input type="hidden" name="status" value="LIVE"><button class="btn btn-outline-success btn-sm">Reactivate</button></form>
+        </th:block>
+      </td>
+    </tr>
+  </table></div></div>
+
+  <form th:if="${me.has('PLATFORM_TENANT_MANAGE')}" class="card card-body" th:action="@{/platform/tenants}" method="post" style="max-width: 60rem">
+    <h2 class="h6">Onboard a facility</h2>
+    <div class="row g-2">
+      <div class="col-md-2"><label class="form-label small" for="tc">Code</label><input class="form-control" id="tc" name="code" required pattern="[A-Za-z0-9]{2,12}"></div>
+      <div class="col-md-5"><label class="form-label small" for="tn">Facility name</label><input class="form-control" id="tn" name="name" required></div>
+      <div class="col-md-5"><label class="form-label small" for="tco">Country</label>
+        <select class="form-select" id="tco" name="country"><option th:each="c : ${countries}" th:value="${c.code}" th:text="${c.name}" th:selected="${c.code == 'AE'}">c</option></select></div>
+      <div class="col-md-7"><label class="form-label small" for="ta">Registration authority</label>
+        <select class="form-select" id="ta" name="authority">
+          <option th:each="a : ${authorities}" th:value="${a.code}" th:text="${a.country_code} + ' - ' + ${a.name} + (${a.number_example} != null ? ' (e.g. ' + ${a.number_example} + ')' : '')">a</option>
+        </select></div>
+      <div class="col-md-5"><label class="form-label small" for="tr">Registration number</label><input class="form-control" id="tr" name="registrationNo" required></div>
+      <div class="col-md-3"><label class="form-label small" for="au">Admin user name</label><input class="form-control" id="au" name="adminUser" required value="admin"></div>
+      <div class="col-md-5"><label class="form-label small" for="an">Admin display name</label><input class="form-control" id="an" name="adminName" required></div>
+      <div class="col-md-4"><label class="form-label small" for="ae">Admin e-mail</label><input class="form-control" type="email" id="ae" name="adminEmail"></div>
+      <div class="col-12"><button class="btn btn-mat">Create tenant</button></div>
+    </div>
+  </form>
+</section>
+</body>
+</html>

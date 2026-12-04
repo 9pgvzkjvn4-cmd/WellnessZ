@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{fault.report}">Report fault</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{fault.report}">Report fault</h1>
+  <form method="post" th:action="@{/faults}" class="card card-body" style="max-width: 640px">
+    <input type="hidden" name="assetId" th:value="${a.id}">
+    <p><b th:text="${a.asset_tag}">tag</b> - <span th:text="${a.device_type_name} + ' · ' + ${a.site_code}">type</span></p>
+    <label class="form-label" for="d" th:text="#{fault.whatswrong}">What is wrong?</label>
+    <textarea id="d" name="description" class="form-control mb-3" rows="4" required maxlength="2000"></textarea>
+    <label class="form-label" for="sev" th:text="#{fault.severity}">Severity</label>
+    <select id="sev" name="severity" class="form-select mb-3">
+      <option value="LOW">LOW</option><option value="MEDIUM" selected>MEDIUM</option><option value="HIGH">HIGH</option><option value="URGENT">URGENT</option>
+    </select>
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" name="outOfService" value="true" id="oos">
+      <label class="form-check-label" for="oos" th:text="#{fault.oos}">Device taken out of use</label>
+    </div>
+    <div><button class="btn btn-danger" type="submit" th:text="#{fault.submit}">Report</button>
+      <a class="btn btn-link" th:href="@{/assets/{id}(id=${a.id})}" th:text="#{cancel}">Cancel</a></div>
+  </form>
+</section>
+</body>
+</html>

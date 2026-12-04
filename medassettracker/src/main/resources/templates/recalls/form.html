@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{recall.new}">New recall</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{recall.new}">New recall</h1>
+  <form method="post" th:action="@{/recalls}" class="card card-body row g-3 flex-row">
+    <div class="col-md-3"><label class="form-label" for="ref" th:text="#{recall.reference}">Reference</label><input id="ref" name="reference" class="form-control" required></div>
+    <div class="col-md-3"><label class="form-label" for="src" th:text="#{recall.source}">Source</label>
+      <select id="src" name="source" class="form-select"><option>MANUFACTURER</option><option>AUTHORITY</option><option>FEED</option></select></div>
+    <div class="col-md-3"><label class="form-label" for="sref" th:text="#{recall.sourceref}">Notice number</label><input id="sref" name="sourceRef" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label" for="sev" th:text="#{recall.severity}">Severity</label>
+      <select id="sev" name="severity" class="form-select"><option>CLASS_I</option><option selected>CLASS_II</option><option>CLASS_III</option><option>FSN</option></select></div>
+    <div class="col-md-8"><label class="form-label" for="t" th:text="#{title}">Title</label><input id="t" name="title" class="form-control" required></div>
+    <div class="col-md-4"><label class="form-label" for="iss" th:text="#{recall.issued}">Issued</label><input id="iss" type="date" name="issuedDate" class="form-control"></div>
+    <div class="col-12"><label class="form-label" for="desc" th:text="#{description}">Description</label><textarea id="desc" name="description" class="form-control" rows="3"></textarea></div>
+    <div class="col-12"><h2 class="h6 mb-0" th:text="#{recall.affected}">Affected devices (used to match your register)</h2></div>
+    <div class="col-md-4"><label class="form-label" for="mf" th:text="#{asset.manufacturer}">Manufacturer</label><input id="mf" name="manufacturer" class="form-control"></div>
+    <div class="col-md-8"><label class="form-label" for="mo" th:text="#{recall.models}">Models (comma separated)</label><input id="mo" name="models" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label" for="sf" th:text="#{recall.serialfrom}">Serial from</label><input id="sf" name="serialFrom" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label" for="st" th:text="#{recall.serialto}">Serial to</label><input id="st" name="serialTo" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label" for="lo" th:text="#{recall.lots}">Lots</label><input id="lo" name="lots" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label" for="ud" th:text="#{recall.udis}">UDI-DIs</label><input id="ud" name="udiDis" class="form-control"></div>
+    <div class="col-12"><button class="btn btn-mat" type="submit" th:text="#{recall.saveandmatch}">Save and match register</button></div>
+  </form>
+</section>
+</body>
+</html>

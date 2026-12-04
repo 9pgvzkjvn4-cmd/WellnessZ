@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.requests}">Requests</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center mb-3">
+    <h1 class="h4 mb-0" th:text="#{nav.requests}">Requests</h1>
+    <a class="btn btn-mat btn-sm ms-auto" th:if="${me.has('REQUEST_CREATE')}" th:href="@{/requests/new}"><i class="bi bi-plus-lg"></i> <span th:text="#{request.new}">New request</span></a>
+  </div>
+  <div class="card"><table class="table table-sm table-hover mb-0">
+    <thead><tr><th>#</th><th th:text="#{date}">Date</th><th th:text="#{request.type}">Type</th><th th:text="#{asset.type}">Device</th><th th:text="#{site}">Site</th>
+      <th th:text="#{request.qty}">Qty</th><th th:text="#{request.cost}">Est. cost</th><th th:text="#{request.requester}">Requester</th><th th:text="#{status}">Status</th></tr></thead>
+    <tr th:each="r : ${rows}">
+      <td><a th:href="@{/requests/{id}(id=${r.id})}" th:text="${r.request_no}">REQ</a></td>
+      <td th:text="${#dates.format(r.created_at, 'yyyy-MM-dd')}">d</td><td th:text="${r.request_type}">t</td><td th:text="${r.device_type_name}">d</td>
+      <td th:text="${r.site_code}">s</td><td th:text="${r.quantity}">1</td>
+      <td th:text="${#numbers.formatDecimal(r.estimated_cost, 1, 'COMMA', 0, 'POINT')} + ' ' + ${r.currency_code}">c</td>
+      <td th:text="${r.requester}">u</td><td><span th:replace="~{fragments/bits :: status(${r.status})}">s</span></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(rows)}"><td colspan="9" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+  </table></div>
+</section>
+</body>
+</html>

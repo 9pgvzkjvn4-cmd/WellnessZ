@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MedAssetTracker - error</title>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="bg-light">
+<main class="container py-5" style="max-width: 40rem">
+  <div class="card card-body text-center">
+    <h1 class="h3" th:text="${status} + ' ' + ${error}">500 Error</h1>
+    <p class="text-muted" th:switch="${status}">
+      <span th:case="403">You do not have permission to open this page. Ask your facility administrator if you need access.</span>
+      <span th:case="404">The page or record was not found, or it belongs to a site you cannot see.</span>
+      <span th:case="*">Something went wrong. The error was logged; please try again or contact support.</span>
+    </p>
+    <p class="small text-muted mb-3" th:text="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd HH:mm:ss')}">time</p>
+    <div><a class="btn btn-mat" th:href="@{/}">Back to the dashboard</a></div>
+  </div>
+</main>
+</body>
+</html>

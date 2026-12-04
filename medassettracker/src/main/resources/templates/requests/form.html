@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{request.new}">New request</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{request.new}">New request</h1>
+  <form method="post" th:action="@{/requests}" class="card card-body row g-3 flex-row" style="max-width: 900px">
+    <div class="col-md-6"><label class="form-label" for="site" th:text="#{site}">Site</label>
+      <select id="site" name="siteId" class="form-select" required>
+        <option th:each="s : ${sites}" th:value="${s.id}" th:text="${s.code} + ' - ' + ${s.name} + ' (' + ${s.currency_code} + ')'"
+                th:selected="${replaces != null and replaces.site_id == s.id}">s</option></select></div>
+    <div class="col-md-6"><label class="form-label" for="rt" th:text="#{request.type}">Type</label>
+      <select id="rt" name="requestType" class="form-select">
+        <option value="NEW" th:text="#{request.typenew}">New</option>
+        <option value="REPLACEMENT" th:selected="${replaces != null}" th:text="#{request.typereplacement}">Replacement</option></select></div>
+    <div class="col-md-6"><label class="form-label" for="dt" th:text="#{asset.type}">Device type</label>
+      <select id="dt" name="deviceType" class="form-select" required>
+        <option th:each="d : ${deviceTypes}" th:value="${d.code}" th:text="${d.name}" th:selected="${replaces != null and replaces.device_type_code == d.code}">d</option></select></div>
+    <div class="col-md-6"><label class="form-label" for="rep" th:text="#{request.replaces}">Asset being replaced (tag)</label>
+      <input id="rep" name="replacesTag" class="form-control" th:value="${replaces != null} ? ${replaces.asset_tag} : ''"></div>
+    <div class="col-md-3"><label class="form-label" for="q" th:text="#{request.qty}">Quantity</label><input id="q" name="quantity" type="number" min="1" value="1" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label" for="c" th:text="#{request.cost}">Estimated unit cost</label><input id="c" name="estimatedCost" type="number" min="0" step="any" class="form-control" required></div>
+    <div class="col-12"><label class="form-label" for="j" th:text="#{request.justification}">Clinical justification</label>
+      <textarea id="j" name="justification" class="form-control" rows="3" required></textarea></div>
+    <div class="col-12"><button class="btn btn-mat" type="submit" th:text="#{submit}">Submit</button></div>
+  </form>
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+:root { --mat-primary: #0b5d6b; }
+.bg-mat { background-color: var(--mat-primary); }
+.btn-mat { background-color: var(--mat-primary); color: #fff; }
+.btn-mat:hover { background-color: #08474f; color: #fff; }
+body { background: #f5f7f8; }
+.card { border: 0; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.kpi .value { font-size: 1.8rem; font-weight: 600; line-height: 1.1; }
+.kpi .label { color: #6c757d; font-size: .85rem; }
+.table-sm td, .table-sm th { vertical-align: middle; }
+.status-badge { font-size: .75rem; }
+.heat-0 { background: #e8f5e9; } .heat-1 { background: #fff8e1; } .heat-2 { background: #ffe0b2; } .heat-3 { background: #ffcdd2; }
+.label-card { width: 62mm; height: 29mm; border: 1px dashed #999; padding: 2mm; display: inline-flex; gap: 2mm; margin: 1mm; background: #fff; overflow: hidden; }
+.label-card img { width: 25mm; height: 25mm; }
+.label-card .txt { font-size: 8pt; line-height: 1.2; }
+.label-card .tag { font-weight: 700; font-size: 10pt; }
+#scan-video { width: 100%; max-width: 480px; border-radius: .5rem; background: #000; }
+.login-card { max-width: 420px; margin: 6vh auto; }
+.readonly-field { background: #f8f9fa; }
+@media print { body { background: #fff; } .label-card { border: 0; } main { padding: 0 !important; } }

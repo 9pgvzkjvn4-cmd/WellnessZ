@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.audit}">Audit trail</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center mb-3 gap-2">
+    <h1 class="h4 mb-0" th:text="#{nav.audit}">Audit trail</h1>
+    <a class="btn btn-outline-success btn-sm ms-auto" th:href="@{/audit/verify}"><i class="bi bi-shield-check"></i> <span th:text="#{audit.verify}">Verify hash chain</span></a>
+    <a class="btn btn-outline-secondary btn-sm" th:href="@{/audit/export.csv(entity=${f.entity}, entityId=${f.entityId}, action=${f.action}, actor=${f.actor}, from=${f.from}, to=${f.to})}"><i class="bi bi-download"></i> <span th:text="#{audit.export}">Evidence extract (CSV)</span></a>
+  </div>
+  <form class="row g-2 mb-3" method="get" th:action="@{/audit}">
+    <div class="col-md-2"><select name="entity" class="form-select form-select-sm"><option value="" th:text="#{audit.allentities}">All entities</option>
+      <option th:each="e : ${entities}" th:value="${e}" th:text="${e}" th:selected="${e == f.entity}">e</option></select></div>
+    <div class="col-md-1"><input name="entityId" class="form-control form-control-sm" th:value="${f.entityId}" placeholder="ID"></div>
+    <div class="col-md-2"><input name="action" class="form-control form-control-sm" th:value="${f.action}" th:placeholder="#{audit.action}"></div>
+    <div class="col-md-2"><input name="actor" class="form-control form-control-sm" th:value="${f.actor}" th:placeholder="#{audit.actor}"></div>
+    <div class="col-md-2"><input type="date" name="from" class="form-control form-control-sm" th:value="${f.from}"></div>
+    <div class="col-md-2"><input type="date" name="to" class="form-control form-control-sm" th:value="${f.to}"></div>
+    <div class="col-md-1"><button class="btn btn-outline-primary btn-sm w-100" type="submit"><i class="bi bi-search"></i></button></div>
+  </form>
+  <div class="card"><div class="table-responsive"><table class="table table-sm table-hover mb-0 small">
+    <thead><tr><th>Seq</th><th th:text="#{date}">When</th><th th:text="#{audit.actor}">Actor</th><th th:text="#{audit.action}">Action</th><th th:text="#{audit.entity}">Entity</th>
+      <th th:text="#{reason}">Reason</th><th>IP</th><th th:text="#{audit.data}">Data</th><th>Hash</th></tr></thead>
+    <tr th:each="e : ${rows}">
+      <td th:text="${e.tenant_id != null} ? ${e.tenant_id} + ':' + ${e.seq} : 'P:' + ${e.seq}">1</td>
+      <td class="text-nowrap" th:text="${#dates.format(e.occurred_at, 'yyyy-MM-dd HH:mm:ss')}">d</td>
+      <td th:text="${e.actor_login}">a</td><td th:text="${e.action}">act</td><td th:text="${e.entity} + ' ' + (${e.entity_id} ?: '')">e</td>
+      <td th:text="${e.reason}">r</td><td th:text="${e.client_ip}">ip</td>
+      <td class="text-break font-monospace" style="max-width: 28rem" th:text="${e.data_preview}">data</td>
+      <td class="font-monospace" th:text="${e.hash_short}">h</td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(rows)}"><td colspan="9" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+  </table></div></div>
+  <div class="d-flex mt-2"><nav th:replace="~{fragments/bits :: pager(${page}, ${pages})}"></nav></div>
+</section>
+</body>
+</html>

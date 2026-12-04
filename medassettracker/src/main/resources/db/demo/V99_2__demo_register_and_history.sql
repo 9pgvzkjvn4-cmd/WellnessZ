@@ -247,6 +247,7 @@ BEGIN
     END LOOP;
 
     INSERT INTO mat.number_sequence(tenant_id, prefix, last_value) VALUES (t.id, 'WO', v_wo);
+    INSERT INTO mat.number_sequence(tenant_id, prefix, last_value) VALUES (t.id, t.code, v_tag);
 
     -- ---------------- recalls (E15) ----------------
     SELECT model INTO v_model FROM mat.asset WHERE tenant_id = t.id AND status = 'IN_SERVICE' GROUP BY model ORDER BY count(*) DESC, model LIMIT 1;
@@ -365,17 +366,25 @@ BEGIN
             'Upload the renewed licence before it expires.', '/documents/expiry', 'SENT');
   END LOOP;
 
+  -- number sequences used by the application for records created above
+  INSERT INTO mat.number_sequence(tenant_id, prefix, last_value)
+  SELECT t2.id, x.prefix, x.n FROM mat.tenant t2
+   CROSS JOIN LATERAL (VALUES ('REQ', (SELECT count(*) FROM mat.equipment_request r WHERE r.tenant_id = t2.id)),
+                              ('DSP', (SELECT count(*) FROM mat.disposal_request d WHERE d.tenant_id = t2.id)),
+                              ('TRIP', CASE t2.code WHEN 'GEMS' THEN 1 ELSE 0 END::bigint)) AS x(prefix, n)
+   WHERE t2.code IN ('GEMS', 'SAMC');
+
   -- ---------------- GEMS: field trips to remote sites (E14) ----------------
   SELECT id, code INTO t FROM mat.tenant WHERE code = 'GEMS';
   INSERT INTO mat.field_trip(tenant_id, trip_code, name, site_ids, window_start, window_end, lead_user_id, status, kit_list, travel_notes, created_by)
-  VALUES (t.id, 'TRIP-0001', 'Western region remote posts (demo)',
+  VALUES (t.id, 'TRIP-000001', 'Western region remote posts (demo)',
           ARRAY(SELECT id FROM mat.site WHERE tenant_id = t.id AND site_type = 'REMOTE' AND country_code = 'AE' ORDER BY id LIMIT 4),
           current_date + 7, current_date + 11, pg_temp.uid(t.id, 'tech1'), 'PLANNED',
           '["Electrical safety analyser","Patient simulator","Defibrillator analyser","PM kits"]',
           '4x4 vehicle; desert route; satellite phone', pg_temp.uid(t.id, 'biomed_head'));
   INSERT INTO mat.trip_work_order(trip_id, work_order_id, tenant_id)
   SELECT ft.id, w.id, t.id FROM mat.field_trip ft JOIN mat.work_order w ON w.site_id = ANY (ft.site_ids)
-   WHERE ft.tenant_id = t.id AND ft.trip_code = 'TRIP-0001' AND w.status IN ('OPEN', 'ASSIGNED');
+   WHERE ft.tenant_id = t.id AND ft.trip_code = 'TRIP-000001' AND w.status IN ('OPEN', 'ASSIGNED');
 
   -- ---------------- GEMS demo API key (E19-03) ----------------
   -- key: matk_GEMSdemo_7f3c9a1e5b2d4c6f8a0b1c2d3e4f5a6b   (dev only; listed in docs/DEV_USERS.md)
@@ -409,5 +418,17 @@ BEGIN
     END IF;
   END LOOP;
 END $demo$;
+
+-- three PM work orders per tenant completed by tech1 and waiting for sign-off (try: biomed_head signs off)
+UPDATE mat.work_order w
+   SET status = 'AWAITING_SIGNOFF', assigned_to = u.id, performed_by = u.id, started_at = now() - interval '2 hours',
+       completed_at = now() - interval '1 hour', result = 'PASS', labour_minutes = 45,
+       findings = 'All checks within limits (demo)'
+  FROM mat.app_user u
+ WHERE u.tenant_id = w.tenant_id AND u.username = 'tech1'
+   AND w.id IN (SELECT x.id FROM mat.work_order x JOIN mat.tenant t ON t.id = x.tenant_id
+                 WHERE t.code IN ('GEMS', 'SAMC') AND x.kind = 'PM' AND x.status IN ('OPEN', 'ASSIGNED')
+                   AND (SELECT count(*) FROM mat.work_order y WHERE y.tenant_id = x.tenant_id AND y.kind = 'PM'
+                          AND y.status IN ('OPEN', 'ASSIGNED') AND y.id < x.id) < 3);
 
 ANALYZE mat.asset; ANALYZE mat.work_order; ANALYZE mat.maintenance_schedule; ANALYZE mat.audit_event;

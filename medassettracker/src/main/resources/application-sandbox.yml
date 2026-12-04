@@ -1,0 +1,11 @@
+# sandbox: customer evaluation environment with demo data. Passwords MUST come from the environment.
+spring:
+  datasource:
+    password: ${MAT_DB_APP_PASSWORD}
+  flyway:
+    password: ${MAT_DB_OWNER_PASSWORD}
+    locations: classpath:db/migration,classpath:db/demo
+mat:
+  environment: sandbox
+  security:
+    hsts: ${MAT_HSTS:true}

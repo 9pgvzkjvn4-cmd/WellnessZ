@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.account}">My account</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{nav.account}">My account</h1>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <form class="card card-body" th:action="@{/account}" method="post">
+        <p class="mb-2"><strong th:text="${me.username}">user@CODE</strong></p>
+        <div class="mb-2"><label class="form-label" for="dn" th:text="#{account.name}">Display name</label>
+          <input class="form-control" id="dn" name="displayName" required th:value="${u.display_name}"></div>
+        <div class="mb-2"><label class="form-label" for="em" th:text="#{account.email}">E-mail</label>
+          <input class="form-control" type="email" id="em" name="email" th:value="${u.email}"></div>
+        <div class="mb-3"><label class="form-label" for="lo" th:text="#{account.language}">Language</label>
+          <select class="form-select" id="lo" name="locale">
+            <option value="en" th:selected="${u.locale == 'en'}">English</option>
+            <option value="ar" th:selected="${u.locale == 'ar'}">العربية</option>
+          </select></div>
+        <div><button class="btn btn-mat" th:text="#{save}">Save</button>
+          <a class="btn btn-outline-secondary ms-2" th:href="@{/account/password}" th:text="#{account.password}">Change password</a></div>
+        <p class="small text-muted mt-3 mb-0">
+          <span th:text="#{account.lastlogin}">Last sign-in</span>: <span th:text="${u.last_login_at == null} ? '-' : ${#dates.format(u.last_login_at, 'yyyy-MM-dd HH:mm')}">d</span> ·
+          <span th:text="#{account.pwchanged}">Password changed</span>: <span th:text="${u.password_changed_at == null} ? '-' : ${#dates.format(u.password_changed_at, 'yyyy-MM-dd')}">d</span>
+        </p>
+      </form>
+    </div>
+    <div class="col-lg-6">
+      <div class="card card-body small">
+        <h2 class="h6" th:text="#{account.roles}">Roles</h2>
+        <p><span class="badge text-bg-secondary me-1" th:each="r : ${roles}" th:text="${r}">ROLE</span></p>
+        <h2 class="h6" th:text="#{account.permissions}">Permissions</h2>
+        <p class="mb-0"><code class="me-2" th:each="p : ${perms}" th:text="${p}">PERM</code></p>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

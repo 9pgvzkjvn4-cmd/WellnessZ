@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="${r.reference}">Recall</title></head>
+<body>
+<section th:with="manage=${me.has('RECALL_MANAGE') and r.status != 'CLOSED'}">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <a th:href="@{/recalls}"><i class="bi bi-arrow-left"></i></a>
+    <h1 class="h4 mb-0" th:text="${r.reference}">REF</h1>
+    <span th:replace="~{fragments/bits :: status(${r.status})}">s</span>
+    <span class="badge text-bg-light" th:text="${r.severity}">CLASS_II</span>
+    <span class="text-muted" th:text="${r.title}">title</span>
+    <form class="ms-auto" method="post" th:if="${manage}" th:action="@{/recalls/{id}/rematch(id=${r.id})}">
+      <button class="btn btn-outline-secondary btn-sm" type="submit" th:text="#{recall.rematch}">Re-run matching</button></form>
+  </div>
+  <div class="card card-body mb-3 small">
+    <div th:text="${r.description}">desc</div>
+    <div class="mt-2"><b th:text="#{asset.manufacturer}">Manufacturer</b>: <span th:text="${r.manufacturer} ?: '-'">m</span> ·
+      <b th:text="#{recall.models}">Models</b>: <span th:text="${r.models_text} ?: '-'">m</span> ·
+      <b th:text="#{recall.lots}">Lots</b>: <span th:text="${r.lots_text} ?: '-'">l</span> ·
+      <b th:text="#{recall.sourceref}">Notice</b>: <span th:text="${r.source} + ' ' + (${r.source_ref} ?: '')">s</span></div>
+    <div class="mt-2" th:if="${r.status == 'CLOSED'}"><b th:text="#{recall.evidence}">Closure evidence</b>: <span th:text="${r.closure_evidence} + ' (' + ${r.closed_by_name} + ')'">e</span></div>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="card"><div class="card-header bg-white fw-semibold" th:text="#{recall.matches} + ' (' + ${#lists.size(matches)} + ')'">Matched assets</div>
+        <table class="table table-sm mb-0">
+          <tr th:each="m : ${matches}">
+            <td><a th:href="@{/assets/{id}(id=${m.asset_id})}" th:text="${m.asset_tag}">a</a></td><td th:text="${m.site_code}">s</td>
+            <td class="small" th:text="${m.match_reason}">why</td>
+            <td><span th:replace="~{fragments/bits :: status(${m.status})}">s</span></td>
+            <td><form th:if="${manage and m.status == 'MATCHED'}" method="post" class="d-flex gap-1" th:action="@{/recalls/{id}/matches/{mid}/dismiss(id=${r.id}, mid=${m.id})}">
+              <input name="reason" class="form-control form-control-sm" required minlength="3" th:placeholder="#{recall.notaffected}">
+              <button class="btn btn-outline-secondary btn-sm" type="submit" th:text="#{recall.dismiss}">Dismiss</button></form></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(matches)}"><td class="text-muted p-3" th:text="#{none}">None</td></tr>
+        </table></div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card mb-3"><div class="card-header bg-white fw-semibold" th:text="#{recall.actions}">Actions</div>
+        <table class="table table-sm mb-0">
+          <tr th:each="x : ${actions}">
+            <td th:text="${x.action_type}">t</td><td th:text="${x.asset_tag} ?: '-'">a</td><td th:text="${x.assignee} ?: '-'">u</td>
+            <td th:text="${#dates.format(x.due_date, 'yyyy-MM-dd')}">d</td>
+            <td><span th:replace="~{fragments/bits :: status(${x.status})}">s</span>
+              <div class="small text-muted" th:if="${x.performer}" th:text="#{recall.doneby} + ' ' + ${x.performer} + (${x.verifier} != null ? ' · ' + #{recall.verifiedby} + ' ' + ${x.verifier} : '')">by</div></td>
+            <td>
+              <form th:if="${x.status == 'OPEN' and r.status != 'CLOSED'}" method="post" class="d-flex gap-1" th:action="@{/recalls/{id}/actions/{a}/done(id=${r.id}, a=${x.id})}">
+                <input name="evidence" class="form-control form-control-sm" required th:placeholder="#{recall.whatdone}">
+                <button class="btn btn-outline-success btn-sm" type="submit" th:text="#{done}">Done</button></form>
+              <form th:if="${x.status == 'DONE' and manage}" method="post" th:action="@{/recalls/{id}/actions/{a}/verify(id=${r.id}, a=${x.id})}">
+                <button class="btn btn-success btn-sm" type="submit" th:text="#{recall.verify}">Verify</button></form>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(actions)}"><td class="text-muted p-3" th:text="#{none}">None</td></tr>
+        </table>
+        <form th:if="${manage}" method="post" class="card-body row g-2" th:action="@{/recalls/{id}/actions(id=${r.id})}">
+          <div class="col-md-4"><select name="actionType" class="form-select form-select-sm">
+            <option th:each="t : ${ {'QUARANTINE','INSPECT','SOFTWARE_UPDATE','REPLACE_PART','RETURN_TO_VENDOR','USER_NOTICE','VERIFY'} }" th:text="${t}">t</option></select></div>
+          <div class="col-md-4"><select name="assignedTo" class="form-select form-select-sm"><option value="">-</option>
+            <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.display_name}">u</option></select></div>
+          <div class="col-md-4"><input type="date" name="dueDate" class="form-control form-control-sm" required></div>
+          <div class="col-12 small text-muted" th:text="#{recall.action.help}">Creates one action for every matched asset.</div>
+          <div class="col-12"><button class="btn btn-outline-primary btn-sm" type="submit" th:text="#{recall.addaction}">Add action</button></div>
+        </form>
+      </div>
+      <form th:if="${manage}" method="post" class="card card-body" th:action="@{/recalls/{id}/close(id=${r.id})}" data-confirm="Close this recall?">
+        <label class="form-label" for="ev" th:text="#{recall.evidence}">Closure evidence</label>
+        <textarea id="ev" name="evidence" class="form-control mb-2" rows="2" required></textarea>
+        <button class="btn btn-outline-danger btn-sm" type="submit" th:text="#{recall.close}">Close recall</button>
+      </form>
+    </div>
+  </div>
+</section>
+</body>
+</html>

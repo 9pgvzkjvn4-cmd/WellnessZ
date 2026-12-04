@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.users}">User</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="${u == null} ? 'New user' : 'Edit user ' + ${u.username} + '@' + ${me.tenantCode}">User</h1>
+  <form method="post" th:action="${u == null} ? @{/admin/users} : @{/admin/users/{id}(id=${u.id})}" class="card card-body" style="max-width: 60rem">
+    <div class="row g-3">
+      <div class="col-md-4" th:if="${u == null}">
+        <label class="form-label" for="username">User name</label>
+        <div class="input-group"><input class="form-control" id="username" name="username" required pattern="[a-zA-Z0-9._-]{2,64}">
+          <span class="input-group-text" th:text="'@' + ${me.tenantCode}">@CODE</span></div>
+      </div>
+      <div class="col-md-4"><label class="form-label" for="displayName">Display name</label>
+        <input class="form-control" id="displayName" name="displayName" required th:value="${u?.display_name}"></div>
+      <div class="col-md-4"><label class="form-label" for="email">E-mail</label>
+        <input class="form-control" type="email" id="email" name="email" th:value="${u?.email}"></div>
+      <div class="col-md-4" th:if="${u != null}"><label class="form-label" for="status" th:text="#{status}">Status</label>
+        <select class="form-select" id="status" name="status">
+          <option value="ACTIVE" th:selected="${u.status == 'ACTIVE'}">ACTIVE</option>
+          <option value="DISABLED" th:selected="${u.status == 'DISABLED'}">DISABLED</option>
+        </select></div>
+    </div>
+    <h2 class="h6 mt-4">Roles</h2>
+    <div class="row row-cols-md-3 g-1">
+      <div class="col" th:each="r : ${roles}">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="roles" th:value="${r.code}" th:id="'r-' + ${r.code}" th:checked="${#lists.contains(userRoles, r.code)}">
+          <label class="form-check-label" th:for="'r-' + ${r.code}"><span th:text="${r.name}">role</span>
+            <small class="text-muted" th:text="${r.group_name}">group</small></label>
+        </div>
+      </div>
+    </div>
+    <h2 class="h6 mt-4">Site access</h2>
+    <div class="form-check mb-2">
+      <input class="form-check-input" type="checkbox" name="allSites" value="true" id="allSites" th:checked="${u != null and u.all_sites}">
+      <label class="form-check-label" for="allSites">All sites (network-wide)</label>
+    </div>
+    <div class="row row-cols-md-3 g-1">
+      <div class="col" th:each="s : ${sites}">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="sites" th:value="${s.id}" th:id="'s-' + ${s.id}" th:checked="${#lists.contains(userSites, s.id)}">
+          <label class="form-check-label" th:for="'s-' + ${s.id}" th:text="${s.code} + ' - ' + ${s.name}">site</label>
+        </div>
+      </div>
+    </div>
+    <div class="mt-4">
+      <button class="btn btn-mat" type="submit">Save</button>
+      <a class="btn btn-link" th:href="@{/admin/users}">Cancel</a>
+    </div>
+    <p class="small text-muted mt-2 mb-0" th:if="${u == null}">A temporary password is generated and shown once. The user must change it at first sign-in.</p>
+  </form>
+</section>
+</body>
+</html>

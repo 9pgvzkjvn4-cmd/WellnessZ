@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.trips}">Field trips</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{nav.trips}">Field trips</h1>
+  <div class="card mb-4"><table class="table table-sm table-hover mb-0">
+    <thead><tr><th>Trip</th><th>Name</th><th>Sites</th><th>Window</th><th>Lead</th><th>Work orders</th><th th:text="#{status}">Status</th></tr></thead>
+    <tr th:each="t : ${rows}">
+      <td><a th:href="@{/trips/{id}(id=${t.id})}" th:text="${t.trip_code}">TRIP</a></td><td th:text="${t.name}">n</td>
+      <td class="small" th:text="${t.site_codes}">s</td>
+      <td class="small" th:text="${t.window_start} + ' - ' + ${t.window_end}">w</td><td th:text="${t.lead_name}">l</td>
+      <td th:text="${t.work_orders}">0</td><td><span th:replace="~{fragments/bits :: status(${t.status})}">s</span></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(rows)}"><td colspan="7" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+  </table></div>
+  <form th:if="${me.has('TRIP_MANAGE')}" class="card card-body" th:action="@{/trips}" method="post" style="max-width: 60rem">
+    <h2 class="h6">Plan a trip</h2>
+    <div class="row g-2">
+      <div class="col-md-6"><label class="form-label small" for="tn">Name</label><input class="form-control" id="tn" name="name" required></div>
+      <div class="col-md-3"><label class="form-label small" for="tf">From</label><input class="form-control" type="date" id="tf" name="from" required></div>
+      <div class="col-md-3"><label class="form-label small" for="tt">To</label><input class="form-control" type="date" id="tt" name="to" required></div>
+      <div class="col-md-6"><label class="form-label small" for="ts">Sites (Ctrl/Cmd to select several)</label>
+        <select class="form-select" id="ts" name="sites" multiple size="6" required>
+          <option th:each="s : ${sites}" th:value="${s.id}" th:text="${s.code} + ' - ' + ${s.name} + ' (' + ${s.site_type} + ')'">s</option></select></div>
+      <div class="col-md-6"><label class="form-label small" for="tl">Lead</label>
+        <select class="form-select mb-2" id="tl" name="lead"><option value="">-</option><option th:each="u : ${users}" th:value="${u.id}" th:text="${u.display_name}">u</option></select>
+        <label class="form-label small" for="tk">Kit list (one per line)</label><textarea class="form-control" id="tk" name="kit" rows="3">Electrical safety analyser
+Defibrillator analyser
+Spare fuses and batteries</textarea></div>
+      <div class="col-12"><label class="form-label small" for="tno">Travel notes</label><input class="form-control" id="tno" name="notes"></div>
+      <div class="col-12"><button class="btn btn-mat">Plan trip</button>
+        <span class="small text-muted ms-2">Open work orders at the selected sites due within 30 days after the trip are attached.</span></div>
+    </div>
+  </form>
+</section>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.import}">Import</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{nav.import}">Import equipment</h1>
+  <form class="card card-body mb-4" th:action="@{/admin/import}" method="post" enctype="multipart/form-data" style="max-width: 50rem">
+    <p class="small mb-2">CSV (UTF-8, comma or semicolon). Columns: <code th:text="${#strings.listJoin(columns, ', ')}">cols</code>.
+      Only <code>device_type</code> and <code>site_code</code> are required; an empty <code>asset_tag</code> is numbered automatically.
+      Device names are matched to the catalogue; weak matches must be confirmed before commit.</p>
+    <div class="input-group">
+      <input class="form-control" type="file" name="file" accept=".csv,text/csv" required>
+      <button class="btn btn-mat">Validate</button>
+    </div>
+    <a class="small mt-2" th:href="@{/admin/import/template.csv}"><i class="bi bi-download"></i> Download template</a>
+  </form>
+  <div class="card"><table class="table table-sm table-hover mb-0">
+    <thead><tr><th>#</th><th>File</th><th th:text="#{date}">Date</th><th>By</th><th>Rows</th><th>OK</th><th>Errors</th><th th:text="#{status}">Status</th></tr></thead>
+    <tr th:each="b : ${batches}">
+      <td><a th:href="@{/admin/import/{id}(id=${b.id})}" th:text="${b.id}">1</a></td><td th:text="${b.filename}">f</td>
+      <td th:text="${#dates.format(b.created_at, 'yyyy-MM-dd HH:mm')}">d</td><td th:text="${b.created_by_name}">u</td>
+      <td th:text="${b.total_rows}">0</td><td th:text="${b.ok_rows}">0</td><td th:text="${b.error_rows}">0</td>
+      <td><span th:replace="~{fragments/bits :: status(${b.status})}">s</span></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(batches)}"><td colspan="8" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+  </table></div>
+</section>
+</body>
+</html>

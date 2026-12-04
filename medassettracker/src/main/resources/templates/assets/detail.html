@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="${a.asset_tag}">Asset</title></head>
+<body>
+<section>
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <a th:href="@{/assets}" class="text-decoration-none"><i class="bi bi-arrow-left"></i></a>
+    <h1 class="h4 mb-0" th:text="${a.asset_tag}">TAG</h1>
+    <span th:replace="~{fragments/bits :: status(${a.status})}">status</span>
+    <span class="text-muted" th:text="${a.device_type_name} + ' · ' + ${a.manufacturer} + ' ' + ${a.model}">type</span>
+    <div class="ms-auto d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" th:if="${me.has('ASSET_EDIT') and a.status != 'DISPOSED'}" th:href="@{/assets/{id}/edit(id=${a.id})}"><i class="bi bi-pencil"></i> <span th:text="#{edit}">Edit</span></a>
+      <a class="btn btn-outline-danger btn-sm" th:if="${me.has('FAULT_REPORT') and a.status != 'DISPOSED'}" th:href="@{/faults/new(asset=${a.id})}"><i class="bi bi-exclamation-triangle"></i> <span th:text="#{fault.report}">Report fault</span></a>
+      <form method="post" th:action="@{/assets/labels}" th:if="${me.has('LABEL_PRINT')}">
+        <input type="hidden" name="ids" th:value="${a.id}"><input type="hidden" name="reprint" value="true">
+        <button class="btn btn-outline-secondary btn-sm" type="submit"><i class="bi bi-printer"></i> <span th:text="#{asset.label}">Label</span></button>
+      </form>
+    </div>
+  </div>
+
+  <ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item" th:each="t : ${tabs}" role="presentation">
+      <button class="nav-link" th:classappend="${t.code == activeTab} ? 'active'" data-bs-toggle="tab" th:attr="data-bs-target='#tab-' + ${t.code}"
+              type="button" role="tab" th:text="${#messages.msgOrNull(t.labelKey) ?: t.name}">Tab</button>
+    </li>
+  </ul>
+  <div class="tab-content card card-body border-top-0 rounded-0 rounded-bottom">
+    <div class="tab-pane fade" th:each="t : ${tabs}" th:id="'tab-' + ${t.code}" th:classappend="${t.code == activeTab} ? 'show active'" role="tabpanel">
+      <div class="row">
+        <th:block th:each="f : ${t.fields}" th:unless="${f.derived}">
+          <div th:replace="~{fragments/fields :: show(${f}, ${values[f.code]}, ${a})}"></div>
+        </th:block>
+      </div>
+
+      <!-- IDENTITY: status, QR, history -->
+      <div th:if="${t.code == 'IDENTITY'}" class="row mt-3">
+        <div class="col-md-3 text-center">
+          <img th:src="@{/assets/{id}/qr.png(id=${a.id})}" alt="QR code" class="img-fluid border rounded" width="160" height="160">
+          <div class="small text-muted mt-1" th:text="#{asset.qrhelp}">Scan to open this asset</div>
+        </div>
+        <div class="col-md-4" th:if="${me.has('ASSET_EDIT') and !#lists.isEmpty(transitions)}">
+          <h2 class="h6" th:text="#{asset.changestatus}">Change status</h2>
+          <form method="post" th:action="@{/assets/{id}/status(id=${a.id})}">
+            <select name="toStatus" class="form-select mb-2" required>
+              <option th:each="s : ${transitions}" th:value="${s}" th:text="${s}">s</option>
+            </select>
+            <input name="reason" class="form-control mb-2" required minlength="3" th:placeholder="#{reason}">
+            <button class="btn btn-mat btn-sm" type="submit" th:text="#{save}">Save</button>
+          </form>
+        </div>
+        <div class="col-md-5">
+          <h2 class="h6" th:text="#{asset.statushistory}">Status history</h2>
+          <ul class="list-unstyled small">
+            <li th:each="h : ${history}" class="mb-1">
+              <span th:text="${#dates.format(h.changed_at, 'yyyy-MM-dd HH:mm')}">date</span>:
+              <b th:text="${h.from_status} + ' → ' + ${h.to_status}">x</b>
+              <span class="text-muted" th:text="${h.display_name} + ' - ' + ${h.reason}">who</span>
+            </li>
+            <li th:if="${#lists.isEmpty(history)}" class="text-muted" th:text="#{none}">None</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LOCATION: move / transfer -->
+      <div th:if="${t.code == 'LOCATION'}" class="row mt-3">
+        <div class="col-md-5" th:if="${me.has('ASSET_MOVE') and a.status != 'DISPOSED'}">
+          <h2 class="h6" th:text="#{asset.move}">Move or transfer</h2>
+          <form method="post" th:action="@{/assets/{id}/move(id=${a.id})}">
+            <select name="toSite" class="form-select mb-2" data-rooms-for="move-room" required>
+              <option th:each="s : ${sites}" th:value="${s.id}" th:text="${s.code} + ' - ' + ${s.name}" th:selected="${s.id == a.site_id}">s</option>
+            </select>
+            <select name="toRoom" id="move-room" class="form-select mb-2">
+              <option value="">-</option>
+              <option th:each="r : ${rooms}" th:value="${r.id}" th:attr="data-site=${r.site_id}" th:text="${r.code} + ' ' + ${r.name}">r</option>
+            </select>
+            <input name="note" class="form-control mb-2" th:placeholder="#{note}">
+            <div class="form-text mb-2" th:text="#{asset.move.help}">Moving to another site needs approval.</div>
+            <button class="btn btn-mat btn-sm" type="submit" th:text="#{asset.move}">Move</button>
+          </form>
+        </div>
+        <div class="col-md-7">
+          <h2 class="h6" th:text="#{asset.moves}">Movements</h2>
+          <table class="table table-sm">
+            <tr th:each="m : ${moves}">
+              <td th:text="${#dates.format(m.requested_at, 'yyyy-MM-dd')}">d</td>
+              <td th:text="${m.from_site} + ' → ' + ${m.to_site} + (${m.to_room} != null ? ' / ' + ${m.to_room} : '')">x</td>
+              <td th:text="${m.requested_by_name}">who</td>
+              <td><span th:replace="~{fragments/bits :: status(${m.status})}">s</span></td>
+              <td>
+                <form method="post" th:action="@{/moves/{id}/decide(id=${m.id})}" class="d-flex gap-1"
+                      th:if="${m.status == 'PENDING_APPROVAL' and me.has('TRANSFER_APPROVE')}">
+                  <input type="hidden" name="assetId" th:value="${a.id}">
+                  <button class="btn btn-success btn-sm" name="approve" value="true" th:text="#{approve}">Approve</button>
+                  <button class="btn btn-outline-danger btn-sm" name="approve" value="false" th:text="#{reject}">Reject</button>
+                </form>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(moves)}"><td class="text-muted" th:text="#{none}">None</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ACCEPTANCE: training -->
+      <div th:if="${t.code == 'ACCEPTANCE'}" class="mt-3">
+        <h2 class="h6" th:text="#{asset.training}">Operator training</h2>
+        <table class="table table-sm"><tr th:each="tr : ${training}">
+          <td th:text="${#dates.format(tr.trained_on, 'yyyy-MM-dd')}">d</td><td th:text="${tr.trainee}">t</td><td th:text="${tr.trainer}">t</td><td th:text="${tr.notes}">n</td></tr>
+          <tr th:if="${#lists.isEmpty(training)}"><td class="text-muted" th:text="#{none}">None</td></tr></table>
+      </div>
+
+      <!-- MAINTENANCE_PLAN: schedules -->
+      <div th:if="${t.code == 'MAINTENANCE_PLAN'}" class="mt-3">
+        <h2 class="h6" th:text="#{asset.schedules}">Maintenance schedules</h2>
+        <table class="table table-sm">
+          <thead><tr><th th:text="#{wo.kind}">Kind</th><th th:text="#{schedule.interval}">Interval</th><th th:text="#{schedule.source}">Source</th>
+            <th th:text="#{schedule.last}">Last done</th><th th:text="#{schedule.next}">Next due</th></tr></thead>
+          <tr th:each="s : ${schedules}">
+            <td th:text="${s.kind}">PM</td><td th:text="${s.interval_value} + ' ' + ${s.interval_unit}">12 MONTH</td>
+            <td><span th:text="${s.source}">CATALOGUE</span> <i class="bi bi-info-circle text-muted" th:title="${s.source_ref}"></i></td>
+            <td th:text="${s.last_done_date != null} ? ${#dates.format(s.last_done_date, 'yyyy-MM-dd')} : '-'">d</td>
+            <td th:classappend="${s.overdue} ? 'text-danger fw-semibold'" th:text="${#dates.format(s.next_due_date, 'yyyy-MM-dd')}">d</td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(schedules)}"><td colspan="5" class="text-muted" th:text="#{none}">None</td></tr>
+        </table>
+      </div>
+
+      <!-- WORK_HISTORY and CALIBRATION_SAFETY: work orders -->
+      <div th:if="${t.code == 'WORK_HISTORY' or t.code == 'CALIBRATION_SAFETY'}" class="mt-3">
+        <table class="table table-sm table-hover">
+          <thead><tr><th th:text="#{wo.number}">WO</th><th th:text="#{wo.kind}">Kind</th><th th:text="#{wo.due}">Due</th><th th:text="#{wo.completed}">Completed</th>
+            <th th:text="#{wo.result}">Result</th><th th:text="#{wo.performer}">Performed by</th><th th:text="#{wo.signer}">Signed by</th><th th:text="#{status}">Status</th></tr></thead>
+          <tr th:each="w : ${workOrders}" th:if="${t.code == 'WORK_HISTORY' or w.kind == 'CALIBRATION' or w.kind == 'SAFETY'}">
+            <td><a th:href="@{/workorders/{id}(id=${w.id})}" th:text="${w.wo_number}">WO</a></td>
+            <td th:text="${w.kind}">k</td>
+            <td th:text="${w.due_date != null} ? ${#dates.format(w.due_date, 'yyyy-MM-dd')} : '-'">d</td>
+            <td th:text="${w.completed_at != null} ? ${#dates.format(w.completed_at, 'yyyy-MM-dd')} : '-'">d</td>
+            <td th:text="${w.result} ?: '-'">r</td><td th:text="${w.performer} ?: '-'">p</td><td th:text="${w.signer} ?: '-'">s</td>
+            <td><span th:replace="~{fragments/bits :: status(${w.status})}">s</span></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- DOCUMENTS -->
+      <div th:if="${t.code == 'DOCUMENTS'}" class="mt-1">
+        <a class="btn btn-outline-secondary btn-sm mb-2" th:if="${me.has('DOC_MANAGE')}" th:href="@{/documents/upload(entity='ASSET', entityId=${a.id})}"><i class="bi bi-upload"></i> <span th:text="#{doc.upload}">Upload</span></a>
+        <table class="table table-sm"><tr th:each="d : ${documents}">
+          <td><a th:href="@{/documents/{id}/download(id=${d.id})}" th:text="${d.title}">doc</a></td><td th:text="${d.document_type_code}">t</td>
+          <td th:text="${d.expiry_date != null} ? ${#dates.format(d.expiry_date, 'yyyy-MM-dd')} : '-'">e</td></tr>
+          <tr th:if="${#lists.isEmpty(documents)}"><td class="text-muted" th:text="#{none}">None</td></tr></table>
+      </div>
+
+      <!-- RECALLS -->
+      <div th:if="${t.code == 'RECALLS'}" class="mt-1">
+        <table class="table table-sm"><tr th:each="r : ${recalls}">
+          <td><a th:href="@{/recalls/{id}(id=${r.id})}" th:text="${r.reference}">ref</a></td><td th:text="${r.title}">t</td>
+          <td th:text="${r.match_reason}">why</td><td><span th:replace="~{fragments/bits :: status(${r.status})}">s</span></td></tr>
+          <tr th:if="${#lists.isEmpty(recalls)}"><td class="text-muted" th:text="#{none}">None</td></tr></table>
+      </div>
+
+      <!-- DISPOSAL -->
+      <div th:if="${t.code == 'DISPOSAL'}" class="mt-1">
+        <a class="btn btn-outline-danger btn-sm mb-2" th:if="${me.has('DISPOSAL_REQUEST') and a.status != 'DISPOSED'}" th:href="@{/disposals/new(asset=${a.id})}"><i class="bi bi-trash"></i> <span th:text="#{disposal.request}">Request disposal</span></a>
+        <table class="table table-sm"><tr th:each="d : ${disposals}">
+          <td><a th:href="@{/disposals/{id}(id=${d.id})}" th:text="${d.disposal_no}">DSP</a></td><td th:text="${d.reason_code}">r</td>
+          <td th:text="${#dates.format(d.requested_at, 'yyyy-MM-dd')}">d</td><td><span th:replace="~{fragments/bits :: status(${d.status})}">s</span></td></tr>
+          <tr th:if="${#lists.isEmpty(disposals)}"><td class="text-muted" th:text="#{none}">None</td></tr></table>
+      </div>
+    </div>
+  </div>
+  <div class="small text-muted mt-2" th:text="#{asset.version} + ' ' + ${a.version} + ' · ' + #{asset.updated} + ' ' + ${#dates.format(a.updated_at, 'yyyy-MM-dd HH:mm')}">v</div>
+</section>
+</body>
+</html>

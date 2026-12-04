@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.assets}">Assets</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center mb-3 gap-2">
+    <h1 class="h4 mb-0" th:text="#{nav.assets}">Assets</h1>
+    <span class="badge text-bg-light" th:text="${total}">0</span>
+    <a class="btn btn-mat btn-sm ms-auto" th:href="@{/assets/new}" th:if="${me.has('ASSET_EDIT')}"><i class="bi bi-plus-lg"></i> <span th:text="#{asset.new}">New asset</span></a>
+    <a class="btn btn-outline-secondary btn-sm" th:href="@{/reports/assets.xlsx(site=${site},status=${status})}" th:if="${me.has('REPORT_EXPORT')}"><i class="bi bi-file-earmark-excel"></i> XLSX</a>
+  </div>
+  <form class="row g-2 mb-3" method="get" th:action="@{/assets}">
+    <div class="col-md-4"><input class="form-control" name="q" th:value="${q}" th:placeholder="#{asset.search}"></div>
+    <div class="col-md-2"><select class="form-select" name="site" data-autosubmit>
+      <option value="" th:text="#{all.sites}">All sites</option>
+      <option th:each="s : ${sites}" th:value="${s.id}" th:text="${s.code} + ' ' + ${s.name}" th:selected="${site != null and s.id == site}">s</option></select></div>
+    <div class="col-md-2"><select class="form-select" name="status" data-autosubmit>
+      <option value="" th:text="#{all.statuses}">All statuses</option>
+      <option th:each="st : ${statuses}" th:value="${st}" th:text="${st}" th:selected="${st == status}">st</option></select></div>
+    <div class="col-md-2"><select class="form-select" name="capability" data-autosubmit>
+      <option value="" th:text="#{all.capabilities}">All capabilities</option>
+      <option th:each="c : ${capabilities}" th:value="${c.code}" th:text="${c.name}" th:selected="${c.code == capability}">c</option></select></div>
+    <div class="col-md-2"><button class="btn btn-outline-primary w-100" type="submit"><i class="bi bi-search"></i> <span th:text="#{search}">Search</span></button></div>
+  </form>
+  <form method="post" th:action="@{/assets/labels}">
+    <div class="card"><div class="table-responsive">
+      <table class="table table-sm table-hover mb-0">
+        <thead><tr>
+          <th th:if="${me.has('LABEL_PRINT')}"><input type="checkbox" id="select-all" class="form-check-input" aria-label="select all"></th>
+          <th th:text="#{asset.tag}">Tag</th><th th:text="#{asset.type}">Type</th><th th:text="#{asset.make}">Make / model</th>
+          <th th:text="#{asset.serial}">Serial</th><th th:text="#{site}">Site</th><th th:text="#{asset.room}">Room</th>
+          <th th:text="#{asset.nextdue}">Next due</th><th th:text="#{status}">Status</th></tr></thead>
+        <tbody>
+        <tr th:each="r : ${rows}">
+          <td th:if="${me.has('LABEL_PRINT')}"><input type="checkbox" class="form-check-input" name="ids" th:value="${r.id}" aria-label="select"></td>
+          <td><a th:href="@{/assets/{id}(id=${r.id})}" th:text="${r.asset_tag}">tag</a></td>
+          <td th:text="${r.device_type_name}">type</td>
+          <td th:text="${r.manufacturer} + ' ' + ${r.model}">make</td>
+          <td th:text="${r.serial_no}">serial</td><td th:text="${r.site_code}">site</td><td th:text="${r.room_code}">room</td>
+          <td th:text="${r.next_due != null} ? ${#dates.format(r.next_due, 'yyyy-MM-dd')} : '-'">date</td>
+          <td><span th:replace="~{fragments/bits :: status(${r.status})}">status</span></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(rows)}"><td colspan="9" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+        </tbody>
+      </table></div></div>
+    <div class="d-flex align-items-center mt-2 gap-2">
+      <button class="btn btn-outline-secondary btn-sm" type="submit" th:if="${me.has('LABEL_PRINT')}"><i class="bi bi-printer"></i> <span th:text="#{asset.printlabels}">Print labels</span></button>
+      <nav class="ms-auto" th:replace="~{fragments/bits :: pager(${page}, ${pages})}"></nav>
+    </div>
+  </form>
+</section>
+</body>
+</html>

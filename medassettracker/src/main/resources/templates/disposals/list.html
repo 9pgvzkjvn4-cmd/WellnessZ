@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.disposals}">Disposals</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{nav.disposals}">Disposals</h1>
+  <p class="small text-muted" th:text="#{disposal.help}">To start a disposal, open the asset and use the Disposal tab.</p>
+  <div class="card"><table class="table table-sm table-hover mb-0">
+    <thead><tr><th>#</th><th th:text="#{date}">Date</th><th th:text="#{asset.tag}">Asset</th><th th:text="#{site}">Site</th><th th:text="#{reason}">Reason</th>
+      <th th:text="#{request.requester}">Requester</th><th th:text="#{disposal.databearing}">Data-bearing</th><th th:text="#{status}">Status</th></tr></thead>
+    <tr th:each="d : ${rows}">
+      <td><a th:href="@{/disposals/{id}(id=${d.id})}" th:text="${d.disposal_no}">DSP</a></td>
+      <td th:text="${#dates.format(d.requested_at, 'yyyy-MM-dd')}">d</td>
+      <td><a th:href="@{/assets/{id}(id=${d.asset_id})}" th:text="${d.asset_tag}">a</a></td><td th:text="${d.site_code}">s</td>
+      <td th:text="${d.reason_code}">r</td><td th:text="${d.requester}">u</td><td th:text="${d.data_bearing} ? '✓' : ''">b</td>
+      <td><span th:replace="~{fragments/bits :: status(${d.status})}">s</span></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(rows)}"><td colspan="8" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+  </table></div>
+</section>
+</body>
+</html>

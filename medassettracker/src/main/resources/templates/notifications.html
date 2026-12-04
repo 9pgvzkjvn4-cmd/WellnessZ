@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.notifications}">Notifications</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center mb-3">
+    <h1 class="h4 mb-0" th:text="#{nav.notifications}">Notifications</h1>
+    <form class="ms-auto" method="post" th:action="@{/notifications/read}"><button class="btn btn-outline-secondary btn-sm" type="submit" th:text="#{notif.markread}">Mark all read</button></form>
+  </div>
+  <div class="list-group">
+    <div class="list-group-item" th:each="n : ${rows}" th:classappend="${n.status != 'READ'} ? 'list-group-item-info'">
+      <div class="d-flex"><b th:text="${n.subject}">subject</b><span class="ms-auto small text-muted" th:text="${#dates.format(n.created_at, 'yyyy-MM-dd HH:mm')}">d</span></div>
+      <div class="small" th:text="${n.body}">body</div>
+      <a class="small" th:if="${n.link != null and #strings.startsWith(n.link, '/')}" th:href="@{${n.link}}" th:text="#{open}">Open</a>
+    </div>
+    <div class="list-group-item text-muted" th:if="${#lists.isEmpty(rows)}" th:text="#{none}">None</div>
+  </div>
+</section>
+</body>
+</html>

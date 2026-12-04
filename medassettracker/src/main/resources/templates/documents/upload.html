@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{doc.upload}">Upload</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="${documentId != null} ? #{doc.newversion} : #{doc.upload}">Upload</h1>
+  <form method="post" th:action="@{/documents}" enctype="multipart/form-data" class="card card-body" style="max-width: 640px">
+    <input type="hidden" name="entity" th:value="${entity}"><input type="hidden" name="entityId" th:value="${entityId}">
+    <input type="hidden" name="documentId" th:value="${documentId}" th:if="${documentId != null}">
+    <p class="small text-muted" th:text="#{doc.linked} + ': ' + ${entity} + ' #' + ${entityId}">linked</p>
+    <th:block th:if="${documentId == null}">
+      <label class="form-label" for="ty" th:text="#{doc.type}">Type</label>
+      <select id="ty" name="typeCode" class="form-select mb-3" required>
+        <option th:each="t : ${types}" th:value="${t.code}" th:text="${t.name}">t</option></select>
+      <label class="form-label" for="ti" th:text="#{title}">Title</label>
+      <input id="ti" name="title" class="form-control mb-3" required maxlength="200">
+    </th:block>
+    <label class="form-label" for="ex" th:text="#{doc.expiry}">Expiry date</label>
+    <input id="ex" type="date" name="expiryDate" class="form-control mb-3">
+    <label class="form-label" for="fi" th:text="#{doc.file}">File</label>
+    <input id="fi" type="file" name="file" class="form-control mb-1" required accept=".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.csv,.txt">
+    <div class="form-text mb-3" th:text="#{doc.filehelp}">PDF, image, Word, Excel, CSV or text. Max 25 MB.</div>
+    <div><button class="btn btn-mat" type="submit" th:text="#{doc.upload}">Upload</button></div>
+  </form>
+</section>
+</body>
+</html>

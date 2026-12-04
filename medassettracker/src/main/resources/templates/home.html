@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.dashboard}">Dashboard</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center mb-3">
+    <h1 class="h4 mb-0" th:text="#{home.welcome(${me.displayName})}">Welcome</h1>
+    <span class="ms-auto text-muted small" th:text="${me.tenantCode} + ' · ' + ${kpi.sites} + ' ' + #{home.sites}">GEMS</span>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-md-2"><div class="card kpi"><div class="card-body">
+      <div class="value" th:text="${kpi.assets}">0</div><div class="label" th:text="#{home.kpi.assets}">Assets</div></div></div></div>
+    <div class="col-6 col-md-2"><div class="card kpi"><div class="card-body">
+      <div class="value" th:text="${kpi.availability != null} ? ${kpi.availability} + '%' : '-'">0</div><div class="label" th:text="#{home.kpi.availability}">Availability</div></div></div></div>
+    <div class="col-6 col-md-2"><div class="card kpi"><div class="card-body">
+      <div class="value" th:text="${kpi.pm_on_time != null} ? ${kpi.pm_on_time} + '%' : '-'">0</div><div class="label" th:text="#{home.kpi.pm}">Planned work on time</div></div></div></div>
+    <div class="col-6 col-md-2"><div class="card kpi"><div class="card-body">
+      <a class="value text-danger text-decoration-none d-block" th:href="@{/workorders(overdue=true)}" th:text="${kpi.overdue}">0</a><div class="label" th:text="#{home.kpi.overdue}">Overdue work</div></div></div></div>
+    <div class="col-6 col-md-2"><div class="card kpi"><div class="card-body">
+      <a class="value text-decoration-none d-block" th:href="@{/workorders}" th:text="${kpi.open_work}">0</a><div class="label" th:text="#{home.kpi.open}">Open work orders</div></div></div></div>
+    <div class="col-6 col-md-2"><div class="card kpi"><div class="card-body">
+      <a class="value text-warning text-decoration-none d-block" th:href="@{/recalls}" th:text="${kpi.recall_matches}">0</a><div class="label" th:text="#{home.kpi.recalls}">Assets under open recall</div></div></div></div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-header bg-white fw-semibold" th:text="#{home.mywork}">My work</div>
+        <div class="card-body p-0">
+          <table class="table table-sm table-hover mb-0">
+            <thead><tr><th th:text="#{wo.number}">WO</th><th th:text="#{wo.kind}">Kind</th><th th:text="#{asset.tag}">Asset</th><th th:text="#{site}">Site</th><th th:text="#{wo.due}">Due</th><th th:text="#{status}">Status</th></tr></thead>
+            <tbody>
+            <tr th:each="w : ${myWork}">
+              <td><a th:href="@{/workorders/{id}(id=${w.id})}" th:text="${w.wo_number}">WO-1</a></td>
+              <td th:text="${w.kind}">PM</td><td th:text="${w.asset_tag}">tag</td><td th:text="${w.site_code}">G001</td>
+              <td th:classappend="${w.overdue} ? 'text-danger fw-semibold'" th:text="${#dates.format(w.due_date, 'yyyy-MM-dd')}">date</td>
+              <td><span class="badge text-bg-secondary status-badge" th:text="${w.status}">OPEN</span></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(myWork)}"><td colspan="6" class="text-muted p-3" th:text="#{home.mywork.none}">Nothing assigned</td></tr>
+            </tbody>
+          </table>
+        </div></div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-header bg-white fw-semibold" th:text="#{home.attention}">Sites needing attention</div>
+        <div class="card-body p-0">
+          <table class="table table-sm mb-0">
+            <thead><tr><th th:text="#{site}">Site</th><th th:text="#{home.kpi.availability}">Availability</th><th th:text="#{home.kpi.pm}">On time</th><th th:text="#{home.kpi.overdue}">Overdue</th><th th:text="#{nav.recalls}">Recalls</th></tr></thead>
+            <tbody>
+            <tr th:each="s : ${worstSites}">
+              <td><a th:href="@{/assets(site=${s.site_id})}" th:text="${s.site_code} + ' ' + ${s.site_name}">site</a></td>
+              <td th:text="${s.availability_pct} != null ? ${s.availability_pct} + '%' : '-'">%</td>
+              <td th:text="${s.pm_on_time_pct} != null ? ${s.pm_on_time_pct} + '%' : '-'">%</td>
+              <td th:text="${s.overdue_work}">0</td><td th:text="${s.open_recall_matches}">0</td>
+            </tr>
+            </tbody>
+          </table>
+        </div></div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-header bg-white fw-semibold" th:text="#{home.recalls}">Open recalls</div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex" th:each="r : ${openRecalls}">
+            <a th:href="@{/recalls/{id}(id=${r.id})}" th:text="${r.reference} + ' - ' + ${r.title}">recall</a>
+            <span class="ms-auto badge text-bg-warning" th:text="${r.open_matches} + ' ' + #{home.matched}">3</span>
+          </li>
+          <li class="list-group-item text-muted" th:if="${#lists.isEmpty(openRecalls)}" th:text="#{none}">None</li>
+        </ul></div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-header bg-white fw-semibold" th:text="#{home.expiring}">Documents expiring within 60 days</div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex" th:each="d : ${expiring}">
+            <span th:text="${d.title}">doc</span>
+            <span class="ms-auto" th:classappend="${d.expired} ? 'text-danger fw-semibold'" th:text="${#dates.format(d.expiry_date, 'yyyy-MM-dd')}">date</span>
+          </li>
+          <li class="list-group-item text-muted" th:if="${#lists.isEmpty(expiring)}" th:text="#{none}">None</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

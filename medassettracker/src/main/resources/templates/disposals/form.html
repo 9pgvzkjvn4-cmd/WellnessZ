@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{disposal.request}">Request disposal</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{disposal.request}">Request disposal</h1>
+  <form method="post" th:action="@{/disposals}" class="card card-body" style="max-width: 640px">
+    <input type="hidden" name="assetId" th:value="${a.id}">
+    <p><b th:text="${a.asset_tag}">tag</b> - <span th:text="${a.device_type_name}">type</span>
+      <span class="badge text-bg-warning" th:if="${a.data_bearing}" th:text="#{disposal.databearing}">Data-bearing</span></p>
+    <label class="form-label" for="rc" th:text="#{reason}">Reason</label>
+    <select id="rc" name="reasonCode" class="form-select mb-3">
+      <option th:each="r : ${ {'END_OF_LIFE','BEYOND_REPAIR','RECALL','OBSOLETE','LOST_OR_STOLEN','DAMAGED'} }" th:text="${r}">r</option></select>
+    <label class="form-label" for="j" th:text="#{request.justification}">Justification</label>
+    <textarea id="j" name="justification" class="form-control mb-3" rows="3" required></textarea>
+    <div><button class="btn btn-danger" type="submit" th:text="#{submit}">Submit</button>
+      <a class="btn btn-link" th:href="@{/assets/{id}(id=${a.id})}" th:text="#{cancel}">Cancel</a></div>
+  </form>
+</section>
+</body>
+</html>

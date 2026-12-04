@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.scan}">Scan</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{scan.title}">Scan a label</h1>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card card-body">
+        <video id="scan-video" playsinline muted></video>
+        <div class="mt-2 d-flex gap-2">
+          <button class="btn btn-mat btn-sm" type="button" id="scan-start"><i class="bi bi-camera"></i> <span th:text="#{scan.start}">Start camera</span></button>
+          <span class="small text-muted align-self-center" id="scan-status" th:text="#{scan.help}">Uses the browser's barcode detector where available.</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <form class="card card-body" method="get" th:action="@{/scan/resolve}" id="scan-form">
+        <label class="form-label" for="code" th:text="#{scan.manual}">Or type / paste the code</label>
+        <input id="code" name="code" class="form-control mb-2" dir="ltr" autofocus th:placeholder="#{scan.placeholder}">
+        <button class="btn btn-outline-primary" type="submit" th:text="#{scan.find}">Find asset</button>
+        <div class="form-text" th:text="#{scan.formats}">Asset tag, serial number, QR link or GS1 UDI such as (01)0812345678901(21)SN1</div>
+      </form>
+    </div>
+  </div>
+  <script th:src="@{/js/scan.js}"></script>
+</section>
+</body>
+</html>

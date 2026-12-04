@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="${a != null} ? ${a.asset_tag} : #{asset.new}">Asset</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="${a != null} ? #{edit} + ' ' + ${a.asset_tag} : #{asset.new}">New asset</h1>
+
+  <!-- step 1 (create): choose the device type from the facility's catalogue -->
+  <form method="get" th:action="@{/assets/new}" class="card card-body mb-3" th:if="${a == null}">
+    <label class="form-label" for="dt" th:text="#{asset.type}">Device type</label>
+    <div class="d-flex gap-2">
+      <select id="dt" name="deviceType" class="form-select" required>
+        <option value="">-</option>
+        <option th:each="d : ${deviceTypes}" th:value="${d.code}" th:text="${d.name} + ' (' + ${d.code} + ')'" th:selected="${d.code == deviceType}">type</option>
+      </select>
+      <button class="btn btn-outline-primary" type="submit" th:text="#{next}">Next</button>
+    </div>
+    <div class="form-text" th:text="#{asset.type.help}">Only device types selected in facility setup are listed.</div>
+  </form>
+
+  <form method="post" th:if="${tabs != null}" th:action="${a == null} ? @{/assets} : @{/assets/{id}(id=${a.id})}">
+    <input type="hidden" name="device_type" th:value="${deviceType}" th:if="${a == null}">
+    <div class="card mb-3" th:each="t : ${tabs}" th:if="${!#lists.isEmpty(t.fields.?[!derived])}">
+      <div class="card-header bg-white fw-semibold" th:text="${#messages.msgOrNull(t.labelKey) ?: t.name}">Tab</div>
+      <div class="card-body row">
+        <th:block th:each="f : ${t.fields}" th:unless="${f.derived}">
+          <div th:replace="~{fragments/fields :: input(${f}, ${values[f.code]}, ${!creating and f.locked})}"></div>
+        </th:block>
+      </div>
+    </div>
+    <div class="card card-body mb-3" th:if="${a == null}">
+      <label class="form-label" for="st" th:text="#{asset.initialstatus}">Initial status</label>
+      <select id="st" name="status" class="form-select w-auto">
+        <option value="IN_STOCK">IN_STOCK</option><option value="IN_SERVICE">IN_SERVICE</option>
+      </select>
+      <div class="form-text" th:text="#{asset.tag.help}">Leave the asset tag empty to number it automatically.</div>
+    </div>
+    <button class="btn btn-mat" type="submit" th:text="#{save}">Save</button>
+    <a class="btn btn-link" th:href="${a == null} ? @{/assets} : @{/assets/{id}(id=${a.id})}" th:text="#{cancel}">Cancel</a>
+  </form>
+</section>
+</body>
+</html>

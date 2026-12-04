@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.setup}">Facility setup</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center mb-3 gap-2">
+    <h1 class="h4 mb-0" th:text="#{nav.setup} + ' - ' + ${tenant.name}">Facility setup</h1>
+    <span th:replace="~{fragments/bits :: status(${tenant.status})}">s</span>
+    <span class="small text-muted ms-auto">Verification: <span th:replace="~{fragments/bits :: status(${tenant.verification_status})}">v</span></span>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-3">
+      <div class="list-group">
+        <a th:each="i : ${#numbers.sequence(1, 6)}" class="list-group-item list-group-item-action d-flex align-items-center"
+           th:classappend="${i == step} ? 'active'" th:href="@{/setup(step=${i})}">
+          <span class="badge rounded-pill me-2" th:classappend="${state[i] == 'COMPLETE'} ? 'text-bg-success' : (${state[i] == 'BLOCKED'} ? 'text-bg-danger' : 'text-bg-secondary')"
+                th:text="${i}">1</span>
+          <span th:text="${steps[i - 1]}">step</span>
+        </a>
+      </div>
+    </div>
+    <div class="col-lg-9">
+      <div class="card card-body">
+        <h2 class="h5" th:text="${step} + '. ' + ${steps[step - 1]}">step</h2>
+
+        <!-- 1 identity -->
+        <form th:if="${step == 1}" th:action="@{/setup/identity}" method="post" class="row g-3">
+          <div class="col-12 small text-muted" th:if="${authority != null}">
+            Registration: <strong th:text="${authority.name}">authority</strong> no. <strong th:text="${tenant.registration_no}">no</strong>
+          </div>
+          <div class="col-md-6"><label class="form-label" for="nameEn">Legal name (English)</label>
+            <input class="form-control" id="nameEn" name="nameEn" required th:value="${profile.name_en}"></div>
+          <div class="col-md-6"><label class="form-label" for="nameAr">Legal name (Arabic)</label>
+            <input class="form-control" id="nameAr" name="nameAr" dir="rtl" th:value="${profile.name_ar}"></div>
+          <div class="col-md-4"><label class="form-label" for="ft">Facility type</label>
+            <select class="form-select" id="ft" name="facilityType">
+              <option th:each="t : ${ {'HOSPITAL','CLINIC','HEALTHCARE_NETWORK','LABORATORY','DIAGNOSTIC_CENTRE','AMBULANCE_SERVICE','DENTAL','OTHER'} }"
+                      th:value="${t}" th:text="${t}" th:selected="${t == profile.facility_type}">t</option>
+            </select></div>
+          <div class="col-md-4"><label class="form-label" for="le">Licence expiry</label>
+            <input class="form-control" type="date" id="le" name="licenceExpiry" th:value="${profile.licence_expiry}"></div>
+          <div class="col-md-4"><label class="form-label" for="ce">Contact e-mail</label>
+            <input class="form-control" type="email" id="ce" name="contactEmail" th:value="${profile.contact_email}"></div>
+          <div class="col-12"><label class="form-label" for="ad">Address</label>
+            <textarea class="form-control" id="ad" name="address" rows="2" th:text="${profile.address}"></textarea></div>
+          <div class="col-12"><button class="btn btn-mat">Save and continue</button></div>
+        </form>
+
+        <!-- 2 locations -->
+        <th:block th:if="${step == 2}">
+          <table class="table table-sm">
+            <thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Country</th><th>Time zone</th><th>Currency</th><th>Rooms</th></tr></thead>
+            <tr th:each="s : ${sites}"><td th:text="${s.code}">c</td><td th:text="${s.name}">n</td><td th:text="${s.site_type}">t</td>
+              <td th:text="${s.country_code}">cc</td><td th:text="${s.time_zone}">tz</td><td th:text="${s.currency_code}">cur</td><td th:text="${s.rooms}">0</td></tr>
+            <tr th:if="${#lists.isEmpty(sites)}"><td colspan="7" class="text-muted">No sites yet.</td></tr>
+          </table>
+          <form th:action="@{/setup/site}" method="post" class="row g-2 align-items-end border rounded p-2 mb-3">
+            <div class="col-md-2"><label class="form-label small" for="sc">Code</label><input class="form-control form-control-sm" id="sc" name="code" required pattern="[A-Za-z0-9_-]{2,20}"></div>
+            <div class="col-md-3"><label class="form-label small" for="sn">Name</label><input class="form-control form-control-sm" id="sn" name="name" required></div>
+            <div class="col-md-2"><label class="form-label small" for="st">Type</label>
+              <select class="form-select form-select-sm" id="st" name="siteType">
+                <option th:each="t : ${ {'HOSPITAL','CLINIC','REMOTE','MOBILE','OFFSHORE','LABORATORY','WAREHOUSE'} }" th:value="${t}" th:text="${t}">t</option>
+              </select></div>
+            <div class="col-md-3"><label class="form-label small" for="sco">Country</label>
+              <select class="form-select form-select-sm" id="sco" name="country">
+                <option th:each="c : ${countries}" th:value="${c.code}" th:text="${c.name} + ' (' + ${c.default_time_zone} + ', ' + ${c.currency_code} + ')'"
+                        th:selected="${c.code == tenant.country_code}">c</option>
+              </select></div>
+            <div class="col-md-2"><button class="btn btn-outline-primary btn-sm w-100">Add site</button></div>
+          </form>
+          <form th:if="${!#lists.isEmpty(sites)}" th:action="@{/setup/room}" method="post" class="row g-2 align-items-end border rounded p-2 mb-3">
+            <div class="col-md-3"><label class="form-label small" for="rs">Site</label>
+              <select class="form-select form-select-sm" id="rs" name="siteId"><option th:each="s : ${sites}" th:value="${s.id}" th:text="${s.code}">s</option></select></div>
+            <div class="col-md-2"><label class="form-label small" for="rc">Room code</label><input class="form-control form-control-sm" id="rc" name="code" required></div>
+            <div class="col-md-3"><label class="form-label small" for="rn">Name</label><input class="form-control form-control-sm" id="rn" name="name" required></div>
+            <div class="col-md-2"><label class="form-label small" for="rt">Type</label><input class="form-control form-control-sm" id="rt" name="roomType" placeholder="ICU, OR, WARD"></div>
+            <div class="col-md-2"><button class="btn btn-outline-primary btn-sm w-100">Add room</button></div>
+          </form>
+          <p class="small text-muted" th:if="${!#lists.isEmpty(rooms)}">Rooms: <span th:each="r, it : ${rooms}" th:text="${r.site_code} + '/' + ${r.code} + (${it.last} ? '' : ', ')">r</span></p>
+          <form th:action="@{/setup/locations/done}" method="post"><button class="btn btn-mat">Locations complete - continue</button></form>
+        </th:block>
+
+        <!-- 3 capabilities -->
+        <form th:if="${step == 3}" th:action="@{/setup/capabilities}" method="post">
+          <p class="small text-muted">Select the clinical services this facility provides. The matching device types of the global catalogue are adopted with
+            their risk scores and maintenance templates.</p>
+          <div class="row row-cols-md-2 g-2">
+            <div class="col" th:each="c : ${capabilities}">
+              <div class="form-check border rounded p-2 ps-5">
+                <input class="form-check-input" type="checkbox" name="caps" th:value="${c.code}" th:id="'c-' + ${c.code}" th:checked="${c.selected}">
+                <label class="form-check-label" th:for="'c-' + ${c.code}"><strong th:text="${c.name}">name</strong>
+                  <span class="badge text-bg-light" th:text="${c.types} + ' types'">0</span><br><small class="text-muted" th:text="${c.description}">d</small></label>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-mat mt-3">Save and continue</button>
+        </form>
+
+        <!-- 4 roles -->
+        <th:block th:if="${step == 4}">
+          <form th:if="${roles[0].version == null}" th:action="@{/setup/roles/adopt}" method="post" class="mb-3">
+            <p>The standard library has 26 facility roles with permissions, a RACI matrix for every lifecycle activity and the separation-of-duties rules.</p>
+            <button class="btn btn-mat">Adopt the standard library</button>
+          </form>
+          <form th:if="${roles[0].version != null}" th:action="@{/setup/roles}" method="post">
+            <div class="alert alert-warning small" th:if="${!#lists.isEmpty(raciGaps)}" th:text="'Activities without an Accountable role: ' + ${#strings.listJoin(raciGaps, ', ')}">gaps</div>
+            <div class="row">
+              <div class="col-md-6">
+                <h3 class="h6">Roles in use</h3>
+                <div class="form-check" th:each="r : ${roles}">
+                  <input class="form-check-input" type="checkbox" name="enabled" th:value="${r.code}" th:id="'ro-' + ${r.code}" th:checked="${r.enabled}">
+                  <label class="form-check-label" th:for="'ro-' + ${r.code}"><span th:text="${r.name}">r</span>
+                    <small class="text-muted" th:text="${r.perms} + ' permissions'">n</small></label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <h3 class="h6">Separation of duties</h3>
+                <div class="form-check" th:each="s : ${sod}">
+                  <input class="form-check-input" type="checkbox" name="sod" th:value="${s.code}" th:id="'sod-' + ${s.code}" th:checked="${s.enabled}" th:disabled="${s.hard_enforced}">
+                  <label class="form-check-label small" th:for="'sod-' + ${s.code}"><span th:text="${s.description}">d</span>
+                    <span class="badge text-bg-dark" th:if="${s.hard_enforced}">always enforced</span></label>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-mat mt-3">Save and continue</button>
+          </form>
+        </th:block>
+
+        <!-- 5 tabs -->
+        <form th:if="${step == 5}" th:action="@{/setup/tabs}" method="post">
+          <p class="small text-muted">Choose which lifecycle tabs appear on the asset record. Mandatory tabs cannot be switched off.</p>
+          <div class="form-check" th:each="t : ${tabs}">
+            <input class="form-check-input" type="checkbox" name="tabs" th:value="${t.code}" th:id="'t-' + ${t.code}" th:checked="${t.enabled or t.always_on}" th:disabled="${t.always_on}">
+            <label class="form-check-label" th:for="'t-' + ${t.code}" th:text="${t.name} + (${t.always_on} ? ' (mandatory)' : '')">tab</label>
+          </div>
+          <button class="btn btn-mat mt-3">Save and continue</button>
+        </form>
+
+        <!-- 6 go-live -->
+        <th:block th:if="${step == 6}">
+          <p>Equipment in the register: <strong th:text="${assets}">0</strong>.
+            <a th:if="${me.has('ASSET_IMPORT')}" th:href="@{/admin/import}">Import equipment from a spreadsheet</a>
+            <span th:if="${me.has('ASSET_EDIT')}"> or <a th:href="@{/assets/new}">register assets one by one</a></span>.</p>
+          <ul class="list-unstyled">
+            <li th:each="c : ${checks}"><i class="bi" th:classappend="${c.ok} ? 'bi-check-circle-fill text-success' : 'bi-x-circle-fill text-danger'"></i>
+              <span th:text="${c.label}">check</span></li>
+          </ul>
+          <form th:action="@{/setup/golive}" method="post" class="row g-2 align-items-end" data-confirm="Publish this configuration and generate maintenance schedules?">
+            <div class="col-md-8"><label class="form-label" for="note">Change note</label><input class="form-control" id="note" name="note" placeholder="Initial configuration"></div>
+            <div class="col-md-4"><button class="btn btn-mat w-100" th:text="${tenant.status == 'LIVE'} ? 'Publish new configuration version' : 'Go live'">Go live</button></div>
+          </form>
+          <h3 class="h6 mt-4" th:if="${!#lists.isEmpty(versions)}">Configuration versions</h3>
+          <table class="table table-sm" th:if="${!#lists.isEmpty(versions)}">
+            <tr th:each="v : ${versions}"><td th:text="'v' + ${v.version}">v1</td><td th:text="${v.note}">note</td>
+              <td th:text="${#dates.format(v.created_at, 'yyyy-MM-dd HH:mm')}">d</td><td><span class="badge text-bg-success" th:if="${v.is_active}">active</span></td></tr>
+          </table>
+        </th:block>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

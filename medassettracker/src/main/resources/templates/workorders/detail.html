@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="${wo.wo_number}">WO</title></head>
+<body>
+<section th:with="editable=${wo.status == 'IN_PROGRESS' and me.has('WO_EXECUTE')}, open=${wo.status == 'OPEN' or wo.status == 'ASSIGNED' or wo.status == 'IN_PROGRESS'}">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <a th:href="@{/workorders}" class="text-decoration-none"><i class="bi bi-arrow-left"></i></a>
+    <h1 class="h4 mb-0" th:text="${wo.wo_number}">WO</h1>
+    <span th:replace="~{fragments/bits :: status(${wo.status})}">s</span>
+    <span class="badge text-bg-light" th:text="${wo.kind}">PM</span>
+    <span class="text-muted" th:text="${wo.title}">title</span>
+    <span class="ms-auto badge text-bg-success" th:if="${wo.signed_off_at != null}"><i class="bi bi-lock"></i> <span th:text="#{wo.locked}">Signed and locked</span></span>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="card mb-3"><div class="card-body small">
+        <dl class="row mb-0">
+          <dt class="col-5" th:text="#{asset.tag}">Asset</dt><dd class="col-7"><a th:href="@{/assets/{id}(id=${wo.asset_id})}" th:text="${wo.asset_tag}">tag</a></dd>
+          <dt class="col-5" th:text="#{asset.type}">Type</dt><dd class="col-7" th:text="${wo.device_type_name}">t</dd>
+          <dt class="col-5" th:text="#{asset.make}">Make</dt><dd class="col-7" th:text="${wo.manufacturer} + ' ' + ${wo.model} + ' · SN ' + ${wo.serial_no}">m</dd>
+          <dt class="col-5" th:text="#{site}">Site</dt><dd class="col-7" th:text="${wo.site_code} + ' ' + ${wo.site_name}">s</dd>
+          <dt class="col-5" th:text="#{wo.due}">Due</dt><dd class="col-7" th:text="${wo.due_date != null} ? ${#dates.format(wo.due_date, 'yyyy-MM-dd')} : '-'">d</dd>
+          <dt class="col-5" th:text="#{wo.priority}">Priority</dt><dd class="col-7" th:text="${wo.priority}">p</dd>
+          <dt class="col-5" th:text="#{wo.assigned}">Assigned</dt><dd class="col-7" th:text="${wo.assigned_name} ?: (${wo.vendor_name} ?: '-')">u</dd>
+          <dt class="col-5" th:text="#{wo.performer}">Performed by</dt><dd class="col-7" th:text="${wo.performer_name} ?: '-'">u</dd>
+          <dt class="col-5" th:text="#{wo.testequipment}">Test equipment</dt><dd class="col-7" th:text="${wo.test_equipment_name} != null ? ${wo.test_equipment_name} + ' ' + ${wo.test_equipment_serial} : '-'">te</dd>
+          <dt class="col-5" th:text="#{wo.result}">Result</dt><dd class="col-7"><span th:if="${wo.result}" th:replace="~{fragments/bits :: status(${wo.result})}">r</span></dd>
+          <dt class="col-5" th:text="#{wo.signer}">Signed by</dt><dd class="col-7" th:text="${wo.signer_name} != null ? ${wo.signer_name} + ' ' + ${#dates.format(wo.signed_off_at, 'yyyy-MM-dd HH:mm')} : '-'">s</dd>
+        </dl>
+        <div class="mt-2" th:if="${wo.fault_description}"><b th:text="#{fault}">Fault</b>: <span th:text="${wo.fault_description}">desc</span></div>
+        <div class="mt-2" th:if="${wo.findings}"><b th:text="#{wo.findings}">Findings</b>: <span th:text="${wo.findings}">f</span></div>
+        <div class="mt-2 text-break text-muted" th:if="${wo.signature_hash}">SHA-256: <code th:text="${wo.signature_hash}">h</code></div>
+      </div></div>
+
+      <div class="card mb-3" th:if="${open and me.has('WO_ASSIGN')}"><div class="card-body">
+        <h2 class="h6" th:text="#{wo.assign}">Assign</h2>
+        <form method="post" th:action="@{/workorders/{id}/assign(id=${wo.id})}">
+          <select name="userId" class="form-select form-select-sm mb-2">
+            <option value="">-</option>
+            <option th:each="t : ${technicians}" th:value="${t.id}" th:text="${t.display_name}" th:selected="${t.id == wo.assigned_to}">t</option>
+          </select>
+          <select name="vendorId" class="form-select form-select-sm mb-2">
+            <option value="" th:text="#{wo.novendor}">No vendor</option>
+            <option th:each="v : ${vendors}" th:value="${v.id}" th:text="${v.name}" th:selected="${v.id == wo.vendor_id}">v</option>
+          </select>
+          <button class="btn btn-outline-primary btn-sm" type="submit" th:text="#{save}">Save</button>
+        </form>
+        <form method="post" class="mt-3" th:action="@{/workorders/{id}/cancel(id=${wo.id})}" data-confirm="Cancel this work order?">
+          <div class="input-group input-group-sm"><input name="reason" class="form-control" required th:placeholder="#{reason}">
+            <button class="btn btn-outline-danger" type="submit" th:text="#{wo.cancel}">Cancel WO</button></div>
+        </form>
+      </div></div>
+
+      <div class="card mb-3" th:if="${(wo.status == 'OPEN' or wo.status == 'ASSIGNED') and me.has('WO_EXECUTE')}"><div class="card-body">
+        <h2 class="h6" th:text="#{wo.start}">Start work</h2>
+        <form method="post" th:action="@{/workorders/{id}/start(id=${wo.id})}">
+          <label class="form-label small" th:text="#{wo.testequipment}">Test equipment</label>
+          <select name="testEquipmentId" class="form-select form-select-sm mb-2">
+            <option value="">-</option>
+            <option th:each="t : ${testEquipment}" th:value="${t.id}" th:disabled="${t.expired}"
+                    th:text="${t.name} + ' ' + ${t.serial_no} + (${t.expired} ? ' (calibration expired)' : '')">t</option>
+          </select>
+          <button class="btn btn-mat btn-sm" type="submit" th:text="#{wo.start}">Start</button>
+        </form>
+      </div></div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="card mb-3" th:if="${items != null}">
+        <div class="card-header bg-white"><b th:text="${template.name}">Checklist</b>
+          <span class="small text-muted" th:text="${template.code} + ' · ' + ${template.standard_ref}">code</span></div>
+        <form method="post" th:action="@{/workorders/{id}/readings(id=${wo.id})}">
+          <table class="table table-sm mb-0">
+            <thead><tr><th>#</th><th th:text="#{wo.item}">Item</th><th th:text="#{wo.limits}">Limits</th><th th:text="#{wo.value}">Value</th><th th:text="#{wo.note}">Note</th><th></th></tr></thead>
+            <tr th:each="i : ${items}">
+              <td th:text="${i.seq}">1</td>
+              <td><span th:text="${i.label}">label</span> <span class="text-danger" th:if="${i.required}">*</span>
+                <div class="small text-muted" th:if="${i.guidance}" th:text="${i.guidance}">g</div></td>
+              <td class="small text-nowrap" th:text="${i.item_type == 'READING'} ? (${i.min_value} ?: '') + ' - ' + (${i.max_value} ?: '') + ' ' + (${i.unit} ?: '') : ''">lim</td>
+              <td style="min-width: 9rem">
+                <th:block th:if="${editable}">
+                  <input th:if="${i.item_type == 'READING'}" type="number" step="any" class="form-control form-control-sm" th:name="'item_' + ${i.id}" th:value="${i.value_numeric}">
+                  <select th:unless="${i.item_type == 'READING'}" class="form-select form-select-sm" th:name="'item_' + ${i.id}">
+                    <option value="">-</option>
+                    <option value="PASS" th:selected="${i.pass == true and i.value_bool == true}">PASS</option>
+                    <option value="FAIL" th:selected="${i.pass == false}">FAIL</option>
+                    <option value="NA" th:selected="${i.pass == true and i.value_bool == null}">N/A</option>
+                  </select>
+                </th:block>
+                <span th:unless="${editable}" th:text="${i.value_numeric} ?: (${i.value_bool} == null ? (${i.pass} == null ? '-' : 'N/A') : (${i.value_bool} ? 'PASS' : 'FAIL'))">v</span>
+              </td>
+              <td><input th:if="${editable}" class="form-control form-control-sm" th:name="'note_' + ${i.id}" th:value="${i.note}">
+                <span th:unless="${editable}" th:text="${i.note}">n</span></td>
+              <td><i th:if="${i.pass == true}" class="bi bi-check-circle-fill text-success"></i><i th:if="${i.pass == false}" class="bi bi-x-circle-fill text-danger"></i></td>
+            </tr>
+          </table>
+          <div class="card-body pt-2" th:if="${editable}"><button class="btn btn-outline-primary btn-sm" type="submit" th:text="#{wo.savereadings}">Save readings</button></div>
+        </form>
+      </div>
+
+      <div class="card mb-3"><div class="card-header bg-white fw-semibold" th:text="#{wo.parts}">Parts</div>
+        <table class="table table-sm mb-0">
+          <tr th:each="p : ${parts}"><td th:text="${p.part_no}">p</td><td th:text="${p.description}">d</td><td th:text="${p.quantity}">q</td><td th:text="${p.unit_cost}">c</td></tr>
+          <tr th:if="${#lists.isEmpty(parts)}"><td class="text-muted" th:text="#{none}">None</td></tr>
+        </table>
+        <form method="post" class="card-body row g-2 pt-2" th:if="${editable}" th:action="@{/workorders/{id}/parts(id=${wo.id})}">
+          <div class="col-3"><input name="partNo" class="form-control form-control-sm" th:placeholder="#{wo.partno}"></div>
+          <div class="col-4"><input name="description" class="form-control form-control-sm" required th:placeholder="#{description}"></div>
+          <div class="col-2"><input name="quantity" type="number" step="any" min="0.01" value="1" class="form-control form-control-sm" required></div>
+          <div class="col-2"><input name="unitCost" type="number" step="any" min="0" class="form-control form-control-sm" th:placeholder="#{wo.unitcost}"></div>
+          <div class="col-1"><button class="btn btn-outline-secondary btn-sm" type="submit">+</button></div>
+        </form>
+      </div>
+
+      <div class="card mb-3" th:if="${editable}"><div class="card-body">
+        <h2 class="h6" th:text="#{wo.complete}">Complete and submit for sign-off</h2>
+        <form method="post" th:action="@{/workorders/{id}/complete(id=${wo.id})}">
+          <textarea name="findings" class="form-control mb-2" rows="3" required th:placeholder="#{wo.findings}"></textarea>
+          <div class="d-flex gap-2"><input name="labourMinutes" type="number" min="0" class="form-control w-auto" th:placeholder="#{wo.labour}">
+            <button class="btn btn-mat" type="submit" th:text="#{wo.submit}">Submit</button></div>
+        </form>
+      </div></div>
+
+      <div class="card mb-3 border-warning" th:if="${wo.status == 'AWAITING_SIGNOFF' and me.has('WO_SIGNOFF')}"><div class="card-body">
+        <h2 class="h6" th:text="#{wo.signoff}">Sign off</h2>
+        <p class="small text-muted" th:text="#{wo.signoff.help}">Confirm with your password. You cannot sign work you performed yourself.</p>
+        <form method="post" class="d-flex gap-2" th:action="@{/workorders/{id}/signoff(id=${wo.id})}" data-confirm="Sign off this work order? It will be locked.">
+          <input type="password" name="password" class="form-control w-auto" required autocomplete="current-password" th:placeholder="#{login.password}">
+          <button class="btn btn-success" type="submit"><i class="bi bi-pen"></i> <span th:text="#{wo.sign}">Sign</span></button>
+        </form>
+        <form method="post" class="d-flex gap-2 mt-2" th:action="@{/workorders/{id}/return(id=${wo.id})}">
+          <input name="reason" class="form-control form-control-sm w-auto" required th:placeholder="#{reason}">
+          <button class="btn btn-outline-secondary btn-sm" type="submit" th:text="#{wo.return}">Return to performer</button>
+        </form>
+      </div></div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

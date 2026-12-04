@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.catalogue}">Catalogue</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center mb-3 gap-2">
+    <h1 class="h4 mb-0" th:text="#{nav.catalogue}">Catalogue</h1>
+    <span class="small text-muted" th:if="${tenantView}">Device types adopted by this facility</span>
+  </div>
+  <form class="row g-2 mb-3" method="get">
+    <div class="col-md-4"><input class="form-control form-control-sm" name="q" th:value="${param.q}" placeholder="Name, DT code or EMDN"></div>
+    <div class="col-md-4"><select class="form-select form-select-sm" name="capability" data-autosubmit>
+      <option value="">All capabilities</option>
+      <option th:each="c : ${capabilities}" th:value="${c.code}" th:text="${c.name}" th:selected="${c.code == param.capability?.toString()}">c</option></select></div>
+    <div class="col-md-2"><button class="btn btn-outline-secondary btn-sm">Search</button></div>
+    <div class="col-md-2 d-flex"><nav th:replace="~{fragments/bits :: pager(${page}, ${pages})}"></nav></div>
+  </form>
+  <div class="card mb-4"><div class="table-responsive"><table class="table table-sm table-hover mb-0">
+    <thead><tr><th>Code</th><th>Name</th><th>Capability</th><th>EMDN</th><th>Class</th><th>Elec.</th><th>Risk</th><th>Life</th><th>Maintenance</th><th th:text="#{status}">Status</th></tr></thead>
+    <tr th:each="d : ${rows}">
+      <td><code th:text="${d.code}">DT</code></td><td th:text="${d.name}">n</td><td class="small" th:text="${d.capability_code}">c</td>
+      <td class="small" th:text="${d.emdn_code}">e</td><td th:text="${d.regulatory_class}">c</td>
+      <td class="small" th:text="${d.electrical_class} + '/' + ${d.applied_part}">e</td><td th:text="${d.risk_score}">r</td>
+      <td th:text="${d.expected_life_years}">l</td><td class="small" th:text="${d.maintenance}">m</td>
+      <td><span class="badge text-bg-secondary" th:text="${d.status}">s</span> <i class="bi bi-hdd text-warning" th:if="${d.data_bearing}" title="Data-bearing"></i></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(rows)}"><td colspan="10" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+  </table></div></div>
+
+  <h2 class="h5">Proposals</h2>
+  <form th:if="${tenantView and me.has('CATALOGUE_PROPOSE')}" class="card card-body mb-3" th:action="@{/catalogue/proposals}" method="post" style="max-width: 60rem">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-4"><label class="form-label small" for="pn">Device type name</label><input class="form-control form-control-sm" id="pn" name="name" required></div>
+      <div class="col-md-3"><label class="form-label small" for="pc">Capability</label>
+        <select class="form-select form-select-sm" id="pc" name="capability"><option th:each="c : ${capabilities}" th:value="${c.code}" th:text="${c.name}">c</option></select></div>
+      <div class="col-md-3"><label class="form-label small" for="pm">Manufacturer / reason</label><input class="form-control form-control-sm" id="pm" name="reason"></div>
+      <div class="col-md-2"><button class="btn btn-mat btn-sm w-100">Propose</button></div>
+    </div>
+  </form>
+  <div class="card"><table class="table table-sm mb-0 align-middle">
+    <thead><tr><th>#</th><th th:if="${!tenantView}">Tenant</th><th>Name</th><th>Capability</th><th th:text="#{date}">Date</th><th th:text="#{status}">Status</th><th></th></tr></thead>
+    <tr th:each="p : ${proposals}">
+      <td th:text="${p.id}">1</td><td th:if="${!tenantView}" th:text="${p.tenant_code}">T</td><td th:text="${p.proposed_name}">n</td>
+      <td th:text="${p.capability_name}">c</td><td th:text="${#dates.format(p.created_at, 'yyyy-MM-dd')}">d</td>
+      <td><span th:replace="~{fragments/bits :: status(${p.status})}">s</span> <code th:text="${p.approved_type_code}"></code>
+        <small class="text-muted" th:text="${p.decision_reason}"></small></td>
+      <td>
+        <th:block th:if="${!tenantView and p.status == 'SUBMITTED' and me.has('PLATFORM_CATALOGUE')}">
+          <form class="d-flex gap-1 flex-wrap mb-1" th:action="@{/platform/catalogue/proposals/{id}/approve(id=${p.id})}" method="post">
+            <input class="form-control form-control-sm" style="width:5rem" type="number" name="function" min="2" max="10" value="6" title="Function score 2-10">
+            <input class="form-control form-control-sm" style="width:4rem" type="number" name="physical" min="1" max="5" value="3" title="Physical risk 1-5">
+            <input class="form-control form-control-sm" style="width:4rem" type="number" name="maintenance" min="1" max="5" value="3" title="Maintenance 1-5">
+            <input class="form-control form-control-sm" style="width:4rem" type="number" name="life" min="1" max="40" value="10" title="Expected life (years)">
+            <input class="form-control form-control-sm" style="width:4rem" type="number" name="pmMonths" min="1" max="60" value="12" title="PM interval (months)">
+            <input class="form-control form-control-sm" style="width:10rem" name="source" required placeholder="Source reference">
+            <button class="btn btn-outline-success btn-sm">Approve</button>
+          </form>
+          <form class="d-flex gap-1" th:action="@{/platform/catalogue/proposals/{id}/reject(id=${p.id})}" method="post">
+            <input class="form-control form-control-sm" name="reason" required placeholder="Reason">
+            <button class="btn btn-outline-danger btn-sm">Reject</button>
+          </form>
+        </th:block>
+      </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(proposals)}"><td colspan="7" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+  </table></div>
+</section>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="${r.request_no}">Request</title></head>
+<body>
+<section>
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <a th:href="@{/requests}"><i class="bi bi-arrow-left"></i></a>
+    <h1 class="h4 mb-0" th:text="${r.request_no}">REQ</h1>
+    <span th:replace="~{fragments/bits :: status(${r.status})}">s</span>
+    <span class="text-muted" th:text="${r.request_type} + ' · ' + ${r.device_type_name} + ' × ' + ${r.quantity}">x</span>
+    <form class="ms-auto" method="post" th:action="@{/requests/{id}/withdraw(id=${r.id})}"
+          th:if="${r.requested_by == me.userId and (r.status == 'SUBMITTED' or r.status == 'PENDING_APPROVAL' or r.status == 'TRANSFER_OFFERED')}">
+      <button class="btn btn-outline-secondary btn-sm" type="submit" th:text="#{request.withdraw}">Withdraw</button></form>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-5">
+      <div class="card card-body small mb-3">
+        <dl class="row mb-0">
+          <dt class="col-5" th:text="#{site}">Site</dt><dd class="col-7" th:text="${r.site_code} + ' ' + ${r.site_name}">s</dd>
+          <dt class="col-5" th:text="#{request.requester}">Requester</dt><dd class="col-7" th:text="${r.requester}">u</dd>
+          <dt class="col-5" th:text="#{request.cost}">Cost</dt><dd class="col-7" th:text="${r.estimated_cost} + ' ' + ${r.currency_code} + ' × ' + ${r.quantity}">c</dd>
+          <dt class="col-5" th:text="#{request.replaces}">Replaces</dt><dd class="col-7" th:text="${r.replaces_tag} ?: '-'">t</dd>
+          <dt class="col-5" th:text="#{request.justification}">Justification</dt><dd class="col-7" th:text="${r.clinical_justification}">j</dd>
+        </dl>
+      </div>
+      <div class="card card-body mb-3">
+        <h2 class="h6" th:text="#{request.stock}">Idle stock check</h2>
+        <div th:if="${stock}" class="small" th:text="${stock.outcome} + ' · ' + ${#dates.format(stock.checked_at, 'yyyy-MM-dd')}">outcome</div>
+        <ul class="small mb-2" th:if="${!#lists.isEmpty(idle)}">
+          <li th:each="i : ${idle}"><a th:href="@{/assets/{id}(id=${i.id})}" th:text="${i.asset_tag}">t</a> <span th:text="${i.site_code}">s</span></li></ul>
+        <p class="small text-muted" th:if="${#lists.isEmpty(idle)}" th:text="#{request.noidle}">No idle equipment of this type.</p>
+        <form method="post" th:action="@{/requests/{id}/stockcheck(id=${r.id})}" th:if="${r.status == 'SUBMITTED' and me.has('PROCUREMENT_MANAGE')}" class="d-flex gap-2">
+          <button class="btn btn-outline-primary btn-sm" name="transferOffered" value="false" th:text="#{request.nostock}">None suitable - send for approval</button>
+          <button class="btn btn-outline-success btn-sm" name="transferOffered" value="true" th:if="${!#lists.isEmpty(idle)}" th:text="#{request.offer}">Offer idle unit</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="card mb-3"><div class="card-header bg-white fw-semibold" th:text="#{request.approvals}">Approvals</div>
+        <table class="table table-sm mb-0">
+          <tr th:each="l : ${levels}">
+            <td th:text="'L' + ${l.level_no}">L1</td><td th:text="${l.approver_role}">role</td>
+            <td th:text="'≥ ' + ${l.min_amount} + ' ' + ${r.currency_code}">min</td>
+            <td><th:block th:each="ap : ${approvals}" th:if="${ap.level_no == l.level_no}">
+              <span th:replace="~{fragments/bits :: status(${ap.decision})}">d</span>
+              <span class="small" th:text="${ap.display_name} + ' ' + ${#dates.format(ap.decided_at, 'yyyy-MM-dd')} + (${ap.comment} != null ? ' - ' + ${ap.comment} : '')">who</span>
+            </th:block></td>
+          </tr>
+        </table>
+        <form method="post" class="card-body" th:action="@{/requests/{id}/decide(id=${r.id})}"
+              th:if="${r.status == 'PENDING_APPROVAL' and nextLevel != null and me.has('REQUEST_APPROVE')}">
+          <div class="small mb-2" th:text="#{request.nextlevel} + ' L' + ${nextLevel.level_no} + ' (' + ${nextLevel.approver_role} + ')'">next</div>
+          <input name="comment" class="form-control form-control-sm mb-2" th:placeholder="#{comment}">
+          <button class="btn btn-success btn-sm" name="approve" value="true" th:text="#{approve}">Approve</button>
+          <button class="btn btn-outline-danger btn-sm" name="approve" value="false" th:text="#{reject}">Reject</button>
+        </form>
+      </div>
+      <div class="card card-body mb-3" th:if="${po != null or (r.status == 'APPROVED' and me.has('PROCUREMENT_MANAGE'))}">
+        <h2 class="h6" th:text="#{request.po}">Purchase order</h2>
+        <div th:if="${po}" class="small" th:text="${po.po_number} + ' · ' + ${po.supplier} + ' · ' + ${po.amount} + ' ' + ${po.currency_code} + (${po.erp_reference} != null ? ' · ERP ' + ${po.erp_reference} : '')">po</div>
+        <form th:if="${po == null}" method="post" class="row g-2" th:action="@{/requests/{id}/po(id=${r.id})}">
+          <div class="col-md-3"><input name="poNumber" class="form-control form-control-sm" required th:placeholder="#{request.ponumber}"></div>
+          <div class="col-md-4"><input name="supplier" class="form-control form-control-sm" required th:placeholder="#{request.supplier}"></div>
+          <div class="col-md-2"><input name="amount" type="number" step="any" class="form-control form-control-sm" required th:placeholder="#{request.amount}"></div>
+          <div class="col-md-2"><input name="erpReference" class="form-control form-control-sm" placeholder="ERP"></div>
+          <div class="col-md-1"><button class="btn btn-outline-primary btn-sm" type="submit">OK</button></div>
+        </form>
+        <form th:if="${r.status == 'ORDERED'}" method="post" class="d-flex gap-2 mt-2" th:action="@{/requests/{id}/receive(id=${r.id})}">
+          <input name="note" class="form-control form-control-sm" th:placeholder="#{note}">
+          <button class="btn btn-outline-success btn-sm" type="submit" th:text="#{request.receive}">Goods received</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

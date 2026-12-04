@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.recalls}">Recalls</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center mb-3">
+    <h1 class="h4 mb-0" th:text="#{nav.recalls}">Recalls</h1>
+    <a class="btn btn-mat btn-sm ms-auto" th:if="${me.has('RECALL_MANAGE')}" th:href="@{/recalls/new}"><i class="bi bi-plus-lg"></i> <span th:text="#{recall.new}">New recall</span></a>
+  </div>
+  <div class="card"><table class="table table-sm table-hover mb-0">
+    <thead><tr><th th:text="#{recall.reference}">Reference</th><th th:text="#{title}">Title</th><th th:text="#{recall.severity}">Severity</th><th th:text="#{recall.issued}">Issued</th>
+      <th th:text="#{recall.open}">Open</th><th th:text="#{recall.actioned}">Actioned</th><th th:text="#{recall.dismissed}">Dismissed</th><th th:text="#{status}">Status</th></tr></thead>
+    <tr th:each="r : ${rows}">
+      <td><a th:href="@{/recalls/{id}(id=${r.recall_id})}" th:text="${r.reference}">ref</a></td><td th:text="${r.title}">t</td><td th:text="${r.severity}">s</td>
+      <td th:text="${r.issued_date != null} ? ${#dates.format(r.issued_date, 'yyyy-MM-dd')} : '-'">d</td>
+      <td th:text="${r.open_matches}">0</td><td th:text="${r.actioned}">0</td><td th:text="${r.dismissed}">0</td>
+      <td><span th:replace="~{fragments/bits :: status(${r.status})}">s</span></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(rows)}"><td colspan="8" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+  </table></div>
+</section>
+</body>
+</html>

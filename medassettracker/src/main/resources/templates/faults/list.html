@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.faults}">Faults</title></head>
+<body>
+<section>
+  <h1 class="h4 mb-3" th:text="#{nav.faults}">Faults</h1>
+  <p class="text-muted small" th:text="#{fault.help}">To report a fault, open the asset (or scan its label) and choose Report fault.</p>
+  <div class="card"><table class="table table-sm table-hover mb-0">
+    <thead><tr><th th:text="#{date}">Date</th><th th:text="#{asset.tag}">Asset</th><th th:text="#{site}">Site</th><th th:text="#{description}">Description</th>
+      <th th:text="#{fault.severity}">Severity</th><th th:text="#{fault.reporter}">Reported by</th><th th:text="#{wo.number}">WO</th><th th:text="#{status}">Status</th></tr></thead>
+    <tr th:each="f : ${rows}">
+      <td th:text="${#dates.format(f.reported_at, 'yyyy-MM-dd')}">d</td>
+      <td><a th:href="@{/assets/{id}(id=${f.asset_id})}" th:text="${f.asset_tag}">a</a></td><td th:text="${f.site_code}">s</td>
+      <td th:text="${f.description}">d</td>
+      <td><span th:text="${f.severity}">s</span> <i class="bi bi-slash-circle text-danger" th:if="${f.out_of_service}" th:title="#{fault.oos}"></i></td>
+      <td th:text="${f.reporter}">r</td>
+      <td><a th:if="${f.wo_id}" th:href="@{/workorders/{id}(id=${f.wo_id})}" th:text="${f.wo_number}">wo</a></td>
+      <td><span th:replace="~{fragments/bits :: status(${f.status})}">s</span></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(rows)}"><td colspan="8" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+  </table></div>
+</section>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="${t.trip_code}">Trip</title></head>
+<body>
+<section>
+  <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+    <h1 class="h4 mb-0" th:text="${t.trip_code} + ' - ' + ${t.name}">Trip</h1>
+    <span th:replace="~{fragments/bits :: status(${t.status})}">s</span>
+    <a class="btn btn-outline-primary btn-sm ms-auto" th:href="@{/trips/{id}/pack.json(id=${t.id})}"><i class="bi bi-download"></i> Offline work pack</a>
+    <th:block th:if="${me.has('TRIP_MANAGE')}">
+      <form th:action="@{/trips/{id}/refresh(id=${t.id})}" method="post"><button class="btn btn-outline-secondary btn-sm">Add new work orders</button></form>
+      <form th:if="${t.status == 'PLANNED'}" th:action="@{/trips/{id}/status(id=${t.id})}" method="post"><input type="hidden" name="status" value="IN_PROGRESS">
+        <button class="btn btn-mat btn-sm">Depart</button></form>
+      <form th:if="${t.status == 'IN_PROGRESS'}" th:action="@{/trips/{id}/status(id=${t.id})}" method="post"><input type="hidden" name="status" value="RETURNED">
+        <button class="btn btn-mat btn-sm">Returned</button></form>
+    </th:block>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="card card-body small">
+        <div><strong>Sites:</strong> <span th:text="${t.site_names}">s</span></div>
+        <div><strong>Window:</strong> <span th:text="${t.window_start} + ' - ' + ${t.window_end}">w</span></div>
+        <div><strong>Lead:</strong> <span th:text="${t.lead_name}">l</span></div>
+        <div th:if="${t.travel_notes}"><strong>Notes:</strong> <span th:text="${t.travel_notes}">n</span></div>
+        <div class="mt-2"><strong>Kit</strong><ul class="mb-0"><li th:each="k : ${kit}" th:text="${k}">k</li></ul></div>
+        <div class="mt-2" th:if="${t.report}"><strong>Report:</strong> <span th:text="${t.report}">r</span></div>
+      </div>
+      <form th:if="${me.has('WO_EXECUTE')}" class="card card-body mt-3" th:action="@{/trips/{id}/sync(id=${t.id})}" method="post" enctype="multipart/form-data">
+        <h2 class="h6">Upload offline results</h2>
+        <input class="form-control form-control-sm mb-2" type="file" name="file" accept=".json,application/json" required>
+        <button class="btn btn-outline-primary btn-sm">Upload and apply</button>
+      </form>
+      <form th:if="${me.has('TRIP_MANAGE') and t.status == 'RETURNED'}" class="card card-body mt-3" th:action="@{/trips/{id}/status(id=${t.id})}" method="post">
+        <input type="hidden" name="status" value="CLOSED">
+        <label class="form-label small" for="rep">Trip report</label><textarea class="form-control mb-2" id="rep" name="report" rows="3" required></textarea>
+        <button class="btn btn-mat btn-sm">Close trip</button>
+      </form>
+    </div>
+    <div class="col-lg-8">
+      <div class="card"><table class="table table-sm mb-0">
+        <thead><tr><th th:text="#{wo.number}">WO</th><th th:text="#{wo.kind}">Kind</th><th th:text="#{asset.tag}">Asset</th><th th:text="#{site}">Site</th>
+          <th th:text="#{wo.due}">Due</th><th>Assignee</th><th th:text="#{status}">Status</th></tr></thead>
+        <tr th:each="w : ${wos}">
+          <td><a th:href="@{/workorders/{id}(id=${w.id})}" th:text="${w.wo_number}">WO</a></td><td th:text="${w.kind}">k</td>
+          <td th:text="${w.asset_tag}">a</td><td th:text="${w.site_code}">s</td><td th:text="${w.due_date}">d</td><td th:text="${w.assignee}">u</td>
+          <td><span th:replace="~{fragments/bits :: status(${w.status})}">s</span></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(wos)}"><td colspan="7" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+      </table></div>
+      <h2 class="h6 mt-3" th:if="${!#lists.isEmpty(batches)}">Uploads</h2>
+      <table class="table table-sm" th:if="${!#lists.isEmpty(batches)}">
+        <tr th:each="b : ${batches}"><td th:text="${#dates.format(b.received_at, 'yyyy-MM-dd HH:mm')}">d</td><td th:text="${b.user_name}">u</td>
+          <td th:text="${b.device_label}">dev</td><td th:text="${b.items} + ' items, ' + ${b.applied} + ' applied, ' + ${b.conflicts} + ' conflicts'">n</td></tr>
+      </table>
+      <h2 class="h6 mt-3" th:if="${!#lists.isEmpty(conflicts)}">Conflicts</h2>
+      <table class="table table-sm" th:if="${!#lists.isEmpty(conflicts)}">
+        <tr th:each="c : ${conflicts}"><td th:text="${c.wo_number}">WO</td>
+          <td class="small" th:text="'client v' + ${c.client_version} + ', server v' + ${c.server_version}">v</td>
+          <td><span th:replace="~{fragments/bits :: status(${c.status})}">s</span></td>
+          <td><th:block th:if="${c.status == 'OPEN'}">
+            <form class="d-inline" th:action="@{/trips/conflicts/{cid}(cid=${c.id})}" method="post"><input type="hidden" name="decision" value="server">
+              <button class="btn btn-outline-secondary btn-sm">Keep server</button></form>
+            <form class="d-inline" th:action="@{/trips/conflicts/{cid}(cid=${c.id})}" method="post"><input type="hidden" name="decision" value="client">
+              <button class="btn btn-outline-primary btn-sm">Apply field result</button></form></th:block></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+</body>
+</html>

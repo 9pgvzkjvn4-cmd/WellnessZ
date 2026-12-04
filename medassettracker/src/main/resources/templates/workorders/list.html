@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{nav.workorders}">Work orders</title></head>
+<body>
+<section>
+  <div class="d-flex flex-wrap align-items-center mb-3 gap-2">
+    <h1 class="h4 mb-0" th:text="#{nav.workorders}">Work orders</h1>
+    <span class="badge text-bg-light" th:text="${total}">0</span>
+    <form class="ms-auto d-flex gap-2" method="post" th:action="@{/workorders/generate}" th:if="${me.has('SCHEDULE_MANAGE')}">
+      <select name="days" class="form-select form-select-sm w-auto"><option value="30">30</option><option value="60">60</option><option value="90">90</option></select>
+      <button class="btn btn-outline-primary btn-sm" type="submit" th:text="#{wo.generate}">Generate due work</button>
+    </form>
+  </div>
+  <ul class="nav nav-pills mb-2">
+    <li class="nav-item" th:each="v : ${ {'open','mine','signoff','closed','all'} }">
+      <a class="nav-link py-1" th:classappend="${v == view} ? 'active'" th:href="@{/workorders(view=${v})}" th:text="#{${'wo.view.' + v}}">v</a></li>
+  </ul>
+  <form class="row g-2 mb-3" method="get" th:action="@{/workorders}">
+    <input type="hidden" name="view" th:value="${view}">
+    <div class="col-md-3"><select class="form-select" name="kind" data-autosubmit>
+      <option value="" th:text="#{all.kinds}">All types</option>
+      <option th:each="k : ${ {'PM','CALIBRATION','SAFETY','CORRECTIVE','ACCEPTANCE'} }" th:value="${k}" th:text="${k}" th:selected="${k == kind}">k</option></select></div>
+    <div class="col-md-3"><select class="form-select" name="site" data-autosubmit>
+      <option value="" th:text="#{all.sites}">All sites</option>
+      <option th:each="s : ${sites}" th:value="${s.id}" th:text="${s.code} + ' ' + ${s.name}" th:selected="${site != null and s.id == site}">s</option></select></div>
+    <div class="col-md-3 form-check mt-2 ms-2">
+      <input class="form-check-input" type="checkbox" name="overdue" value="true" id="od" th:checked="${overdue}" data-autosubmit>
+      <label class="form-check-label" for="od" th:text="#{wo.overdueonly}">Overdue only</label></div>
+  </form>
+  <div class="card"><div class="table-responsive">
+    <table class="table table-sm table-hover mb-0">
+      <thead><tr><th th:text="#{wo.number}">WO</th><th th:text="#{wo.kind}">Kind</th><th th:text="#{asset.tag}">Asset</th><th th:text="#{asset.type}">Type</th>
+        <th th:text="#{site}">Site</th><th th:text="#{wo.due}">Due</th><th th:text="#{wo.assigned}">Assigned</th><th th:text="#{wo.priority}">Priority</th><th th:text="#{status}">Status</th></tr></thead>
+      <tbody>
+      <tr th:each="w : ${rows}">
+        <td><a th:href="@{/workorders/{id}(id=${w.id})}" th:text="${w.wo_number}">WO</a></td>
+        <td th:text="${w.kind}">k</td><td th:text="${w.asset_tag}">a</td><td th:text="${w.device_type_name}">t</td><td th:text="${w.site_code}">s</td>
+        <td th:classappend="${w.is_overdue} ? 'text-danger fw-semibold'" th:text="${w.due_date != null} ? ${#dates.format(w.due_date, 'yyyy-MM-dd')} : '-'">d</td>
+        <td th:text="${w.assigned_name} ?: '-'">u</td><td th:text="${w.priority}">p</td>
+        <td><span th:replace="~{fragments/bits :: status(${w.status})}">s</span></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(rows)}"><td colspan="9" class="p-3 text-muted" th:text="#{none}">None</td></tr>
+      </tbody>
+    </table></div></div>
+  <div class="d-flex mt-2"><nav th:replace="~{fragments/bits :: pager(${page}, ${pages})}"></nav></div>
+</section>
+</body>
+</html>

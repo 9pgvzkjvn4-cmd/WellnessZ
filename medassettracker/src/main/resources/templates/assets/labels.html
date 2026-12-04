@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="#{asset.printlabels}">Labels</title></head>
+<body>
+<section>
+  <div class="d-print-none d-flex align-items-center mb-3 gap-2">
+    <h1 class="h4 mb-0" th:text="#{asset.printlabels}">Print labels</h1>
+    <span class="text-muted small" th:text="#{label.help}">62 x 29 mm labels. Use your browser's print dialog.</span>
+    <button class="btn btn-mat btn-sm ms-auto" type="button" data-print><i class="bi bi-printer"></i> <span th:text="#{print}">Print</span></button>
+  </div>
+  <div>
+    <div class="label-card" th:each="a : ${labels}">
+      <img th:src="@{/assets/{id}/qr.png(id=${a.id})}" alt="QR">
+      <div class="txt">
+        <div class="tag" th:text="${a.asset_tag}">TAG</div>
+        <div th:text="${a.device_type_name}">type</div>
+        <div th:text="${a.manufacturer} + ' ' + ${a.model}">make</div>
+        <div th:text="'SN ' + ${a.serial_no}">sn</div>
+        <div th:text="${a.site_code} + (${a.room_code} != null ? ' / ' + ${a.room_code} : '')">site</div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
