@@ -1,0 +1,51 @@
+{
+  "slug": "calm-mind-03",
+  "package": "P2",
+  "number": 3,
+  "title": "Nadi Shodhana, Alternate Nostril",
+  "chapters": [
+    { "title": "Welcome and safety", "sanskrit": "Swagatam", "pose": "anjali_namaste", "kind": "welcome",
+      "lines": [
+        { "say": "Namaste, and welcome to Calm Mind, episode three: alternate nostril breathing.", "pause": 1.5 },
+        { "say": "This practice is for general wellness. It is not medical advice.", "pause": 1.2 },
+        { "say": "We will breathe gently with no breath holds. If you feel light-headed, return to normal breathing.", "pause": 2 }
+      ] },
+    { "title": "A comfortable seat", "sanskrit": "Sukhasana", "pose": "sukhasana_gyan",
+      "lines": [
+        { "say": "Sit on a cushion or a chair, with the spine tall and the shoulders soft.", "pause": 3 },
+        { "say": "Rest the left hand on the knee.", "pause": 2 },
+        { "say": "Take three easy breaths, letting the exhale be a little longer.", "pause": 10 }
+      ] },
+    { "title": "The hand position", "sanskrit": "Vishnu Mudra", "pose": "nadi_shodhana",
+      "lines": [
+        { "say": "Bring the right hand up. Fold the first two fingers toward the palm.", "pause": 3 },
+        { "say": "The thumb will close the right nostril. The ring finger will close the left.", "pause": 3 },
+        { "say": "Touch lightly. There is no need to press.", "pause": 3 }
+      ] },
+    { "title": "First round, slowly", "sanskrit": "Nadi Shodhana", "pose": "nadi_shodhana",
+      "lines": [
+        { "say": "Close the right nostril. Breathe in through the left.", "pause": 4 },
+        { "say": "Close the left. Breathe out through the right.", "pause": 5 },
+        { "say": "Breathe in through the right.", "pause": 4 },
+        { "say": "Close the right. Breathe out through the left.", "pause": 5 },
+        { "say": "That is one round.", "pause": 2 }
+      ] },
+    { "title": "Five rounds on your own", "sanskrit": "Nadi Shodhana", "pose": "nadi_shodhana",
+      "lines": [
+        { "say": "Continue for five rounds at your own pace. Keep the breath quiet and smooth.", "pause": 45 },
+        { "say": "Finish by breathing out through the left nostril.", "pause": 3 }
+      ] },
+    { "title": "Natural breath", "sanskrit": "Sukhasana", "pose": "sukhasana_gyan",
+      "lines": [
+        { "say": "Lower the hand and rest it on the knee.", "pause": 3 },
+        { "say": "Let the breath return to its natural rhythm.", "pause": 6 },
+        { "say": "Notice how the mind feels now.", "pause": 8 }
+      ] },
+    { "title": "Closing", "sanskrit": "Anjali Mudra", "pose": "anjali_namaste", "kind": "closing",
+      "lines": [
+        { "say": "Bring the palms together at the heart.", "pause": 3 },
+        { "say": "You can return to this practice whenever you need a calm moment.", "pause": 3 },
+        { "say": "Namaste.", "pause": 3 }
+      ] }
+  ]
+}

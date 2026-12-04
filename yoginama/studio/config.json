@@ -1,0 +1,12 @@
+{
+  "voice": {
+    "engine": "kokoro",
+    "voice": "hf_alpha",
+    "speed": 0.82,
+    "lang": "en-us",
+    "model": "models/kokoro-v1.0.int8.onnx",
+    "voices": "models/voices-v1.0.bin"
+  },
+  "drone": { "saHz": 138.6, "levelDb": -24 },
+  "video": { "width": 1280, "height": 720, "fps": 24 }
+}

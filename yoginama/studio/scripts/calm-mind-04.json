@@ -1,0 +1,45 @@
+{
+  "slug": "calm-mind-04",
+  "package": "P2",
+  "number": 4,
+  "title": "Bhramari, the Humming Bee",
+  "chapters": [
+    { "title": "Welcome and safety", "sanskrit": "Swagatam", "pose": "anjali_namaste", "kind": "welcome",
+      "lines": [
+        { "say": "Namaste, and welcome to Calm Mind, episode four: Bhramari, the humming bee breath.", "pause": 1.5 },
+        { "say": "This practice is for general wellness. It is not medical advice.", "pause": 1.2 },
+        { "say": "Hum softly. If you feel light-headed, rest and breathe normally.", "pause": 2 }
+      ] },
+    { "title": "A comfortable seat", "sanskrit": "Sukhasana", "pose": "sukhasana_gyan",
+      "lines": [
+        { "say": "Sit tall on a cushion or a chair. Relax the jaw and the shoulders.", "pause": 3 },
+        { "say": "Close the eyes, or let the gaze rest on the floor.", "pause": 3 },
+        { "say": "Take a few slow breaths through the nose.", "pause": 8 }
+      ] },
+    { "title": "How to hum", "sanskrit": "Bhramari", "pose": "bhramari",
+      "lines": [
+        { "say": "Rest the index fingers lightly on the small flap of cartilage at each ear.", "pause": 3 },
+        { "say": "Breathe in through the nose.", "pause": 3 },
+        { "say": "As you breathe out, make a soft, low humming sound, like a bee.", "pause": 3 },
+        { "say": "Keep the lips closed and the teeth slightly apart.", "pause": 3 }
+      ] },
+    { "title": "Six rounds", "sanskrit": "Bhramari", "pose": "bhramari",
+      "lines": [
+        { "say": "Let us begin. Breathe in.", "pause": 3 },
+        { "say": "And hum, all the way out.", "pause": 8 },
+        { "say": "Continue for five more rounds, at your own pace.", "pause": 50 },
+        { "say": "Lower the hands to the knees.", "pause": 3 }
+      ] },
+    { "title": "Sitting in stillness", "sanskrit": "Sukhasana", "pose": "sukhasana_gyan",
+      "lines": [
+        { "say": "Sit quietly and feel the gentle vibration fade.", "pause": 8 },
+        { "say": "Notice the quiet after the sound.", "pause": 10 }
+      ] },
+    { "title": "Closing", "sanskrit": "Anjali Mudra", "pose": "anjali_namaste", "kind": "closing",
+      "lines": [
+        { "say": "Bring the palms together at the heart.", "pause": 3 },
+        { "say": "Bhramari is a lovely practice before sleep, or in a busy moment of the day.", "pause": 3 },
+        { "say": "Namaste.", "pause": 3 }
+      ] }
+  ]
+}

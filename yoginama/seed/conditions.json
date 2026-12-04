@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "back",
+    "label": "Chronic low back pain",
+    "group": "Pain and joints",
+    "packageId": "P1",
+    "forms": "Hatha, Iyengar, Viniyoga",
+    "evidence": "strong",
+    "evidenceNote": "Strong (Cochrane review 2022; American College of Physicians guideline 2017)",
+    "practices": "Supta Pavanamuktasana (knees to chest), Setu Bandhasana (bridge), Marjaryasana-Bitilasana (cat-cow), Balasana (child's pose), Bhujangasana (low cobra), Makarasana (crocodile), Supta Matsyendrasana (supine twist), Supta Padangusthasana with strap, Tadasana.",
+    "avoid": [
+      "Deep forward bends with a straight spine, full wheel, headstand, plough."
+    ],
+    "refer": "Sciatica with numbness or weakness, or any bladder or bowel change, needs a doctor first.",
+    "note": null,
+    "switchesOn": [],
+    "library": [
+      "lower-back"
+    ],
+    "sequence": [
+      {
+        "label": "Breath awareness lying down",
+        "minutes": 3,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Pelvic tilts",
+        "minutes": 2,
+        "poseKey": null,
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Knees to chest · Apanasana",
+        "minutes": 2,
+        "poseKey": "apanasana",
+        "tags": [
+          "supine",
+          "belly"
+        ]
+      },
+      {
+        "label": "Supine twist · Supta Matsyendrasana",
+        "minutes": 3,
+        "poseKey": "supta_matsyendrasana",
+        "tags": [
+          "supine",
+          "twist"
+        ]
+      },
+      {
+        "label": "Cat-cow · Marjaryasana-Bitilasana",
+        "minutes": 3,
+        "poseKey": "marjaryasana_cat",
+        "tags": []
+      },
+      {
+        "label": "Child's pose · Balasana",
+        "minutes": 2,
+        "poseKey": "balasana",
+        "tags": [
+          "deepknee"
+        ]
+      },
+      {
+        "label": "Crocodile and low cobra · Makarasana, Bhujangasana",
+        "minutes": 4,
+        "poseKey": "bhujangasana",
+        "tags": [
+          "prone"
+        ]
+      },
+      {
+        "label": "Bridge · Setu Bandhasana",
+        "minutes": 3,
+        "poseKey": "setu_bandhasana",
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Strap hamstring stretch · Supta Padangusthasana",
+        "minutes": 4,
+        "poseKey": "supta_padangusthasana",
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Shavasana, bolster under knees",
+        "minutes": 4,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "neck",
+    "label": "Neck and shoulder pain, desk posture",
+    "group": "Pain and joints",
+    "packageId": "P1",
+    "forms": "Iyengar, chair yoga",
+    "evidence": "moderate",
+    "evidenceNote": "Moderate",
+    "practices": "Neck releases, Garudasana arms (eagle arms), Gomukhasana arms with strap, wall chest opener, Marjaryasana, Bhujangasana, Thread the Needle, chair twist.",
+    "avoid": [
+      "Full shoulderstand and plough",
+      "Rapid neck circles"
+    ],
+    "refer": "Numbness or tingling in the arm needs a doctor first.",
+    "note": null,
+    "switchesOn": [],
+    "library": [
+      "neck-shoulder"
+    ],
+    "sequence": [
+      {
+        "label": "Neck releases, slow and small",
+        "minutes": 3,
+        "poseKey": "chair_seated",
+        "tags": []
+      },
+      {
+        "label": "Eagle arms · Garudasana arms",
+        "minutes": 3,
+        "poseKey": "garudasana_arms",
+        "tags": []
+      },
+      {
+        "label": "Cow face arms with strap · Gomukhasana arms",
+        "minutes": 3,
+        "poseKey": "gomukhasana_arms",
+        "tags": []
+      },
+      {
+        "label": "Cat-cow · Marjaryasana-Bitilasana",
+        "minutes": 3,
+        "poseKey": "marjaryasana_cat",
+        "tags": []
+      },
+      {
+        "label": "Low cobra · Bhujangasana",
+        "minutes": 3,
+        "poseKey": "bhujangasana",
+        "tags": [
+          "prone"
+        ]
+      },
+      {
+        "label": "Chair twist",
+        "minutes": 3,
+        "poseKey": "chair_twist",
+        "tags": [
+          "twist"
+        ]
+      },
+      {
+        "label": "Shavasana",
+        "minutes": 2,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "knee",
+    "label": "Knee osteoarthritis or arthritis",
+    "group": "Pain and joints",
+    "packageId": "P8",
+    "forms": "Chair yoga, Iyengar, gentle Hatha",
+    "evidence": "moderate",
+    "evidenceNote": "Moderate",
+    "practices": "Chair-supported Utkatasana (shallow), Virabhadrasana II with chair, Setu Bandhasana, Supta Padangusthasana, ankle and wrist mobility, Tadasana with block between thighs.",
+    "avoid": [
+      "Deep knee bending on painful knees: lotus, full Vajrasana, deep squats",
+      "Weight on inflamed joints during a rheumatoid flare."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [
+      "knees"
+    ],
+    "library": [
+      "knee-joints"
+    ],
+    "sequence": [
+      {
+        "label": "Ankle and wrist mobility, seated",
+        "minutes": 3,
+        "poseKey": "chair_seated",
+        "tags": []
+      },
+      {
+        "label": "Tadasana with a block between the thighs",
+        "minutes": 3,
+        "poseKey": "tadasana",
+        "tags": []
+      },
+      {
+        "label": "Chair pose, shallow, with a chair · Utkatasana",
+        "minutes": 3,
+        "poseKey": "utkatasana",
+        "tags": []
+      },
+      {
+        "label": "Warrior II with a chair · Virabhadrasana II",
+        "minutes": 4,
+        "poseKey": "virabhadrasana_2",
+        "tags": [
+          "balance"
+        ]
+      },
+      {
+        "label": "Bridge · Setu Bandhasana",
+        "minutes": 4,
+        "poseKey": "setu_bandhasana",
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Strap hamstring stretch · Supta Padangusthasana",
+        "minutes": 4,
+        "poseKey": "supta_padangusthasana",
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Shavasana",
+        "minutes": 4,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "balance",
+    "label": "Balance, falls or bone health (older adults)",
+    "group": "Pain and joints",
+    "packageId": "P8",
+    "forms": "Chair yoga, Hatha standing poses",
+    "evidence": "moderate",
+    "evidenceNote": "Moderate",
+    "practices": "Chair Tadasana, Vrikshasana at a wall, Virabhadrasana II with chair, heel raises, Setu Bandhasana, Salabhasana (locust) for back extensors.",
+    "avoid": [
+      "With osteoporosis: rounded forward bends, loaded twists, plough and crunches (they raise spinal fracture risk)."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [],
+    "library": [
+      "balance-bone"
+    ],
+    "sequence": [
+      {
+        "label": "Seated mountain · Chair Tadasana",
+        "minutes": 3,
+        "poseKey": "chair_seated",
+        "tags": []
+      },
+      {
+        "label": "Heel raises holding a chair",
+        "minutes": 3,
+        "poseKey": "tadasana",
+        "tags": [
+          "balance"
+        ]
+      },
+      {
+        "label": "Tree at a wall · Vrikshasana",
+        "minutes": 4,
+        "poseKey": "vrikshasana",
+        "tags": [
+          "balance"
+        ]
+      },
+      {
+        "label": "Warrior II with a chair · Virabhadrasana II",
+        "minutes": 4,
+        "poseKey": "virabhadrasana_2",
+        "tags": [
+          "balance"
+        ]
+      },
+      {
+        "label": "Bridge · Setu Bandhasana",
+        "minutes": 4,
+        "poseKey": "setu_bandhasana",
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Locust · Salabhasana",
+        "minutes": 3,
+        "poseKey": "salabhasana",
+        "tags": [
+          "prone"
+        ]
+      },
+      {
+        "label": "Shavasana",
+        "minutes": 4,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anxiety",
+    "label": "Stress and anxiety",
+    "group": "Mind and sleep",
+    "packageId": "P2",
+    "forms": "Restorative, pranayama, Yoga Nidra, meditation",
+    "evidence": "strong",
+    "evidenceNote": "Strong",
+    "practices": "Nadi Shodhana (alternate nostril), Bhramari (humming bee), extended exhale breathing (4 in, 6 to 8 out), supported Balasana, Viparita Karani (legs up the wall), Supta Baddha Konasana, Yoga Nidra.",
+    "avoid": [
+      "Fast breathing (Kapalbhati, Bhastrika) if you get panic attacks",
+      "Long breath holds."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [],
+    "library": [
+      "stress-anxiety",
+      "nadi-shodhana",
+      "bhramari"
+    ],
+    "sequence": [
+      {
+        "label": "Settle, then 4-in 6-out breathing",
+        "minutes": 4,
+        "poseKey": "sukhasana_gyan",
+        "tags": []
+      },
+      {
+        "label": "Cat-cow · Marjaryasana-Bitilasana",
+        "minutes": 2,
+        "poseKey": "marjaryasana_cat",
+        "tags": []
+      },
+      {
+        "label": "Supported child's pose · Balasana",
+        "minutes": 3,
+        "poseKey": "balasana",
+        "tags": [
+          "deepknee"
+        ]
+      },
+      {
+        "label": "Legs up the wall · Viparita Karani",
+        "minutes": 5,
+        "poseKey": "viparita_karani",
+        "tags": [
+          "inversion",
+          "supine"
+        ]
+      },
+      {
+        "label": "Alternate nostril breathing · Nadi Shodhana",
+        "minutes": 5,
+        "poseKey": "nadi_shodhana",
+        "tags": [
+          "breath"
+        ]
+      },
+      {
+        "label": "Humming bee · Bhramari, 6 rounds",
+        "minutes": 3,
+        "poseKey": "bhramari",
+        "tags": []
+      },
+      {
+        "label": "Shavasana",
+        "minutes": 4,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mood",
+    "label": "Low mood or depression (alongside treatment)",
+    "group": "Mind and sleep",
+    "packageId": "P2",
+    "forms": "Hatha, pranayama, meditation",
+    "evidence": "moderate",
+    "evidenceNote": "Moderate",
+    "practices": "Energising Hatha in the morning: Surya Namaskar (slow), Virabhadrasana I and II, Ustrasana (camel, supported), Setu Bandhasana; Ujjayi breath; gratitude meditation.",
+    "avoid": [
+      "Never stop or change medication without your doctor."
+    ],
+    "refer": null,
+    "note": "If you have thoughts of harming yourself, please contact a crisis line now. In India call Tele-MANAS on 14416; elsewhere, find your local line at findahelpline.com.",
+    "switchesOn": [],
+    "library": [
+      "low-mood"
+    ],
+    "sequence": [
+      {
+        "label": "Slow sun salutation · Surya Namaskar",
+        "minutes": 6,
+        "poseKey": "urdhva_hastasana",
+        "tags": [
+          "vigorous",
+          "fold"
+        ]
+      },
+      {
+        "label": "Warrior I · Virabhadrasana I",
+        "minutes": 4,
+        "poseKey": "virabhadrasana_1",
+        "tags": [
+          "balance"
+        ]
+      },
+      {
+        "label": "Warrior II · Virabhadrasana II",
+        "minutes": 4,
+        "poseKey": "virabhadrasana_2",
+        "tags": [
+          "balance"
+        ]
+      },
+      {
+        "label": "Supported camel, hands on back · Ustrasana",
+        "minutes": 3,
+        "poseKey": "ustrasana",
+        "tags": [
+          "backbend"
+        ]
+      },
+      {
+        "label": "Bridge · Setu Bandhasana",
+        "minutes": 3,
+        "poseKey": "setu_bandhasana",
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Ocean breath · Ujjayi",
+        "minutes": 3,
+        "poseKey": "sukhasana_gyan",
+        "tags": []
+      },
+      {
+        "label": "Gratitude meditation",
+        "minutes": 5,
+        "poseKey": "anjali_namaste",
+        "tags": []
+      }
+    ]
+  },
+  {
+    "id": "sleep",
+    "label": "Insomnia or poor sleep",
+    "group": "Mind and sleep",
+    "packageId": "P3",
+    "forms": "Yoga Nidra, restorative, Bhramari",
+    "evidence": "moderate",
+    "evidenceNote": "Moderate",
+    "practices": "Evening restorative, Bhramari, Chandra Bhedana (left-nostril breathing), 4-7-8 breath, Yoga Nidra (20 to 30 min).",
+    "avoid": [
+      "Inversions and vigorous flow within 2 hours of bed."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [],
+    "library": [
+      "sleep",
+      "yoga-nidra"
+    ],
+    "sequence": [
+      {
+        "label": "Neck and shoulder rolls",
+        "minutes": 3,
+        "poseKey": "chair_seated",
+        "tags": []
+      },
+      {
+        "label": "Supported seated forward bend · Paschimottanasana",
+        "minutes": 3,
+        "poseKey": "paschimottanasana",
+        "tags": [
+          "fold"
+        ]
+      },
+      {
+        "label": "Legs up the wall · Viparita Karani",
+        "minutes": 6,
+        "poseKey": "viparita_karani",
+        "tags": [
+          "inversion",
+          "supine"
+        ]
+      },
+      {
+        "label": "Supine twist · Supta Matsyendrasana",
+        "minutes": 3,
+        "poseKey": "supta_matsyendrasana",
+        "tags": [
+          "supine",
+          "twist"
+        ]
+      },
+      {
+        "label": "Humming bee · Bhramari, 5 rounds",
+        "minutes": 3,
+        "poseKey": "bhramari",
+        "tags": []
+      },
+      {
+        "label": "Yoga Nidra, guided rest",
+        "minutes": 17,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migraine",
+    "label": "Migraine or tension headache",
+    "group": "Mind and sleep",
+    "packageId": "P2",
+    "forms": "Restorative, pranayama, neck release",
+    "evidence": "moderate",
+    "evidenceNote": "Moderate (as an add-on to medication)",
+    "practices": "Neck release, supported Balasana, Viparita Karani, Nadi Shodhana, Bhramari, Shavasana with eye pillow.",
+    "avoid": [
+      "Practising during an attack with aura",
+      "Bright lights and inversions."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [],
+    "library": [
+      "migraine"
+    ],
+    "sequence": [
+      {
+        "label": "Neck release, seated",
+        "minutes": 4,
+        "poseKey": "chair_seated",
+        "tags": []
+      },
+      {
+        "label": "Supported child's pose · Balasana",
+        "minutes": 4,
+        "poseKey": "balasana",
+        "tags": [
+          "deepknee"
+        ]
+      },
+      {
+        "label": "Legs up the wall · Viparita Karani",
+        "minutes": 5,
+        "poseKey": "viparita_karani",
+        "tags": [
+          "inversion",
+          "supine"
+        ]
+      },
+      {
+        "label": "Alternate nostril breathing · Nadi Shodhana",
+        "minutes": 5,
+        "poseKey": "nadi_shodhana",
+        "tags": [
+          "breath"
+        ]
+      },
+      {
+        "label": "Humming bee · Bhramari",
+        "minutes": 3,
+        "poseKey": "bhramari",
+        "tags": []
+      },
+      {
+        "label": "Shavasana with an eye pillow",
+        "minutes": 5,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "htn",
+    "label": "High blood pressure",
+    "group": "Heart and metabolism",
+    "packageId": "P4",
+    "forms": "Restorative, slow pranayama, gentle Hatha",
+    "evidence": "moderate",
+    "evidenceNote": "Moderate",
+    "practices": "Slow breathing at about 6 breaths a minute, Nadi Shodhana without breath holds, Shavasana-based relaxation, gentle standing poses with the head above the heart, Sheetali (cooling breath).",
+    "avoid": [
+      "Kapalbhati, Bhastrika and long breath holds",
+      "Headstand, shoulderstand, and any pose with the head below the heart for long."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [
+      "bp"
+    ],
+    "library": [
+      "high-bp"
+    ],
+    "sequence": [
+      {
+        "label": "Seated breath awareness",
+        "minutes": 3,
+        "poseKey": "sukhasana_gyan",
+        "tags": []
+      },
+      {
+        "label": "Mountain with arm raises · Tadasana",
+        "minutes": 4,
+        "poseKey": "urdhva_hastasana",
+        "tags": []
+      },
+      {
+        "label": "Tree at a wall · Vrikshasana",
+        "minutes": 3,
+        "poseKey": "vrikshasana",
+        "tags": [
+          "balance"
+        ]
+      },
+      {
+        "label": "Seated twist",
+        "minutes": 3,
+        "poseKey": "chair_twist",
+        "tags": [
+          "twist"
+        ]
+      },
+      {
+        "label": "Seated forward bend, knees bent · Paschimottanasana",
+        "minutes": 3,
+        "poseKey": "paschimottanasana",
+        "tags": [
+          "fold"
+        ]
+      },
+      {
+        "label": "Alternate nostril breathing, no holds · Nadi Shodhana",
+        "minutes": 6,
+        "poseKey": "nadi_shodhana",
+        "tags": []
+      },
+      {
+        "label": "Shavasana",
+        "minutes": 8,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "heart",
+    "label": "Heart disease or after a heart attack",
+    "group": "Heart and metabolism",
+    "packageId": "P4",
+    "forms": "Gentle Hatha, pranayama, relaxation",
+    "evidence": "moderate",
+    "evidenceNote": "Moderate (Yoga-CaRe trial, India 2020)",
+    "practices": "Only after doctor clearance: gentle Hatha, slow breathing, relaxation, meditation. The Yoga-CaRe trial (Prabhakaran et al., 2020, 3,959 patients in India) found improved quality of life and return to activity after heart attack.",
+    "avoid": [
+      "Breath holds, rapid breathing, inversions and straining",
+      "Stop at once with chest pain or breathlessness."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [
+      "heart"
+    ],
+    "library": [
+      "restorative"
+    ],
+    "sequence": [
+      {
+        "label": "Slow seated breathing",
+        "minutes": 5,
+        "poseKey": "sukhasana_gyan",
+        "tags": []
+      },
+      {
+        "label": "Mountain with gentle arm raises · Tadasana",
+        "minutes": 4,
+        "poseKey": "tadasana",
+        "tags": []
+      },
+      {
+        "label": "Meditation in Anjali mudra",
+        "minutes": 6,
+        "poseKey": "anjali_namaste",
+        "tags": []
+      },
+      {
+        "label": "Shavasana, guided relaxation",
+        "minutes": 10,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diabetes",
+    "label": "Type 2 diabetes or prediabetes",
+    "group": "Heart and metabolism",
+    "packageId": "P5",
+    "forms": "Hatha, pranayama, relaxation",
+    "evidence": "moderate",
+    "evidenceNote": "Moderate (HbA1c falls of about 0.5% in meta-analyses)",
+    "practices": "Ardha Matsyendrasana (seated twist), Dhanurasana (bow, modified), Paschimottanasana, Mandukasana (frog, belly compression), Bhujangasana, Vajrasana after meals, Surya Namaskar (slow), plus relaxation and pranayama.",
+    "avoid": [
+      "Practising with low blood sugar: keep a sugar source nearby",
+      "With eye disease (retinopathy): inversions and straining",
+      "With numb feet (neuropathy): unsupported balances; protect your feet."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [
+      "glucose"
+    ],
+    "library": [
+      "diabetes"
+    ],
+    "sequence": [
+      {
+        "label": "Joint warm-ups",
+        "minutes": 5,
+        "poseKey": "tadasana",
+        "tags": []
+      },
+      {
+        "label": "4 slow sun salutations · Surya Namaskar",
+        "minutes": 6,
+        "poseKey": "urdhva_hastasana",
+        "tags": [
+          "vigorous",
+          "fold"
+        ]
+      },
+      {
+        "label": "Standing poses · Virabhadrasana II",
+        "minutes": 6,
+        "poseKey": "virabhadrasana_2",
+        "tags": [
+          "balance"
+        ]
+      },
+      {
+        "label": "Seated twists",
+        "minutes": 4,
+        "poseKey": "chair_twist",
+        "tags": [
+          "twist"
+        ]
+      },
+      {
+        "label": "Frog and seated forward bend · Mandukasana, Paschimottanasana",
+        "minutes": 5,
+        "poseKey": "mandukasana",
+        "tags": [
+          "abdominal",
+          "fold",
+          "deepknee"
+        ]
+      },
+      {
+        "label": "Low cobra and modified bow · Bhujangasana",
+        "minutes": 4,
+        "poseKey": "bhujangasana",
+        "tags": [
+          "prone",
+          "backbend"
+        ]
+      },
+      {
+        "label": "Alternate nostril breathing · Nadi Shodhana",
+        "minutes": 5,
+        "poseKey": "nadi_shodhana",
+        "tags": [
+          "breath"
+        ]
+      },
+      {
+        "label": "Shavasana",
+        "minutes": 5,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "weight",
+    "label": "Weight management",
+    "group": "Heart and metabolism",
+    "packageId": "P10",
+    "forms": "Hatha, Vinyasa, lifestyle",
+    "evidence": "moderate",
+    "evidenceNote": "Moderate (as part of a programme)",
+    "practices": "Surya Namaskar rounds, standing sequence (Virabhadrasana I, II, III, Utkatasana, Trikonasana), Navasana (boat), core work, plus food-awareness meditation.",
+    "avoid": [
+      "High-impact flow at the start if you have knee pain or a high BMI: begin with chair and wall versions."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [],
+    "library": [
+      "sun-salutation",
+      "vinyasa"
+    ],
+    "sequence": [
+      {
+        "label": "Sun salutation rounds · Surya Namaskar",
+        "minutes": 8,
+        "poseKey": "urdhva_hastasana",
+        "tags": [
+          "vigorous",
+          "fold"
+        ]
+      },
+      {
+        "label": "Warrior I · Virabhadrasana I",
+        "minutes": 4,
+        "poseKey": "virabhadrasana_1",
+        "tags": [
+          "balance"
+        ]
+      },
+      {
+        "label": "Warrior II · Virabhadrasana II",
+        "minutes": 4,
+        "poseKey": "virabhadrasana_2",
+        "tags": [
+          "balance"
+        ]
+      },
+      {
+        "label": "Chair pose · Utkatasana",
+        "minutes": 3,
+        "poseKey": "utkatasana",
+        "tags": [
+          "deepknee"
+        ]
+      },
+      {
+        "label": "Triangle · Trikonasana",
+        "minutes": 4,
+        "poseKey": "trikonasana",
+        "tags": [
+          "balance"
+        ]
+      },
+      {
+        "label": "Boat, knees bent · Navasana",
+        "minutes": 3,
+        "poseKey": "navasana",
+        "tags": [
+          "abdominal"
+        ]
+      },
+      {
+        "label": "Food-awareness meditation",
+        "minutes": 5,
+        "poseKey": "sukhasana_gyan",
+        "tags": []
+      },
+      {
+        "label": "Shavasana",
+        "minutes": 4,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thyroid",
+    "label": "Underactive thyroid (on medication)",
+    "group": "Heart and metabolism",
+    "packageId": "P6",
+    "forms": "Hatha, pranayama",
+    "evidence": "emerging",
+    "evidenceNote": "Emerging",
+    "practices": "Setu Bandhasana, Matsyasana (fish, supported), Ujjayi breath, Bhujangasana; Sarvangasana (shoulderstand) is traditional but is left out of beginner videos.",
+    "avoid": [
+      "Yoga does not replace thyroxine: keep taking your medication",
+      "Inversions if you also have high blood pressure or neck problems."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [],
+    "library": [
+      "thyroid"
+    ],
+    "sequence": [
+      {
+        "label": "Ocean breath · Ujjayi",
+        "minutes": 4,
+        "poseKey": "sukhasana_gyan",
+        "tags": []
+      },
+      {
+        "label": "Low cobra · Bhujangasana",
+        "minutes": 3,
+        "poseKey": "bhujangasana",
+        "tags": [
+          "prone"
+        ]
+      },
+      {
+        "label": "Bridge · Setu Bandhasana",
+        "minutes": 4,
+        "poseKey": "setu_bandhasana",
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Supported fish · Matsyasana",
+        "minutes": 4,
+        "poseKey": "matsyasana_supported",
+        "tags": [
+          "supine",
+          "neck"
+        ]
+      },
+      {
+        "label": "Alternate nostril breathing · Nadi Shodhana",
+        "minutes": 5,
+        "poseKey": "nadi_shodhana",
+        "tags": [
+          "breath"
+        ]
+      },
+      {
+        "label": "Shavasana",
+        "minutes": 5,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pcos",
+    "label": "PCOS",
+    "group": "Women's health",
+    "packageId": "P6",
+    "forms": "Hatha, pranayama, relaxation",
+    "evidence": "emerging",
+    "evidenceNote": "Emerging to moderate",
+    "practices": "Baddha Konasana, Supta Baddha Konasana, Bhujangasana, Dhanurasana, Malasana (supported squat), Setu Bandhasana, Nadi Shodhana, Bhramari, Yoga Nidra for stress. A small RCT in adolescents (Nidhi et al., 2012, India) found improved hormonal and metabolic markers. Framed as support for weight, insulin sensitivity and stress.",
+    "avoid": [
+      "Vigorous abdominal work and inversions during heavy menstruation."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [],
+    "library": [
+      "pcos"
+    ],
+    "sequence": [
+      {
+        "label": "Bound angle · Baddha Konasana",
+        "minutes": 3,
+        "poseKey": "baddha_konasana",
+        "tags": []
+      },
+      {
+        "label": "Supported squat · Malasana",
+        "minutes": 3,
+        "poseKey": "malasana",
+        "tags": [
+          "deepknee"
+        ]
+      },
+      {
+        "label": "Low cobra · Bhujangasana",
+        "minutes": 3,
+        "poseKey": "bhujangasana",
+        "tags": [
+          "prone"
+        ]
+      },
+      {
+        "label": "Locust, as a lead-in to bow · Salabhasana",
+        "minutes": 3,
+        "poseKey": "salabhasana",
+        "tags": [
+          "prone",
+          "backbend"
+        ]
+      },
+      {
+        "label": "Bridge · Setu Bandhasana",
+        "minutes": 3,
+        "poseKey": "setu_bandhasana",
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Reclined bound angle, supported · Supta Baddha Konasana",
+        "minutes": 4,
+        "poseKey": "baddha_konasana",
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Alternate nostril breathing · Nadi Shodhana",
+        "minutes": 5,
+        "poseKey": "nadi_shodhana",
+        "tags": [
+          "breath"
+        ]
+      },
+      {
+        "label": "Humming bee · Bhramari",
+        "minutes": 2,
+        "poseKey": "bhramari",
+        "tags": []
+      },
+      {
+        "label": "Yoga Nidra for stress",
+        "minutes": 4,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "period",
+    "label": "Period pain or menopause symptoms",
+    "group": "Women's health",
+    "packageId": "P6",
+    "forms": "Restorative, Yin, Hatha",
+    "evidence": "moderate",
+    "evidenceNote": "Moderate",
+    "practices": "Supta Baddha Konasana, Balasana, Janu Sirsasana, Marjaryasana, Viparita Karani (not during heavy flow by some traditions), Sheetali for hot flushes, Yoga Nidra for sleep.",
+    "avoid": [
+      "Inversions and strong abdominal locks during your period if they feel uncomfortable."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [],
+    "library": [
+      "period-pain"
+    ],
+    "sequence": [
+      {
+        "label": "Reclined bound angle, supported · Supta Baddha Konasana",
+        "minutes": 5,
+        "poseKey": "baddha_konasana",
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Child's pose · Balasana",
+        "minutes": 3,
+        "poseKey": "balasana",
+        "tags": [
+          "deepknee"
+        ]
+      },
+      {
+        "label": "Head to knee · Janu Sirsasana",
+        "minutes": 4,
+        "poseKey": "janu_sirsasana",
+        "tags": [
+          "fold"
+        ]
+      },
+      {
+        "label": "Cat-cow · Marjaryasana-Bitilasana",
+        "minutes": 3,
+        "poseKey": "marjaryasana_cat",
+        "tags": []
+      },
+      {
+        "label": "Legs up the wall · Viparita Karani",
+        "minutes": 5,
+        "poseKey": "viparita_karani",
+        "tags": [
+          "inversion",
+          "supine"
+        ]
+      },
+      {
+        "label": "Cooling breath for hot flushes · Sheetali",
+        "minutes": 3,
+        "poseKey": "sukhasana_gyan",
+        "tags": []
+      },
+      {
+        "label": "Yoga Nidra",
+        "minutes": 7,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gut",
+    "label": "Digestion, IBS or constipation",
+    "group": "Breath and digestion",
+    "packageId": "P7",
+    "forms": "Hatha, Yin, relaxation",
+    "evidence": "emerging",
+    "evidenceNote": "Emerging to moderate",
+    "practices": "Pavanamuktasana (wind-relieving), Vajrasana after meals, supine twist, Malasana, Balasana, Marjaryasana, gentle Agnisara (abdominal pumping, not with ulcers), Yoga Nidra for gut-brain stress.",
+    "avoid": [
+      "Strong belly compression right after meals",
+      "Agnisara and Uddiyana with ulcers, hernia or pregnancy."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [],
+    "library": [
+      "digestion"
+    ],
+    "sequence": [
+      {
+        "label": "Wind-relieving pose · Apanasana",
+        "minutes": 3,
+        "poseKey": "apanasana",
+        "tags": [
+          "supine",
+          "belly"
+        ]
+      },
+      {
+        "label": "Supine twist · Supta Matsyendrasana",
+        "minutes": 3,
+        "poseKey": "supta_matsyendrasana",
+        "tags": [
+          "supine",
+          "twist"
+        ]
+      },
+      {
+        "label": "Cat-cow · Marjaryasana-Bitilasana",
+        "minutes": 3,
+        "poseKey": "marjaryasana_cat",
+        "tags": []
+      },
+      {
+        "label": "Supported squat · Malasana",
+        "minutes": 3,
+        "poseKey": "malasana",
+        "tags": [
+          "deepknee"
+        ]
+      },
+      {
+        "label": "Child's pose · Balasana",
+        "minutes": 3,
+        "poseKey": "balasana",
+        "tags": [
+          "deepknee"
+        ]
+      },
+      {
+        "label": "Thunderbolt after meals · Vajrasana",
+        "minutes": 5,
+        "poseKey": "vajrasana",
+        "tags": [
+          "deepknee"
+        ]
+      },
+      {
+        "label": "Gentle abdominal pumping · Agnisara",
+        "minutes": 2,
+        "poseKey": null,
+        "tags": [
+          "abdominal",
+          "agni"
+        ]
+      },
+      {
+        "label": "Yoga Nidra for gut-brain stress",
+        "minutes": 3,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asthma",
+    "label": "Asthma (stable)",
+    "group": "Breath and digestion",
+    "packageId": "P9",
+    "forms": "Pranayama, gentle Hatha",
+    "evidence": "emerging",
+    "evidenceNote": "Emerging to moderate (quality of life only)",
+    "practices": "Diaphragmatic breathing, extended exhale, Ujjayi, chest openers (supported Matsyasana, Bhujangasana), Sukhasana with lifted spine.",
+    "avoid": [
+      "Practising during an attack",
+      "Fast breathing practices",
+      "Cold or dusty rooms."
+    ],
+    "refer": null,
+    "note": null,
+    "switchesOn": [
+      "inhaler"
+    ],
+    "library": [
+      "asthma"
+    ],
+    "sequence": [
+      {
+        "label": "Belly breathing, lying down",
+        "minutes": 5,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      },
+      {
+        "label": "Extended exhale breathing",
+        "minutes": 4,
+        "poseKey": "sukhasana_gyan",
+        "tags": []
+      },
+      {
+        "label": "Ocean breath · Ujjayi",
+        "minutes": 3,
+        "poseKey": "sukhasana_gyan",
+        "tags": []
+      },
+      {
+        "label": "Supported fish · Matsyasana",
+        "minutes": 4,
+        "poseKey": "matsyasana_supported",
+        "tags": [
+          "supine",
+          "neck"
+        ]
+      },
+      {
+        "label": "Low cobra · Bhujangasana",
+        "minutes": 3,
+        "poseKey": "bhujangasana",
+        "tags": [
+          "prone"
+        ]
+      },
+      {
+        "label": "Easy seat, tall spine, Gyan mudra · Sukhasana",
+        "minutes": 4,
+        "poseKey": "sukhasana_gyan",
+        "tags": []
+      },
+      {
+        "label": "Shavasana",
+        "minutes": 2,
+        "poseKey": "shavasana",
+        "tags": [
+          "supine"
+        ]
+      }
+    ]
+  }
+]

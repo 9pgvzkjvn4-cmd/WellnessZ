@@ -1,0 +1,152 @@
+{
+  "slug": "calm-mind-04",
+  "durationSec": 210.21,
+  "voice": "kokoro",
+  "chapters": [
+    {
+      "index": 0,
+      "title": "Welcome and safety",
+      "sanskrit": "Swagatam",
+      "startSec": 0.0,
+      "endSec": 23.875,
+      "pose": "anjali_namaste"
+    },
+    {
+      "index": 1,
+      "title": "A comfortable seat",
+      "sanskrit": "Sukhasana",
+      "startSec": 23.875,
+      "endSec": 52.667,
+      "pose": "sukhasana_gyan"
+    },
+    {
+      "index": 2,
+      "title": "How to hum",
+      "sanskrit": "Bhramari",
+      "startSec": 52.667,
+      "endSec": 83.833,
+      "pose": "bhramari"
+    },
+    {
+      "index": 3,
+      "title": "Six rounds",
+      "sanskrit": "Bhramari",
+      "startSec": 83.833,
+      "endSec": 160.958,
+      "pose": "bhramari"
+    },
+    {
+      "index": 4,
+      "title": "Sitting in stillness",
+      "sanskrit": "Sukhasana",
+      "startSec": 160.958,
+      "endSec": 188.625,
+      "pose": "sukhasana_gyan"
+    },
+    {
+      "index": 5,
+      "title": "Closing",
+      "sanskrit": "Anjali Mudra",
+      "startSec": 188.625,
+      "endSec": 210.208,
+      "pose": "anjali_namaste"
+    }
+  ],
+  "captions": [
+    {
+      "startSec": 1.6,
+      "endSec": 8.19,
+      "text": "Namaste, and welcome to Calm Mind, episode four: Bhramari, the humming bee breath."
+    },
+    {
+      "startSec": 9.29,
+      "endSec": 14.93,
+      "text": "This practice is for general wellness. It is not medical advice."
+    },
+    {
+      "startSec": 15.73,
+      "endSec": 21.08,
+      "text": "Hum softly. If you feel light-headed, rest and breathe normally."
+    },
+    {
+      "startSec": 25.48,
+      "endSec": 31.08,
+      "text": "Sit tall on a cushion or a chair. Relax the jaw and the shoulders."
+    },
+    {
+      "startSec": 33.68,
+      "endSec": 37.98,
+      "text": "Close the eyes, or let the gaze rest on the floor."
+    },
+    {
+      "startSec": 40.58,
+      "endSec": 43.84,
+      "text": "Take a few slow breaths through the nose."
+    },
+    {
+      "startSec": 54.27,
+      "endSec": 60.55,
+      "text": "Rest the index fingers lightly on the small flap of cartilage at each ear."
+    },
+    {
+      "startSec": 63.16,
+      "endSec": 65.65,
+      "text": "Breathe in through the nose."
+    },
+    {
+      "startSec": 68.25,
+      "endSec": 73.38,
+      "text": "As you breathe out, make a soft, low humming sound, like a bee."
+    },
+    {
+      "startSec": 75.98,
+      "endSec": 80.05,
+      "text": "Keep the lips closed and the teeth slightly apart."
+    },
+    {
+      "startSec": 85.43,
+      "endSec": 88.05,
+      "text": "Let us begin. Breathe in."
+    },
+    {
+      "startSec": 90.65,
+      "endSec": 93.16,
+      "text": "And hum, all the way out."
+    },
+    {
+      "startSec": 100.76,
+      "endSec": 104.96,
+      "text": "Continue for five more rounds, at your own pace."
+    },
+    {
+      "startSec": 154.56,
+      "endSec": 157.16,
+      "text": "Lower the hands to the knees."
+    },
+    {
+      "startSec": 162.56,
+      "endSec": 167.03,
+      "text": "Sit quietly and feel the gentle vibration fade."
+    },
+    {
+      "startSec": 174.63,
+      "endSec": 177.81,
+      "text": "Notice the quiet after the sound."
+    },
+    {
+      "startSec": 190.22,
+      "endSec": 193.38,
+      "text": "Bring the palms together at the heart."
+    },
+    {
+      "startSec": 195.98,
+      "endSec": 202.27,
+      "text": "Bhramari is a lovely practice before sleep, or in a busy moment of the day."
+    },
+    {
+      "startSec": 204.87,
+      "endSec": 206.42,
+      "text": "Namaste."
+    }
+  ]
+}

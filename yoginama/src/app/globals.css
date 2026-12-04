@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Design tokens from specification section 6. --brand is set per workspace. */
+:root {
+  --bg: #f5ecdf;
+  --surface: #fbf5ec;
+  --ink: #2e1d14;
+  --muted: #7a5e4c;
+  --line: #e3d3c0;
+  --saffron: #c4661a;
+  --maroon: #6e2b22;
+  --brand: #9e5215; /* saffron darkened to 4.5:1 with white text (section 6 rule) */
+  --brand-ink: #ffffff;
+  --ok: #2f6b3a;
+  --warn: #8a5a00;
+  --danger: #9b2c1f;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #1b120d;
+  --surface: #251912;
+  --ink: #f3e6d6;
+  --muted: #c0a48e;
+  --line: #3a291f;
+  --saffron: #ec9a4a;
+  --maroon: #e6a08f;
+  --ok: #8fd19e;
+  --warn: #f2c66d;
+  --danger: #f19a8c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-saffron: var(--saffron);
+  --color-maroon: var(--maroon);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Mukta", system-ui, sans-serif;
+}
+
+/* Base styles sit in the base layer so Tailwind utilities (text-brand-ink, text-bg ...) always win. */
+@layer base {
+  html { background: var(--bg); color: var(--ink); }
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; overflow-x: hidden; }
+  h1, h2, h3, .font-serif { font-family: var(--font-serif); color: var(--maroon); font-weight: 600; line-height: 1.15; }
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.6rem; }
+  h3 { font-size: 1.25rem; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+  .skip-link { position: absolute; left: -999px; top: 0; }
+  .skip-link:focus { left: 1rem; top: 1rem; z-index: 100; background: var(--surface); padding: .5rem 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.skeleton { background: linear-gradient(90deg, var(--line) 25%, var(--surface) 50%, var(--line) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 8px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+video::cue { background: rgba(20, 12, 8, 0.78); color: #fff8ee; font-family: var(--font-sans); font-size: 1.05rem; }

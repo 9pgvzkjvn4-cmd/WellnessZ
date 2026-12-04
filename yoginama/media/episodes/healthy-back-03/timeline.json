@@ -1,0 +1,203 @@
+{
+  "slug": "healthy-back-03",
+  "durationSec": 241.83,
+  "voice": "kokoro",
+  "chapters": [
+    {
+      "index": 0,
+      "title": "Welcome and safety",
+      "sanskrit": "Swagatam",
+      "startSec": 0.0,
+      "endSec": 25.25,
+      "pose": "anjali_namaste"
+    },
+    {
+      "index": 1,
+      "title": "Table-top and breath",
+      "sanskrit": null,
+      "startSec": 25.25,
+      "endSec": 52.625,
+      "pose": "bitilasana_cow"
+    },
+    {
+      "index": 2,
+      "title": "Cat",
+      "sanskrit": "Marjaryasana",
+      "startSec": 52.625,
+      "endSec": 76.833,
+      "pose": "marjaryasana_cat"
+    },
+    {
+      "index": 3,
+      "title": "Cow",
+      "sanskrit": "Bitilasana",
+      "startSec": 76.833,
+      "endSec": 101.083,
+      "pose": "bitilasana_cow"
+    },
+    {
+      "index": 4,
+      "title": "Cat-cow flow",
+      "sanskrit": "Marjaryasana-Bitilasana",
+      "startSec": 101.083,
+      "endSec": 150.083,
+      "pose": "marjaryasana_cat"
+    },
+    {
+      "index": 5,
+      "title": "Child's pose",
+      "sanskrit": "Balasana",
+      "startSec": 150.083,
+      "endSec": 179.292,
+      "pose": "balasana"
+    },
+    {
+      "index": 6,
+      "title": "Supine twist",
+      "sanskrit": "Supta Matsyendrasana",
+      "startSec": 179.292,
+      "endSec": 210.333,
+      "pose": "supta_matsyendrasana"
+    },
+    {
+      "index": 7,
+      "title": "Rest and closing",
+      "sanskrit": "Shavasana",
+      "startSec": 210.333,
+      "endSec": 241.833,
+      "pose": "shavasana"
+    }
+  ],
+  "captions": [
+    {
+      "startSec": 1.6,
+      "endSec": 8.1,
+      "text": "Namaste, and welcome to Healthy Back, episode three: cat-cow and the moving spine."
+    },
+    {
+      "startSec": 9.2,
+      "endSec": 14.85,
+      "text": "This practice is for general wellness. It is not medical advice."
+    },
+    {
+      "startSec": 15.65,
+      "endSec": 22.45,
+      "text": "Place a folded blanket under your knees if they are tender. Stop if anything hurts."
+    },
+    {
+      "startSec": 26.85,
+      "endSec": 32.6,
+      "text": "Come onto your hands and knees. Hands under shoulders, knees under hips."
+    },
+    {
+      "startSec": 35.2,
+      "endSec": 39.57,
+      "text": "Let the spine rest in a gentle, neutral line."
+    },
+    {
+      "startSec": 42.17,
+      "endSec": 46.82,
+      "text": "Breathe in slowly through the nose. Breathe out a little longer."
+    },
+    {
+      "startSec": 54.23,
+      "endSec": 58.15,
+      "text": "As you breathe out, round your back toward the ceiling."
+    },
+    {
+      "startSec": 60.74,
+      "endSec": 65.77,
+      "text": "Let the head and tailbone drop softly. Press the floor away."
+    },
+    {
+      "startSec": 69.37,
+      "endSec": 73.06,
+      "text": "Return to table-top as you breathe in."
+    },
+    {
+      "startSec": 78.43,
+      "endSec": 82.91,
+      "text": "Now breathe in, and let the belly lower toward the floor."
+    },
+    {
+      "startSec": 85.51,
+      "endSec": 90.15,
+      "text": "Lift the chest forward, not the chin. Keep the neck long."
+    },
+    {
+      "startSec": 93.75,
+      "endSec": 97.27,
+      "text": "Breathe out and return to table-top."
+    },
+    {
+      "startSec": 102.68,
+      "endSec": 107.05,
+      "text": "Join the two together, with the breath leading the movement."
+    },
+    {
+      "startSec": 109.65,
+      "endSec": 111.91,
+      "text": "Breathe in for cow."
+    },
+    {
+      "startSec": 115.01,
+      "endSec": 117.16,
+      "text": "Breathe out for cat."
+    },
+    {
+      "startSec": 120.26,
+      "endSec": 125.93,
+      "text": "Continue in your own rhythm, small and smooth, for six more rounds."
+    },
+    {
+      "startSec": 143.53,
+      "endSec": 146.29,
+      "text": "Come back to a neutral spine."
+    },
+    {
+      "startSec": 151.68,
+      "endSec": 155.56,
+      "text": "Widen the knees and sit back toward your heels."
+    },
+    {
+      "startSec": 158.16,
+      "endSec": 162.53,
+      "text": "Rest the forehead down, arms long or beside you."
+    },
+    {
+      "startSec": 167.13,
+      "endSec": 170.49,
+      "text": "Feel the breath move the back of the ribs."
+    },
+    {
+      "startSec": 180.89,
+      "endSec": 184.24,
+      "text": "Roll onto your back with the knees bent."
+    },
+    {
+      "startSec": 186.34,
+      "endSec": 189.91,
+      "text": "Let the knees fall to the right and rest there."
+    },
+    {
+      "startSec": 197.51,
+      "endSec": 201.52,
+      "text": "Bring them through the centre and over to the left."
+    },
+    {
+      "startSec": 211.93,
+      "endSec": 216.71,
+      "text": "Stretch out and rest. Let the spine settle into the floor."
+    },
+    {
+      "startSec": 224.31,
+      "endSec": 228.23,
+      "text": "Notice the space you have created along the back."
+    },
+    {
+      "startSec": 233.83,
+      "endSec": 237.04,
+      "text": "Thank you for practising. Namaste."
+    }
+  ]
+}

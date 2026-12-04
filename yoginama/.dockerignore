@@ -1,0 +1,11 @@
+node_modules
+.next
+data
+dist
+.env
+studio/models
+studio/.cache
+studio/**/__pycache__
+test-results
+playwright-report
+*.log

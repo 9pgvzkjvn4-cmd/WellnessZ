@@ -1,0 +1,372 @@
+[
+  {
+    "key": "tadasana",
+    "name": "Mountain",
+    "sanskrit": "Tadasana",
+    "cautions": "Stand near a wall or chair if your balance is unsteady.",
+    "tags": [
+      "standing"
+    ],
+    "imagePath": "poses/tadasana.png"
+  },
+  {
+    "key": "urdhva_hastasana",
+    "name": "Arms raised",
+    "sanskrit": "Urdhva Hastasana",
+    "cautions": "Keep the shoulders soft; lower the arms if you feel dizzy.",
+    "tags": [
+      "standing"
+    ],
+    "imagePath": "poses/urdhva_hastasana.png"
+  },
+  {
+    "key": "utkatasana",
+    "name": "Chair pose",
+    "sanskrit": "Utkatasana",
+    "cautions": "Keep it shallow with painful knees; use a real chair behind you.",
+    "tags": [
+      "standing",
+      "deepknee"
+    ],
+    "imagePath": "poses/utkatasana.png"
+  },
+  {
+    "key": "virabhadrasana_1",
+    "name": "Warrior I",
+    "sanskrit": "Virabhadrasana I",
+    "cautions": "Shorten the stance with knee or hip pain; hold a chair for balance.",
+    "tags": [
+      "standing",
+      "balance"
+    ],
+    "imagePath": "poses/virabhadrasana_1.png"
+  },
+  {
+    "key": "virabhadrasana_2",
+    "name": "Warrior II",
+    "sanskrit": "Virabhadrasana II",
+    "cautions": "Front knee stays over the ankle; use a chair for support.",
+    "tags": [
+      "standing",
+      "balance"
+    ],
+    "imagePath": "poses/virabhadrasana_2.png"
+  },
+  {
+    "key": "trikonasana",
+    "name": "Triangle",
+    "sanskrit": "Trikonasana",
+    "cautions": "Rest the lower hand on a block or the shin; do not strain the neck.",
+    "tags": [
+      "standing",
+      "balance"
+    ],
+    "imagePath": "poses/trikonasana.png"
+  },
+  {
+    "key": "vrikshasana",
+    "name": "Tree",
+    "sanskrit": "Vrikshasana",
+    "cautions": "Practise at a wall; keep the foot off the knee joint.",
+    "tags": [
+      "standing",
+      "balance"
+    ],
+    "imagePath": "poses/vrikshasana.png"
+  },
+  {
+    "key": "bhujangasana",
+    "name": "Low cobra",
+    "sanskrit": "Bhujangasana",
+    "cautions": "Keep it low; avoid lying on the belly in pregnancy.",
+    "tags": [
+      "prone",
+      "backbend"
+    ],
+    "imagePath": "poses/bhujangasana.png"
+  },
+  {
+    "key": "makarasana",
+    "name": "Crocodile",
+    "sanskrit": "Makarasana",
+    "cautions": "Avoid lying on the belly in pregnancy.",
+    "tags": [
+      "prone"
+    ],
+    "imagePath": "poses/makarasana.png"
+  },
+  {
+    "key": "salabhasana",
+    "name": "Locust",
+    "sanskrit": "Salabhasana",
+    "cautions": "Lift a little at a time; avoid in pregnancy.",
+    "tags": [
+      "prone",
+      "backbend"
+    ],
+    "imagePath": "poses/salabhasana.png"
+  },
+  {
+    "key": "setu_bandhasana",
+    "name": "Bridge",
+    "sanskrit": "Setu Bandhasana",
+    "cautions": "Keep the neck still; after about 16 weeks of pregnancy, ask your teacher.",
+    "tags": [
+      "supine"
+    ],
+    "imagePath": "poses/setu_bandhasana.png"
+  },
+  {
+    "key": "apanasana",
+    "name": "Knees to chest",
+    "sanskrit": "Apanasana",
+    "cautions": "With a bump, take the knees wide.",
+    "tags": [
+      "supine",
+      "belly"
+    ],
+    "imagePath": "poses/apanasana.png"
+  },
+  {
+    "key": "supta_matsyendrasana",
+    "name": "Supine twist",
+    "sanskrit": "Supta Matsyendrasana",
+    "cautions": "Twist gently; with osteoporosis keep the twist small.",
+    "tags": [
+      "supine",
+      "twist"
+    ],
+    "imagePath": "poses/supta_matsyendrasana.png"
+  },
+  {
+    "key": "marjaryasana_cat",
+    "name": "Cat",
+    "sanskrit": "Marjaryasana",
+    "cautions": "Move slowly within a pain-free range; pad the knees.",
+    "tags": [],
+    "imagePath": "poses/marjaryasana_cat.png"
+  },
+  {
+    "key": "bitilasana_cow",
+    "name": "Cow",
+    "sanskrit": "Bitilasana",
+    "cautions": "Lift the chest, not the chin; pad the knees.",
+    "tags": [],
+    "imagePath": "poses/bitilasana_cow.png"
+  },
+  {
+    "key": "balasana",
+    "name": "Child's pose",
+    "sanskrit": "Balasana",
+    "cautions": "Widen the knees or rest on a bolster if the knees or belly feel pressure.",
+    "tags": [
+      "deepknee"
+    ],
+    "imagePath": "poses/balasana.png"
+  },
+  {
+    "key": "shavasana",
+    "name": "Rest",
+    "sanskrit": "Shavasana",
+    "cautions": "Place a bolster under the knees for the lower back.",
+    "tags": [
+      "supine"
+    ],
+    "imagePath": "poses/shavasana.png"
+  },
+  {
+    "key": "viparita_karani",
+    "name": "Legs up the wall",
+    "sanskrit": "Viparita Karani",
+    "cautions": "Keep the hips on the floor with high blood pressure or eye pressure problems.",
+    "tags": [
+      "inversion",
+      "supine"
+    ],
+    "imagePath": "poses/viparita_karani.png"
+  },
+  {
+    "key": "paschimottanasana",
+    "name": "Seated forward bend",
+    "sanskrit": "Paschimottanasana",
+    "cautions": "Bend the knees and hinge from the hips; do not round with osteoporosis.",
+    "tags": [
+      "fold"
+    ],
+    "imagePath": "poses/paschimottanasana.png"
+  },
+  {
+    "key": "janu_sirsasana",
+    "name": "Head to knee",
+    "sanskrit": "Janu Sirsasana",
+    "cautions": "Bend the straight leg a little and keep the spine long.",
+    "tags": [
+      "fold"
+    ],
+    "imagePath": "poses/janu_sirsasana.png"
+  },
+  {
+    "key": "vajrasana",
+    "name": "Thunderbolt",
+    "sanskrit": "Vajrasana",
+    "cautions": "Sit on a block or cushion with painful knees.",
+    "tags": [
+      "deepknee"
+    ],
+    "imagePath": "poses/vajrasana.png"
+  },
+  {
+    "key": "mandukasana",
+    "name": "Frog",
+    "sanskrit": "Mandukasana",
+    "cautions": "Gentle belly pressure only; not in pregnancy or with a hernia.",
+    "tags": [
+      "abdominal",
+      "deepknee"
+    ],
+    "imagePath": "poses/mandukasana.png"
+  },
+  {
+    "key": "malasana",
+    "name": "Squat",
+    "sanskrit": "Malasana",
+    "cautions": "Sit on a block; skip with painful knees.",
+    "tags": [
+      "deepknee"
+    ],
+    "imagePath": "poses/malasana.png"
+  },
+  {
+    "key": "navasana",
+    "name": "Boat, knees bent",
+    "sanskrit": "Navasana",
+    "cautions": "Keep the knees bent; not in pregnancy or with a hernia.",
+    "tags": [
+      "abdominal"
+    ],
+    "imagePath": "poses/navasana.png"
+  },
+  {
+    "key": "ustrasana",
+    "name": "Supported camel",
+    "sanskrit": "Ustrasana",
+    "cautions": "Hands on the lower back; lift the chest without dropping the head back.",
+    "tags": [
+      "backbend"
+    ],
+    "imagePath": "poses/ustrasana.png"
+  },
+  {
+    "key": "supta_padangusthasana",
+    "name": "Strap hamstring stretch",
+    "sanskrit": "Supta Padangusthasana",
+    "cautions": "Use a strap and keep the other knee bent if the back is tender.",
+    "tags": [
+      "supine"
+    ],
+    "imagePath": "poses/supta_padangusthasana.png"
+  },
+  {
+    "key": "matsyasana_supported",
+    "name": "Supported fish",
+    "sanskrit": "Matsyasana",
+    "cautions": "Rest the head on a block; avoid with neck problems.",
+    "tags": [
+      "supine",
+      "neck"
+    ],
+    "imagePath": "poses/matsyasana_supported.png"
+  },
+  {
+    "key": "chair_seated",
+    "name": "Seated mountain",
+    "sanskrit": "Chair Tadasana",
+    "cautions": "Use a stable chair without wheels; feet flat on the floor.",
+    "tags": [
+      "chair"
+    ],
+    "imagePath": "poses/chair_seated.png"
+  },
+  {
+    "key": "chair_twist",
+    "name": "Chair twist",
+    "sanskrit": "Parivrtta Chair Asana",
+    "cautions": "Twist from the middle back; do not pull deeper with osteoporosis.",
+    "tags": [
+      "chair",
+      "twist"
+    ],
+    "imagePath": "poses/chair_twist.png"
+  },
+  {
+    "key": "sukhasana_gyan",
+    "name": "Easy seat, Gyan mudra",
+    "sanskrit": "Sukhasana",
+    "cautions": "Sit on a cushion or a chair so the spine can stay tall.",
+    "tags": [
+      "seated"
+    ],
+    "imagePath": "poses/sukhasana_gyan.png"
+  },
+  {
+    "key": "nadi_shodhana",
+    "name": "Alternate nostril breathing",
+    "sanskrit": "Nadi Shodhana",
+    "cautions": "No breath holds with high blood pressure, heart disease or in pregnancy.",
+    "tags": [
+      "seated",
+      "breath"
+    ],
+    "imagePath": "poses/nadi_shodhana.png"
+  },
+  {
+    "key": "bhramari",
+    "name": "Humming bee",
+    "sanskrit": "Bhramari",
+    "cautions": "Hum softly; stop if you feel light-headed.",
+    "tags": [
+      "seated"
+    ],
+    "imagePath": "poses/bhramari.png"
+  },
+  {
+    "key": "anjali_namaste",
+    "name": "Namaste",
+    "sanskrit": "Anjali Mudra",
+    "cautions": "Sit any way that is comfortable.",
+    "tags": [
+      "seated"
+    ],
+    "imagePath": "poses/anjali_namaste.png"
+  },
+  {
+    "key": "baddha_konasana",
+    "name": "Bound angle",
+    "sanskrit": "Baddha Konasana",
+    "cautions": "Support the knees with blocks; do not press them down.",
+    "tags": [
+      "seated"
+    ],
+    "imagePath": "poses/baddha_konasana.png"
+  },
+  {
+    "key": "garudasana_arms",
+    "name": "Eagle arms",
+    "sanskrit": "Garudasana arms",
+    "cautions": "Hug the shoulders instead if wrapping hurts.",
+    "tags": [
+      "seated"
+    ],
+    "imagePath": "poses/garudasana_arms.png"
+  },
+  {
+    "key": "gomukhasana_arms",
+    "name": "Cow face arms",
+    "sanskrit": "Gomukhasana arms",
+    "cautions": "Use a strap between the hands; never force the shoulder.",
+    "tags": [
+      "seated"
+    ],
+    "imagePath": "poses/gomukhasana_arms.png"
+  }
+]

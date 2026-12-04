@@ -1,0 +1,1276 @@
+{
+  "disclaimer": "This program is for general wellness and education. It is not medical advice and does not diagnose, treat or cure any disease. Consult your doctor before starting, especially if you are pregnant, have had recent surgery, or have heart disease, uncontrolled blood pressure, glaucoma, osteoporosis, or a spinal condition. Stop if you feel pain, dizziness or breathlessness. Do not stop or change any medication without your doctor's advice.",
+  "currency": "INR",
+  "samplePriceCents": 149900,
+  "bundleDiscountPct": 30,
+  "packages": [
+    {
+      "id": "P1",
+      "slug": "healthy-back",
+      "name": "Healthy Back",
+      "sanskrit": "Meru Danda",
+      "summary": "Gentle, steady practices that support a comfortable back and neck, built around the strongest evidence in therapeutic yoga.",
+      "audience": "Chronic low back and neck pain, desk workers",
+      "wave": 1,
+      "priceCents": 149900,
+      "isFree": false,
+      "evidence": "Strong: several trials and reviews agree, and a clinical guideline recommends yoga for chronic low back pain.",
+      "cautions": [
+        "Avoid deep forward bends with a straight spine, full wheel, headstand and plough.",
+        "See a doctor first for sciatica with numbness or weakness, or any bladder or bowel change."
+      ],
+      "conditions": [
+        "back",
+        "neck"
+      ],
+      "episodes": [
+        {
+          "number": 1,
+          "slug": "healthy-back-01",
+          "title": "Understanding your spine and when to see a doctor",
+          "plannedMinutes": 15,
+          "poses": [
+            "tadasana",
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 2,
+          "slug": "healthy-back-02",
+          "title": "Gentle floor release: pelvic tilts, knees to chest, supine twist",
+          "plannedMinutes": 7,
+          "poses": [
+            "shavasana",
+            "setu_bandhasana",
+            "apanasana",
+            "supta_matsyendrasana",
+            "balasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 3,
+          "slug": "healthy-back-03",
+          "title": "Cat-cow and the moving spine",
+          "plannedMinutes": 18,
+          "poses": [
+            "marjaryasana_cat",
+            "bitilasana_cow",
+            "balasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 4,
+          "slug": "healthy-back-04",
+          "title": "Strengthening the back: crocodile, low cobra, locust",
+          "plannedMinutes": 22,
+          "poses": [
+            "makarasana",
+            "bhujangasana",
+            "salabhasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 5,
+          "slug": "healthy-back-05",
+          "title": "Bridge and the glutes",
+          "plannedMinutes": 20,
+          "poses": [
+            "setu_bandhasana",
+            "apanasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 6,
+          "slug": "healthy-back-06",
+          "title": "Hamstrings with a strap",
+          "plannedMinutes": 20,
+          "poses": [
+            "supta_padangusthasana",
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 7,
+          "slug": "healthy-back-07",
+          "title": "Standing posture and Tadasana at the wall",
+          "plannedMinutes": 18,
+          "poses": [
+            "tadasana",
+            "urdhva_hastasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 8,
+          "slug": "healthy-back-08",
+          "title": "Neck and shoulder release for desk workers",
+          "plannedMinutes": 20,
+          "poses": [
+            "chair_seated",
+            "garudasana_arms",
+            "gomukhasana_arms"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 9,
+          "slug": "healthy-back-09",
+          "title": "Chair yoga at your desk (10 minutes)",
+          "plannedMinutes": 10,
+          "poses": [
+            "chair_seated",
+            "chair_twist"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 10,
+          "slug": "healthy-back-10",
+          "title": "Full 30-minute back-care flow",
+          "plannedMinutes": 30,
+          "poses": [
+            "shavasana",
+            "apanasana",
+            "supta_matsyendrasana",
+            "marjaryasana_cat",
+            "balasana",
+            "bhujangasana",
+            "setu_bandhasana",
+            "supta_padangusthasana"
+          ],
+          "status": "in_production"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "slug": "calm-mind",
+      "name": "Calm Mind",
+      "sanskrit": "Shanti",
+      "summary": "Breath, restorative poses and guided rest that help you manage stress and settle an anxious mind.",
+      "audience": "Stress, anxiety, low mood",
+      "wave": 1,
+      "priceCents": 149900,
+      "isFree": false,
+      "evidence": "Strong for stress and anxiety; moderate for low mood alongside treatment.",
+      "cautions": [
+        "Skip fast breathing (Kapalbhati, Bhastrika) if you get panic attacks.",
+        "Never stop or change medication without your doctor."
+      ],
+      "conditions": [
+        "anxiety",
+        "mood",
+        "migraine"
+      ],
+      "episodes": [
+        {
+          "number": 1,
+          "slug": "calm-mind-01",
+          "title": "The breath and the nervous system",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 2,
+          "slug": "calm-mind-02",
+          "title": "Extended exhale and 4-6 breathing",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan",
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 3,
+          "slug": "calm-mind-03",
+          "title": "Nadi Shodhana, alternate nostril",
+          "plannedMinutes": 6,
+          "poses": [
+            "anjali_namaste",
+            "nadi_shodhana",
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 4,
+          "slug": "calm-mind-04",
+          "title": "Bhramari, the humming bee",
+          "plannedMinutes": 5,
+          "poses": [
+            "anjali_namaste",
+            "bhramari",
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 5,
+          "slug": "calm-mind-05",
+          "title": "Grounding flow for anxious days",
+          "plannedMinutes": 25,
+          "poses": [
+            "tadasana",
+            "marjaryasana_cat",
+            "balasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 6,
+          "slug": "calm-mind-06",
+          "title": "Restorative poses: legs up the wall, supported child's pose",
+          "plannedMinutes": 25,
+          "poses": [
+            "viparita_karani",
+            "balasana",
+            "baddha_konasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 7,
+          "slug": "calm-mind-07",
+          "title": "Morning energising flow for low mood",
+          "plannedMinutes": 25,
+          "poses": [
+            "urdhva_hastasana",
+            "virabhadrasana_1",
+            "virabhadrasana_2",
+            "setu_bandhasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 8,
+          "slug": "calm-mind-08",
+          "title": "Mantra meditation: So-Hum",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan",
+            "anjali_namaste"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 9,
+          "slug": "calm-mind-09",
+          "title": "Yoga Nidra for stress (20 min)",
+          "plannedMinutes": 20,
+          "poses": [
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 10,
+          "slug": "calm-mind-10",
+          "title": "Full 30-minute calm practice",
+          "plannedMinutes": 30,
+          "poses": [
+            "sukhasana_gyan",
+            "marjaryasana_cat",
+            "balasana",
+            "viparita_karani",
+            "nadi_shodhana",
+            "bhramari",
+            "shavasana"
+          ],
+          "status": "in_production"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "slug": "deep-sleep",
+      "name": "Deep Sleep",
+      "sanskrit": "Nidra",
+      "summary": "An evening ritual of unwinding, slow breath and Yoga Nidra to help you prepare for restful sleep.",
+      "audience": "Insomnia, poor sleep",
+      "wave": 1,
+      "priceCents": 149900,
+      "isFree": false,
+      "evidence": "Moderate: trials show better sleep quality, but they are small or short.",
+      "cautions": [
+        "Avoid inversions and vigorous flow within 2 hours of bed."
+      ],
+      "conditions": [
+        "sleep"
+      ],
+      "episodes": [
+        {
+          "number": 1,
+          "slug": "deep-sleep-01",
+          "title": "Why we can't sleep, and the evening ritual",
+          "plannedMinutes": 15,
+          "poses": [
+            "anjali_namaste"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 2,
+          "slug": "deep-sleep-02",
+          "title": "Unwinding the neck, shoulders and jaw",
+          "plannedMinutes": 15,
+          "poses": [
+            "chair_seated",
+            "garudasana_arms"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 3,
+          "slug": "deep-sleep-03",
+          "title": "Restorative bedtime sequence",
+          "plannedMinutes": 25,
+          "poses": [
+            "paschimottanasana",
+            "viparita_karani",
+            "supta_matsyendrasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 4,
+          "slug": "deep-sleep-04",
+          "title": "Chandra Bhedana and 4-7-8 breath",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 5,
+          "slug": "deep-sleep-05",
+          "title": "Bhramari for a quiet mind",
+          "plannedMinutes": 15,
+          "poses": [
+            "bhramari"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 6,
+          "slug": "deep-sleep-06",
+          "title": "Yoga Nidra, short (15 min)",
+          "plannedMinutes": 15,
+          "poses": [
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 7,
+          "slug": "deep-sleep-07",
+          "title": "Yoga Nidra, full (30 min)",
+          "plannedMinutes": 30,
+          "poses": [
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 8,
+          "slug": "deep-sleep-08",
+          "title": "Waking in the night: a 10-minute return to sleep",
+          "plannedMinutes": 10,
+          "poses": [
+            "shavasana",
+            "bhramari"
+          ],
+          "status": "in_production"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "slug": "heart-pressure",
+      "name": "Heart and Pressure Balance",
+      "sanskrit": "Hridaya",
+      "summary": "Slow breathing, gentle standing poses with the head above the heart, and deep relaxation for blood pressure wellbeing.",
+      "audience": "Hypertension, heart health (doctor cleared)",
+      "wave": 2,
+      "priceCents": 149900,
+      "isFree": false,
+      "evidence": "Moderate: trials show modest support for blood pressure and recovery after a heart attack.",
+      "cautions": [
+        "No Kapalbhati, Bhastrika or long breath holds.",
+        "Not advised while blood pressure is uncontrolled (above 180/110).",
+        "With heart disease, practise only after your doctor clears you."
+      ],
+      "conditions": [
+        "htn",
+        "heart"
+      ],
+      "episodes": [
+        {
+          "number": 1,
+          "slug": "heart-pressure-01",
+          "title": "Safety first: what to avoid with high BP",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 2,
+          "slug": "heart-pressure-02",
+          "title": "Slow breathing at 6 breaths a minute",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 3,
+          "slug": "heart-pressure-03",
+          "title": "Gentle standing sequence, head above heart",
+          "plannedMinutes": 20,
+          "poses": [
+            "tadasana",
+            "urdhva_hastasana",
+            "vrikshasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 4,
+          "slug": "heart-pressure-04",
+          "title": "Seated forward bends and twists",
+          "plannedMinutes": 20,
+          "poses": [
+            "paschimottanasana",
+            "chair_twist"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 5,
+          "slug": "heart-pressure-05",
+          "title": "Sheetali and Sheetkari, the cooling breaths",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 6,
+          "slug": "heart-pressure-06",
+          "title": "Nadi Shodhana without breath holds",
+          "plannedMinutes": 15,
+          "poses": [
+            "nadi_shodhana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 7,
+          "slug": "heart-pressure-07",
+          "title": "Deep relaxation in Shavasana",
+          "plannedMinutes": 20,
+          "poses": [
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 8,
+          "slug": "heart-pressure-08",
+          "title": "Full 30-minute heart-calm practice",
+          "plannedMinutes": 30,
+          "poses": [
+            "sukhasana_gyan",
+            "urdhva_hastasana",
+            "vrikshasana",
+            "chair_twist",
+            "paschimottanasana",
+            "nadi_shodhana",
+            "shavasana"
+          ],
+          "status": "in_production"
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "slug": "sugar-balance",
+      "name": "Sugar Balance",
+      "sanskrit": "Madhu",
+      "summary": "Steady Hatha, twists and relaxation that support blood sugar management alongside your medical care.",
+      "audience": "Type 2 diabetes, prediabetes",
+      "wave": 2,
+      "priceCents": 149900,
+      "isFree": false,
+      "evidence": "Moderate: reviews suggest small improvements in long-term blood sugar markers alongside medical care.",
+      "cautions": [
+        "Do not practise with low blood sugar; keep a sugar source nearby.",
+        "With eye disease, avoid inversions and straining; with numb feet, use support for balances."
+      ],
+      "conditions": [
+        "diabetes"
+      ],
+      "episodes": [
+        {
+          "number": 1,
+          "slug": "sugar-balance-01",
+          "title": "Yoga and blood sugar: what it can and cannot do",
+          "plannedMinutes": 15,
+          "poses": [
+            "anjali_namaste"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 2,
+          "slug": "sugar-balance-02",
+          "title": "Joint warm-ups and safe practice with diabetes",
+          "plannedMinutes": 15,
+          "poses": [
+            "tadasana",
+            "chair_seated"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 3,
+          "slug": "sugar-balance-03",
+          "title": "Slow Surya Namaskar",
+          "plannedMinutes": 20,
+          "poses": [
+            "urdhva_hastasana",
+            "tadasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 4,
+          "slug": "sugar-balance-04",
+          "title": "Standing strength: warrior series, chair pose",
+          "plannedMinutes": 25,
+          "poses": [
+            "virabhadrasana_1",
+            "virabhadrasana_2",
+            "utkatasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 5,
+          "slug": "sugar-balance-05",
+          "title": "Twists: Ardha Matsyendrasana and supine twist",
+          "plannedMinutes": 20,
+          "poses": [
+            "chair_twist",
+            "supta_matsyendrasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 6,
+          "slug": "sugar-balance-06",
+          "title": "Abdominal poses: Mandukasana, Pavanamuktasana",
+          "plannedMinutes": 20,
+          "poses": [
+            "mandukasana",
+            "apanasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 7,
+          "slug": "sugar-balance-07",
+          "title": "Back bends: cobra and modified bow",
+          "plannedMinutes": 20,
+          "poses": [
+            "bhujangasana",
+            "salabhasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 8,
+          "slug": "sugar-balance-08",
+          "title": "Vajrasana and the after-meal walk",
+          "plannedMinutes": 15,
+          "poses": [
+            "vajrasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 9,
+          "slug": "sugar-balance-09",
+          "title": "Pranayama and relaxation for stress hormones",
+          "plannedMinutes": 20,
+          "poses": [
+            "nadi_shodhana",
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 10,
+          "slug": "sugar-balance-10",
+          "title": "Full 40-minute sugar-balance practice",
+          "plannedMinutes": 35,
+          "poses": [
+            "tadasana",
+            "urdhva_hastasana",
+            "virabhadrasana_2",
+            "chair_twist",
+            "mandukasana",
+            "bhujangasana",
+            "nadi_shodhana",
+            "shavasana"
+          ],
+          "status": "in_production"
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "slug": "womens-wellness",
+      "name": "Women's Wellness",
+      "sanskrit": "Shakti",
+      "summary": "Hip openers, gentle back bends, cooling breath and rest for each stage of the cycle and of life.",
+      "audience": "PCOS, menstrual pain, menopause",
+      "wave": 2,
+      "priceCents": 149900,
+      "isFree": false,
+      "evidence": "Emerging to moderate: small trials and plausible mechanisms.",
+      "cautions": [
+        "Skip vigorous abdominal work and inversions during heavy menstruation.",
+        "Yoga does not replace prescribed medication."
+      ],
+      "conditions": [
+        "pcos",
+        "period",
+        "thyroid"
+      ],
+      "episodes": [
+        {
+          "number": 1,
+          "slug": "womens-wellness-01",
+          "title": "Cycles, hormones and listening to your body",
+          "plannedMinutes": 15,
+          "poses": [
+            "anjali_namaste"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 2,
+          "slug": "womens-wellness-02",
+          "title": "Hip openers: Baddha Konasana, Malasana",
+          "plannedMinutes": 20,
+          "poses": [
+            "baddha_konasana",
+            "malasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 3,
+          "slug": "womens-wellness-03",
+          "title": "PCOS support flow",
+          "plannedMinutes": 25,
+          "poses": [
+            "baddha_konasana",
+            "malasana",
+            "bhujangasana",
+            "salabhasana",
+            "setu_bandhasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 4,
+          "slug": "womens-wellness-04",
+          "title": "Back bends: cobra, bow, bridge",
+          "plannedMinutes": 20,
+          "poses": [
+            "bhujangasana",
+            "salabhasana",
+            "setu_bandhasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 5,
+          "slug": "womens-wellness-05",
+          "title": "Gentle practice for menstrual days",
+          "plannedMinutes": 20,
+          "poses": [
+            "baddha_konasana",
+            "balasana",
+            "janu_sirsasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 6,
+          "slug": "womens-wellness-06",
+          "title": "Pelvic floor awareness and Mula Bandha basics",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan",
+            "setu_bandhasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 7,
+          "slug": "womens-wellness-07",
+          "title": "Menopause: cooling breath and hot flushes",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan",
+            "viparita_karani"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 8,
+          "slug": "womens-wellness-08",
+          "title": "Strong bones: standing poses for midlife",
+          "plannedMinutes": 20,
+          "poses": [
+            "tadasana",
+            "vrikshasana",
+            "virabhadrasana_2"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 9,
+          "slug": "womens-wellness-09",
+          "title": "Yoga Nidra for hormonal stress",
+          "plannedMinutes": 20,
+          "poses": [
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 10,
+          "slug": "womens-wellness-10",
+          "title": "Full 35-minute women's wellness practice",
+          "plannedMinutes": 35,
+          "poses": [
+            "baddha_konasana",
+            "malasana",
+            "bhujangasana",
+            "setu_bandhasana",
+            "janu_sirsasana",
+            "nadi_shodhana",
+            "shavasana"
+          ],
+          "status": "in_production"
+        }
+      ]
+    },
+    {
+      "id": "P7",
+      "slug": "happy-gut",
+      "name": "Happy Gut",
+      "sanskrit": "Agni",
+      "summary": "Wind-relieving poses, twists and calm breath that support comfortable digestion and the gut-brain connection.",
+      "audience": "Digestion, IBS, constipation",
+      "wave": 3,
+      "priceCents": 149900,
+      "isFree": false,
+      "evidence": "Emerging to moderate: small trials and plausible mechanisms.",
+      "cautions": [
+        "Avoid strong belly compression right after meals.",
+        "No Agnisara or Uddiyana with ulcers, hernia or pregnancy."
+      ],
+      "conditions": [
+        "gut"
+      ],
+      "episodes": [
+        {
+          "number": 1,
+          "slug": "happy-gut-01",
+          "title": "The gut-brain connection",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 2,
+          "slug": "happy-gut-02",
+          "title": "Wind-relieving pose and gentle belly massage",
+          "plannedMinutes": 15,
+          "poses": [
+            "apanasana",
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 3,
+          "slug": "happy-gut-03",
+          "title": "Twists for digestion",
+          "plannedMinutes": 20,
+          "poses": [
+            "supta_matsyendrasana",
+            "chair_twist"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 4,
+          "slug": "happy-gut-04",
+          "title": "Vajrasana and after-meal practice",
+          "plannedMinutes": 15,
+          "poses": [
+            "vajrasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 5,
+          "slug": "happy-gut-05",
+          "title": "Malasana and morning routine for regularity",
+          "plannedMinutes": 20,
+          "poses": [
+            "malasana",
+            "marjaryasana_cat"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 6,
+          "slug": "happy-gut-06",
+          "title": "Calming the gut: restorative and breath",
+          "plannedMinutes": 20,
+          "poses": [
+            "balasana",
+            "viparita_karani",
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 7,
+          "slug": "happy-gut-07",
+          "title": "Agnisara, gentle version (with cautions)",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 8,
+          "slug": "happy-gut-08",
+          "title": "Full 25-minute happy gut practice",
+          "plannedMinutes": 25,
+          "poses": [
+            "apanasana",
+            "supta_matsyendrasana",
+            "marjaryasana_cat",
+            "malasana",
+            "balasana",
+            "vajrasana",
+            "shavasana"
+          ],
+          "status": "in_production"
+        }
+      ]
+    },
+    {
+      "id": "P8",
+      "slug": "joint-ease",
+      "name": "Joint Ease",
+      "sanskrit": "Sandhi",
+      "summary": "Chair, wall and standing practices that help keep joints moving and support steady balance as we age.",
+      "audience": "Arthritis, seniors, balance, bone health",
+      "wave": 3,
+      "priceCents": 149900,
+      "isFree": false,
+      "evidence": "Moderate: trials support yoga for joint comfort, mobility and balance.",
+      "cautions": [
+        "Avoid deep knee bending on painful knees: lotus, full Vajrasana, deep squats.",
+        "With osteoporosis, avoid rounded forward bends, loaded twists, plough and crunches."
+      ],
+      "conditions": [
+        "knee",
+        "balance"
+      ],
+      "episodes": [
+        {
+          "number": 1,
+          "slug": "joint-ease-01",
+          "title": "Moving with arthritis safely",
+          "plannedMinutes": 15,
+          "poses": [
+            "chair_seated"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 2,
+          "slug": "joint-ease-02",
+          "title": "Chair yoga: hands, wrists and shoulders",
+          "plannedMinutes": 15,
+          "poses": [
+            "chair_seated",
+            "garudasana_arms"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 3,
+          "slug": "joint-ease-03",
+          "title": "Chair yoga: hips, knees and ankles",
+          "plannedMinutes": 15,
+          "poses": [
+            "chair_seated",
+            "chair_twist"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 4,
+          "slug": "joint-ease-04",
+          "title": "Standing balance with a chair",
+          "plannedMinutes": 20,
+          "poses": [
+            "tadasana",
+            "vrikshasana",
+            "virabhadrasana_2"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 5,
+          "slug": "joint-ease-05",
+          "title": "Wall yoga for posture",
+          "plannedMinutes": 20,
+          "poses": [
+            "tadasana",
+            "urdhva_hastasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 6,
+          "slug": "joint-ease-06",
+          "title": "Knees: strengthening without strain",
+          "plannedMinutes": 20,
+          "poses": [
+            "utkatasana",
+            "setu_bandhasana",
+            "supta_padangusthasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 7,
+          "slug": "joint-ease-07",
+          "title": "Bone health: safe poses with osteoporosis",
+          "plannedMinutes": 20,
+          "poses": [
+            "tadasana",
+            "vrikshasana",
+            "salabhasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 8,
+          "slug": "joint-ease-08",
+          "title": "Gentle floor practice with props",
+          "plannedMinutes": 20,
+          "poses": [
+            "setu_bandhasana",
+            "supta_padangusthasana",
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 9,
+          "slug": "joint-ease-09",
+          "title": "Relaxation for chronic pain",
+          "plannedMinutes": 20,
+          "poses": [
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 10,
+          "slug": "joint-ease-10",
+          "title": "Full 30-minute chair-to-standing practice",
+          "plannedMinutes": 30,
+          "poses": [
+            "chair_seated",
+            "tadasana",
+            "utkatasana",
+            "virabhadrasana_2",
+            "vrikshasana",
+            "setu_bandhasana",
+            "shavasana"
+          ],
+          "status": "in_production"
+        }
+      ]
+    },
+    {
+      "id": "P9",
+      "slug": "breath-of-life",
+      "name": "Breath of Life",
+      "sanskrit": "Prana",
+      "summary": "Diaphragmatic breathing, chest openers and calm pranayama for easier, fuller breathing.",
+      "audience": "Asthma (stable), lung capacity, energy",
+      "wave": 3,
+      "priceCents": 149900,
+      "isFree": false,
+      "evidence": "Emerging to moderate: benefits are for quality of life, not lung function.",
+      "cautions": [
+        "Do not practise during an attack; keep your inhaler within reach.",
+        "Fast breathing practices only with care and never with high blood pressure, heart disease or in pregnancy."
+      ],
+      "conditions": [
+        "asthma"
+      ],
+      "episodes": [
+        {
+          "number": 1,
+          "slug": "breath-of-life-01",
+          "title": "How breathing works",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 2,
+          "slug": "breath-of-life-02",
+          "title": "Diaphragmatic and three-part breath",
+          "plannedMinutes": 15,
+          "poses": [
+            "shavasana",
+            "sukhasana_gyan"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 3,
+          "slug": "breath-of-life-03",
+          "title": "Chest-opening poses",
+          "plannedMinutes": 20,
+          "poses": [
+            "matsyasana_supported",
+            "bhujangasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 4,
+          "slug": "breath-of-life-04",
+          "title": "Ujjayi, the ocean breath",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 5,
+          "slug": "breath-of-life-05",
+          "title": "Nadi Shodhana",
+          "plannedMinutes": 15,
+          "poses": [
+            "nadi_shodhana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 6,
+          "slug": "breath-of-life-06",
+          "title": "Bhramari and humming",
+          "plannedMinutes": 15,
+          "poses": [
+            "bhramari"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 7,
+          "slug": "breath-of-life-07",
+          "title": "Breath for energy: gentle Kapalbhati (with cautions)",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 8,
+          "slug": "breath-of-life-08",
+          "title": "Full 25-minute breath practice",
+          "plannedMinutes": 25,
+          "poses": [
+            "shavasana",
+            "sukhasana_gyan",
+            "matsyasana_supported",
+            "bhujangasana",
+            "nadi_shodhana"
+          ],
+          "status": "in_production"
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "slug": "foundations",
+      "name": "Foundations",
+      "sanskrit": "Aarambh",
+      "summary": "Start here: safety, breath, the standing foundation, sitting comfortably and the art of rest.",
+      "audience": "Absolute beginners; included free with every package",
+      "wave": 1,
+      "priceCents": 0,
+      "isFree": true,
+      "evidence": "A foundation course; it supports every other package.",
+      "cautions": [
+        "Go at your own pace and stop if you feel pain, dizziness or breathlessness."
+      ],
+      "conditions": [
+        "weight"
+      ],
+      "episodes": [
+        {
+          "number": 1,
+          "slug": "foundations-01",
+          "title": "Welcome, safety and how to use this course",
+          "plannedMinutes": 15,
+          "poses": [
+            "anjali_namaste"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 2,
+          "slug": "foundations-02",
+          "title": "Breath awareness and diaphragmatic breathing",
+          "plannedMinutes": 15,
+          "poses": [
+            "shavasana",
+            "sukhasana_gyan"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 3,
+          "slug": "foundations-03",
+          "title": "Tadasana and the standing foundation",
+          "plannedMinutes": 15,
+          "poses": [
+            "tadasana",
+            "urdhva_hastasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 4,
+          "slug": "foundations-04",
+          "title": "Cat-cow, child's pose and the spine",
+          "plannedMinutes": 18,
+          "poses": [
+            "marjaryasana_cat",
+            "bitilasana_cow",
+            "balasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 5,
+          "slug": "foundations-05",
+          "title": "Sitting comfortably: Sukhasana, Vajrasana, chair options",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan",
+            "vajrasana",
+            "chair_seated"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 6,
+          "slug": "foundations-06",
+          "title": "Surya Namaskar, slow and modified",
+          "plannedMinutes": 20,
+          "poses": [
+            "tadasana",
+            "urdhva_hastasana",
+            "bhujangasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 7,
+          "slug": "foundations-07",
+          "title": "Nadi Shodhana and Bhramari",
+          "plannedMinutes": 15,
+          "poses": [
+            "nadi_shodhana",
+            "bhramari"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 8,
+          "slug": "foundations-08",
+          "title": "Mudras and the meditation seat (Gyan, Chin, Anjali)",
+          "plannedMinutes": 15,
+          "poses": [
+            "sukhasana_gyan",
+            "anjali_namaste"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 9,
+          "slug": "foundations-09",
+          "title": "Shavasana and the art of rest",
+          "plannedMinutes": 15,
+          "poses": [
+            "shavasana"
+          ],
+          "status": "in_production"
+        },
+        {
+          "number": 10,
+          "slug": "foundations-10",
+          "title": "Building a daily home practice",
+          "plannedMinutes": 15,
+          "poses": [
+            "anjali_namaste"
+          ],
+          "status": "in_production"
+        }
+      ]
+    }
+  ]
+}

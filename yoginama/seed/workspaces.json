@@ -1,0 +1,149 @@
+[
+  {
+    "slug": "prana-studio",
+    "name": "Prana Studio",
+    "kind": "studio",
+    "brandColor": "#7a3e9d",
+    "welcomeText": "Welcome to Prana Studio's home practice space. Your teacher has chosen these programmes for you.",
+    "packages": [
+      "P1",
+      "P2",
+      "P3",
+      "P10"
+    ],
+    "included": [
+      "P1",
+      "P10"
+    ],
+    "admin": {
+      "name": "Asha (sample)",
+      "email": "admin@prana.demo"
+    },
+    "members": [
+      {
+        "name": "Ravi (sample)",
+        "email": "ravi@prana.demo",
+        "progress": [
+          {
+            "episode": "healthy-back-02",
+            "positionSec": 180
+          }
+        ],
+        "pathway": [
+          "P1",
+          "P2"
+        ]
+      },
+      {
+        "name": "Meera (sample)",
+        "email": "meera@prana.demo",
+        "progress": [
+          {
+            "episode": "healthy-back-02",
+            "positionSec": 391,
+            "completed": true
+          }
+        ]
+      },
+      {
+        "name": "Kabir (sample)",
+        "email": "kabir@prana.demo",
+        "progress": []
+      }
+    ]
+  },
+  {
+    "slug": "sanjeevani-clinic",
+    "name": "Sanjeevani Clinic",
+    "kind": "clinic",
+    "brandColor": "#1f6f5c",
+    "welcomeText": "Sanjeevani Clinic recommends these guided programmes to support your care plan. Practise alongside the advice of your doctor.",
+    "packages": [
+      "P1",
+      "P3",
+      "P4",
+      "P5",
+      "P8",
+      "P10"
+    ],
+    "included": [
+      "P1",
+      "P10"
+    ],
+    "admin": {
+      "name": "Dr. Nair (sample)",
+      "email": "admin@sanjeevani.demo"
+    },
+    "members": [
+      {
+        "name": "Lakshmi (sample)",
+        "email": "lakshmi@sanjeevani.demo",
+        "progress": [
+          {
+            "episode": "healthy-back-02",
+            "positionSec": 95
+          }
+        ]
+      },
+      {
+        "name": "Arjun (sample)",
+        "email": "arjun@sanjeevani.demo",
+        "progress": []
+      },
+      {
+        "name": "Fatima (sample)",
+        "email": "fatima@sanjeevani.demo",
+        "progress": [
+          {
+            "episode": "foundations-01",
+            "positionSec": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "acme-wellbeing",
+    "name": "Acme Wellbeing",
+    "kind": "corporate",
+    "brandColor": "#2b5ea7",
+    "welcomeText": "Acme's wellbeing benefit: short, guided yoga for desk backs, busy minds and better sleep.",
+    "packages": [
+      "P1",
+      "P2",
+      "P3",
+      "P7",
+      "P10"
+    ],
+    "included": [
+      "P1",
+      "P10"
+    ],
+    "admin": {
+      "name": "Priya, People Team (sample)",
+      "email": "admin@acme.demo"
+    },
+    "members": [
+      {
+        "name": "Sam (sample)",
+        "email": "sam@acme.demo",
+        "progress": [
+          {
+            "episode": "healthy-back-02",
+            "positionSec": 250
+          }
+        ]
+      },
+      {
+        "name": "Neha (sample)",
+        "email": "neha@acme.demo",
+        "progress": []
+      },
+      {
+        "name": "Tom (sample)",
+        "email": "tom@acme.demo",
+        "progress": []
+      }
+    ]
+  }
+]

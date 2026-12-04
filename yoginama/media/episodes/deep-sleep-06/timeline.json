@@ -1,0 +1,278 @@
+{
+  "slug": "deep-sleep-06",
+  "durationSec": 883.54,
+  "voice": "kokoro",
+  "chapters": [
+    {
+      "index": 0,
+      "title": "Welcome and safety",
+      "sanskrit": "Swagatam",
+      "startSec": 0.0,
+      "endSec": 23.542,
+      "pose": "anjali_namaste"
+    },
+    {
+      "index": 1,
+      "title": "Settling down",
+      "sanskrit": "Shavasana",
+      "startSec": 23.542,
+      "endSec": 98.542,
+      "pose": "shavasana"
+    },
+    {
+      "index": 2,
+      "title": "Intention",
+      "sanskrit": "Sankalpa",
+      "startSec": 98.542,
+      "endSec": 158.542,
+      "pose": "shavasana"
+    },
+    {
+      "index": 3,
+      "title": "Rotation of awareness",
+      "sanskrit": "Anga Nyasa",
+      "startSec": 158.542,
+      "endSec": 428.542,
+      "pose": "shavasana"
+    },
+    {
+      "index": 4,
+      "title": "Counting the breath",
+      "sanskrit": "Prana Dharana",
+      "startSec": 428.542,
+      "endSec": 608.542,
+      "pose": "shavasana"
+    },
+    {
+      "index": 5,
+      "title": "Images of calm",
+      "sanskrit": "Dhyana",
+      "startSec": 608.542,
+      "endSec": 758.542,
+      "pose": "shavasana"
+    },
+    {
+      "index": 6,
+      "title": "Returning to the intention",
+      "sanskrit": "Sankalpa",
+      "startSec": 758.542,
+      "endSec": 808.542,
+      "pose": "shavasana"
+    },
+    {
+      "index": 7,
+      "title": "Closing",
+      "sanskrit": "Hari Om Tat Sat",
+      "startSec": 808.542,
+      "endSec": 883.542,
+      "pose": "shavasana"
+    }
+  ],
+  "captions": [
+    {
+      "startSec": 1.6,
+      "endSec": 7.74,
+      "text": "Namaste, and welcome to Deep Sleep, episode six: a short Yoga Nidra."
+    },
+    {
+      "startSec": 8.84,
+      "endSec": 14.49,
+      "text": "This practice is for general wellness. It is not medical advice."
+    },
+    {
+      "startSec": 15.29,
+      "endSec": 20.72,
+      "text": "You can do this in bed. If you fall asleep, that is perfectly fine."
+    },
+    {
+      "startSec": 25.14,
+      "endSec": 30.7,
+      "text": "Lie on your back. Place a pillow under the knees and a light cover over you."
+    },
+    {
+      "startSec": 36.3,
+      "endSec": 41.12,
+      "text": "Let the arms rest a little away from the body, palms up."
+    },
+    {
+      "startSec": 46.72,
+      "endSec": 50.45,
+      "text": "Close the eyes. Let the body become still."
+    },
+    {
+      "startSec": 60.05,
+      "endSec": 64.05,
+      "text": "Take a slow breath in, and a long breath out."
+    },
+    {
+      "startSec": 73.65,
+      "endSec": 79.02,
+      "text": "Tell yourself: I will stay awake and aware, and I will rest deeply."
+    },
+    {
+      "startSec": 100.14,
+      "endSec": 106.94,
+      "text": "Now choose a short, positive intention. For example: I am calm and at ease."
+    },
+    {
+      "startSec": 114.54,
+      "endSec": 118.53,
+      "text": "Repeat it silently, three times, with feeling."
+    },
+    {
+      "startSec": 160.14,
+      "endSec": 164.53,
+      "text": "Let your awareness travel through the body, without moving."
+    },
+    {
+      "startSec": 169.13,
+      "endSec": 175.36,
+      "text": "Right hand thumb. Index finger. Middle finger. Ring finger. Little finger."
+    },
+    {
+      "startSec": 179.96,
+      "endSec": 184.86,
+      "text": "Palm of the hand. Back of the hand. Wrist. Elbow. Shoulder."
+    },
+    {
+      "startSec": 189.46,
+      "endSec": 194.46,
+      "text": "Right side of the waist. Right hip. Thigh. Knee. Calf. Ankle."
+    },
+    {
+      "startSec": 199.06,
+      "endSec": 203.58,
+      "text": "Heel. Sole of the right foot. Top of the foot. The toes."
+    },
+    {
+      "startSec": 211.18,
+      "endSec": 217.36,
+      "text": "Left hand thumb. Index finger. Middle finger. Ring finger. Little finger."
+    },
+    {
+      "startSec": 221.96,
+      "endSec": 226.86,
+      "text": "Palm of the hand. Back of the hand. Wrist. Elbow. Shoulder."
+    },
+    {
+      "startSec": 231.46,
+      "endSec": 236.54,
+      "text": "Left side of the waist. Left hip. Thigh. Knee. Calf. Ankle."
+    },
+    {
+      "startSec": 241.14,
+      "endSec": 245.68,
+      "text": "Heel. Sole of the left foot. Top of the foot. The toes."
+    },
+    {
+      "startSec": 253.28,
+      "endSec": 257.6,
+      "text": "The back of the head. The shoulder blades. The whole spine."
+    },
+    {
+      "startSec": 263.2,
+      "endSec": 268.59,
+      "text": "The forehead. The eyebrows. The eyes. The cheeks. The lips. The chin."
+    },
+    {
+      "startSec": 276.19,
+      "endSec": 280.41,
+      "text": "The whole right side of the body. The whole left side."
+    },
+    {
+      "startSec": 286.01,
+      "endSec": 290.06,
+      "text": "The whole body together. The whole body, resting."
+    },
+    {
+      "startSec": 430.14,
+      "endSec": 433.89,
+      "text": "Now notice the natural breath, at the belly."
+    },
+    {
+      "startSec": 439.49,
+      "endSec": 445.14,
+      "text": "Count each breath backwards, silently, from twenty-seven down to one."
+    },
+    {
+      "startSec": 448.74,
+      "endSec": 453.45,
+      "text": "Breathing in, twenty-seven. Breathing out, twenty-seven."
+    },
+    {
+      "startSec": 459.05,
+      "endSec": 463.57,
+      "text": "Breathing in, twenty-six. Breathing out, twenty-six."
+    },
+    {
+      "startSec": 469.17,
+      "endSec": 474.17,
+      "text": "Continue on your own. If you lose count, simply begin again."
+    },
+    {
+      "startSec": 533.77,
+      "endSec": 537.57,
+      "text": "Let the counting go. Just rest with the breath."
+    },
+    {
+      "startSec": 610.14,
+      "endSec": 614.68,
+      "text": "Picture yourself in a quiet temple hall in the evening."
+    },
+    {
+      "startSec": 620.28,
+      "endSec": 623.86,
+      "text": "A single oil lamp is burning steadily."
+    },
+    {
+      "startSec": 631.46,
+      "endSec": 634.93,
+      "text": "Its warm light falls on the stone floor."
+    },
+    {
+      "startSec": 642.53,
+      "endSec": 646.98,
+      "text": "You can hear the soft hum of a tanpura in the distance."
+    },
+    {
+      "startSec": 656.58,
+      "endSec": 660.04,
+      "text": "You are safe, and there is nothing to do."
+    },
+    {
+      "startSec": 674.64,
+      "endSec": 678.58,
+      "text": "Let the picture fade, and rest in the stillness."
+    },
+    {
+      "startSec": 760.14,
+      "endSec": 764.98,
+      "text": "Remember your intention. Repeat it three times, silently."
+    },
+    {
+      "startSec": 810.14,
+      "endSec": 814.96,
+      "text": "If this is your bedtime, you may simply drift into sleep."
+    },
+    {
+      "startSec": 820.56,
+      "endSec": 824.93,
+      "text": "If you need to get up, become aware of the room around you."
+    },
+    {
+      "startSec": 829.53,
+      "endSec": 833.32,
+      "text": "Move the fingers and toes. Stretch slowly."
+    },
+    {
+      "startSec": 838.92,
+      "endSec": 843.01,
+      "text": "Roll to your right side, and come up when you are ready."
+    },
+    {
+      "startSec": 847.61,
+      "endSec": 851.44,
+      "text": "Yoga Nidra is now complete. Namaste."
+    }
+  ]
+}

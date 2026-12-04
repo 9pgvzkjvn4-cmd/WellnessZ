@@ -1,0 +1,325 @@
+{
+  "flags": [
+    {
+      "id": "redback",
+      "label": "Back or leg pain with numbness, weakness, or any bladder or bowel change",
+      "gate": "stop",
+      "message": "Numbness, weakness or bladder or bowel changes with back pain need a medical check before any exercise.",
+      "rules": {}
+    },
+    {
+      "id": "chest",
+      "label": "Chest pain, fainting, or new breathlessness",
+      "gate": "stop",
+      "message": "Chest pain, fainting or new breathlessness need a doctor first. If it is happening now, call emergency services.",
+      "rules": {}
+    },
+    {
+      "id": "bpbad",
+      "label": "Blood pressure above 180/110, or not controlled",
+      "gate": "stop",
+      "message": "Yoga is not advised while blood pressure is uncontrolled (above 180/110). Get it under control with your doctor first.",
+      "rules": {}
+    },
+    {
+      "id": "arm",
+      "label": "Numbness or tingling down an arm",
+      "gate": "stop",
+      "message": "Arm numbness or tingling should be checked by a doctor before neck or shoulder work.",
+      "rules": {}
+    },
+    {
+      "id": "pregnant",
+      "label": "Pregnant (Yoginama has no prenatal package yet)",
+      "gate": "clear",
+      "message": "In pregnancy, get your doctor's or midwife's go-ahead and, ideally, learn from a qualified prenatal teacher.",
+      "rules": {
+        "fastbreath": [
+          "skip",
+          "No fast breathing in pregnancy"
+        ],
+        "hold": [
+          "skip",
+          "No breath holds in pregnancy"
+        ],
+        "prone": [
+          "skip",
+          "No lying on the belly in pregnancy; do cat-cow instead"
+        ],
+        "abdominal": [
+          "skip",
+          "No belly compression or core work in pregnancy"
+        ],
+        "agni": [
+          "skip",
+          "Not in pregnancy"
+        ],
+        "belly": [
+          "mod",
+          "Knees wide apart to make room for the bump"
+        ],
+        "twist": [
+          "mod",
+          "Open twist only: turn away from the bump, not across it"
+        ],
+        "backbend": [
+          "mod",
+          "Very gentle and supported only"
+        ],
+        "supine": [
+          "mod",
+          "After about 16 weeks, lie on your left side or propped up on a bolster instead of flat on your back"
+        ],
+        "inversion": [
+          "mod",
+          "Ask your prenatal teacher; skip if you feel light-headed"
+        ],
+        "vigorous": [
+          "mod",
+          "Slow pace, step back instead of jumping"
+        ],
+        "deepknee": [
+          "mod",
+          "Knees wide, sit on a block if needed"
+        ]
+      }
+    },
+    {
+      "id": "surgery",
+      "label": "Surgery in the last 6 months",
+      "gate": "clear",
+      "message": "After recent surgery, ask your surgeon or doctor which movements are safe before you start.",
+      "rules": {}
+    },
+    {
+      "id": "heart",
+      "label": "Heart disease, a heart attack, or a stent",
+      "gate": "clear",
+      "message": "With heart disease, practise only after your doctor clears you.",
+      "rules": {
+        "fastbreath": [
+          "skip",
+          "No rapid breathing with heart disease"
+        ],
+        "hold": [
+          "skip",
+          "No breath holds with heart disease"
+        ],
+        "inversion": [
+          "skip",
+          "No inversions with heart disease"
+        ],
+        "vigorous": [
+          "skip",
+          "Too strenuous with heart disease; walk gently instead"
+        ],
+        "abdominal": [
+          "skip",
+          "Avoid straining with heart disease"
+        ],
+        "backbend": [
+          "mod",
+          "Supported only, no straining"
+        ]
+      }
+    },
+    {
+      "id": "bp",
+      "label": "High blood pressure, controlled with treatment",
+      "gate": "none",
+      "message": null,
+      "rules": {
+        "fastbreath": [
+          "skip",
+          "No Kapalbhati or Bhastrika with high blood pressure"
+        ],
+        "hold": [
+          "skip",
+          "No breath holds with high blood pressure"
+        ],
+        "inversion": [
+          "mod",
+          "Keep it to 2–3 minutes with hips on the floor, not raised"
+        ],
+        "vigorous": [
+          "mod",
+          "Slow, and keep your head above your heart"
+        ],
+        "fold": [
+          "mod",
+          "Keep the head supported and come up slowly"
+        ]
+      }
+    },
+    {
+      "id": "eyes",
+      "label": "Glaucoma, retinal detachment or diabetic eye disease",
+      "gate": "none",
+      "message": "Also avoid: Candle gazing (Trataka).",
+      "rules": {
+        "inversion": [
+          "skip",
+          "No head-down positions with glaucoma or retinal problems"
+        ],
+        "hold": [
+          "skip",
+          "No breath holds or straining with eye pressure problems"
+        ],
+        "fold": [
+          "mod",
+          "Keep the head above the hips"
+        ]
+      }
+    },
+    {
+      "id": "osteo",
+      "label": "Osteoporosis or low bone density",
+      "gate": "none",
+      "message": "Also avoid: Rounded forward bends, plough and crunches.",
+      "rules": {
+        "fold": [
+          "mod",
+          "Hinge from the hips with a long spine; do not round the back"
+        ],
+        "twist": [
+          "mod",
+          "Gentle upright twist only; do not pull deeper"
+        ],
+        "abdominal": [
+          "skip",
+          "No crunch-type core work with osteoporosis"
+        ],
+        "vigorous": [
+          "mod",
+          "Slow, hands on blocks, no rounding"
+        ]
+      }
+    },
+    {
+      "id": "hernia",
+      "label": "Hernia, or a stomach ulcer",
+      "gate": "none",
+      "message": "Also avoid: Uddiyana bandha and Agnisara.",
+      "rules": {
+        "fastbreath": [
+          "skip",
+          "No Kapalbhati with a hernia or ulcer"
+        ],
+        "abdominal": [
+          "skip",
+          "No belly compression with a hernia or ulcer"
+        ],
+        "agni": [
+          "skip",
+          "Not with a hernia or ulcer"
+        ],
+        "belly": [
+          "mod",
+          "Gentle, without pressing the belly"
+        ]
+      }
+    },
+    {
+      "id": "epilepsy",
+      "label": "Epilepsy",
+      "gate": "none",
+      "message": "Also avoid: Candle gazing (Trataka).",
+      "rules": {
+        "fastbreath": [
+          "skip",
+          "No fast breathing with epilepsy"
+        ],
+        "hold": [
+          "skip",
+          "No breath holds with epilepsy"
+        ]
+      }
+    },
+    {
+      "id": "panic",
+      "label": "Panic attacks",
+      "gate": "none",
+      "message": null,
+      "rules": {
+        "fastbreath": [
+          "skip",
+          "Fast breathing can trigger panic"
+        ],
+        "breath": [
+          "mod",
+          "Keep it slow and natural, with no breath holds"
+        ]
+      }
+    },
+    {
+      "id": "glucose",
+      "label": "Low blood sugar episodes, or on insulin",
+      "gate": "none",
+      "message": "Do not practise on an empty stomach. Keep a sugar source on your mat.",
+      "rules": {}
+    },
+    {
+      "id": "neuro",
+      "label": "Numb feet (neuropathy) or poor balance",
+      "gate": "none",
+      "message": null,
+      "rules": {
+        "balance": [
+          "mod",
+          "Use a wall or hold a chair"
+        ]
+      }
+    },
+    {
+      "id": "knees",
+      "label": "Painful knees",
+      "gate": "none",
+      "message": null,
+      "rules": {
+        "deepknee": [
+          "mod",
+          "Sit on a chair or a block, or skip if it hurts"
+        ]
+      }
+    },
+    {
+      "id": "hyper",
+      "label": "Very flexible joints (hypermobility)",
+      "gate": "none",
+      "message": "Also avoid: Long passive Yin holds.",
+      "rules": {
+        "fold": [
+          "mod",
+          "Stop at about 70% of your range with a slight knee bend"
+        ]
+      }
+    },
+    {
+      "id": "period",
+      "label": "On my period now",
+      "gate": "none",
+      "message": null,
+      "rules": {
+        "inversion": [
+          "mod",
+          "Skip on heavy days if it feels uncomfortable"
+        ],
+        "abdominal": [
+          "skip",
+          "Skip on heavy days"
+        ],
+        "agni": [
+          "skip",
+          "Skip during your period"
+        ]
+      }
+    },
+    {
+      "id": "inhaler",
+      "label": "Asthma",
+      "gate": "none",
+      "message": "Keep your inhaler within reach and stop if your chest tightens.",
+      "rules": {}
+    }
+  ]
+}

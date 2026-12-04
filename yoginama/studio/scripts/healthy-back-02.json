@@ -1,0 +1,66 @@
+{
+  "slug": "healthy-back-02",
+  "package": "P1",
+  "number": 2,
+  "title": "Gentle Floor Release",
+  "chapters": [
+    { "title": "Welcome and safety", "sanskrit": "Swagatam", "pose": "anjali_namaste", "kind": "welcome", "durationSec": 37.74,
+      "lines": [
+        { "say": "Namaste, and welcome to Healthy Back, episode two: gentle floor release.", "pause": 1.5 },
+        { "say": "This practice is for general wellness. It is not medical advice.", "pause": 1.2 },
+        { "say": "If you have numbness, weakness, or any bladder or bowel change, please see your doctor first.", "pause": 1.2 },
+        { "say": "Move slowly, stay within comfort, and stop if anything hurts.", "pause": 2 }
+      ] },
+    { "title": "Breath awareness lying down", "sanskrit": "Shavasana", "pose": "shavasana", "durationSec": 49.86,
+      "lines": [
+        { "say": "Lie down on your back. Bend your knees if your lower back prefers it.", "pause": 3 },
+        { "say": "Let your arms rest beside you, palms open.", "pause": 3 },
+        { "say": "Notice your breath. Feel the belly rise as you breathe in.", "pause": 4 },
+        { "say": "And soften as you breathe out. Let the floor hold you.", "pause": 5 }
+      ] },
+    { "title": "Pelvic tilts", "sanskrit": null, "pose": "setu_bandhasana", "durationSec": 41.2,
+      "lines": [
+        { "say": "Feet flat, hip width apart. Breathe out and gently press your lower back toward the floor.", "pause": 3 },
+        { "say": "Breathe in and let the curve return. Keep the movement small.", "pause": 3 },
+        { "say": "Rock slowly, five more times, in your own rhythm.", "pause": 6 }
+      ] },
+    { "title": "Knees to chest", "sanskrit": "Apanasana", "pose": "apanasana", "durationSec": 48.73,
+      "lines": [
+        { "say": "Draw one knee, then the other, in toward your chest.", "pause": 3 },
+        { "say": "Hold behind the thighs or on the shins, whichever feels easier.", "pause": 3 },
+        { "say": "Rock gently from side to side, massaging the lower back.", "pause": 5 },
+        { "say": "Breathe slowly here.", "pause": 5 }
+      ] },
+    { "title": "Supine twist", "sanskrit": "Supta Matsyendrasana", "pose": "supta_matsyendrasana", "durationSec": 62.58,
+      "lines": [
+        { "say": "Place your feet back on the floor, and open your arms wide.", "pause": 2.5 },
+        { "say": "Let both knees fall slowly to the right.", "pause": 2.5 },
+        { "say": "Turn your head gently to the left.", "pause": 6 },
+        { "say": "Breathe into the side of the waist. Stay soft.", "pause": 6 },
+        { "say": "Bring the knees back to the centre, and let them fall to the left.", "pause": 3 },
+        { "say": "Turn your head to the right, and rest.", "pause": 6 }
+      ] },
+    { "title": "Child's pose", "sanskrit": "Balasana", "pose": "balasana", "durationSec": 49.69,
+      "lines": [
+        { "say": "Roll to your side and come up onto your hands and knees.", "pause": 3 },
+        { "say": "Widen the knees, and sit back toward your heels.", "pause": 3 },
+        { "say": "Rest your forehead on the mat or on a cushion.", "pause": 5 },
+        { "say": "Feel the back of the body broaden with each breath.", "pause": 6 }
+      ] },
+    { "title": "Bridge", "sanskrit": "Setu Bandhasana", "pose": "setu_bandhasana", "durationSec": 41.1,
+      "lines": [
+        { "say": "Come back to lie on your back, knees bent.", "pause": 2.5 },
+        { "say": "Breathe in, and lift the hips only as high as is comfortable.", "pause": 4 },
+        { "say": "Breathe out, and lower slowly, one part of the spine at a time.", "pause": 4 },
+        { "say": "Two more times, at your own pace.", "pause": 5 }
+      ] },
+    { "title": "Rest and closing", "sanskrit": "Shavasana", "pose": "shavasana", "kind": "closing", "durationSec": 60.3,
+      "lines": [
+        { "say": "Stretch your legs long, or rest them over a bolster.", "pause": 4 },
+        { "say": "Let the whole body be heavy. Let the breath be natural.", "pause": 8 },
+        { "say": "Notice how your back feels now.", "pause": 8 },
+        { "say": "When you are ready, roll to your side and come up slowly.", "pause": 3 },
+        { "say": "Thank you for practising. Namaste.", "pause": 4 }
+      ] }
+  ]
+}

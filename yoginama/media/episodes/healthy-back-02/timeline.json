@@ -1,0 +1,243 @@
+{
+  "slug": "healthy-back-02",
+  "durationSec": 391.21,
+  "voice": "kokoro",
+  "chapters": [
+    {
+      "index": 0,
+      "title": "Welcome and safety",
+      "sanskrit": "Swagatam",
+      "startSec": 0.0,
+      "endSec": 37.75,
+      "pose": "anjali_namaste"
+    },
+    {
+      "index": 1,
+      "title": "Breath awareness lying down",
+      "sanskrit": "Shavasana",
+      "startSec": 37.75,
+      "endSec": 87.583,
+      "pose": "shavasana"
+    },
+    {
+      "index": 2,
+      "title": "Pelvic tilts",
+      "sanskrit": null,
+      "startSec": 87.583,
+      "endSec": 128.792,
+      "pose": "setu_bandhasana"
+    },
+    {
+      "index": 3,
+      "title": "Knees to chest",
+      "sanskrit": "Apanasana",
+      "startSec": 128.792,
+      "endSec": 177.542,
+      "pose": "apanasana"
+    },
+    {
+      "index": 4,
+      "title": "Supine twist",
+      "sanskrit": "Supta Matsyendrasana",
+      "startSec": 177.542,
+      "endSec": 240.125,
+      "pose": "supta_matsyendrasana"
+    },
+    {
+      "index": 5,
+      "title": "Child's pose",
+      "sanskrit": "Balasana",
+      "startSec": 240.125,
+      "endSec": 289.792,
+      "pose": "balasana"
+    },
+    {
+      "index": 6,
+      "title": "Bridge",
+      "sanskrit": "Setu Bandhasana",
+      "startSec": 289.792,
+      "endSec": 330.917,
+      "pose": "setu_bandhasana"
+    },
+    {
+      "index": 7,
+      "title": "Rest and closing",
+      "sanskrit": "Shavasana",
+      "startSec": 330.917,
+      "endSec": 391.208,
+      "pose": "shavasana"
+    }
+  ],
+  "captions": [
+    {
+      "startSec": 1.6,
+      "endSec": 7.63,
+      "text": "Namaste, and welcome to Healthy Back, episode two: gentle floor release."
+    },
+    {
+      "startSec": 8.73,
+      "endSec": 14.38,
+      "text": "This practice is for general wellness. It is not medical advice."
+    },
+    {
+      "startSec": 15.18,
+      "endSec": 22.41,
+      "text": "If you have numbness, weakness, or any bladder or bowel change, please see your doctor first."
+    },
+    {
+      "startSec": 23.21,
+      "endSec": 28.53,
+      "text": "Move slowly, stay within comfort, and stop if anything hurts."
+    },
+    {
+      "startSec": 39.35,
+      "endSec": 44.51,
+      "text": "Lie down on your back. Bend your knees if your lower back prefers it."
+    },
+    {
+      "startSec": 47.11,
+      "endSec": 51.07,
+      "text": "Let your arms rest beside you, palms open."
+    },
+    {
+      "startSec": 53.67,
+      "endSec": 58.34,
+      "text": "Notice your breath. Feel the belly rise as you breathe in."
+    },
+    {
+      "startSec": 61.94,
+      "endSec": 66.18,
+      "text": "And soften as you breathe out. Let the floor hold you."
+    },
+    {
+      "startSec": 89.18,
+      "endSec": 95.9,
+      "text": "Feet flat, hip width apart. Breathe out and gently press your lower back toward the floor."
+    },
+    {
+      "startSec": 98.5,
+      "endSec": 103.27,
+      "text": "Breathe in and let the curve return. Keep the movement small."
+    },
+    {
+      "startSec": 105.87,
+      "endSec": 110.32,
+      "text": "Rock slowly, five more times, in your own rhythm."
+    },
+    {
+      "startSec": 130.39,
+      "endSec": 134.65,
+      "text": "Draw one knee, then the other, in toward your chest."
+    },
+    {
+      "startSec": 137.25,
+      "endSec": 142.62,
+      "text": "Hold behind the thighs or on the shins, whichever feels easier."
+    },
+    {
+      "startSec": 145.22,
+      "endSec": 150.1,
+      "text": "Rock gently from side to side, massaging the lower back."
+    },
+    {
+      "startSec": 154.7,
+      "endSec": 156.81,
+      "text": "Breathe slowly here."
+    },
+    {
+      "startSec": 179.14,
+      "endSec": 184.04,
+      "text": "Place your feet back on the floor, and open your arms wide."
+    },
+    {
+      "startSec": 186.14,
+      "endSec": 189.68,
+      "text": "Let both knees fall slowly to the right."
+    },
+    {
+      "startSec": 191.78,
+      "endSec": 194.8,
+      "text": "Turn your head gently to the left."
+    },
+    {
+      "startSec": 200.4,
+      "endSec": 204.47,
+      "text": "Breathe into the side of the waist. Stay soft."
+    },
+    {
+      "startSec": 210.07,
+      "endSec": 214.72,
+      "text": "Bring the knees back to the centre, and let them fall to the left."
+    },
+    {
+      "startSec": 217.32,
+      "endSec": 220.24,
+      "text": "Turn your head to the right, and rest."
+    },
+    {
+      "startSec": 241.72,
+      "endSec": 246.37,
+      "text": "Roll to your side and come up onto your hands and knees."
+    },
+    {
+      "startSec": 248.97,
+      "endSec": 252.95,
+      "text": "Widen the knees, and sit back toward your heels."
+    },
+    {
+      "startSec": 255.55,
+      "endSec": 259.41,
+      "text": "Rest your forehead on the mat or on a cushion."
+    },
+    {
+      "startSec": 264.01,
+      "endSec": 268.14,
+      "text": "Feel the back of the body broaden with each breath."
+    },
+    {
+      "startSec": 291.39,
+      "endSec": 294.86,
+      "text": "Come back to lie on your back, knees bent."
+    },
+    {
+      "startSec": 296.96,
+      "endSec": 301.91,
+      "text": "Breathe in, and lift the hips only as high as is comfortable."
+    },
+    {
+      "startSec": 305.51,
+      "endSec": 310.67,
+      "text": "Breathe out, and lower slowly, one part of the spine at a time."
+    },
+    {
+      "startSec": 314.27,
+      "endSec": 317.33,
+      "text": "Two more times, at your own pace."
+    },
+    {
+      "startSec": 332.52,
+      "endSec": 336.76,
+      "text": "Stretch your legs long, or rest them over a bolster."
+    },
+    {
+      "startSec": 340.36,
+      "endSec": 344.68,
+      "text": "Let the whole body be heavy. Let the breath be natural."
+    },
+    {
+      "startSec": 352.28,
+      "endSec": 355.26,
+      "text": "Notice how your back feels now."
+    },
+    {
+      "startSec": 362.86,
+      "endSec": 367.25,
+      "text": "When you are ready, roll to your side and come up slowly."
+    },
+    {
+      "startSec": 369.85,
+      "endSec": 373.07,
+      "text": "Thank you for practising. Namaste."
+    }
+  ]
+}

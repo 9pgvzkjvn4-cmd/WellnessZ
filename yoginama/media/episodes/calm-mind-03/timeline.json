@@ -1,0 +1,175 @@
+{
+  "slug": "calm-mind-03",
+  "durationSec": 225.29,
+  "voice": "kokoro",
+  "chapters": [
+    {
+      "index": 0,
+      "title": "Welcome and safety",
+      "sanskrit": "Swagatam",
+      "startSec": 0.0,
+      "endSec": 25.625,
+      "pose": "anjali_namaste"
+    },
+    {
+      "index": 1,
+      "title": "A comfortable seat",
+      "sanskrit": "Sukhasana",
+      "startSec": 25.625,
+      "endSec": 55.583,
+      "pose": "sukhasana_gyan"
+    },
+    {
+      "index": 2,
+      "title": "The hand position",
+      "sanskrit": "Vishnu Mudra",
+      "startSec": 55.583,
+      "endSec": 80.458,
+      "pose": "nadi_shodhana"
+    },
+    {
+      "index": 3,
+      "title": "First round, slowly",
+      "sanskrit": "Nadi Shodhana",
+      "startSec": 80.458,
+      "endSec": 116.667,
+      "pose": "nadi_shodhana"
+    },
+    {
+      "index": 4,
+      "title": "Five rounds on your own",
+      "sanskrit": "Nadi Shodhana",
+      "startSec": 116.667,
+      "endSec": 176.417,
+      "pose": "nadi_shodhana"
+    },
+    {
+      "index": 5,
+      "title": "Natural breath",
+      "sanskrit": "Sukhasana",
+      "startSec": 176.417,
+      "endSec": 205.042,
+      "pose": "sukhasana_gyan"
+    },
+    {
+      "index": 6,
+      "title": "Closing",
+      "sanskrit": "Anjali Mudra",
+      "startSec": 205.042,
+      "endSec": 225.292,
+      "pose": "anjali_namaste"
+    }
+  ],
+  "captions": [
+    {
+      "startSec": 1.6,
+      "endSec": 8.12,
+      "text": "Namaste, and welcome to Calm Mind, episode three: alternate nostril breathing."
+    },
+    {
+      "startSec": 9.22,
+      "endSec": 14.87,
+      "text": "This practice is for general wellness. It is not medical advice."
+    },
+    {
+      "startSec": 15.67,
+      "endSec": 22.81,
+      "text": "We will breathe gently with no breath holds. If you feel light-headed, return to normal breathing."
+    },
+    {
+      "startSec": 27.23,
+      "endSec": 32.89,
+      "text": "Sit on a cushion or a chair, with the spine tall and the shoulders soft."
+    },
+    {
+      "startSec": 35.49,
+      "endSec": 38.28,
+      "text": "Rest the left hand on the knee."
+    },
+    {
+      "startSec": 39.88,
+      "endSec": 44.81,
+      "text": "Take three easy breaths, letting the exhale be a little longer."
+    },
+    {
+      "startSec": 57.18,
+      "endSec": 62.32,
+      "text": "Bring the right hand up. Fold the first two fingers toward the palm."
+    },
+    {
+      "startSec": 64.92,
+      "endSec": 70.7,
+      "text": "The thumb will close the right nostril. The ring finger will close the left."
+    },
+    {
+      "startSec": 73.3,
+      "endSec": 76.66,
+      "text": "Touch lightly. There is no need to press."
+    },
+    {
+      "startSec": 82.06,
+      "endSec": 86.06,
+      "text": "Close the right nostril. Breathe in through the left."
+    },
+    {
+      "startSec": 89.66,
+      "endSec": 93.01,
+      "text": "Close the left. Breathe out through the right."
+    },
+    {
+      "startSec": 97.61,
+      "endSec": 100.08,
+      "text": "Breathe in through the right."
+    },
+    {
+      "startSec": 103.68,
+      "endSec": 106.96,
+      "text": "Close the right. Breathe out through the left."
+    },
+    {
+      "startSec": 111.56,
+      "endSec": 113.86,
+      "text": "That is one round."
+    },
+    {
+      "startSec": 118.27,
+      "endSec": 124.32,
+      "text": "Continue for five rounds at your own pace. Keep the breath quiet and smooth."
+    },
+    {
+      "startSec": 168.92,
+      "endSec": 172.61,
+      "text": "Finish by breathing out through the left nostril."
+    },
+    {
+      "startSec": 178.02,
+      "endSec": 181.3,
+      "text": "Lower the hand and rest it on the knee."
+    },
+    {
+      "startSec": 183.9,
+      "endSec": 187.58,
+      "text": "Let the breath return to its natural rhythm."
+    },
+    {
+      "startSec": 193.18,
+      "endSec": 196.27,
+      "text": "Notice how the mind feels now."
+    },
+    {
+      "startSec": 206.64,
+      "endSec": 209.79,
+      "text": "Bring the palms together at the heart."
+    },
+    {
+      "startSec": 212.39,
+      "endSec": 217.32,
+      "text": "You can return to this practice whenever you need a calm moment."
+    },
+    {
+      "startSec": 219.92,
+      "endSec": 221.47,
+      "text": "Namaste."
+    }
+  ]
+}

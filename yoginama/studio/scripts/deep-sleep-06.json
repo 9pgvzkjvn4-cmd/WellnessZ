@@ -1,0 +1,73 @@
+{
+  "slug": "deep-sleep-06",
+  "package": "P3",
+  "number": 6,
+  "title": "Yoga Nidra, Short (15 min)",
+  "chapters": [
+    { "title": "Welcome and safety", "sanskrit": "Swagatam", "pose": "anjali_namaste", "kind": "welcome",
+      "lines": [
+        { "say": "Namaste, and welcome to Deep Sleep, episode six: a short Yoga Nidra.", "pause": 1.5 },
+        { "say": "This practice is for general wellness. It is not medical advice.", "pause": 1.2 },
+        { "say": "You can do this in bed. If you fall asleep, that is perfectly fine.", "pause": 2 }
+      ] },
+    { "title": "Settling down", "sanskrit": "Shavasana", "pose": "shavasana", "durationSec": 75,
+      "lines": [
+        { "say": "Lie on your back. Place a pillow under the knees and a light cover over you.", "pause": 6 },
+        { "say": "Let the arms rest a little away from the body, palms up.", "pause": 6 },
+        { "say": "Close the eyes. Let the body become still.", "pause": 10 },
+        { "say": "Take a slow breath in, and a long breath out.", "pause": 10 },
+        { "say": "Tell yourself: I will stay awake and aware, and I will rest deeply.", "pause": 12 }
+      ] },
+    { "title": "Intention", "sanskrit": "Sankalpa", "pose": "shavasana", "durationSec": 60,
+      "lines": [
+        { "say": "Now choose a short, positive intention. For example: I am calm and at ease.", "pause": 8 },
+        { "say": "Repeat it silently, three times, with feeling.", "pause": 25 }
+      ] },
+    { "title": "Rotation of awareness", "sanskrit": "Anga Nyasa", "pose": "shavasana", "durationSec": 270,
+      "lines": [
+        { "say": "Let your awareness travel through the body, without moving.", "pause": 5 },
+        { "say": "Right hand thumb. Index finger. Middle finger. Ring finger. Little finger.", "pause": 5 },
+        { "say": "Palm of the hand. Back of the hand. Wrist. Elbow. Shoulder.", "pause": 5 },
+        { "say": "Right side of the waist. Right hip. Thigh. Knee. Calf. Ankle.", "pause": 5 },
+        { "say": "Heel. Sole of the right foot. Top of the foot. The toes.", "pause": 8 },
+        { "say": "Left hand thumb. Index finger. Middle finger. Ring finger. Little finger.", "pause": 5 },
+        { "say": "Palm of the hand. Back of the hand. Wrist. Elbow. Shoulder.", "pause": 5 },
+        { "say": "Left side of the waist. Left hip. Thigh. Knee. Calf. Ankle.", "pause": 5 },
+        { "say": "Heel. Sole of the left foot. Top of the foot. The toes.", "pause": 8 },
+        { "say": "The back of the head. The shoulder blades. The whole spine.", "pause": 6 },
+        { "say": "The forehead. The eyebrows. The eyes. The cheeks. The lips. The chin.", "pause": 8 },
+        { "say": "The whole right side of the body. The whole left side.", "pause": 6 },
+        { "say": "The whole body together. The whole body, resting.", "pause": 15 }
+      ] },
+    { "title": "Counting the breath", "sanskrit": "Prana Dharana", "pose": "shavasana", "durationSec": 180,
+      "lines": [
+        { "say": "Now notice the natural breath, at the belly.", "pause": 6 },
+        { "say": "Count each breath backwards, silently, from twenty-seven down to one.", "pause": 4 },
+        { "say": "Breathing in, twenty-seven. Breathing out, twenty-seven.", "pause": 6 },
+        { "say": "Breathing in, twenty-six. Breathing out, twenty-six.", "pause": 6 },
+        { "say": "Continue on your own. If you lose count, simply begin again.", "pause": 60 },
+        { "say": "Let the counting go. Just rest with the breath.", "pause": 20 }
+      ] },
+    { "title": "Images of calm", "sanskrit": "Dhyana", "pose": "shavasana", "durationSec": 150,
+      "lines": [
+        { "say": "Picture yourself in a quiet temple hall in the evening.", "pause": 6 },
+        { "say": "A single oil lamp is burning steadily.", "pause": 8 },
+        { "say": "Its warm light falls on the stone floor.", "pause": 8 },
+        { "say": "You can hear the soft hum of a tanpura in the distance.", "pause": 10 },
+        { "say": "You are safe, and there is nothing to do.", "pause": 15 },
+        { "say": "Let the picture fade, and rest in the stillness.", "pause": 25 }
+      ] },
+    { "title": "Returning to the intention", "sanskrit": "Sankalpa", "pose": "shavasana", "durationSec": 50,
+      "lines": [
+        { "say": "Remember your intention. Repeat it three times, silently.", "pause": 25 }
+      ] },
+    { "title": "Closing", "sanskrit": "Hari Om Tat Sat", "pose": "shavasana", "kind": "closing", "durationSec": 75,
+      "lines": [
+        { "say": "If this is your bedtime, you may simply drift into sleep.", "pause": 6 },
+        { "say": "If you need to get up, become aware of the room around you.", "pause": 5 },
+        { "say": "Move the fingers and toes. Stretch slowly.", "pause": 6 },
+        { "say": "Roll to your right side, and come up when you are ready.", "pause": 5 },
+        { "say": "Yoga Nidra is now complete. Namaste.", "pause": 6 }
+      ] }
+  ]
+}

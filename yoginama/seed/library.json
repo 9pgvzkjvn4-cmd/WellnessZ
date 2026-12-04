@@ -1,0 +1,802 @@
+{
+  "practices": [
+    {
+      "id": "hatha",
+      "group": "styles",
+      "groupLabel": "Yoga styles",
+      "name": "Hatha basics for beginners",
+      "sanskrit": "Hatha",
+      "videos": [
+        {
+          "youtubeId": "v7AYKMP6rOE",
+          "title": "Yoga For Complete Beginners - 20 Minute Home Yoga Workout!",
+          "channel": "Yoga With Adriene",
+          "checked": true,
+          "note": null
+        },
+        {
+          "youtubeId": "pWobp3phsEU",
+          "title": "Yoga For Beginners - The Basics",
+          "channel": "Yoga With Adriene",
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "iyengar",
+      "group": "styles",
+      "groupLabel": "Yoga styles",
+      "name": "Iyengar (alignment with props)",
+      "sanskrit": "Iyengar",
+      "videos": [
+        {
+          "youtubeId": "tb01BlyYeaI",
+          "title": "Iyengar Yoga for Beginners - Class 1",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "wDYU1CwEpCQ",
+          "title": "Iyengar Yoga for Beginners: 20 minute class for hips, legs and shoulders",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "viniyoga",
+      "group": "styles",
+      "groupLabel": "Yoga styles",
+      "name": "Viniyoga (breath-led therapeutic)",
+      "sanskrit": "Viniyoga",
+      "videos": [
+        {
+          "youtubeId": "XG1e74BO7Wk",
+          "title": "20 minute Breath-centered, energizing ViniYoga Practice",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "Fs55ZYHjp5M",
+          "title": "15 minute Viniyoga for beginners",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "restorative",
+      "group": "styles",
+      "groupLabel": "Yoga styles",
+      "name": "Restorative yoga",
+      "sanskrit": "Restorative",
+      "videos": [
+        {
+          "youtubeId": "hG6cUyGWCxA",
+          "title": "30-Minute Restorative Yoga with Props Full Body Self-Care",
+          "channel": "Caren Hope (Caren Baginski)",
+          "checked": true,
+          "note": null
+        },
+        {
+          "youtubeId": "5m_I7EeHNTA",
+          "title": "Restorative Yoga With Props for Full Body + Mind Relaxation",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "yin",
+      "group": "styles",
+      "groupLabel": "Yoga styles",
+      "name": "Yin yoga",
+      "sanskrit": "Yin",
+      "videos": [
+        {
+          "youtubeId": "01L4f_oT6DM",
+          "title": "DEEP STRETCH Yin Yoga for Flexibility - 45 min Full Body Yin",
+          "channel": "Yoga with Kassandra",
+          "checked": true,
+          "note": null
+        },
+        {
+          "youtubeId": "l59RmHmQcGc",
+          "title": "45 min Beginner Yin Yoga - Full Body Stretch",
+          "channel": "Yoga with Melissa",
+          "checked": true,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "vinyasa",
+      "group": "styles",
+      "groupLabel": "Yoga styles",
+      "name": "Vinyasa flow",
+      "sanskrit": "Vinyasa",
+      "videos": [
+        {
+          "youtubeId": "W-e55pc4ZSk",
+          "title": "30 min Full Body Yoga Flow - Intermediate Vinyasa",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "6zzeSJxJS4s",
+          "title": "30 Min Full Body Flow",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ashtanga",
+      "group": "styles",
+      "groupLabel": "Yoga styles",
+      "name": "Ashtanga primary series",
+      "sanskrit": "Ashtanga",
+      "videos": [
+        {
+          "youtubeId": "WmfV1K8AFJw",
+          "title": "Ashtanga Led Primary Series",
+          "channel": "David & Jelena Yoga",
+          "checked": true,
+          "note": "75 min, for experienced students"
+        },
+        {
+          "youtubeId": "SPNjuGqbtUI",
+          "title": "Ashtanga Led Primary Series (counted by Philippa Asher)",
+          "channel": null,
+          "checked": false,
+          "note": "For experienced students"
+        }
+      ]
+    },
+    {
+      "id": "kundalini",
+      "group": "styles",
+      "groupLabel": "Yoga styles",
+      "name": "Kundalini kriya",
+      "sanskrit": "Kundalini",
+      "videos": [
+        {
+          "youtubeId": "FFAeZDr1veQ",
+          "title": "10 Min Kundalini Kriya For Awakening For Beginners",
+          "channel": null,
+          "checked": false,
+          "note": "Avoid breath of fire if pregnant or with high BP"
+        },
+        {
+          "youtubeId": "LVbvHnTECHA",
+          "title": "30 Min Kundalini Kriya For Beginners",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "chair",
+      "group": "styles",
+      "groupLabel": "Yoga styles",
+      "name": "Chair yoga",
+      "sanskrit": null,
+      "videos": [
+        {
+          "youtubeId": "-Ts01MC2mIo",
+          "title": "Chair Yoga",
+          "channel": "Yoga With Adriene",
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "kFhG-ZzLNN4",
+          "title": "Yoga For Seniors",
+          "channel": "Yoga With Adriene",
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "sun-salutation",
+      "group": "styles",
+      "groupLabel": "Yoga styles",
+      "name": "Sun salutation",
+      "sanskrit": "Surya Namaskar",
+      "videos": [
+        {
+          "youtubeId": "1xRX1MuoImw",
+          "title": "Step by Step Surya Namaskar for Beginners",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "Y5eW63PNk80",
+          "title": "Sun Salutation A: Step-by-Step Tutorial",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "nadi-shodhana",
+      "group": "breath",
+      "groupLabel": "Breath, meditation and kriyas",
+      "name": "Alternate nostril breathing",
+      "sanskrit": "Nadi Shodhana",
+      "videos": [
+        {
+          "youtubeId": "RH3n55NnJg8",
+          "title": "Alternate Nostril Breathing Technique Tutorial",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "590IXOY9f0s",
+          "title": "How To Do Alternate Nostril Breathing - Nadi Shodhana",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "bhramari",
+      "group": "breath",
+      "groupLabel": "Breath, meditation and kriyas",
+      "name": "Humming bee breath",
+      "sanskrit": "Bhramari",
+      "videos": [
+        {
+          "youtubeId": "KkurfEQrg94",
+          "title": "Learn the Humming Bee Breath Technique - Bhramari Pranayama",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "mJ2xn-VGp0Y",
+          "title": "How To Do Bhramari Pranayama",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "kapalbhati",
+      "group": "breath",
+      "groupLabel": "Breath, meditation and kriyas",
+      "name": "Skull-shining breath",
+      "sanskrit": "Kapalbhati",
+      "videos": [
+        {
+          "youtubeId": "52TOhE94fEg",
+          "title": "How to do Kapalbhati: Step-by-Step Tutorial & Benefits",
+          "channel": null,
+          "checked": false,
+          "note": "Not for high BP, heart disease, pregnancy, hernia"
+        },
+        {
+          "youtubeId": "tLczhOgqf9A",
+          "title": "Learn Kapalbhati Pranayama step by step",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "sheetali",
+      "group": "breath",
+      "groupLabel": "Breath, meditation and kriyas",
+      "name": "Cooling breath",
+      "sanskrit": "Sheetali",
+      "videos": [
+        {
+          "youtubeId": "X69POkv2bjo",
+          "title": "Sheetali Pranayama - The Cooling Breath",
+          "channel": "Dr. Vasant Lad (as named in title)",
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "eejxedPlaDo",
+          "title": "How to do Sheetali Pranayama or Cooling Breath",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "yoga-nidra",
+      "group": "breath",
+      "groupLabel": "Breath, meditation and kriyas",
+      "name": "Yogic sleep",
+      "sanskrit": "Yoga Nidra",
+      "videos": [
+        {
+          "youtubeId": "zLJu3wQA1Ko",
+          "title": "Yoga Nidra - Guided Meditation for Sleep & Relaxation by Gurudev",
+          "channel": "Gurudev Sri Sri Ravi Shankar (as named in title)",
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "8XMtzhFNykk",
+          "title": "Guided Yoga Nidra Sleep Meditation",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "meditation",
+      "group": "breath",
+      "groupLabel": "Breath, meditation and kriyas",
+      "name": "Meditation for beginners",
+      "sanskrit": "Dhyana",
+      "videos": [
+        {
+          "youtubeId": "d4S4twjeWTs",
+          "title": "Meditation For Inner Peace",
+          "channel": "Yoga With Adriene",
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "4pLUleLdwY4",
+          "title": "Meditation for Anxiety",
+          "channel": "Yoga With Adriene",
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "mudras",
+      "group": "breath",
+      "groupLabel": "Breath, meditation and kriyas",
+      "name": "Hand seals",
+      "sanskrit": "Mudras",
+      "videos": [
+        {
+          "youtubeId": "OmS1BCYO_AY",
+          "title": "5 Easy Hand Mudras You Can Use During Meditation",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "qo0W4NF3p6w",
+          "title": "15 Mudras for Better Physical and Mental Health",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "bandhas",
+      "group": "breath",
+      "groupLabel": "Breath, meditation and kriyas",
+      "name": "Energy locks",
+      "sanskrit": "Bandhas",
+      "videos": [
+        {
+          "youtubeId": "uGeIsn5j_wY",
+          "title": "The Bandhas: The Three Locks explained",
+          "channel": "Koya Webb (as named in title)",
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "K3DuAK7RY50",
+          "title": "What are the Bandhas?",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "trataka",
+      "group": "breath",
+      "groupLabel": "Breath, meditation and kriyas",
+      "name": "Candle gazing",
+      "sanskrit": "Trataka",
+      "videos": [
+        {
+          "youtubeId": "djKG_Yh_Oho",
+          "title": "Trataka Meditation to improve eyesight & build focus",
+          "channel": null,
+          "checked": false,
+          "note": "Avoid with epilepsy or glaucoma"
+        },
+        {
+          "youtubeId": "88hZtbS7FE4",
+          "title": "Trataka Meditation Explained",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "jala-neti",
+      "group": "breath",
+      "groupLabel": "Breath, meditation and kriyas",
+      "name": "Nasal cleansing",
+      "sanskrit": "Jala Neti",
+      "videos": [
+        {
+          "youtubeId": "Tmokox2kMDY",
+          "title": "How to use a Neti Pot: Jala Neti Kriya and Nasal Cleansing",
+          "channel": null,
+          "checked": false,
+          "note": "Use sterile or boiled, cooled water"
+        },
+        {
+          "youtubeId": "-2tqQYkmKMA",
+          "title": "How to use a Neti Pot (Jala Neti - the nasal wash)",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "lower-back",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Lower back pain",
+      "sanskrit": "Meru Danda",
+      "videos": [
+        {
+          "youtubeId": "J-05m7bboK0",
+          "title": "Lower Back Love",
+          "channel": "Yoga With Adriene",
+          "checked": true,
+          "note": "About 6.9 million views"
+        },
+        {
+          "youtubeId": "XeXz8fIZDCE",
+          "title": "Yoga For Lower Back Pain",
+          "channel": "Yoga With Adriene",
+          "checked": true,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "neck-shoulder",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Neck and shoulder pain",
+      "sanskrit": "Greeva",
+      "videos": [
+        {
+          "youtubeId": "s-7lyvblFNI",
+          "title": "Stretches for Neck, Shoulder & Upper Back Pain Relief",
+          "channel": "Mady Morrison",
+          "checked": true,
+          "note": null
+        },
+        {
+          "youtubeId": "Vlo5yzWM7po",
+          "title": "Yoga For Neck and Shoulder Pain - 20 Minute Beginners Yoga",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "stress-anxiety",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Stress and anxiety",
+      "sanskrit": "Shanti",
+      "videos": [
+        {
+          "youtubeId": "bJJWArRfKa0",
+          "title": "Yoga for Anxiety - 20 Minute Practice",
+          "channel": "Yoga With Adriene",
+          "checked": true,
+          "note": "About 4.8 million views"
+        },
+        {
+          "youtubeId": "hJbRpHZr_d0",
+          "title": "Yoga For Anxiety and Stress",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "low-mood",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Low mood (alongside treatment)",
+      "sanskrit": "Prasanna",
+      "videos": [
+        {
+          "youtubeId": "Sxddnugwu-8",
+          "title": "Yoga For Depression",
+          "channel": "Yoga With Adriene",
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Sleep",
+      "sanskrit": "Nidra",
+      "videos": [
+        {
+          "youtubeId": "v7SN-d4qXx0",
+          "title": "Bedtime Yoga - 20 Minute Bedtime Yoga Practice",
+          "channel": "Yoga With Adriene",
+          "checked": true,
+          "note": null
+        },
+        {
+          "youtubeId": "1r0ypHaSbBU",
+          "title": "Yoga Nidra for Sleep",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "high-bp",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "High blood pressure",
+      "sanskrit": "Hridaya",
+      "videos": [
+        {
+          "youtubeId": "kUVVgiDR1FE",
+          "title": "Yoga for High Blood Pressure",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "NDp_jRfVA5k",
+          "title": "Yoga for High Blood Pressure, Hypertension",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "diabetes",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Type 2 diabetes",
+      "sanskrit": "Madhu",
+      "videos": [
+        {
+          "youtubeId": "GMo00u9K2xE",
+          "title": "Yoga for Diabetes",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "vNzHQnCXwV0",
+          "title": "3 Yoga Poses to Support Organs That Regulate Blood Sugar",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "pcos",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "PCOS",
+      "sanskrit": "Shakti",
+      "videos": [
+        {
+          "youtubeId": "zRWUrWPWD2Y",
+          "title": "Yoga for PCOD/PCOS, Hormonal Imbalances & Irregular Periods",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "sALH_k6PjSE",
+          "title": "Gentle Yoga for PCOS/PCOD: Support Hormonal Health & Reduce Stress",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "digestion",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Digestion and bloating",
+      "sanskrit": "Agni",
+      "videos": [
+        {
+          "youtubeId": "WKNHnlpHV4c",
+          "title": "10 min Beginner Yoga for Digestion - Yoga for Gut Health",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "Ld5IixcG5AI",
+          "title": "Yoga Class for Digestion",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "knee-joints",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Knee arthritis and joints",
+      "sanskrit": "Sandhi",
+      "videos": [
+        {
+          "youtubeId": "K7pOV1FoThU",
+          "title": "Gentle Yoga for Knee Arthritis: Daily 15-Min Flow",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "XAlAJfu96VI",
+          "title": "Yin Yoga For Arthritis & Joint Stiffness",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "thyroid",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Thyroid support",
+      "sanskrit": "Vishuddhi",
+      "videos": [
+        {
+          "youtubeId": "3a-OmR2If1w",
+          "title": "15-Minute Yoga for Thyroid",
+          "channel": null,
+          "checked": false,
+          "note": "Keep taking prescribed medication"
+        },
+        {
+          "youtubeId": "JgOs6jnle0k",
+          "title": "Yoga for Thyroid",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "asthma",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Asthma (stable)",
+      "sanskrit": "Prana",
+      "videos": [
+        {
+          "youtubeId": "Nn2ypKKZqQs",
+          "title": "Breath & Yoga Practice: Asthma Relief Protocol (15 Minutes)",
+          "channel": null,
+          "checked": false,
+          "note": "Keep your inhaler nearby"
+        },
+        {
+          "youtubeId": "ZC4f4wb4epY",
+          "title": "Yoga for Asthma Relief",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "period-pain",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Period pain",
+      "sanskrit": "Rajah",
+      "videos": [
+        {
+          "youtubeId": "r6hyWhp5rQg",
+          "title": "Yoga for Period Cramps - 10 min Relief",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "eZdwBl1yu14",
+          "title": "Yoga for Menstrual Cramps - Gentle Yoga for Your Period",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "migraine",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Migraine and headache",
+      "sanskrit": "Shiro",
+      "videos": [
+        {
+          "youtubeId": "QFkAl5wHEbg",
+          "title": "Yoga For Migraines",
+          "channel": "Yoga With Adriene",
+          "checked": false,
+          "note": "Not during an attack"
+        },
+        {
+          "youtubeId": "moj7zYr-xIA",
+          "title": "Yoga for Headaches & Migraine Relief",
+          "channel": null,
+          "checked": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "balance-bone",
+      "group": "conditions",
+      "groupLabel": "Health conditions",
+      "name": "Balance and bone health (seniors)",
+      "sanskrit": "Asthi",
+      "videos": [
+        {
+          "youtubeId": "OM9PJJCFhIU",
+          "title": "Chair Yoga for Osteoporosis - 10 min Exercises for Bone Density and Balance",
+          "channel": null,
+          "checked": false,
+          "note": null
+        },
+        {
+          "youtubeId": "FE_W6jMsnPY",
+          "title": "Dr. Fishman's 12 Yoga Poses for Bone Health & Osteoporosis of the Spine",
+          "channel": "Dr. Loren Fishman (as named in title)",
+          "checked": false,
+          "note": null
+        }
+      ]
+    }
+  ]
+}

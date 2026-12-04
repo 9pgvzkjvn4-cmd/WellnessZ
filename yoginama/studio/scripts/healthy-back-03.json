@@ -1,0 +1,58 @@
+{
+  "slug": "healthy-back-03",
+  "package": "P1",
+  "number": 3,
+  "title": "Cat-cow and the Moving Spine",
+  "chapters": [
+    { "title": "Welcome and safety", "sanskrit": "Swagatam", "pose": "anjali_namaste", "kind": "welcome",
+      "lines": [
+        { "say": "Namaste, and welcome to Healthy Back, episode three: cat-cow and the moving spine.", "pause": 1.5 },
+        { "say": "This practice is for general wellness. It is not medical advice.", "pause": 1.2 },
+        { "say": "Place a folded blanket under your knees if they are tender. Stop if anything hurts.", "pause": 2 }
+      ] },
+    { "title": "Table-top and breath", "sanskrit": null, "pose": "bitilasana_cow",
+      "lines": [
+        { "say": "Come onto your hands and knees. Hands under shoulders, knees under hips.", "pause": 3 },
+        { "say": "Let the spine rest in a gentle, neutral line.", "pause": 3 },
+        { "say": "Breathe in slowly through the nose. Breathe out a little longer.", "pause": 5 }
+      ] },
+    { "title": "Cat", "sanskrit": "Marjaryasana", "pose": "marjaryasana_cat",
+      "lines": [
+        { "say": "As you breathe out, round your back toward the ceiling.", "pause": 3 },
+        { "say": "Let the head and tailbone drop softly. Press the floor away.", "pause": 4 },
+        { "say": "Return to table-top as you breathe in.", "pause": 3 }
+      ] },
+    { "title": "Cow", "sanskrit": "Bitilasana", "pose": "bitilasana_cow",
+      "lines": [
+        { "say": "Now breathe in, and let the belly lower toward the floor.", "pause": 3 },
+        { "say": "Lift the chest forward, not the chin. Keep the neck long.", "pause": 4 },
+        { "say": "Breathe out and return to table-top.", "pause": 3 }
+      ] },
+    { "title": "Cat-cow flow", "sanskrit": "Marjaryasana-Bitilasana", "pose": "marjaryasana_cat",
+      "lines": [
+        { "say": "Join the two together, with the breath leading the movement.", "pause": 3 },
+        { "say": "Breathe in for cow.", "pause": 3.5 },
+        { "say": "Breathe out for cat.", "pause": 3.5 },
+        { "say": "Continue in your own rhythm, small and smooth, for six more rounds.", "pause": 18 },
+        { "say": "Come back to a neutral spine.", "pause": 3 }
+      ] },
+    { "title": "Child's pose", "sanskrit": "Balasana", "pose": "balasana",
+      "lines": [
+        { "say": "Widen the knees and sit back toward your heels.", "pause": 3 },
+        { "say": "Rest the forehead down, arms long or beside you.", "pause": 5 },
+        { "say": "Feel the breath move the back of the ribs.", "pause": 8 }
+      ] },
+    { "title": "Supine twist", "sanskrit": "Supta Matsyendrasana", "pose": "supta_matsyendrasana",
+      "lines": [
+        { "say": "Roll onto your back with the knees bent.", "pause": 2.5 },
+        { "say": "Let the knees fall to the right and rest there.", "pause": 8 },
+        { "say": "Bring them through the centre and over to the left.", "pause": 8 }
+      ] },
+    { "title": "Rest and closing", "sanskrit": "Shavasana", "pose": "shavasana", "kind": "closing",
+      "lines": [
+        { "say": "Stretch out and rest. Let the spine settle into the floor.", "pause": 8 },
+        { "say": "Notice the space you have created along the back.", "pause": 6 },
+        { "say": "Thank you for practising. Namaste.", "pause": 4 }
+      ] }
+  ]
+}

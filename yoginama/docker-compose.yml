@@ -1,0 +1,30 @@
+# make demo  → docker compose up -d --build, then waits for /api/health
+services:
+  app:
+    build:
+      context: .
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:22-bookworm-slim}
+    image: yoginama-sandbox:latest
+    container_name: yoginama-sandbox
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "file:/app/data/yoginama.db"
+      MEDIA_DIR: /app/media
+      SEED_DIR: /app/seed
+    volumes:
+      - yoginama-data:/app/data      # SQLite database (persists across restarts and rebuilds)
+      - ./media:/app/media           # poses, brand images and rendered episodes
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:3000/api/health"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+
+volumes:
+  yoginama-data:
