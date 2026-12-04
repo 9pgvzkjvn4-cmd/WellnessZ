@@ -2,6 +2,8 @@
 SHELL := /bin/bash
 SLUG ?= healthy-back-03
 COMPOSE := docker compose
+PORT ?= 3000
+export PORT
 
 .PHONY: setup dev test test-unit test-e2e lint copy-lint demo demo-down reset episode import voice-models seed-json build
 
@@ -37,8 +39,8 @@ test-e2e:
 demo:
 	@test -f .env || cp .env.example .env
 	$(COMPOSE) up -d --build
-	@echo "Waiting for the app..."; for i in $$(seq 1 60); do curl -fs http://localhost:3000/api/health >/dev/null && break; sleep 2; done
-	@curl -fs http://localhost:3000/api/health && echo && echo "Yoginama Sandbox is running at http://localhost:3000"
+	@echo "Waiting for the app..."; for i in $$(seq 1 60); do curl -fs http://localhost:$(PORT)/api/health >/dev/null && break; sleep 2; done
+	@curl -fs http://localhost:$(PORT)/api/health && echo && echo "Yoginama Sandbox is running at http://localhost:$(PORT)"
 
 demo-down:
 	$(COMPOSE) down

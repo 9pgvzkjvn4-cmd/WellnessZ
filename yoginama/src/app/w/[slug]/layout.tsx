@@ -26,7 +26,7 @@ export default async function WorkspaceLayout({ children, params }: { children: 
           <NavLinks slug={slug} isAdmin={isAdmin} isOwner={user.isOwner} />
         </div>
       </header>
-      <main id="main" className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+      <main id="main" className="mx-auto max-w-6xl px-4 pb-24 pt-8">{children}</main>
       <PageTracker workspace={slug} />
       <FeedbackButton workspace={slug} />
     </div>

@@ -20,6 +20,7 @@ export default async function WorkspaceHome({ params }: { params: Promise<{ slug
   const done = new Set(progress.filter((p) => p.completedAt).map((p) => p.episodeId));
   const pathIds = parseList(pathway?.packageIds);
   const byId = new Map(packages.map((p) => [p.id, p]));
+  const catalogueNames = new Map((await prisma.package.findMany({ select: { id: true, name: true } })).map((p) => [p.id, p.name]));
 
   return (
     <div className="space-y-10">
@@ -64,7 +65,7 @@ export default async function WorkspaceHome({ params }: { params: Promise<{ slug
                 <li key={id}>
                   <Card>
                     <p className="text-sm text-muted">Step {i + 1}</p>
-                    {p ? <Link href={`/w/${slug}/packages/${p.id}`} className="font-serif text-xl text-maroon">{p.name}</Link> : <span className="font-serif text-xl">{id} (ask {workspace.name})</span>}
+                    {p ? <Link href={`/w/${slug}/packages/${p.id}`} className="font-serif text-xl text-maroon">{p.name}</Link> : <><span className="font-serif text-xl">{catalogueNames.get(id) ?? id}</span><p className="text-sm text-muted">Not offered here yet. Ask {workspace.name}.</p></>}
                   </Card>
                 </li>
               );
