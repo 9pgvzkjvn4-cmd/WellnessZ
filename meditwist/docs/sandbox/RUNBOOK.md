@@ -4,11 +4,15 @@ All commands run on the sandbox host in the `meditwist` folder. Codes live only 
 
 ## 1. The day before a demo
 1. `./sandbox.sh status`: every container up, the client's workspace `Active`, expiry after the demo.
-2. Check the manifest entry (name, colour, country, languages) matches the client. Changed it? Run
-   `./sandbox.sh reset <ws>` so the workspace picks up the new branding.
+2. Check the workspace's name, colour, country and languages match the client. The manifest is read only
+   when a workspace is created: editing an existing entry changes nothing, and a reset re-applies the
+   branding the workspace was created with. To change name or colour for a demo, set
+   `branding.displayName` / `branding.primaryColour` as the superadmin in Configuration (Organisation
+   layer; it lasts until the next reset); to change country or languages, add a new entry with a new code
+   and disable the old one.
 3. Rehearse the storyline in `rehearsal` (see the PDF guide, "Running the demo").
 4. Evening before: `./sandbox.sh reset <ws>` for the client's workspace (about 2 seconds; code unchanged).
-5. `./sandbox.sh test` and `./sandbox.sh verify-queries <ws>`: all PASS.
+5. `./sandbox.sh test` and `./sandbox.sh verify-queries <ws>`: all PASS. (Wait a minute between two smoke runs: the last check uses up the entry limit.)
 
 ## 2. Onboarding a client
 1. Add an entry to `sandbox/workspaces.json` (template `general-hospital`, `specialty-clinic` or

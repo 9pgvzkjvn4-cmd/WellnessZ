@@ -1,0 +1,38 @@
+# Smoke test through the Caddy proxy (compose stack), 2026-12-04T16:25:52Z
+# ./sandbox.sh test   (base https://localhost:443, code read from sandbox/.codes, never printed)
+
+## First run: 11 passed, 2 failed - both were faults in the smoke script, not the app:
+#   PASS  GET /health/ready
+#   PASS  CSP header
+#   PASS  X-Robots-Tag
+#   FAIL  HSTS (got '0', want '1')
+#   PASS  API needs session
+#   PASS  enter with code
+#   PASS  persona doctor
+#   FAIL  session cookie flags (got '2', want '1')
+#   PASS  search sepsis
+#   PASS  pathway list
+#   PASS  POST without token refused
+#   PASS  leave
+#   PASS  rate limit (wrong codes)
+#   11 passed, 2 failed
+#   - HSTS: ASP.NET Core leaves localhost out of HSTS by design. The script now expects no HSTS on localhost
+#     and max-age=31536000 on any other host; new integration test Hsts_is_sent_for_the_sandbox_host_name_but_not_for_localhost.
+#   - Cookie: the check counted __Host-meditwist-af too. It now reads the Set-Cookie header of __Host-meditwist.
+## An immediate re-run got 429 on entry: the 5-per-minute limit still counted the first run (control working).
+
+## Final run (65 s after the previous run)
+PASS  GET /health/ready
+PASS  CSP header
+PASS  X-Robots-Tag
+PASS  HSTS not pinned on localhost
+PASS  API needs session
+PASS  enter with code
+PASS  persona doctor
+PASS  session cookie flags (secure, httponly, samesite=strict, path=/)
+PASS  search sepsis
+PASS  pathway list
+PASS  POST without token refused
+PASS  leave
+PASS  rate limit (wrong codes)
+13 passed, 0 failed

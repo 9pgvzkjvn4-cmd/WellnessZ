@@ -14,6 +14,7 @@
 #   ./sandbox.sh test                smoke test through the proxy
 #   ./sandbox.sh logs [service]      follow logs
 #   ./sandbox.sh down                stop (data kept)   |   ./sandbox.sh destroy   stop and delete all data
+# SANDBOX_NO_BUILD=1 uses an image built beforehand (e.g. behind a proxy: see sandbox/deploy.md) instead of building.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 SBX="$ROOT/sandbox"
@@ -45,7 +46,7 @@ case "${1:-help}" in
       echo "SANDBOX_ADMIN_CODE_HASH="
     } > "$SBX/.env"
     echo "Created sandbox/.env (mode 600). Building the image to generate the vendor admin code..."
-    SANDBOX_ADMIN_CODE_HASH=pending "${DC[@]}" build migrate
+    [[ "${SANDBOX_NO_BUILD:-0}" == "1" ]] || SANDBOX_ADMIN_CODE_HASH=pending "${DC[@]}" build migrate
     "$0" admin-code
     ;;
   admin-code)
@@ -61,7 +62,7 @@ case "${1:-help}" in
   up)
     need_env
     mkdir -p "$SBX/.codes" && chmod 700 "$SBX/.codes"
-    "${DC[@]}" up -d --build
+    if [[ "${SANDBOX_NO_BUILD:-0}" == "1" ]]; then "${DC[@]}" up -d --no-build; else "${DC[@]}" up -d --build; fi
     echo "Waiting for the app..."
     for _ in $(seq 1 60); do
       if "${DC[@]}" exec -T proxy wget -qO- --no-check-certificate "https://localhost/health/ready" >/dev/null 2>&1; then

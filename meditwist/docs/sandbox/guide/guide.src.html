@@ -211,7 +211,7 @@ cd src/MediTwist.Web &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm run bu
 <table>
 <tr><th>Check</th><th>How</th><th>Expected</th></tr>
 <tr><td>Containers</td><td><code>./sandbox.sh status</code></td><td>db, app, proxy "running"; dbsetup and migrate "exited (0)"; every workspace Active.</td></tr>
-<tr><td>Smoke test</td><td><code>./sandbox.sh test</code></td><td>All PASS: health, CSP, HSTS, noindex, sign-in, persona, search, antiforgery refusal, rate limit.</td></tr>
+<tr><td>Smoke test</td><td><code>./sandbox.sh test</code></td><td>"13 passed, 0 failed": health, CSP, noindex, HSTS (sent for the real domain; deliberately not for <code>localhost</code>), sign-in, persona, cookie flags, search, antiforgery refusal, rate limit. Wait a minute before running it again: its last check uses up the entry limit.</td></tr>
 <tr><td>Demo content</td><td><code>./sandbox.sh verify-queries harbourview</code></td><td>"56 passed, 0 failed" (must-return and must-return-nothing phrases, including Hindi and Arabic).</td></tr>
 <tr><td>Certificate</td><td>Open the address in a browser</td><td>Padlock, no warning (profile A).</td></tr>
 <tr><td>Isolation</td><td>Enter two workspaces in two browsers</td><td>Different names and colours; nothing of one appears in the other.</td></tr>
@@ -228,7 +228,7 @@ cd src/MediTwist.Web &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm run bu
 <tr><td>"Too many attempts" at the access page</td><td>More than 5 tries a minute from one address: wait a minute. After 10 wrong codes a workspace locks for 15 minutes.</td></tr>
 <tr><td>"This workspace has expired"</td><td><code>./sandbox.sh extend &lt;ws&gt; 2027-03-31</code>.</td></tr>
 <tr><td>Signed out suddenly</td><td>The workspace was reset (sessions of the old tenant end). Enter the code again.</td></tr>
-<tr><td>Build fails behind a company proxy</td><td>See "Behind a TLS-inspecting proxy" in <code>sandbox/deploy.md</code>.</td></tr>
+<tr><td>Build fails behind a company proxy</td><td>Build the image yourself with the proxy CA as a build secret, then use <code>SANDBOX_NO_BUILD=1 ./sandbox.sh init-env</code> and <code>SANDBOX_NO_BUILD=1 ./sandbox.sh up</code>. See "Behind a TLS-inspecting proxy" in <code>sandbox/deploy.md</code>.</td></tr>
 </table>
 </section>
 
@@ -248,11 +248,11 @@ cd src/MediTwist.Web &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm run bu
 <tr><td>code</td><td>3–32 lower-case letters/digits; becomes the start of the access code.</td></tr>
 <tr><td>template</td><td><code>general-hospital</code>, <code>specialty-clinic</code> or <code>fresh-setup</code>.</td></tr>
 <tr><td>country</td><td>GB, IN, US, AE, SA or AU have country defaults (languages, guideline precedence).</td></tr>
-<tr><td>languages</td><td>Any of en, hi, ar. Arabic switches the screens to right-to-left.</td></tr>
+<tr><td>languages</td><td>Any of en, hi, ar. Arabic switches the screens to right-to-left. Content (cards, pathways, patient text) is translated; screen labels are translated on the header, navigation, access and home screens and are still partly English on the other screens.</td></tr>
 <tr><td>primaryColour</td><td>Must keep text readable (contrast 4.5:1 on white); otherwise the safe MediTwist green is used.</td></tr>
 <tr><td>expiresOn</td><td>Entry is refused after this date (normally 2–4 weeks after the demo).</td></tr>
 </table>
-<p><code>./sandbox.sh up</code> (or <code>provision</code>) creates only the workspaces that do not exist yet and never touches the others.</p>
+<p><code>./sandbox.sh up</code> (or <code>provision</code>) creates only the workspaces that do not exist yet and never touches the others. The manifest is read only when a workspace is created: editing the entry of an existing workspace changes nothing, and a reset re-applies the branding the workspace was created with. To rename or recolour an existing workspace, the superadmin sets <code>branding.displayName</code> / <code>branding.primaryColour</code> in Configuration (kept until the next reset); for a different country or languages, add a new entry with a new code and disable the old one.</p>
 
 <h2>4.2 Onboarding a client</h2>
 <div class="step"><div class="n">1</div><div class="b">Add the client to the manifest and run <code>./sandbox.sh up</code>, <b>or</b> create it in the vendor console (4.3).</div></div>
@@ -269,7 +269,7 @@ cd src/MediTwist.Web &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm run bu
 <table>
 <tr><th>Action</th><th>Command</th><th>Effect</th></tr>
 <tr><td>Reset</td><td><code>./sandbox.sh reset &lt;ws&gt;</code></td><td>New tenant from the template in about 2 seconds; the old one is suspended (nothing is deleted); open sessions end; <b>code unchanged</b>; other workspaces untouched.</td></tr>
-<tr><td>Self-reset</td><td>Superadmin persona, "Reset this workspace"</td><td>The same, at most 3 times an hour; the presenter can do it without the server.</td></tr>
+<tr><td>Self-reset</td><td>Superadmin persona, <code>/demo</code> page, "Reset this workspace"</td><td>The same, at most 3 times an hour; the presenter can do it without the server.</td></tr>
 <tr><td>Rebuild</td><td><code>./sandbox.sh rebuild</code></td><td>Reset every active workspace (codes unchanged).</td></tr>
 <tr><td>Full rebuild</td><td><code>./sandbox.sh full-rebuild</code></td><td>Drops the database and recreates everything from Git; <b>every workspace gets a new code</b>.</td></tr>
 <tr><td>Rotate</td><td><code>./sandbox.sh rotate &lt;ws&gt;</code></td><td>New code; the old code stops working at once.</td></tr>
@@ -292,7 +292,7 @@ cd src/MediTwist.Web &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm run bu
 <tr><td>General hospital</td><td><code>general-hospital</code> + a <code>fresh-setup</code> workspace for scene 1</td><td>Scenes 4 and 5 (governance, role tailoring), scene 6</td><td>None</td></tr>
 <tr><td>Multi-site network or ministry</td><td>Two workspaces for the same client in different countries or languages</td><td>Scene 2 (layers and locks), scene 7 (isolation, audit, insights), security design</td><td>Scene 3</td></tr>
 </table>
-<p>Before each demo set the display name, colour, country and languages in the manifest, choose the specialty the audience works in, rehearse in <code>rehearsal</code>, and reset the client's workspace the evening before.</p>
+<p>Before creating the client's workspace set the display name, colour, country and languages in the manifest, choose the specialty the audience works in, rehearse in <code>rehearsal</code>, and reset the client's workspace the evening before.</p>
 </section>
 
 <!-- ===================================================== PART 5 -->
@@ -304,7 +304,7 @@ cd src/MediTwist.Web &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm run bu
 <ol>
 <li>Open the sandbox address. The access page explains that this is a demonstration with illustrative content.</li>
 <li>Tick "I understand: illustrative content, no patient information" (entry is refused without it).</li>
-<li>Type the access code (case and dashes do not matter; O/0 and I/1 are treated alike).</li>
+<li>Type the access code (upper or lower case both work; O and 0, and I, L and 1, are treated alike).</li>
 <li>Choose a persona. The client's name and colours appear at once.</li>
 </ol>
 {{FIG:access|Access page: notice, tick box and access code.}}
@@ -315,26 +315,30 @@ cd src/MediTwist.Web &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm run bu
 {{FIG:home|Department home for the doctor: banner, branding, persona switcher and tiles.}}
 
 <h2>5.3 The guided tour and feedback</h2>
-<p>Each persona has a short guided tour the presenter can advance step by step. Every step has thumbs up/down; feedback is stored per workspace and read in the vendor console. The <code>/demo</code> page is the presenter's run-sheet with the scenes below and the demo search phrases.</p>
+<p>The footer of every screen links to the <b>Presenter run-sheet</b> (<code>/demo</code>), the <b>Guided tour</b> and the <b>Offline</b> page. The tour follows the seven scenes; the presenter advances it with Next and Back. Every step asks "Was this step helpful?" (thumbs up or down and an optional note); feedback is stored per workspace and read in the vendor console. The run-sheet lists the scenes below, the persona for each and the demo search phrases, and (for the superadmin) holds <b>Reset this workspace</b>.</p>
 {{FIG:demo|The /demo run-sheet for the presenter.}}
+{{FIG:tour|The guided tour: a step in scene 2 with the feedback buttons.}}
 
 <h2>5.4 The 25-minute storyline, scene by scene</h2>
 
 <h3>Scene 1 · Your own hospital, live in minutes (superadmin, 5 min) — workspace with template fresh-setup</h3>
 <ol>
 <li>Enter the fresh-setup workspace's code, choose <b>Sam Rivera (superadmin)</b>: the client's name and colour are already there.</li>
-<li>Open <b>Setup</b>. Walk the steps: tier → identity (sandbox access codes) → specialties and languages → knowledge packs (each pack shows source, version and signature; install them) → local overlays (upload the formulary CSV: the screen shows the diff before saving; enter the on-call number) → governance (two approvers) → training.</li>
-<li>Open <b>Go-live checks</b>: five green checks. Press <b>Publish</b>: the tenant becomes Live and the time taken is shown.</li>
+<li>Open <b>Setup</b>. Steps 1 (organisation) and 2 (service tier) were done when the workspace was provisioned. Walk the rest: <b>3</b> connect identity (sandbox access codes) → <b>4</b> specialties and languages → <b>5</b> local overlays (press "Use the sample file" or upload a formulary CSV: the screen shows the differences before saving; enter the on-call number) → <b>6</b> knowledge packs (each shows source, version, checksum and signature; install them) → <b>7</b> governance (two approvers) → <b>8</b> training.</li>
+<li>The <b>Go-live checks</b> panel turns green one check at a time. When every check passes, press <b>Publish: go live</b>: the organisation becomes Live and the minutes taken are shown.</li>
 </ol>
-{{FIG:setup|Setup wizard in the fresh-setup workspace.}}
+{{FIG:setup-lakeshore-wizard|Setup wizard in the fresh-setup workspace (lakeshore): steps on the left, go-live checks below.}}
+{{FIG:formulary-diff|Step 5: the formulary upload shows what will change before anything is saved.}}
+{{FIG:setup-lakeshore-packs|Step 6: signed knowledge packs with source, version and signature.}}
 
 <h3>Scene 2 · Configure, never code (superadmin, 3 min)</h3>
 <ol>
 <li>Open <b>Configuration</b>, pick <code>voice.speed</code> or <code>home.layout</code>: the seven layers show where the value comes from.</li>
-<li>Use <b>Try it</b> for one department: the preview lists which departments and sites change.</li>
-<li>Switch to the doctor and try to set a personal voice speed: refused, "Locked at the Organisation layer" (the general-hospital template locks it).</li>
+<li>In <b>Try it</b> choose a layer (for example Department) and a value, then <b>Preview</b>: the impact panel lists which departments and sites would change, before and after. <b>Save</b> is enabled only after an accepted preview.</li>
+<li>Pick <code>voice.speed</code> and preview a value at the Department or User layer: "This change would be refused: voice.speed is locked at the Organisation layer" (the general-hospital template locks it). Staff cannot override a locked setting for themselves either; the lock is enforced by the server.</li>
 </ol>
-{{FIG:config|Configuration explorer: layers, lock and the reason an override is ignored.}}
+{{FIG:config-superadmin-lock|Configuration explorer: the seven layers, the padlock at Organisation and the refused preview.}}
+{{FIG:config-superadmin-impact|Try it: the impact of a change on each department before it is saved.}}
 
 <h3>Scene 3 · Find the evidence (doctor, 3 min) — on a phone if possible</h3>
 <ol>
@@ -342,34 +346,41 @@ cd src/MediTwist.Web &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm run bu
 <li>Switch language (Hindi in saffron/rehearsal, Arabic in desertrose/rehearsal: the layout turns right-to-left). Translated text is labelled as a machine draft.</li>
 <li>Open the patient-facing text and press <b>Listen</b>.</li>
 </ol>
-{{FIG:search|Search results with grade, source and illustrative labels.}}
-{{FIG:rtl|The same workspace in Arabic, right-to-left.}}
+{{FIG:search-doctor-harbourview|Search results with grade, source and illustrative labels.}}
+{{FIG:card-detail|An evidence card: grade, strength, named source, "not clinically reviewed".}}
+{{FIG:search-doctor-phone|The same search on a phone.}}
+{{FIG:rtl-home-desertrose-arabic|Desert Rose in Arabic: the whole layout turns right-to-left.}}
 
 <h3>Scene 4 · Adapt a pathway safely (lead, then approvers, 5 min)</h3>
 <ol>
 <li>As <b>Dr Lee Okafor (lead)</b> open the adult hypertension pathway: padlocks on locked fields, the "Local variation" badge from the earlier local change.</li>
 <li>Open the <b>builder</b>, change the review interval from 4 to 8 weeks: classified <b>Looser</b>, so a rationale of at least 20 characters and a third approver are required. (Lowering a threshold shows <b>Stricter</b>.)</li>
-<li>Submit. Try to approve as the lead: refused, "You cannot approve a change you wrote".</li>
-<li>Switch to approver1, approver2 and approver3 and approve; switch back to the lead and <b>Publish</b>. The new version appears with its approvals and signatures; <b>Compare</b> shows local against universal.</li>
+<li>Submit. Open <b>Approvals</b> and try to approve as the lead: "Refused by the server. You cannot approve a change you wrote", with the error code and a trace id (the refusal is also in the audit trail).</li>
+<li>Switch to approver1, approver2 and approver3 with the persona menu and approve each time; switch back to the lead, open the change in <b>Approvals</b> and press <b>Publish</b>. The new version appears with its approvals and signatures; <b>Compare</b> on the pathway shows local against universal.</li>
 </ol>
 {{FIG:builder|Pathway builder: classification, rationale and required approvals.}}
-{{FIG:approvals|Approvals: decisions, signatures and the self-approval refusal.}}
+{{FIG:approvals-author-approval-refused|Approvals: the author's own approval is refused by the server.}}
 
 <h3>Scene 5 · One pathway, every role (nurse, pharmacist, patient, 3 min)</h3>
 <ol>
-<li>Open the same pathway as nurse, pharmacist and patient (or, as lead, use "preview as role").</li>
+<li>Open the same pathway as nurse, pharmacist and patient with the persona menu, or as the lead use <b>Role views</b> on the pathway (and "Preview as role" in the builder).</li>
 <li>The sections differ by role; the patient sees plain language only, in large type, and can press Listen.</li>
 </ol>
-{{FIG:pathway|Pathway view with section tabs, padlocks and the local-variation badge.}}
-{{FIG:patient|Patient view: plain language and Listen.}}
+{{FIG:pathway-doctor|Pathway view with section tabs, padlocks and the local-variation badge.}}
+{{FIG:role-views|Role views: what each role is given, side by side.}}
+{{FIG:compare-local-universal|Compare: the local variation against the universal pathway.}}
+{{FIG:patient-listen-phone|Patient view on a phone: plain language, large type and Listen.}}
 
 <h3>Scene 6 · The guideline changes, and the network drops (lead, then doctor, 3 min)</h3>
 <ol>
-<li>As superadmin install <b>CARDIOLOGY 1.1.0</b> (Setup → packs). As the lead open <b>Guideline updates</b>: the hypertension pathway has a new universal version.</li>
-<li><b>Propose merge</b>: locked wording comes from the new guideline, the local drug choice is kept, and the threshold the hospital changed is listed as a conflict for approvers.</li>
-<li>On department home press <b>Download offline pack</b>, put the phone in flight mode, and open the pathway from the offline page.</li>
+<li>As superadmin open <b>Setup → 6 Install knowledge packs</b> and press <b>Upgrade to 1.1.0</b> on CARDIOLOGY (the signature is checked first). As the lead open <b>Updates</b>: the hypertension pathway has a new universal version.</li>
+<li><b>Propose merge</b>: locked wording comes from the new guideline, the local drug choice is kept, and the threshold the hospital changed on both sides is listed as a conflict for approvers. The merge is a normal change request: it needs the same approvals.</li>
+<li>On department home press <b>Download offline pack</b> (the checksum is verified and the pack is stored on the device), put the phone in flight mode, and open the pathway from the <b>Offline</b> page (link in the footer).</li>
 </ol>
-{{FIG:updates|Guideline update proposed as a three-way merge.}}
+{{FIG:updates-rehearsal|Updates: a newer universal version is available for a locally adapted pathway.}}
+{{FIG:updates-merge-conflicts|The proposed three-way merge with one conflict for clinical review.}}
+{{FIG:offline-pack-download|Department home: the offline pack, verified and stored on this device.}}
+{{FIG:offline-page|The offline page, usable without a network.}}
 
 <h3>Scene 7 · What leadership sees (superadmin, 3 min)</h3>
 <ol>
@@ -421,7 +432,7 @@ cd src/MediTwist.Web &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm run bu
 <h2>6.3 If something goes wrong in front of a client</h2>
 <table>
 <tr><th>Situation</th><th>Recovery (seconds)</th></tr>
-<tr><td>The workspace is in a confusing state</td><td>Superadmin → "Reset this workspace", pick the persona again.</td></tr>
+<tr><td>The workspace is in a confusing state</td><td>Superadmin → Presenter run-sheet (<code>/demo</code>) → "Reset this workspace", pick the persona again.</td></tr>
 <tr><td>"Too many attempts"</td><td>Wait one minute; meanwhile continue on the rehearsal workspace already open in another tab.</td></tr>
 <tr><td>Server unreachable</td><td>Switch to the presenter laptop (profile C) started before the meeting.</td></tr>
 <tr><td>An error message</td><td>It shows a trace id; note it and continue. The operator finds it in <code>./sandbox.sh logs app</code>.</td></tr>

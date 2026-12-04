@@ -12,6 +12,8 @@ RUN --mount=type=secret,id=extra_ca,required=false \
     if [ -f /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
     npm ci --no-audit --no-fund
 COPY src/MediTwist.Web/ ./
+# The setup wizard bundles the sample formulary for its "use the sample" button.
+COPY sandbox/samples/formulary-sample.csv /src/sandbox/samples/formulary-sample.csv
 RUN npm run build -- --outDir /web --emptyOutDir
 
 # 2. .NET build

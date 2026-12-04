@@ -36,6 +36,20 @@ public class SandboxFlowTests(WorkspaceFixture fx)
     }
 
     [Fact]
+    public async Task Hsts_is_sent_for_the_sandbox_host_name_but_not_for_localhost()
+    {
+        // ASP.NET Core leaves localhost out of HSTS on purpose (a presenter laptop must not pin it).
+        using var real = fx.Factory.CreateClient(new() { BaseAddress = new Uri("https://sandbox.example.test"), AllowAutoRedirect = false });
+        var r = await real.GetAsync("/health/live");
+        var hsts = r.Headers.GetValues("Strict-Transport-Security").Single();
+        Assert.Contains("max-age=31536000", hsts);
+        Assert.Contains("includeSubDomains", hsts);
+
+        using var local = fx.Factory.NewBrowser();
+        Assert.False((await local.GetAsync("/health/live")).Headers.Contains("Strict-Transport-Security"));
+    }
+
+    [Fact]
     public async Task Api_needs_a_session_and_persona_needs_a_ticket()
     {
         using var b = fx.Factory.NewBrowser();

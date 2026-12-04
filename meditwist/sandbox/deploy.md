@@ -64,7 +64,11 @@ The same commands on Docker Desktop with `SANDBOX_DOMAIN=localhost SANDBOX_TLS=i
 will warn about the local certificate once; accept it (or trust Caddy's local CA).
 
 ## Behind a TLS-inspecting proxy
-Build the image yourself with the proxy CA as a build secret, then start without `--build`:
+Build the image yourself with the proxy CA as a build secret (the CA is never stored in the image),
+then tell `sandbox.sh` not to build:
 ```bash
 docker build --secret id=extra_ca,src=/path/proxy-ca.crt --build-arg HTTPS_PROXY=http://proxy:3128 -t meditwist-sandbox:latest .
+SANDBOX_NO_BUILD=1 ./sandbox.sh init-env
+SANDBOX_NO_BUILD=1 ./sandbox.sh up
 ```
+Rebuild the image the same way after each `git pull`.

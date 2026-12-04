@@ -1,0 +1,133 @@
+# Compose stack from nothing, 2026-12-04T16:24:32Z
+# Image built first behind the session proxy (docker build --secret extra_ca ...), then:
+# SANDBOX_NO_BUILD=1 ./sandbox.sh init-env && SANDBOX_NO_BUILD=1 ./sandbox.sh up
+
+ Volume meditwist-sandbox_caddy-data Creating 
+ Volume meditwist-sandbox_dp-keys Creating 
+ Container meditwist-sandbox-db-1 Creating 
+ Volume meditwist-sandbox_dp-keys Created 
+ Volume meditwist-sandbox_caddy-data Created 
+ Container meditwist-sandbox-db-1 Created 
+ Container meditwist-sandbox-dbsetup-1 Creating 
+ Container meditwist-sandbox-dbsetup-1 Created 
+ Container meditwist-sandbox-migrate-1 Creating 
+ Container meditwist-sandbox-migrate-1 Created 
+ Container meditwist-sandbox-app-1 Creating 
+ Container meditwist-sandbox-app-1 Created 
+ Container meditwist-sandbox-proxy-1 Creating 
+ Container meditwist-sandbox-proxy-1 Created 
+ Container meditwist-sandbox-db-1 Starting 
+ Container meditwist-sandbox-db-1 Started 
+ Container meditwist-sandbox-db-1 Waiting 
+ Container meditwist-sandbox-db-1 Healthy 
+ Container meditwist-sandbox-dbsetup-1 Starting 
+ Container meditwist-sandbox-dbsetup-1 Started 
+ Container meditwist-sandbox-dbsetup-1 Waiting 
+ Container meditwist-sandbox-dbsetup-1 Exited 
+ Container meditwist-sandbox-migrate-1 Starting 
+ Container meditwist-sandbox-migrate-1 Started 
+ Container meditwist-sandbox-migrate-1 Waiting 
+ Container meditwist-sandbox-migrate-1 Exited 
+ Container meditwist-sandbox-app-1 Starting 
+ Container meditwist-sandbox-app-1 Started 
+ Container meditwist-sandbox-proxy-1 Starting 
+ Container meditwist-sandbox-proxy-1 Started 
+Waiting for the app...
+Ready: https://localhost:443/  (access codes: ./sandbox.sh codes)
+
+real	0m26.223s
+user	0m0.381s
+sys	0m0.137s
+
+## docker compose logs dbsetup migrate
+migrate-1  | init: migrating database
+migrate-1  | applied I0_001_schemas_and_roles.sql
+migrate-1  | applied I0_002_core_tenancy.sql
+migrate-1  | applied I1_010_tenant_isolation_policy.sql
+migrate-1  | applied I2_020_configuration.sql
+migrate-1  | applied I3_030_knowledge_sources_and_packs.sql
+migrate-1  | applied I4_040_knowledge_content.sql
+migrate-1  | applied I5_050_governance.sql
+migrate-1  | applied I6_060_audit_and_usage.sql
+migrate-1  | applied I7_070_reference_data.sql
+migrate-1  | applied I7_071_configuration_keys.sql
+migrate-1  | applied I8_080_branding_and_locale_keys.sql
+migrate-1  | applied I8_081_formulary.sql
+migrate-1  | applied I8_082_pathway_base_version.sql
+migrate-1  | ran P01_fulltext.sql
+migrate-1  | applied SBX_000_schema.sql
+migrate-1  | applied SBX_001_workspace.sql
+migrate-1  | applied SBX_002_feedback.sql
+migrate-1  | ran SBX_S01_pack_catalogue.sql
+migrate-1  | Database is up to date.
+migrate-1  | init: provisioning workspaces from workspaces.json
+migrate-1  | code     harbourview  written to sandbox/.codes/harbourview.txt (expires 2027-01-31) - share it with the client once, over a separate channel
+migrate-1  | created  harbourview  general-hospital    3.7s
+migrate-1  | code     saffron      written to sandbox/.codes/saffron.txt (expires 2027-01-31) - share it with the client once, over a separate channel
+migrate-1  | created  saffron      general-hospital    1.2s
+migrate-1  | code     desertrose   written to sandbox/.codes/desertrose.txt (expires 2027-01-31) - share it with the client once, over a separate channel
+migrate-1  | created  desertrose   general-hospital    1.2s
+migrate-1  | code     eastgate     written to sandbox/.codes/eastgate.txt (expires 2027-01-31) - share it with the client once, over a separate channel
+migrate-1  | created  eastgate     specialty-clinic    0.9s
+migrate-1  | code     lakeshore    written to sandbox/.codes/lakeshore.txt (expires 2027-01-31) - share it with the client once, over a separate channel
+migrate-1  | created  lakeshore    fresh-setup         0.2s
+migrate-1  | code     rehearsal    written to sandbox/.codes/rehearsal.txt (expires 2027-03-31) - share it with the client once, over a separate channel
+migrate-1  | created  rehearsal    general-hospital    1.0s
+migrate-1  | init: done
+dbsetup-1  | Nonqualified transactions are being rolled back. Estimated rollback completion: 0%.
+dbsetup-1  | Nonqualified transactions are being rolled back. Estimated rollback completion: 100%.
+dbsetup-1  | Database MediTwist ready
+dbsetup-1  | Changed database context to 'master'.
+dbsetup-1  | Changed database context to 'MediTwist'.
+dbsetup-1  | Logins and users ready
+
+## docker compose ps
+SERVICE   IMAGE                                        STATUS                    PORTS
+app       meditwist-sandbox:latest                     Up 14 seconds             8080/tcp
+db        mcr.microsoft.com/mssql/server:2022-latest   Up 33 seconds (healthy)   1433/tcp
+proxy     caddy:2-alpine                               Up 14 seconds             0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp, 443/udp, 2019/tcp
+
+## image
+IMAGE                      ID             DISK USAGE   CONTENT SIZE   EXTRA
+meditwist-sandbox:latest   f782672b2d6c        394MB          112MB   U    
+
+## Operator commands against the running stack, 2026-12-04T16:27:08Z
+
+$ ./sandbox.sh status
+NAME                        IMAGE                                        COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+meditwist-sandbox-app-1     meditwist-sandbox:latest                     "dotnet /app/MediTwi…"   app       3 minutes ago   Up 2 minutes             8080/tcp
+meditwist-sandbox-db-1      mcr.microsoft.com/mssql/server:2022-latest   "/opt/mssql/bin/laun…"   db        3 minutes ago   Up 3 minutes (healthy)   1433/tcp
+meditwist-sandbox-proxy-1   caddy:2-alpine                               "caddy run --config …"   proxy     3 minutes ago   Up 2 minutes             0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp, 443/udp, 2019/tcp
+code         status    template          expires     last reset        last entered      feedback
+desertrose   Active    general-hospital  2027-01-31                    2026-12-04 16:27  0
+eastgate     Active    specialty-clinic  2027-01-31                                      0
+harbourview  Active    general-hospital  2027-01-31                                      0
+lakeshore    Active    fresh-setup       2027-01-31                                      0
+rehearsal    Active    general-hospital  2027-03-31                                      0
+saffron      Active    general-hospital  2027-01-31                                      0
+
+$ ./sandbox.sh reset harbourview
+(the output line was dropped by an over-broad filter on the first run; second reset:)
+reset    harbourview in 2.2s (new tenant dd8d4687-9d21-40fb-97c4-c104d765e4b0; the old tenant is suspended, nothing deleted)
+
+$ ./sandbox.sh rotate eastgate
+code     eastgate     written to sandbox/.codes/eastgate.txt (expires 2027-01-31) - share it with the client once, over a separate channel
+
+$ ./sandbox.sh extend saffron 2027-02-28
+extended saffron to 2027-02-28
+
+$ ./sandbox.sh status
+NAME                        IMAGE                                        COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+meditwist-sandbox-app-1     meditwist-sandbox:latest                     "dotnet /app/MediTwi…"   app       3 minutes ago   Up 2 minutes             8080/tcp
+meditwist-sandbox-db-1      mcr.microsoft.com/mssql/server:2022-latest   "/opt/mssql/bin/laun…"   db        3 minutes ago   Up 3 minutes (healthy)   1433/tcp
+meditwist-sandbox-proxy-1   caddy:2-alpine                               "caddy run --config …"   proxy     3 minutes ago   Up 2 minutes             0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp, 443/udp, 2019/tcp
+code         status    template          expires     last reset        last entered      feedback
+desertrose   Active    general-hospital  2027-01-31                    2026-12-04 16:27  0
+eastgate     Active    specialty-clinic  2027-01-31                                      0
+harbourview  Active    general-hospital  2027-01-31  2026-12-04 16:27                    0
+lakeshore    Active    fresh-setup       2027-01-31                                      0
+rehearsal    Active    general-hospital  2027-03-31                                      0
+saffron      Active    general-hospital  2027-02-28                                      0
+
+$ docker inspect app (user, read-only root, capabilities)
+User=app ReadonlyRootfs=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true]
