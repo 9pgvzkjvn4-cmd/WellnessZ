@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartTaxOnInvestment</title>
+<meta name="description" content="Persona-based investment tax calculator, portfolio manager and policy research tool: how much of each $1 goes to tax by exit year.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE work: a money tool held to a financial newspaper's graphics desk
+   IDEA a broker's contract note: every cent of $1 accounted for, line by line, tax in red ink
+   PICTURE where $1 ends up: one large ruled bar (real value, inflation, tax) plus the exit-year timeline
+   COLOUR stone ground, black ink, brick red for tax, white panels; night #171513
+   TYPE Schibsted Grotesk throughout, weights 400/600/800
+   LAYOUT persona inputs left, live result right on a laptop; on a phone: title, picture, inputs, with a slim sticky result bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211f1c);--ink:light-dark(#151412,#f1eee8);
+--mute:light-dark(#5d5850,#aaa49a);--rule:light-dark(#cfcac2,#3a3732);--rule2:light-dark(#151412,#f1eee8);
+--brick:light-dark(#c8371e,#ff6a4d);--brick2:light-dark(#e2826f,#c4553f);--brick3:light-dark(#f0b8aa,#8c3a2a);
+--infl:light-dark(#b7b0a5,#5e5850);--net:light-dark(#151412,#f1eee8);--ok:light-dark(#2f6b3a,#7cc48a);--warn:light-dark(#9a5b00,#f0b45a);
+--chip:light-dark(#f3f1ed,#2b2925);--focus:light-dark(#1d4ed8,#8ab4ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.4vw,44px);font-weight:800}
+h2{font-size:24px;font-weight:800}
+h3{font-size:17px;font-weight:700}
+p{margin:.4em 0}
+a{color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px max(2.5vw,16px);border-bottom:2px solid var(--rule2);background:var(--bg);position:sticky;top:0;z-index:20}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
+.brand b{color:var(--brick)}
+.tabs{display:flex;gap:2px;overflow-x:auto;flex:1 1 420px}
+.tabs a{flex:none;text-decoration:none;padding:10px 10px;border-bottom:3px solid transparent;font-weight:600;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--brick)}
+.tabs a:hover{color:var(--ink)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:none}
+.toolbar select{max-width:210px}
+.wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:0;max-width:1480px;margin:0 auto}
+.persona{border-right:1px solid var(--rule);padding:18px max(1.5vw,16px) 40px;position:sticky;top:69px;align-self:start;max-height:calc(100vh - 69px);overflow-y:auto}
+.main{padding:22px max(2.5vw,16px) 60px}
+.field{margin:0 0 16px}
+.field>label,.lbl{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.hint{color:var(--mute);font-size:13px;margin-top:4px}
+select,input[type=number],input[type=text],input[type=search],textarea{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--panel)}
+textarea{min-height:200px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{min-height:40px;padding:8px 12px;border:1px solid var(--rule);background:var(--panel);border-radius:6px;cursor:pointer;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover,.seg button:hover{border-color:var(--ink)}
+.btn.primary{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:34px;padding:4px 10px;font-size:13px}
+.assets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.assets button{text-align:left;min-height:52px;padding:6px 10px;line-height:1.2}
+.assets button small{display:block;font-weight:400;font-size:12px;opacity:.75}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--rule);font-size:13px;font-weight:600}
+.statusbox{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--ink);padding:10px 12px;border-radius:6px;margin:-4px 0 16px;font-size:14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--brick);background:transparent}
+.switch{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px}
+.switch input{width:20px;height:20px;accent-color:var(--brick)}
+.view[hidden]{display:none}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:14px}
+.lead .sub{color:var(--mute);margin-top:8px;max-width:70ch}
+.verdict{font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.verdict.feasible{color:var(--ok)}.verdict.caution{color:var(--warn)}.verdict.blocked{color:var(--brick)}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px 18px}
+.dollar{margin:4px 0 6px}
+.dbar{position:relative;display:flex;height:76px;border:2px solid var(--rule2);border-radius:4px;overflow:hidden;background:var(--panel)}
+.dbar>div{height:100%;transition:width .35s ease;position:relative}
+.seg-net{background:var(--net)}
+.seg-infl{background:repeating-linear-gradient(135deg,var(--infl) 0 6px,transparent 6px 11px)}
+.seg-tax{background:var(--brick)}
+.seg-tax2{background:var(--brick2)}
+.seg-tax3{background:var(--brick3)}
+.dmark{position:absolute;top:-8px;bottom:-8px;width:0;border-left:2px dashed var(--brick);z-index:2}
+.dscale{position:relative;height:22px;font-size:13px;color:var(--mute)}
+.dscale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:2px}
+.legend b{font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--rule2);border-bottom:1px solid var(--rule);margin:18px 0}
+.kpi{padding:12px 12px 12px 14px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.kpi:nth-child(4n){border-right:0}
+.kpi:nth-child(4n+1){padding-left:0}
+.kpi:nth-last-child(-n+4){border-bottom:0}
+.kpi .v{font-size:clamp(22px,2.2vw,30px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.kpi .k{font-size:13px;color:var(--mute);font-weight:600}
+.kpi .d{font-size:13px;color:var(--mute)}
+.kpi.tax .v{color:var(--brick)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig.short{min-height:240px}
+svg text{font-size:13px;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+svg .lab{fill:var(--ink);font-weight:700}
+svg .labr{fill:var(--brick);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700;border-bottom:2px solid var(--rule2)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.total td{border-top:2px solid var(--rule2);font-weight:800}
+tr.taxrow td.n{color:var(--brick)}
+tr.clickable{cursor:pointer}
+tr.clickable:hover td{background:var(--chip)}
+tr.sel td{background:var(--chip);font-weight:700}
+.scroll{overflow-x:auto}
+.rule{color:var(--mute);font-size:13px}
+.flags{list-style:none;padding:0;margin:0}
+.flags li{padding:9px 0 9px 28px;border-bottom:1px solid var(--rule);position:relative;font-size:14px}
+.flags li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--mute)}
+.flags li.warn::before{background:var(--warn)}
+.flags li.block::before{background:var(--brick);border-radius:2px}
+.flags li.block{font-weight:700}
+.hbars .r{display:grid;grid-template-columns:minmax(7em,11em) minmax(0,1fr) 5.2em 5.2em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px;cursor:pointer}
+.hbars .r:hover{background:var(--chip)}
+.hbars .r.sel{background:var(--chip);font-weight:700}
+.hbars .r.head{cursor:default;font-size:13px;color:var(--mute);font-weight:700;border-bottom:2px solid var(--rule2)}
+.hbars .r.head:hover{background:none}
+.hbars .track{display:flex;height:18px;background:transparent}
+.hbars .track>div{height:100%}
+.hbars .n{text-align:right;white-space:nowrap}
+.hbars .x{opacity:.45}
+.tag{font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;border:1px solid currentColor;margin-left:6px;white-space:nowrap}
+.tag.caution{color:var(--warn)}.tag.blocked{color:var(--brick)}.tag.feasible{color:var(--ok)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;font-size:14px}
+.card h3{font-size:15px;margin-bottom:6px}
+mark{background:var(--brick3);color:inherit;padding:0 2px}
+details{border-top:1px solid var(--rule);padding:10px 0}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+.section{margin-top:28px}
+.section>h2{margin-bottom:10px}
+.muted{color:var(--mute)}
+.small{font-size:13px}
+.disclaimer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule);margin-top:36px;padding-top:12px;max-width:100ch}
+.sticky-result{display:none}
+.alloc{display:flex;height:28px;border:1px solid var(--rule2);border-radius:4px;overflow:hidden;margin:6px 0}
+.alloc>div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden}
+.a-growth{background:var(--ink);color:var(--bg)!important}.a-def{background:#7d766c}.a-cash{background:var(--infl);color:var(--ink)!important}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.inline select,.inline input{width:auto;flex:1 1 140px}
+@media (prefers-reduced-motion:reduce){.dbar>div{transition:none}}
+@media (max-width:1100px){.grid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(n){border-right:1px solid var(--rule);padding-left:14px;border-bottom:1px solid var(--rule)}.kpi:nth-child(2n){border-right:0}.kpi:nth-child(2n+1){padding-left:0}.kpi:nth-last-child(-n+2){border-bottom:0}}
+@media (max-width:900px){
+.wrap{grid-template-columns:minmax(0,1fr)}
+.persona{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule);order:2}
+.main{order:1}
+.top{position:static}
+.sticky-result{display:flex;position:sticky;top:0;z-index:15;background:var(--ink);color:var(--bg);padding:8px 16px;gap:14px;font-size:14px;flex-wrap:wrap;justify-content:space-between}
+.sticky-result b{color:var(--brick3)}
+}
+@media (max-width:600px){
+table{font-size:13px}th,td{padding:6px 4px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;font-weight:600}
+.hbars .r{grid-template-columns:minmax(6em,8em) minmax(0,1fr) 4.4em}
+.hbars .r>.n:last-child{display:none}
+.lead{grid-template-columns:minmax(0,1fr)}
+.dbar{height:58px}
+.assets{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media print{.top,.persona,.sticky-result{display:none}.wrap{display:block}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">SmartTax<b>On</b>Investment</div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#calculator">Calculator</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#compare">Compare options</a>
+    <a href="#portfolio">Portfolio manager</a>
+    <a href="#research">Research</a>
+    <a href="#assumptions">Assumptions</a>
+  </nav>
+  <div class="toolbar">
+    <label class="sr" for="preset" style="position:absolute;left:-9999px">Example persona</label>
+    <select id="preset" aria-label="Example persona" style="width:auto;min-width:220px"></select>
+    <button class="btn sm ghost" id="copyLink" type="button">Copy scenario</button>
+  </div>
+</header>
+<div class="sticky-result" id="stickyResult" aria-live="polite"></div>
+
+<div class="wrap">
+  <aside class="persona" aria-label="Investor persona">
+    <h2 style="margin-bottom:14px">Investor persona</h2>
+    <div class="field"><label for="cit">Citizenship</label><select id="cit"></select></div>
+    <div class="field"><label for="res">Country of residence (tax home)</label><select id="res"></select></div>
+    <div class="field"><label for="mkt">Market to invest in</label><select id="mkt"></select>
+      <div class="seg" style="margin-top:6px"><button type="button" class="btn sm" id="mktHome">Home market</button><button type="button" class="btn sm" id="mktCit">Citizenship market</button></div></div>
+    <div class="statusbox" id="statusBox"></div>
+    <div class="field"><span class="lbl">Investor category</span><div class="seg" id="status"></div><div class="hint" id="statusHint"></div></div>
+    <div class="field" id="wrapField"><span class="lbl">Wrapper type</span><div class="seg" id="wrapper">
+      <button type="button" data-v="free">Tax-free growth</button><button type="button" data-v="deferred">Tax-deferred</button></div>
+      <div class="hint">Tax-free: ISA, Roth IRA, TFSA, NISA style. Tax-deferred: gains taxed as income on withdrawal.</div></div>
+    <div class="field"><span class="lbl">Income bracket</span><div class="seg" id="band">
+      <button type="button" data-v="0">Lower</button><button type="button" data-v="1">Middle</button><button type="button" data-v="2">Top</button></div>
+      <div class="hint">Used where rates depend on income (e.g. US 0/15/20%, UK 18/24%).</div></div>
+    <div class="field"><span class="lbl">Risk profile</span><div class="seg" id="risk">
+      <button type="button" data-v="conservative">Conservative</button><button type="button" data-v="moderate">Moderate</button><button type="button" data-v="aggressive">Aggressive</button></div></div>
+    <div class="field"><span class="lbl">Asset class</span><div class="assets" id="asset"></div></div>
+    <div class="field"><label for="years">Exit after <b id="yearsOut"></b></label>
+      <input type="range" id="years" min="1" max="30" step="1">
+      <div class="hint" id="horizonHint"></div></div>
+    <div class="field"><label for="amount">Amount for the tax note</label><input type="number" id="amount" min="1" step="100" inputmode="decimal">
+      <div class="hint">Figures are per $1; this scales the note and portfolio. $1 means one unit of your home currency.</div></div>
+    <div class="field"><label class="switch"><input type="checkbox" id="treaty"> Claim double-tax treaty relief (W-8BEN / TRC)</label><div class="hint">Untick when no treaty exists between your home and the market (e.g. Singapore and the US).</div></div>
+    <button type="button" class="btn ghost sm" id="reset">Reset persona</button>
+  </aside>
+
+  <main class="main">
+    <!-- CALCULATOR -->
+    <section class="view" id="v-calculator" aria-labelledby="calcTitle">
+      <div class="lead">
+        <div><h1 id="calcTitle"></h1><p class="sub" id="calcSub"></p></div>
+        <span class="verdict" id="verdict"></span>
+      </div>
+      <div class="panel">
+        <h3 id="barTitle">Where $1 ends up at exit</h3>
+        <div class="dollar"><div class="dscale" id="dscaleTop"></div><div class="dbar" id="dbar"></div><div class="dscale" id="dscale"></div></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="panel">
+        <h3>Value of $1 by exit year</h3>
+        <p class="rule">Before tax, after all taxes, and after tax in today&rsquo;s money. The marker is your exit year; click the chart to move it.</p>
+        <div class="fig" id="tlFig"><svg role="img" aria-label="Timeline of $1 by exit year"></svg></div>
+      </div>
+      <div class="grid2 section">
+        <div class="panel">
+          <h3>Contract note per $1</h3>
+          <p class="rule" id="noteRule"></p>
+          <div class="scroll"><table id="note"></table></div>
+        </div>
+        <div class="panel">
+          <h3>Feasibility and rules that apply</h3>
+          <ul class="flags" id="flags"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="view" id="v-timeline" hidden aria-labelledby="tlTitle">
+      <div class="lead"><div><h1 id="tlTitle"></h1><p class="sub" id="tlSub"></p></div></div>
+      <div class="grid2">
+        <div class="panel"><h3>Share of $1 paid as tax, by exit year</h3><p class="rule">Brick: tax as % of the $1 invested. Black: effective rate on the gain. Grey: purchasing power lost to inflation.</p>
+          <div class="fig" id="taxFig"><svg role="img" aria-label="Tax share by exit year"></svg></div></div>
+        <div class="panel"><h3>Money depreciation</h3><p class="rule" id="deprRule"></p>
+          <div class="fig short" id="deprFig"><svg role="img" aria-label="Purchasing power of $1"></svg></div></div>
+      </div>
+      <div class="section"><h2>Year by year for the chosen exit</h2>
+        <div class="scroll"><table id="ytable" class="stack"></table></div></div>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="view" id="v-compare" hidden aria-labelledby="cmpTitle">
+      <div class="lead"><div><h1 id="cmpTitle"></h1><p class="sub">Same persona, asset and exit year in every market the report covers. Bars show what $1 becomes in today&rsquo;s money; brick is tax. Click a row to switch market.</p></div>
+        <div class="inline"><label class="small" for="cmpSort">Sort by</label><select id="cmpSort"><option value="real">Real value kept</option><option value="tax">Least tax</option><option value="eff">Lowest effective rate</option></select></div></div>
+      <div class="panel hbars" id="mktBars"></div>
+      <div class="section"><h2 id="assetCmpTitle"></h2>
+        <div class="panel hbars" id="assetBars"></div></div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="view" id="v-portfolio" hidden aria-labelledby="pfTitle">
+      <div class="lead"><div><h1 id="pfTitle"></h1><p class="sub" id="pfSub"></p></div></div>
+      <div class="panel">
+        <div class="inline" style="margin-bottom:10px">
+          <label class="small" for="pfName">Portfolio</label><input type="text" id="pfName" style="flex:2 1 200px">
+          <label class="small" for="pfAmount">Amount</label><input type="number" id="pfAmount" min="1" step="1000" inputmode="decimal">
+        </div>
+        <div class="inline" style="margin-bottom:12px">
+          <button class="btn primary" type="button" id="pfModel">Apply model allocation</button>
+          <button class="btn" type="button" id="pfAdd">Add holding</button>
+          <button class="btn" type="button" id="pfSave">Save</button>
+          <button class="btn" type="button" id="pfCsv">Copy CSV</button>
+          <button class="btn" type="button" id="pfJson">Download JSON</button>
+          <label class="btn" for="pfImport" style="display:inline-flex;align-items:center">Import JSON<input type="file" id="pfImport" accept="application/json,.json" hidden></label>
+        </div>
+        <div class="scroll"><table id="pfTable"></table></div>
+      </div>
+      <div class="grid2 section">
+        <div class="panel"><h3>Allocation against the Part C.3 range</h3><div id="pfAlloc"></div></div>
+        <div class="panel"><h3>Saved portfolios</h3><div id="pfSaved"></div></div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="view" id="v-research" hidden aria-labelledby="rsTitle">
+      <div class="lead"><div><h1 id="rsTitle">Policy research</h1><p class="sub">Country chapters, persona playbook and asset guides from the Global &amp; Local Investor Policy Report, December 2026 edition.</p></div></div>
+      <div class="panel">
+        <div class="inline"><label class="small" for="rsSearch">Search all countries</label><input type="search" id="rsSearch" placeholder="e.g. withholding, ISA, crypto, exit tax" style="flex:3 1 260px"></div>
+        <div id="rsHits"></div>
+      </div>
+      <div class="section"><h2 id="pbTitle"></h2><div id="playbook"></div></div>
+      <div class="section"><div class="inline" style="margin-bottom:10px"><h2 style="flex:none;margin-right:8px">Country chapter</h2><select id="rsCountry" style="max-width:320px"></select></div>
+        <div class="cards" id="chapter"></div></div>
+      <div class="section"><h2>Compare countries side by side</h2>
+        <div class="inline" style="margin-bottom:10px"><select id="cmpA"></select><select id="cmpB"></select><select id="cmpC"></select></div>
+        <div class="scroll"><table id="cmpTable" class="stack"></table></div></div>
+      <div class="section"><h2>Asset-class guides</h2><div id="assetGuides"></div></div>
+      <div class="section"><h2>Cross-border tax mechanics</h2><div class="cards" id="crossBorder"></div></div>
+      <div class="section"><h2>The universal investment process</h2><div class="scroll"><table id="process" class="stack"></table></div>
+        <p class="small"><b>Red flags of investment fraud:</b> <span id="redFlags"></span></p></div>
+    </section>
+
+    <!-- ASSUMPTIONS -->
+    <section class="view" id="v-assumptions" hidden aria-labelledby="asTitle">
+      <div class="lead"><div><h1 id="asTitle">Assumptions, method and sources</h1><p class="sub">Tax rules come from the report. Returns, inflation and currency drift are assumptions you can change; every chart updates.</p></div>
+        <button class="btn" type="button" id="asReset">Reset all assumptions</button></div>
+      <div class="grid2">
+        <div class="panel"><h3>Expected real return by asset class (% a year, after fees)</h3><div class="scroll"><table id="asReturns"></table></div></div>
+        <div class="panel"><h3>Method</h3>
+          <ol class="small" style="padding-left:18px;margin:0">
+            <li>$1 buys the asset in the market country, less any purchase tax (e.g. UK 0.5% stamp duty).</li>
+            <li>It earns the real return plus the market&rsquo;s inflation, split into income and price growth.</li>
+            <li>Income is taxed yearly: source withholding, then home tax with a foreign tax credit, then any citizenship top-up. Net income is reinvested.</li>
+            <li>Annual value taxes apply where the report describes them: Netherlands Box 3, Swiss wealth tax, Italy IVAFE, Sweden ISK, NZ FIF, Irish 8-year deemed disposal.</li>
+            <li>The market currency drifts against your home currency by the difference in their depreciation against the USD (purchasing-power parity by default).</li>
+            <li>At exit: sale tax, source capital-gains tax, home capital-gains tax (long or short term by holding period, credit for source tax), citizenship top-up; wrappers follow their withdrawal rule.</li>
+            <li>Money depreciation divides the result by your home inflation index to show today&rsquo;s purchasing power.</li>
+          </ol>
+          <p class="small">Simplifications: annual allowances and exemptions (e.g. UK &pound;3,000, India &#8377;1.25 lakh) are ignored because they do not scale to $1; losses, surcharges on very high incomes and state or local taxes are not modelled.</p></div>
+      </div>
+      <div class="section panel"><h3>Inflation and currency drift by country</h3><p class="rule">Currency drift is the annual depreciation against the US dollar (negative means it strengthens). Defaults follow relative purchasing-power parity with US inflation, so inflation alone does not favour a market; override either column to test a view.</p>
+        <div class="scroll"><table id="asCountries"></table></div></div>
+      <div class="section panel"><h3>Tax table for one country</h3>
+        <div class="inline" style="margin-bottom:8px"><select id="asTaxCountry" style="max-width:300px"></select><button class="btn" type="button" id="asTaxApply">Apply edits</button><button class="btn ghost" type="button" id="asTaxReset">Restore report values</button></div>
+        <p class="rule" id="asEst"></p>
+        <textarea id="asTaxJson" spellcheck="false" aria-label="Tax table JSON"></textarea></div>
+      <div class="section"><h2>Official sources (report appendix)</h2><div class="scroll"><table id="sources" class="stack"></table></div></div>
+    </section>
+
+    <p class="disclaimer">Educational use only. This tool applies the Global &amp; Local Investor Policy Report (December 2026), which summarises publicly available rules. It is not investment, tax or legal advice and does not consider your personal circumstances. Rates change often; items marked verify were in flux. Confirm with the official source and a licensed professional. No return is guaranteed; projected values are illustrations from your assumptions.</p>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/*
+ * SmartTaxOnInvestment – tax parameter table.
+ *
+ * Primary source: "Global & Local Investor Policy Report", Edition December 2026, Part D (country chapters).
+ * Every rate is a percentage. Arrays of three are [lower, middle, top] income brackets for a resident individual;
+ * a single number means the rate does not depend on income.
+ *
+ * Fields
+ *   eqLT / eqST   capital-gains rate on listed shares held at least / less than ltY years (ltY 0 = no distinction)
+ *   div / int     dividend and interest/ordinary-income rate for a resident individual
+ *   divForeign    rate on foreign dividends when it differs from domestic (e.g. no franking credit)
+ *   crypto        { rate } | { cgt:true } (same as shares) | { banned:true } | { rate, zeroAfterYears } | { rate, zeroUntilYear }
+ *   nr            what the MARKET country charges a non-resident: cgt (listed shares), div (statutory WHT),
+ *                 treaty (typical treaty WHT with W-8BEN / TRC), int (WHT on interest)
+ *   tx            transaction taxes in the MARKET: { buy:{asset:%}, sell:{asset:%} } on gross value
+ *   corp          corporate/entity rate used for the "Trust / company / entity" category
+ *   assets        per-asset overrides for residents (funds exit tax, gold holding period, etc.)
+ *   annual        annual tax on value for residents: { growth:%, savings:% } (deemed-return or wealth taxes)
+ *   foreign       residence rate on FOREIGN-market returns when it differs ({ gain, inc })
+ *   foreignAnnual annual % of value on foreign financial assets (e.g. Italy IVAFE)
+ *   isk           annual % of value inside the national tax wrapper (Sweden ISK) for the retirement category
+ *   fif           New Zealand foreign investment fund rule (5% fair dividend rate on foreign shares)
+ *   realGains     only the inflation-adjusted gain is taxed (Israel)
+ *   citizenTax    taxes its citizens wherever they live (United States)
+ *   exitTax       departure / deemed-disposal tax on emigration
+ *   controls      { level: none|limit|restricted, note } outbound capital controls for residents
+ *   access        note on the route a foreign investor uses to enter the market
+ *   infl          ASSUMPTION (not from the report): expected inflation %; currency drift is derived from it (PPP)
+ *   est           fields whose numbers are illustrative estimates where the report says "marginal rate",
+ *                 "verify" or gives no figure. They are editable in the Assumptions tab.
+ */
+(function (root) {
+  const C = {
+    US: { eqLT: [0, 15, 23.8], eqST: [12, 24, 40.8], ltY: 1, div: [0, 15, 23.8], int: [12, 24, 40.8],
+      crypto: { cgt: true }, nr: { cgt: 0, div: 30, treaty: 15, int: 0 }, corp: 21,
+      assets: { gold: { lt: [15, 28, 31.8] } },
+      citizenTax: true, exitTax: true, controls: { level: 'none', note: 'No capital controls.' },
+      access: 'Open access through US or international brokers; file W-8BEN for treaty withholding.',
+      infl: 2.6, est: ['eqST', 'int', 'nr.int', 'assets.gold'] },
+    CA: { eqLT: [10, 15.5, 26.8], eqST: [10, 15.5, 26.8], ltY: 0, div: [0, 20, 39.3], int: [20, 31, 53.5],
+      divForeign: [20, 31, 53.5], crypto: { cgt: true }, nr: { cgt: 0, div: 25, treaty: 15, int: 0 }, corp: 26.5,
+      exitTax: true, controls: { level: 'none', note: 'No capital controls; Form T1135 above C$100,000 of foreign property.' },
+      access: 'Open; TSX, TSX Venture, Cboe Canada.', infl: 2.2, est: ['eqLT', 'eqST', 'div', 'int', 'corp'] },
+    MX: { eqLT: 10, eqST: 10, ltY: 0, div: 10, int: [10, 20, 30], crypto: { rate: [10, 20, 35] },
+      nr: { cgt: 10, div: 10, treaty: 10, int: 10 }, corp: 30,
+      controls: { level: 'none', note: 'No capital controls; SIC lets residents buy listed foreign securities locally.' },
+      access: 'Listed shares via authorised brokers (casas de bolsa); CETES via cetesdirecto.', infl: 4,
+      est: ['int', 'crypto', 'nr.int'] },
+    BR: { eqLT: 15, eqST: 15, ltY: 0, div: [0, 0, 10], int: 15, crypto: { rate: 15 },
+      nr: { cgt: 0, div: 10, treaty: 10, int: 15 }, corp: 34,
+      assets: { bonds: { incByYears: [[0.5, 22.5], [1, 20], [2, 17.5], [99, 15]] }, cash: { incByYears: [[0.5, 22.5], [1, 20], [2, 17.5], [99, 15]] } },
+      foreign: { gain: 15, inc: 15 },
+      controls: { level: 'limit', note: 'Residents may invest abroad; declare foreign assets to Banco Central (CBE) above thresholds; offshore income taxed at 15% annually (2024 law).' },
+      access: 'Foreign investors register under CVM Resolution 13 via a local representative and custodian.', infl: 4.5,
+      est: ['div', 'nr.div'] },
+    GB: { eqLT: [18, 24, 24], eqST: [18, 24, 24], ltY: 0, div: [10.75, 35.75, 39.35], int: [20, 40, 45], crypto: { cgt: true },
+      nr: { cgt: 0, div: 0, treaty: 0, int: 20 }, corp: 25, tx: { buy: { equities: 0.5 } },
+      controls: { level: 'none', note: 'No capital controls; offshore funds without reporting-fund status taxed as income on disposal.' },
+      access: 'Open; London Stock Exchange (Main Market, AIM), gilts via the DMO.', infl: 3.2, est: ['int', 'nr.int'] },
+    IE: { eqLT: 33, eqST: 33, ltY: 0, div: [24, 44, 52], int: 33, crypto: { cgt: true },
+      nr: { cgt: 0, div: 25, treaty: 15, int: 20 }, corp: 25,
+      assets: { funds: { gain: 38, inc: 38, deemedEvery: 8 } },
+      controls: { level: 'none', note: 'No controls; offshore fund rules apply.' }, access: 'Euronext Dublin; EU markets.',
+      infl: 2.2, est: ['div', 'nr.int', 'corp'] },
+    DE: { eqLT: 26.375, eqST: 26.375, ltY: 0, div: 26.375, int: 26.375,
+      crypto: { rate: [14, 42, 47.5], zeroAfterYears: 1 }, nr: { cgt: 0, div: 26.375, treaty: 15, int: 0 }, corp: 29.9,
+      assets: { funds: { gain: 18.46, inc: 26.375 } },
+      controls: { level: 'none', note: 'No controls; foreign funds taxed under the Investment Tax Act.' },
+      access: 'Xetra/Frankfurt and regional exchanges.', infl: 2.2, est: ['crypto', 'corp'] },
+    FR: { eqLT: 31.4, eqST: 31.4, ltY: 0, div: 31.4, int: 31.4, crypto: { rate: 30 },
+      nr: { cgt: 0, div: 12.8, treaty: 12.8, int: 0 }, corp: 25,
+      controls: { level: 'none', note: 'No controls; foreign accounts declared annually (form 3916).' },
+      access: 'Euronext Paris.', infl: 1.5, est: ['eqLT', 'eqST', 'div', 'int'] },
+    NL: { eqLT: 0, eqST: 0, ltY: 0, div: 0, int: 0, crypto: { rate: 0 },
+      annual: { growth: 2.12, savings: 0.52 },
+      nr: { cgt: 0, div: 15, treaty: 15, int: 0 }, corp: 25.8,
+      controls: { level: 'none', note: 'No controls.' }, access: 'Euronext Amsterdam.', infl: 2.8,
+      est: ['annual', 'corp'] },
+    CH: { eqLT: 0, eqST: 0, ltY: 0, div: [20, 30, 40], int: [20, 30, 40], crypto: { rate: 0 },
+      annual: { growth: 0.3, savings: 0.3 },
+      nr: { cgt: 0, div: 35, treaty: 15, int: 35 }, corp: 14.6,
+      controls: { level: 'none', note: 'No controls.' }, access: 'SIX Swiss Exchange, BX Swiss.', infl: 0.6,
+      est: ['div', 'int', 'annual', 'corp'] },
+    ES: { eqLT: [19, 23, 30], eqST: [19, 23, 30], ltY: 0, div: [19, 23, 30], int: [19, 23, 30], crypto: { cgt: true },
+      nr: { cgt: 19, cgtTreaty: 0, div: 19, treaty: 15, int: 19 }, corp: 25,
+      controls: { level: 'none', note: 'Modelo 720 foreign asset declaration.' }, access: 'BME (SIX group).', infl: 2.5,
+      est: ['nr.cgtTreaty'] },
+    IT: { eqLT: 26, eqST: 26, ltY: 0, div: 26, int: 26, crypto: { rate: 33 },
+      assets: { bonds: { inc: 12.5, gain: 12.5 } }, foreignAnnual: 0.2,
+      nr: { cgt: 0, div: 26, treaty: 15, int: 26 }, corp: 24,
+      controls: { level: 'none', note: 'Quadro RW foreign asset reporting; IVAFE tax on foreign financial assets.' },
+      access: 'Euronext Milan, MOT bond market.', infl: 1.8, est: ['foreignAnnual', 'nr.int'] },
+    SE: { eqLT: 30, eqST: 30, ltY: 0, div: 30, int: 30, crypto: { rate: 30 }, isk: 1.07,
+      nr: { cgt: 0, div: 30, treaty: 15, int: 0 }, corp: 20.6,
+      controls: { level: 'none', note: 'No controls.' }, access: 'Nasdaq Stockholm.', infl: 1.5, est: ['isk', 'corp'] },
+    AE: { eqLT: 0, eqST: 0, ltY: 0, div: 0, int: 0, crypto: { rate: 0 },
+      nr: { cgt: 0, div: 0, treaty: 0, int: 0 }, corp: 9,
+      controls: { level: 'none', note: 'No controls; residents may still be taxable by their country of citizenship (e.g. US citizens).' },
+      access: 'DFM, ADX, Nasdaq Dubai; foreign-ownership limits per company.', infl: 2.2, est: [] },
+    SA: { eqLT: 0, eqST: 0, ltY: 0, div: 0, int: 0, crypto: { rate: 0, restricted: true },
+      nr: { cgt: 0, div: 5, treaty: 5, int: 5 }, corp: 20,
+      controls: { level: 'none', note: 'No significant controls.' },
+      access: 'QFI regime, swaps, ETFs and progressively broader direct access; foreign-ownership limits per company.',
+      infl: 2, est: ['eqLT', 'nr.int', 'corp'], note: 'Saudi and GCC nationals pay zakat (2.5% on zakat base) instead of income tax; non-GCC foreigners may face income tax on some gains (verify).' },
+    ZA: { eqLT: [10.4, 14.4, 18], eqST: [10.4, 14.4, 18], ltY: 0, div: 20, int: [26, 36, 45], crypto: { cgt: true },
+      nr: { cgt: 0, div: 20, treaty: 15, int: 15 }, corp: 27,
+      controls: { level: 'limit', note: 'Exchange control: single discretionary allowance and foreign investment allowance per adult per year via SARB authorised dealers.' },
+      access: 'JSE, A2X.', infl: 4.5, est: ['eqLT', 'eqST', 'int'] },
+    NG: { eqLT: [15, 21, 25], eqST: [15, 21, 25], ltY: 0, div: 10, int: 10, crypto: { rate: [15, 21, 25] },
+      nr: { cgt: 10, div: 10, treaty: 7.5, int: 10 }, corp: 30,
+      controls: { level: 'limit', note: 'FX availability historically constrained; CBN reforms ongoing.' },
+      access: 'Foreign portfolio investors need a Certificate of Capital Importation (CCI) to repatriate.', infl: 20,
+      est: ['eqLT', 'eqST', 'crypto', 'nr.cgt', 'nr.treaty'] },
+    KE: { eqLT: 15, eqST: 15, ltY: 0, div: 5, int: 15, crypto: { rate: 15 },
+      assets: { bonds: { inc: 0 } },
+      nr: { cgt: 15, div: 15, treaty: 10, int: 15 }, corp: 30,
+      controls: { level: 'none', note: 'Liberal regime.' }, access: 'Nairobi Securities Exchange; DhowCSD for government securities.',
+      infl: 5, est: ['int', 'crypto', 'nr.div', 'nr.treaty', 'nr.cgt'] },
+    IN: { eqLT: [13, 13, 14.95], eqST: [20.8, 20.8, 23.92], ltY: 1, div: [5.2, 20.8, 35.88], int: [5.2, 20.8, 35.88],
+      crypto: { rate: 31.2 },
+      assets: { gold: { ltY: 2 }, realEstate: { ltY: 2 }, bonds: { gain: [5.2, 20.8, 35.88], ltY: 99 }, derivatives: { gain: [5.2, 20.8, 35.88] } },
+      nr: { cgt: { lt: 13, st: 20.8 }, div: 20.8, treaty: 15, int: 20.8, citizenCashExempt: true }, corp: 25.17,
+      controls: { level: 'limit', note: 'Liberalised Remittance Scheme: up to USD 250,000 per financial year for residents; TCS above thresholds.' },
+      access: 'NRIs via NRE/NRO accounts and the Portfolio Investment Scheme; FPIs register with SEBI via a designated depository participant.',
+      infl: 4.5, est: ['div', 'int', 'nr.treaty'] },
+    PK: { eqLT: 15, eqST: 15, ltY: 0, div: 15, int: 15, crypto: { rate: 15 },
+      nr: { cgt: 15, div: 15, treaty: 15, int: 10 }, corp: 29,
+      controls: { level: 'restricted', note: 'Foreign investment by residents restricted by SBP FX rules.' },
+      access: 'Roshan Digital Accounts for overseas Pakistanis (PSX, Naya Pakistan Certificates, property).', infl: 7,
+      est: ['int', 'crypto', 'nr.int'] },
+    BD: { eqLT: [0, 0, 15], eqST: [0, 0, 15], ltY: 0, div: 10, int: 10, crypto: { banned: true },
+      nr: { cgt: 0, div: 20, treaty: 15, int: 20 }, corp: 27.5,
+      controls: { level: 'restricted', note: 'Outbound portfolio investment by residents tightly restricted.' },
+      access: 'NRBs invest via NITA accounts and Wage Earner Development Bonds.', infl: 8.5,
+      est: ['eqLT', 'eqST', 'nr.div', 'nr.int'] },
+    SG: { eqLT: 0, eqST: 0, ltY: 0, div: 0, int: 0, crypto: { rate: 0 },
+      nr: { cgt: 0, div: 0, treaty: 0, int: 0 }, corp: 17,
+      controls: { level: 'none', note: 'No controls.' }, access: 'SGX; Singapore Savings Bonds and T-bills.', infl: 1.5, est: [] },
+    HK: { eqLT: 0, eqST: 0, ltY: 0, div: 0, int: 0, crypto: { rate: 0 },
+      nr: { cgt: 0, div: 0, treaty: 0, int: 0 }, corp: 16.5,
+      controls: { level: 'none', note: 'No controls.' }, access: 'HKEX; Stock Connect, Bond Connect, Swap Connect.', infl: 2, est: [] },
+    CN: { eqLT: 0, eqST: 0, ltY: 0, div: 0, int: 0, crypto: { banned: true },
+      assets: { equities: { incShort: 10 } },
+      foreign: { gain: 20, inc: 20 },
+      nr: { cgt: 0, div: 10, treaty: 10, int: 10 }, corp: 25,
+      controls: { level: 'restricted', note: 'Individual FX purchase quota USD 50,000 per year; outbound investment via QDII funds and Southbound Connect.' },
+      access: 'QFII/RQFII, Stock Connect, Bond Connect, CIBM Direct.', infl: 0.8, est: ['int', 'foreign', 'nr.int'] },
+    JP: { eqLT: 20.315, eqST: 20.315, ltY: 0, div: 20.315, int: 20.315, crypto: { rate: [15, 33, 55] },
+      nr: { cgt: 0, div: 15.315, treaty: 15, int: 15.315 }, corp: 30.6,
+      controls: { level: 'none', note: 'No controls.' }, access: 'Tokyo Stock Exchange; Osaka Exchange derivatives.', infl: 2.2,
+      est: ['crypto', 'corp'] },
+    KR: { eqLT: 0, eqST: 0, ltY: 0, div: [15.4, 15.4, 49.5], int: [15.4, 15.4, 49.5], crypto: { rate: 22 },
+      tx: { sell: { equities: 0.2 } }, foreign: { gain: 22 },
+      nr: { cgt: 0, div: 22, treaty: 15, int: 22 }, corp: 24,
+      controls: { level: 'none', note: 'Liberal for individuals with reporting.' },
+      access: 'KRX (KOSPI, KOSDAQ); foreign investor registration abolished 2023; omnibus accounts permitted.', infl: 2,
+      est: ['div', 'crypto', 'tx', 'foreign', 'nr.div', 'nr.int'] },
+    AU: { eqLT: [16, 19.5, 23.5], eqST: [32, 39, 47], ltY: 1, div: [3, 13, 24.3], divForeign: [32, 39, 47], int: [32, 39, 47],
+      crypto: { cgt: true }, nr: { cgt: 0, div: 30, treaty: 15, int: 10 }, corp: 30, exitTax: true,
+      controls: { level: 'none', note: 'No controls; foreign income taxable for residents.' }, access: 'ASX, Cboe Australia.', infl: 3,
+      est: ['eqLT', 'eqST', 'div', 'int', 'nr.int'] },
+    NZ: { eqLT: 0, eqST: 0, ltY: 0, div: [0, 6.9, 15.3], divForeign: [17.5, 33, 39], int: [17.5, 33, 39], crypto: { rate: [17.5, 33, 39] },
+      fif: { rate: 5, marg: [17.5, 33, 39] },
+      nr: { cgt: 0, div: 30, treaty: 15, int: 15 }, corp: 28,
+      controls: { level: 'none', note: 'No controls.' }, access: 'NZX.', infl: 2.5, est: ['div', 'int', 'crypto', 'fif.marg', 'nr.int'] },
+    ID: { eqLT: 0, eqST: 0, ltY: 0, div: 10, int: 20, crypto: { rate: 0 },
+      tx: { sell: { equities: 0.1, funds: 0.1 } }, assets: { bonds: { inc: 10 } },
+      nr: { cgt: 0, div: 20, treaty: 10, int: 20 }, corp: 22,
+      controls: { level: 'none', note: 'Liberal with reporting.' }, access: 'Indonesia Stock Exchange; foreign-ownership limits in some sectors.',
+      infl: 2.8, est: ['int', 'assets.bonds', 'crypto', 'nr.int'] },
+    MY: { eqLT: 0, eqST: 0, ltY: 0, div: [0, 0, 2], int: 0, crypto: { rate: 0 },
+      nr: { cgt: 0, div: 0, treaty: 0, int: 0 }, corp: 24,
+      controls: { level: 'none', note: 'Residents with no domestic borrowing can invest abroad freely; limits for those with borrowing.' },
+      access: 'Bursa Malaysia; open market.', infl: 2, est: ['int', 'crypto'] },
+    PH: { eqLT: 0, eqST: 0, ltY: 0, div: 10, int: 20, crypto: { rate: [15, 25, 35] },
+      tx: { sell: { equities: 0.1 } }, nr: { cgt: 0, div: 25, treaty: 15, int: 20 }, corp: 25,
+      controls: { level: 'limit', note: 'BSP rules on outward investment registration.' },
+      access: 'Philippine Stock Exchange; foreign-ownership limits in certain sectors.', infl: 3.5,
+      est: ['crypto', 'nr.div', 'nr.treaty'] },
+    TH: { eqLT: 0, eqST: 0, ltY: 0, div: 10, int: 15, crypto: { rate: [10, 25, 35], zeroUntilYear: 2029 },
+      foreign: { gain: [10, 25, 35], inc: [10, 25, 35] },
+      nr: { cgt: 0, div: 10, treaty: 10, int: 15 }, corp: 20,
+      controls: { level: 'none', note: 'Foreign-sourced income remitted to Thailand by residents taxable from 2024 (relief discussed for 2026+), verify.' },
+      access: 'Stock Exchange of Thailand; foreign-ownership limits (NVDRs give economic exposure).', infl: 1,
+      est: ['int', 'crypto', 'foreign'] },
+    VN: { eqLT: 0, eqST: 0, ltY: 0, div: 5, int: 0, crypto: { rate: 0 },
+      tx: { sell: { equities: 0.1, funds: 0.1 } }, assets: { bonds: { inc: 5 } },
+      nr: { cgt: 0, div: 5, treaty: 5, int: 5 }, corp: 20,
+      controls: { level: 'restricted', note: 'Outbound investment restricted for individuals.' },
+      access: 'HOSE, HNX, UPCoM; trading code required; foreign-ownership limits.', infl: 3.5,
+      est: ['int', 'assets.bonds', 'crypto'] },
+    IL: { eqLT: [25, 25, 30], eqST: [25, 25, 30], ltY: 0, div: [25, 25, 30], int: [25, 25, 30], crypto: { rate: [25, 25, 30] },
+      realGains: true, nr: { cgt: 0, div: 25, treaty: 15, int: 25 }, corp: 23,
+      controls: { level: 'none', note: 'No controls.' }, access: 'Tel Aviv Stock Exchange.', infl: 3, est: ['int', 'nr.int'] },
+    TR: { eqLT: 0, eqST: 0, ltY: 0, div: 15, int: 15, crypto: { rate: 0 },
+      nr: { cgt: 0, div: 15, treaty: 10, int: 10 }, corp: 25,
+      controls: { level: 'limit', note: 'Some FX conversion measures; macroprudential rules change frequently.' },
+      access: 'Borsa Istanbul; open access, high inflation and FX risk.', infl: 30,
+      est: ['int', 'crypto', 'nr.treaty', 'nr.int'] },
+    XX: { eqLT: [10, 15, 20], eqST: [20, 30, 35], ltY: 1, div: [10, 15, 25], int: [10, 20, 30], crypto: { rate: [10, 20, 30] },
+      nr: { cgt: 0, div: 15, treaty: 10, int: 10 }, corp: 25,
+      controls: { level: 'none', note: 'Check capital controls and foreign-asset reporting obligations.' },
+      access: 'Identify the main exchange, government bond retail channels and fund distribution channels.', infl: 4,
+      est: ['eqLT', 'eqST', 'div', 'int', 'crypto', 'nr', 'corp'] }
+  };
+
+  /* Asset classes from Part B. real = assumed long-run REAL total return % (local currency, after typical fees);
+     yield = share of the nominal return paid out as income each year (% of value) or 'all'. */
+  const ASSETS = [
+    { id: 'equities', name: 'Equities (direct shares)', short: 'Equities', risk: 'High', riskN: 4, real: 5, yield: 2, kind: 'growth' },
+    { id: 'funds', name: 'Mutual funds / ETFs', short: 'Funds / ETFs', risk: 'Varies by fund', riskN: 3, real: 4.7, yield: 1.8, kind: 'growth' },
+    { id: 'bonds', name: 'Government & corporate bonds', short: 'Bonds', risk: 'Low to medium', riskN: 2, real: 1.5, yield: 'all', kind: 'defensive' },
+    { id: 'cash', name: 'Bank deposits / cash', short: 'Cash', risk: 'Very low', riskN: 1, real: 0.5, yield: 'all', kind: 'cash' },
+    { id: 'realEstate', name: 'Real estate (REITs)', short: 'Real estate', risk: 'Medium to high', riskN: 3, real: 4, yield: 4, kind: 'growth' },
+    { id: 'gold', name: 'Gold & commodities', short: 'Gold', risk: 'Medium to high', riskN: 3, real: 1.5, yield: 0, kind: 'defensive' },
+    { id: 'derivatives', name: 'Derivatives (F&O)', short: 'Derivatives', risk: 'Very high', riskN: 5, real: 0, yield: 0, kind: 'growth' },
+    { id: 'crypto', name: 'Crypto-assets', short: 'Crypto', risk: 'Very high', riskN: 5, real: 6, yield: 0, kind: 'growth' },
+    { id: 'retirement', name: 'Retirement / pension products', short: 'Pension', risk: 'Varies', riskN: 2, real: 4, yield: 2, kind: 'growth' },
+    { id: 'private', name: 'Private markets / alternatives', short: 'Private', risk: 'High', riskN: 4, real: 7, yield: 0, kind: 'growth' }
+  ];
+
+  const STATUSES = [
+    { id: 'individual', name: 'Individual', long: 'Individual (taxable account)' },
+    { id: 'joint', name: 'Joint / family', long: 'Joint / family unit (e.g. HUF, joint account)' },
+    { id: 'retirement', name: 'Retirement wrapper', long: 'Retirement / tax-advantaged account' },
+    { id: 'entity', name: 'Trust / company', long: 'Trust / company / entity' },
+    { id: 'exempt', name: 'Tax-exempt', long: 'Tax-exempt / charity / special status' }
+  ];
+
+  /* Part C.3 illustrative allocation ranges [growth, defensive, cash] as [min,max]. */
+  const ALLOC = {
+    conservative: { short: [[0, 10], [30, 60], [60, 100]], medium: [[10, 30], [50, 75], [5, 25]], long: [[25, 45], [45, 70], [5, 15]] },
+    moderate: { short: [[0, 20], [40, 70], [30, 60]], medium: [[30, 55], [35, 60], [5, 15]], long: [[50, 70], [25, 45], [0, 10]] },
+    aggressive: { short: [[0, 30], [40, 70], [20, 50]], medium: [[50, 75], [20, 45], [0, 10]], long: [[70, 95], [5, 25], [0, 10]] }
+  };
+
+  const RISK = {
+    conservative: { name: 'Conservative', text: 'Priority is capital preservation; tolerance for drawdowns is low (e.g. would be uncomfortable with a 10% fall).', maxRisk: 2 },
+    moderate: { name: 'Moderate', text: 'Balance of growth and stability; can tolerate drawdowns of perhaps 15–25%.', maxRisk: 4 },
+    aggressive: { name: 'Aggressive', text: 'Priority is long-term growth; can tolerate drawdowns of 30–50% without selling.', maxRisk: 5 }
+  };
+
+  const data = { COUNTRIES: C, ASSETS, STATUSES, ALLOC, RISK, EDITION: 'December 2026', BASE_YEAR: 2026 };
+  if (typeof module !== 'undefined' && module.exports) module.exports = data; else root.STI_DATA = data;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+// Generated by tools/extract_chapters.py from the Global & Local Investor Policy Report (Dec 2026), Part D.
+// Do not edit by hand: re-run the extractor when the report is updated.
+window.STI_CHAPTERS = {
+ "US": {
+  "code": "US",
+  "name": "United States",
+  "region": "Americas",
+  "currency": "USD",
+  "regulators": "SEC (securities, advisers), FINRA (broker-dealers), CFTC/NFA (futures, swaps), state securities regulators, OCC/Fed/FDIC (banks), IRS (tax).",
+  "advice": "Personalised advice requires SEC or state registration as an investment adviser (fiduciary duty); brokers follow Regulation Best Interest. Projections and hypothetical performance are restricted (SEC Marketing Rule; FINRA Rule 2210, with a narrow projections exception for sophisticated audiences effective 1 Feb 2027).",
+  "protection": "SIPC covers missing customer assets at failed brokers up to $500,000 (incl. $250,000 cash); it does not cover market losses. FDIC insures bank deposits up to $250,000 per depositor, per bank, per ownership category.",
+  "wrappers": "401(k)/403(b) employer plans; Traditional and Roth IRA; HSA; 529 education plans; taxable brokerage accounts. Annual contribution limits are inflation- indexed by the IRS each year.",
+  "cgt": "Long-term gains (assets held >1 year) taxed at 0%, 15% or 20% depending on taxable income, plus 3.8% Net Investment Income Tax above thresholds; short- term gains taxed as ordinary income. Wash-sale rule disallows losses on repurchase within 30 days. State taxes may apply.",
+  "dividends": "Qualified dividends taxed at long-term capital-gains rates; ordinary dividends and interest at income-tax rates. Municipal bond interest often federally exempt.",
+  "nonResidents": "Non-resident aliens generally pay no US capital-gains tax on portfolio stock gains (unless present 183+ days or effectively connected), but US dividends face 30% withholding reduced by treaty (e.g. 15% with a W-8BEN). US estate tax can apply to US-situs assets above $60,000 for non-residents. US citizens abroad remain taxable on worldwide income and must consider FBAR/FATCA reporting and PFIC rules for non-US funds.",
+  "capitalControls": "No capital controls. US persons holding foreign mutual funds/ETFs face punitive PFIC rules; FATCA reporting (Form 8938) and FBAR (FinCEN 114) for foreign accounts over thresholds.",
+  "crypto": "Treated as property for tax; gains taxable. Spot bitcoin and ether ETFs listed since 2024. Broker reporting (Form 1099-DA) phased in from 2025.",
+  "kyc": "Customer Identification Program: name, date of birth, address, SSN/ITIN (or foreign ID for non-residents), plus suitability profile. Many US brokers do not open accounts for residents of certain countries.",
+  "markets": "NYSE, Nasdaq, Cboe; deep ETF, bond, options and futures markets; Treasury securities via TreasuryDirect.",
+  "source": "https://www.sec.gov"
+ },
+ "CA": {
+  "code": "CA",
+  "name": "Canada",
+  "region": "Americas",
+  "currency": "CAD",
+  "regulators": "Provincial/territorial securities commissions (e.g. OSC, AMF Québec, BCSC) coordinated by the CSA; CIRO (self-regulatory organisation for dealers); OSFI (banks); CRA (tax).",
+  "advice": "Advisers and dealers registered with provincial regulators; Client Focused Reforms require putting client interest first in suitability and conflicts.",
+  "protection": "Canadian Investor Protection Fund (CIPF) for CIRO member insolvency, up to $1 million per account category; CDIC insures eligible deposits up to $100,000 per category.",
+  "wrappers": "TFSA (tax-free growth and withdrawals), RRSP (deductible contributions, taxed on withdrawal), FHSA (first home), RESP (education), RRIF in retirement.",
+  "cgt": "50% of capital gains included in taxable income at marginal rates (the proposed increase to two-thirds was cancelled in 2025). Superficial-loss rule (30 days).",
+  "dividends": "Eligible Canadian dividends receive gross-up and dividend tax credit; interest fully taxable; foreign dividends fully taxable with foreign tax credit.",
+  "nonResidents": "Non-residents generally not taxed on gains from listed shares (unless taxable Canadian property); dividends face 25% withholding, reduced by treaty (often 15%). Departure tax (deemed disposition) on emigration.",
+  "capitalControls": "No capital controls; Form T1135 for foreign property costing over C$100,000.",
+  "crypto": "Taxable as business income or capital gains depending on activity; registered crypto trading platforms under CSA oversight; spot crypto ETFs available.",
+  "kyc": "Government ID, SIN for tax reporting, KYC/suitability questionnaire; trusted contact person requested.",
+  "markets": "TSX, TSX Venture, Cboe Canada; ETFs widely used.",
+  "source": "https://www.securities-administrators.ca"
+ },
+ "MX": {
+  "code": "MX",
+  "name": "Mexico",
+  "region": "Americas",
+  "currency": "MXN",
+  "regulators": "CNBV (banking and securities), Banxico, SHCP (finance ministry), CONSAR (pensions/AFORE), CONDUSEF (consumer protection).",
+  "advice": "Investment advisers must register with CNBV; brokers (casas de bolsa) supervised by CNBV.",
+  "protection": "IPAB protects bank deposits up to 400,000 UDIs per person per bank; securities held at Indeval are segregated.",
+  "wrappers": "AFORE retirement accounts; voluntary contributions with deductibility limits; PPR personal retirement plans.",
+  "cgt": "Gains on shares listed on BMV/BIVA sold through authorised brokers: 10% final tax for individuals (broker-withheld).",
+  "dividends": "Dividends from Mexican companies: additional 10% withholding on profits generated since 2014; interest subject to annual real-interest rules.",
+  "nonResidents": "Non-residents: 10% on listed-share gains (treaty relief may apply); 10% dividend withholding.",
+  "capitalControls": "No capital controls; SIC (international quotation system) lets residents buy listed foreign securities locally.",
+  "crypto": "Fintech law restricts financial institutions’ crypto activity; individuals may hold; gains taxable.",
+  "kyc": "INE voter ID or passport, CURP, RFC tax ID, proof of address.",
+  "markets": "BMV, BIVA; CETES government bonds via cetesdirecto.",
+  "source": "https://www.gob.mx/cnbv"
+ },
+ "BR": {
+  "code": "BR",
+  "name": "Brazil",
+  "region": "Americas",
+  "currency": "BRL",
+  "regulators": "CVM (securities), Banco Central do Brasil, Receita Federal (tax), ANBIMA (self- regulation).",
+  "advice": "CVM licenses consultores de valores mobiliários (advisers), analysts and asset managers; suitability rules (Resolução CVM 30).",
+  "protection": "FGC guarantees deposits and certain bank instruments (CDB, LCI, LCA) up to R$250,000 per CPF per institution, with an overall cap; B3’s MRP covers certain broker failures.",
+  "wrappers": "PGBL/VGBL private pension plans; tax-exempt LCI/LCA, CRI/CRA and incentivised infrastructure debentures for individuals.",
+  "cgt": "Equity gains 15% (20% day-trade); monthly stock sales up to R$20,000 exempt for ordinary trades. Fixed income taxed on a regressive scale (22.5% to 15%).",
+  "dividends": "Dividends were historically exempt; reform legislation from 2026 introduced withholding on high dividend payments and a minimum tax on high incomes — verify current thresholds with Receita Federal. Interest on equity (JCP) taxed at source.",
+  "nonResidents": "Foreign investors register under CVM Resolution 13 via a local representative and custodian; many portfolio gains exempt for non-tax-haven investors.",
+  "capitalControls": "Residents may invest abroad; declare foreign assets to Banco Central (CBE) above thresholds; 2024 law taxes offshore investment income at 15% annually.",
+  "crypto": "Regulated VASP framework under Law 14,478/2022 with Central Bank as regulator; gains above monthly exemption taxable; spot crypto ETFs listed on B3.",
+  "kyc": "CPF tax number mandatory, ID, proof of address, suitability profile.",
+  "markets": "B3 (equities, futures, BDRs of foreign stocks), Tesouro Direto government bonds.",
+  "source": "https://www.gov.br/cvm"
+ },
+ "GB": {
+  "code": "GB",
+  "name": "United Kingdom",
+  "region": "Europe",
+  "currency": "GBP",
+  "regulators": "FCA (conduct, investment firms), PRA (prudential, part of Bank of England), HMRC (tax), FOS (complaints).",
+  "advice": "Advising, arranging and managing investments are regulated activities; Consumer Duty applies. New targeted-support permission (live 6 April 2026) allows suggestions to groups of consumers with common characteristics.",
+  "protection": "FSCS covers investment claims up to £85,000 per person per firm; deposit protection limit raised to £120,000 from December 2025.",
+  "wrappers": "ISA (£20,000 annual allowance; cash-ISA portion to be capped at £12,000 from April 2027 for under-65s), Lifetime ISA, Junior ISA, SIPP and workplace pensions (tax relief at marginal rate within annual allowance).",
+  "cgt": "Capital gains tax 18% (basic) / 24% (higher) on shares since October 2024; annual exempt amount £3,000. Gains inside ISAs and pensions are exempt.",
+  "dividends": "Dividend allowance £500; dividend tax rates rise by 2 points from April 2026 (basic 10.75%, higher 35.75%; additional 39.35%). Savings and property income rates also rise from April 2027 — verify with HMRC. Stamp duty 0.5% on UK share purchases.",
+  "nonResidents": "Non-residents generally not subject to UK CGT on listed shares (except UK property-rich holdings); no UK withholding on dividends. Non-dom regime replaced from April 2025 by a 4-year foreign income and gains regime for new arrivals.",
+  "capitalControls": "No capital controls; offshore funds without ‘reporting fund’ status taxed as income on disposal.",
+  "crypto": "Cryptoasset promotions regulated since 2023; retail access to crypto ETNs permitted from October 2025; comprehensive crypto regime being phased in. Gains subject to CGT.",
+  "kyc": "Photo ID, proof of address, National Insurance number for ISAs; appropriateness tests for complex products.",
+  "markets": "London Stock Exchange (Main Market, AIM), gilts via Debt Management Office, wide platform market.",
+  "source": "https://www.fca.org.uk"
+ },
+ "IE": {
+  "code": "IE",
+  "name": "Ireland",
+  "region": "Europe",
+  "currency": "EUR",
+  "regulators": "Central Bank of Ireland; Revenue Commissioners (tax); ESMA framework.",
+  "advice": "MiFID II authorisation for investment firms; Consumer Protection Code applies.",
+  "protection": "Investor Compensation Company: 90% of loss up to €20,000; deposits €100,000 under the Deposit Guarantee Scheme.",
+  "wrappers": "Occupational pensions, PRSAs, Personal Pensions with tax relief at marginal rate (age-related limits).",
+  "cgt": "CGT 33% (annual exemption €1,270). Irish/EU-domiciled funds and ETFs are subject to exit tax (reduced from 41% to 38% under Budget 2026 — verify) and an 8-year deemed disposal rule.",
+  "dividends": "Dividends taxed at marginal income rates; DIRT on deposit interest.",
+  "nonResidents": "Non-residents generally exempt from Irish CGT on listed shares; dividend withholding 25% with exemptions for treaty residents.",
+  "capitalControls": "No controls; offshore fund rules apply.",
+  "crypto": "MiCA authorisation via Central Bank; gains subject to CGT.",
+  "kyc": "PPSN, photo ID, proof of address.",
+  "markets": "Euronext Dublin; access to EU markets.",
+  "source": "https://www.centralbank.ie"
+ },
+ "DE": {
+  "code": "DE",
+  "name": "Germany",
+  "region": "Europe",
+  "currency": "EUR",
+  "regulators": "BaFin (integrated supervisor), Deutsche Bundesbank; Federal Central Tax Office; ESMA framework.",
+  "advice": "MiFID II investment firms or §34f/34h GewO intermediaries; fee-based advice (Honorar-Anlageberatung) is a defined category.",
+  "protection": "EdW compensation: 90% of claims up to €20,000; deposits €100,000 (statutory) plus voluntary private-bank schemes.",
+  "wrappers": "Riester and Rürup (Basisrente) pensions, employer schemes (bAV); a reform of private pension products (e.g. ‘Altersvorsorgedepot’) has been under discussion — verify status.",
+  "cgt": "Flat withholding tax (Abgeltungsteuer) 25% plus 5.5% solidarity surcharge (~26.4%) plus church tax if applicable; saver’s allowance €1,000 (€2,000 joint). Partial exemptions for equity funds (30%); annual Vorabpauschale on accumulating funds.",
+  "dividends": "Dividends and interest under the same flat-tax regime.",
+  "nonResidents": "Non-residents: German dividends face 26.375% withholding, partly reclaimable under treaties; gains on listed shares generally not taxed unless ≥1% holding.",
+  "capitalControls": "No controls; foreign fund taxation under Investment Tax Act.",
+  "crypto": "Private crypto sales tax-free after 1-year holding; MiCA licensing via BaFin.",
+  "kyc": "Personalausweis/passport, VideoIdent or PostIdent, tax ID (Steuer-ID).",
+  "markets": "Xetra/Frankfurt, regional exchanges, many neo-brokers.",
+  "source": "https://www.bafin.de"
+ },
+ "FR": {
+  "code": "FR",
+  "name": "France",
+  "region": "Europe",
+  "currency": "EUR",
+  "regulators": "AMF (markets), ACPR (banks/insurers, under Banque de France), DGFiP (tax).",
+  "advice": "Conseillers en investissements financiers (CIF) registered with ORIAS and supervised via AMF-approved associations; MiFID II firms.",
+  "protection": "FGDR: securities up to €70,000; deposits €100,000.",
+  "wrappers": "PEA (equity savings plan, €150,000 cap; tax advantages after 5 years), PEA-PME, assurance-vie (favourable after 8 years), PER retirement plan (deductible contributions).",
+  "cgt": "Flat tax (PFU) of 12.8% income tax plus social charges (17.2%, raised for many capital incomes under the 2026 social security budget — verify current total), or option for progressive scale.",
+  "dividends": "Dividends and interest under PFU by default.",
+  "nonResidents": "Non-residents: French dividends withholding (12.8% for individuals, treaty reductions); gains on listed shares generally not taxed unless substantial holding.",
+  "capitalControls": "No controls; foreign accounts must be declared annually (form 3916).",
+  "crypto": "PSAN/MiCA registration via AMF; individual gains taxed at flat 30% regime.",
+  "kyc": "ID, proof of address, tax residence self-certification.",
+  "markets": "Euronext Paris.",
+  "source": "https://www.amf-france.org"
+ },
+ "NL": {
+  "code": "NL",
+  "name": "Netherlands",
+  "region": "Europe",
+  "currency": "EUR",
+  "regulators": "AFM (conduct), DNB (prudential), Belastingdienst (tax).",
+  "advice": "Advice requires AFM licence; commission ban on complex products since 2013 (fee-based advice).",
+  "protection": "Investor compensation €20,000; deposits €100,000.",
+  "wrappers": "Pension pillar reforms under the Future of Pensions Act; lijfrente annuity accounts.",
+  "cgt": "No separate CGT: Box 3 taxes a deemed return on net savings and investments; a move to tax actual returns is planned (target 2028) — verify current deemed rates.",
+  "dividends": "Dividend withholding 15% creditable against Box 3/Box 1 tax.",
+  "nonResidents": "Non-residents generally not taxed in Box 3 on portfolio shares; 15% dividend withholding (treaty relief).",
+  "capitalControls": "No controls.",
+  "crypto": "MiCA authorisation via AFM; crypto counted in Box 3.",
+  "kyc": "BSN, ID, iDIN/online verification.",
+  "markets": "Euronext Amsterdam.",
+  "source": "https://www.afm.nl"
+ },
+ "CH": {
+  "code": "CH",
+  "name": "Switzerland",
+  "region": "Europe",
+  "currency": "CHF",
+  "regulators": "FINMA; Swiss National Bank; Federal Tax Administration and cantonal tax offices.",
+  "advice": "FinSA conduct rules (suitability/appropriateness, client advisers registered); FinIA licensing for asset managers.",
+  "protection": "esisuisse protects bank deposits up to CHF 100,000; custody assets segregated from bank estate.",
+  "wrappers": "Pillar 2 occupational pensions, Pillar 3a (tax-deductible contributions within limits), vested benefits accounts.",
+  "cgt": "Private capital gains on movable assets generally tax-free for private investors (not for those classed as professional traders).",
+  "dividends": "Dividends and interest taxable as income; 35% federal withholding tax on Swiss dividends/interest, refundable for residents who declare. Cantonal wealth tax on net assets.",
+  "nonResidents": "Non-residents bear 35% withholding, reclaimable down to treaty rate.",
+  "capitalControls": "No controls.",
+  "crypto": "FINMA DLT framework; private gains generally tax-free; crypto subject to wealth tax.",
+  "kyc": "Passport/ID, proof of address, source-of-funds documentation for larger sums.",
+  "markets": "SIX Swiss Exchange, BX Swiss.",
+  "source": "https://www.finma.ch"
+ },
+ "ES": {
+  "code": "ES",
+  "name": "Spain",
+  "region": "Europe",
+  "currency": "EUR",
+  "regulators": "CNMV (securities), Banco de España, AEAT (tax).",
+  "advice": "MiFID II firms; EAF/EAFI advisory firms registered with CNMV.",
+  "protection": "FOGAIN investor guarantee up to €100,000; FGD deposits €100,000.",
+  "wrappers": "Planes de pensiones (deductible within limits), PIAS, SIALP; fund-to-fund switches without tax (traspasos).",
+  "cgt": "Savings income scale 19% to 30% (top band above €300,000 from 2025).",
+  "dividends": "Dividends and interest taxed on savings scale; 19% withholding at source.",
+  "nonResidents": "Non-residents: 19% on Spanish dividends and gains (treaty relief). Beckham regime for some new residents.",
+  "capitalControls": "Modelo 720 foreign asset declaration (penalties reformed after CJEU ruling).",
+  "crypto": "MiCA authorisation via CNMV; gains taxed as savings income.",
+  "kyc": "DNI/NIE, proof of address.",
+  "markets": "BME (SIX group).",
+  "source": "https://www.cnmv.es"
+ },
+ "IT": {
+  "code": "IT",
+  "name": "Italy",
+  "region": "Europe",
+  "currency": "EUR",
+  "regulators": "CONSOB (markets), Banca d’Italia, IVASS (insurance), Agenzia delle Entrate.",
+  "advice": "Consulenti finanziari registered with OCF; MiFID II firms.",
+  "protection": "Fondo Nazionale di Garanzia up to €20,000; deposits €100,000 (FITD).",
+  "wrappers": "PIR (individual savings plans with tax exemption after 5 years), fondi pensione.",
+  "cgt": "26% on capital gains and income from financial assets; 12.5% on Italian and white-list government bonds.",
+  "dividends": "Dividends and interest 26% (12.5% government bonds).",
+  "nonResidents": "Non-residents: 26% dividend withholding (treaty reclaim); gains on listed non- qualified holdings generally exempt.",
+  "capitalControls": "Quadro RW foreign asset reporting; IVAFE tax on foreign financial assets.",
+  "crypto": "MiCA via CONSOB/Banca d’Italia; crypto gains tax rate increased to 33% from 2026 — verify.",
+  "kyc": "Codice fiscale, ID, proof of address.",
+  "markets": "Euronext Milan, MOT bond market.",
+  "source": "https://www.consob.it"
+ },
+ "SE": {
+  "code": "SE",
+  "name": "Sweden",
+  "region": "Europe",
+  "currency": "SEK",
+  "regulators": "Finansinspektionen; Riksbank; Skatteverket.",
+  "advice": "MiFID II licensing via Finansinspektionen.",
+  "protection": "Investor protection up to SEK 250,000; deposits SEK 1,050,000.",
+  "wrappers": "ISK (investeringssparkonto) and KF accounts taxed on a standardised yield instead of gains; tax-free threshold introduced from 2025.",
+  "cgt": "30% on capital income outside ISK/KF.",
+  "dividends": "30% on capital income.",
+  "nonResidents": "30% dividend withholding reduced by treaty.",
+  "capitalControls": "No controls.",
+  "crypto": "Gains taxable as capital income.",
+  "kyc": "Personnummer, BankID.",
+  "markets": "Nasdaq Stockholm.",
+  "source": "https://www.fi.se"
+ },
+ "AE": {
+  "code": "AE",
+  "name": "United Arab Emirates",
+  "region": "Middle East",
+  "currency": "AED",
+  "regulators": "SCA (onshore securities), CBUAE (banks), DFSA (DIFC), FSRA (ADGM), VARA (Dubai virtual assets).",
+  "advice": "Licensing depends on zone: SCA onshore, DFSA in DIFC, FSRA in ADGM.",
+  "protection": "No general investor compensation scheme; rely on custody segregation rules.",
+  "wrappers": "No personal tax wrappers needed (no personal income tax); end-of-service benefit savings schemes for employees.",
+  "cgt": "No personal income or capital-gains tax for individuals. Corporate tax 9% applies to businesses above threshold.",
+  "dividends": "No personal tax on dividends or interest.",
+  "nonResidents": "Foreign investors may buy many listed shares subject to foreign-ownership limits per company.",
+  "capitalControls": "No controls; residents may still be taxable in their country of citizenship (e.g. US citizens).",
+  "crypto": "Licensed VASPs (VARA, ADGM, SCA); no personal tax on gains.",
+  "kyc": "Emirates ID or passport, residence visa, source of funds.",
+  "markets": "DFM, ADX, Nasdaq Dubai.",
+  "source": "https://www.sca.gov.ae"
+ },
+ "SA": {
+  "code": "SA",
+  "name": "Saudi Arabia",
+  "region": "Middle East",
+  "currency": "SAR",
+  "regulators": "Capital Market Authority (CMA), Saudi Central Bank (SAMA), ZATCA (zakat and tax).",
+  "advice": "CMA-authorised persons for advising and managing; Sharia-compliant products widespread.",
+  "protection": "No general compensation scheme; deposit protection fund for banks.",
+  "wrappers": "GOSI social insurance; Sharia-compliant savings products.",
+  "cgt": "Saudi and GCC nationals subject to zakat (2.5% on zakat base) rather than income tax on investments; non-GCC foreign individuals may face income tax on certain gains — verify.",
+  "dividends": "Dividends to non-residents subject to 5% withholding.",
+  "nonResidents": "Foreign access via QFI regime, swaps, ETFs and progressively broader direct access; foreign ownership limits per company.",
+  "capitalControls": "No significant controls.",
+  "crypto": "Banks barred from crypto dealings; regulatory stance restrictive.",
+  "kyc": "National ID/Iqama, IBAN with local bank.",
+  "markets": "Saudi Exchange (Tadawul), Nomu parallel market.",
+  "source": "https://cma.org.sa"
+ },
+ "ZA": {
+  "code": "ZA",
+  "name": "South Africa",
+  "region": "Africa",
+  "currency": "ZAR",
+  "regulators": "FSCA (conduct), Prudential Authority (SARB), SARS (tax).",
+  "advice": "FAIS Act: financial services providers and representatives licensed; fit-and-proper requirements.",
+  "protection": "Corporation for Deposit Insurance covers deposits up to R100,000; no general investor compensation fund.",
+  "wrappers": "Tax-Free Savings Account (annual and lifetime limits), retirement annuities and pension funds (two-pot system since 2024), endowments.",
+  "cgt": "40% of net gains included in taxable income for individuals (annual exclusion applies); effective maximum around 18%.",
+  "dividends": "Dividends withholding tax 20%; interest exemption up to annual limit.",
+  "nonResidents": "Non-residents generally not taxed on listed-share gains; 20% dividend tax reduced by treaty.",
+  "capitalControls": "Exchange control: single discretionary allowance and foreign investment allowance per adult per year via SARB authorised dealers (tax compliance status needed for larger amounts).",
+  "crypto": "Crypto assets declared financial products; CASPs licensed by FSCA; gains taxable.",
+  "kyc": "ID, proof of address, tax number (FICA).",
+  "markets": "JSE, A2X; offshore feeder funds.",
+  "source": "https://www.fsca.co.za"
+ },
+ "NG": {
+  "code": "NG",
+  "name": "Nigeria",
+  "region": "Africa",
+  "currency": "NGN",
+  "regulators": "SEC Nigeria (Investments and Securities Act 2025), Central Bank of Nigeria, PenCom, FIRS / Nigeria Revenue Service.",
+  "advice": "Capital market operators registered with SEC; investment advisers must be registered.",
+  "protection": "NDIC deposit insurance; Investor Protection Fund at NGX.",
+  "wrappers": "Contributory Pension Scheme (RSAs).",
+  "cgt": "Tax reform acts effective 2026 restructure capital-gains taxation (aligning it with income-tax rates for individuals, with exemptions for smaller disposals) — verify current thresholds.",
+  "dividends": "Dividend withholding 10%.",
+  "nonResidents": "Foreign portfolio investors need Certificate of Capital Importation (CCI) to repatriate.",
+  "capitalControls": "FX availability historically constrained; CBN reforms ongoing.",
+  "crypto": "SEC regulates digital asset exchanges (ISA 2025 recognises digital assets as securities).",
+  "kyc": "BVN/NIN, ID, proof of address.",
+  "markets": "Nigerian Exchange (NGX), FMDQ.",
+  "source": "https://sec.gov.ng"
+ },
+ "KE": {
+  "code": "KE",
+  "name": "Kenya",
+  "region": "Africa",
+  "currency": "KES",
+  "regulators": "Capital Markets Authority (CMA), Central Bank of Kenya, Retirement Benefits Authority, KRA (tax).",
+  "advice": "CMA-licensed investment advisers, fund managers and stockbrokers.",
+  "protection": "Investor Compensation Fund; KDIC deposits.",
+  "wrappers": "Registered pension schemes, NSSF; Home ownership savings plans.",
+  "cgt": "Capital gains tax 15% on transfer of property including certain shares (verify listed-share treatment).",
+  "dividends": "Dividends withholding 5% residents, higher for non-residents; government infrastructure bonds often tax-exempt.",
+  "nonResidents": "Foreign investors may hold listed shares subject to sector rules.",
+  "capitalControls": "Liberal regime.",
+  "crypto": "Virtual Asset Service Providers Act 2025 creates licensing framework.",
+  "kyc": "National ID/KRA PIN, CDS account.",
+  "markets": "Nairobi Securities Exchange; DhowCSD for government securities.",
+  "source": "https://www.cma.or.ke"
+ },
+ "IN": {
+  "code": "IN",
+  "name": "India",
+  "region": "Asia",
+  "currency": "INR",
+  "regulators": "SEBI (securities), RBI (banks, FX under FEMA), IRDAI (insurance), PFRDA (NPS pensions), Income Tax Department / CBDT.",
+  "advice": "Personalised advice requires SEBI Investment Adviser registration; research/recommendations require Research Analyst registration; fee caps and advertisement code apply; assured returns prohibited. Since Feb 2025 SEBI- regulated entities are solely responsible for outputs of AI/ML tools they use.",
+  "protection": "DICGC insures bank deposits up to ₹5 lakh; exchange Investor Protection Funds compensate for broker defaults within limits; securities held in demat with depositories (NSDL/CDSL).",
+  "wrappers": "PPF, EPF/VPF, NPS (with additional deduction in old regime), ELSS (old regime), Sukanya Samriddhi; new Income-tax Act 2025 took effect 1 April 2026.",
+  "cgt": "Listed equity and equity funds: short-term (≤12 months) 20%; long-term 12.5% on gains above ₹1.25 lakh per year (no indexation). Debt funds bought after April 2023 taxed at slab. STT on equity trades; STT on options premium raised under Budget 2026.",
+  "dividends": "Dividends taxed at slab rates (TDS 10% above threshold for residents); interest at slab.",
+  "nonResidents": "NRIs invest via NRE/NRO accounts and Portfolio Investment Scheme; FPIs register with SEBI via a designated depository participant. TDS on NRI gains and dividends at prescribed rates; DTAA relief with Tax Residency Certificate.",
+  "capitalControls": "Liberalised Remittance Scheme allows residents up to USD 250,000 per financial year for permitted purposes including foreign investment; TCS applies above thresholds.",
+  "crypto": "Virtual digital assets taxed at 30% flat with no loss set-off plus 1% TDS on transfers; exchanges must register with FIU-IND.",
+  "kyc": "PAN mandatory, Aadhaar-based e-KYC, KRA records, demat and trading account opening, risk profiling for advisory.",
+  "markets": "NSE, BSE; mutual funds via AMFI-registered distributors or direct plans; RBI Retail Direct for government securities; GIFT City IFSC for international products.",
+  "source": "https://www.sebi.gov.in"
+ },
+ "PK": {
+  "code": "PK",
+  "name": "Pakistan",
+  "region": "Asia",
+  "currency": "PKR",
+  "regulators": "SECP (securities), State Bank of Pakistan (banks, FX), FBR (tax).",
+  "advice": "SECP-licensed investment advisers and asset managers.",
+  "protection": "Deposit Protection Corporation; PSX investor protection fund.",
+  "wrappers": "Voluntary Pension System (VPS) with tax credits; National Savings schemes.",
+  "cgt": "Listed securities acquired from July 2024: flat 15% for filers (higher for non-filers) — verify current rates.",
+  "dividends": "Dividends withholding 15% (higher rates for some funds/non-filers).",
+  "nonResidents": "Roshan Digital Accounts let overseas Pakistanis invest in PSX, government securities (Naya Pakistan Certificates) and property.",
+  "capitalControls": "Foreign investment by residents restricted by SBP FX rules.",
+  "crypto": "Pakistan Virtual Assets Regulatory Authority created 2025; framework evolving.",
+  "kyc": "CNIC/NICOP, filer status (ATL).",
+  "markets": "Pakistan Stock Exchange.",
+  "source": "https://www.secp.gov.pk"
+ },
+ "BD": {
+  "code": "BD",
+  "name": "Bangladesh",
+  "region": "Asia",
+  "currency": "BDT",
+  "regulators": "Bangladesh Securities and Exchange Commission (BSEC), Bangladesh Bank, NBR (tax).",
+  "advice": "BSEC-licensed merchant banks, asset managers, brokers.",
+  "protection": "Deposit insurance via Bangladesh Bank; investor protection fund at exchanges.",
+  "wrappers": "Sanchayapatra (national savings certificates) with investment tax rebates.",
+  "cgt": "Gains on listed securities for individuals partly exempt/taxed under thresholds — verify current Finance Act.",
+  "dividends": "Dividends withholding 10% (with TIN).",
+  "nonResidents": "NRBs invest via NITA accounts and Wage Earner Development Bonds.",
+  "capitalControls": "Outbound portfolio investment by residents tightly restricted.",
+  "crypto": "Crypto trading not permitted under Bangladesh Bank guidance.",
+  "kyc": "NID, TIN, BO account.",
+  "markets": "Dhaka and Chittagong Stock Exchanges.",
+  "source": "https://sec.gov.bd"
+ },
+ "SG": {
+  "code": "SG",
+  "name": "Singapore",
+  "region": "Asia",
+  "currency": "SGD",
+  "regulators": "Monetary Authority of Singapore (integrated), IRAS (tax).",
+  "advice": "Financial Adviser licence or Capital Markets Services licence; robo-advisers under MAS guidelines; FEAT principles for AI.",
+  "protection": "SDIC deposit insurance up to S$100,000 per depositor per member; customer assets segregated.",
+  "wrappers": "CPF (mandatory), SRS (voluntary with tax deductions), CPF Investment Scheme.",
+  "cgt": "No capital-gains tax for individual investors (unless trading as a business).",
+  "dividends": "One-tier dividends tax-exempt; most interest from approved banks exempt for individuals.",
+  "nonResidents": "No CGT; no withholding on dividends; open market access.",
+  "capitalControls": "No controls.",
+  "crypto": "Digital payment token service providers licensed under Payment Services Act and FSMA; retail promotions restricted.",
+  "kyc": "NRIC/passport, Singpass MyInfo for residents; Customer Knowledge Assessment for specified investment products.",
+  "markets": "SGX; Singapore Savings Bonds and T-bills.",
+  "source": "https://www.mas.gov.sg"
+ },
+ "HK": {
+  "code": "HK",
+  "name": "Hong Kong SAR",
+  "region": "Asia",
+  "currency": "HKD",
+  "regulators": "SFC (securities), HKMA (banks), IA (insurance), MPFA (pensions), IRD (tax).",
+  "advice": "SFC licences: Type 4 advising on securities, Type 9 asset management; suitability requirement.",
+  "protection": "Investor Compensation Fund up to HK$500,000 per investor per default; DPS deposits up to HK$800,000.",
+  "wrappers": "MPF (mandatory), tax-deductible voluntary contributions, QDAP.",
+  "cgt": "No capital-gains tax.",
+  "dividends": "No tax on dividends or bank interest for individuals.",
+  "nonResidents": "Open access; Stock Connect links with mainland China.",
+  "capitalControls": "No controls.",
+  "crypto": "SFC-licensed virtual asset trading platforms; retail access to licensed platforms and spot crypto ETFs; stablecoin licensing regime from 2025.",
+  "kyc": "HKID/passport, address proof, derivative knowledge assessment.",
+  "markets": "HKEX; Stock Connect, Bond Connect, Swap Connect.",
+  "source": "https://www.sfc.hk"
+ },
+ "CN": {
+  "code": "CN",
+  "name": "China (Mainland)",
+  "region": "Asia",
+  "currency": "CNY",
+  "regulators": "CSRC (securities), PBOC (central bank), NFRA (banks/insurers), SAFE (FX), State Taxation Administration.",
+  "advice": "Licensed securities firms and fund advisory pilots; investment advisory business licensed by CSRC.",
+  "protection": "Deposit insurance up to RMB 500,000; China Securities Investor Protection Fund.",
+  "wrappers": "Personal pension accounts (nationwide since Dec 2024) with tax deferral.",
+  "cgt": "Individuals’ gains on A-shares currently exempt from individual income tax.",
+  "dividends": "Dividends on listed shares: exempt if held >1 year, 10% for 1 month–1 year, 20% under 1 month.",
+  "nonResidents": "Foreign access through QFII/RQFII, Stock Connect, Bond Connect, CIBM Direct.",
+  "capitalControls": "Individual FX purchase quota USD 50,000 per year; outbound investment via QDII funds and Southbound Connect.",
+  "crypto": "Crypto trading and mining banned on the mainland.",
+  "kyc": "Resident ID, bank card, risk assessment, appropriateness matching.",
+  "markets": "Shanghai and Shenzhen exchanges (incl. STAR, ChiNext), Beijing Stock Exchange.",
+  "source": "http://www.csrc.gov.cn"
+ },
+ "JP": {
+  "code": "JP",
+  "name": "Japan",
+  "region": "Asia",
+  "currency": "JPY",
+  "regulators": "Financial Services Agency (FSA), SESC, Bank of Japan, National Tax Agency.",
+  "advice": "Registration as investment advisory and agency business or financial instruments business operator; new financial service intermediary category.",
+  "protection": "Japan Investor Protection Fund up to ¥10 million; deposit insurance ¥10 million plus interest.",
+  "wrappers": "New NISA (from 2024): growth plus tsumitate quotas, ¥3.6 million per year, ¥18 million lifetime, tax-free indefinitely; iDeCo pensions.",
+  "cgt": "20.315% on gains (15.315% national incl. reconstruction tax + 5% local).",
+  "dividends": "Dividends 20.315% withholding; election options for listed dividends.",
+  "nonResidents": "Non-residents generally not taxed on listed-share gains; 15.315% dividend withholding (treaty relief).",
+  "capitalControls": "No controls.",
+  "crypto": "Registered crypto-asset exchange operators; gains taxed as miscellaneous income (up to ~55%); reform toward separate 20% taxation and FIEA classification under discussion — verify.",
+  "kyc": "My Number, ID, address verification.",
+  "markets": "Tokyo Stock Exchange (Prime/Standard/Growth), Osaka Exchange derivatives.",
+  "source": "https://www.fsa.go.jp/en"
+ },
+ "KR": {
+  "code": "KR",
+  "name": "South Korea",
+  "region": "Asia",
+  "currency": "KRW",
+  "regulators": "Financial Services Commission (FSC), Financial Supervisory Service (FSS), Bank of Korea, NTS.",
+  "advice": "Licensed investment advisory and discretionary businesses; robo-advisor testbed.",
+  "protection": "KDIC up to KRW 100 million per institution (raised 2025).",
+  "wrappers": "ISA accounts with tax benefits; pension savings and IRP accounts.",
+  "cgt": "Listed-share gains taxed only for ‘large shareholders’; the planned Financial Investment Income Tax was abolished in 2024. Securities transaction tax on sales.",
+  "dividends": "Financial income (interest and dividends) 15.4% withholding; combined taxation above KRW 20 million.",
+  "nonResidents": "Foreign investor registration requirement abolished 2023; omnibus accounts permitted.",
+  "capitalControls": "Liberal for individuals with reporting.",
+  "crypto": "Virtual Asset User Protection Act 2024; crypto tax deferred to 2027 — verify.",
+  "kyc": "Resident registration number, real-name account.",
+  "markets": "KRX (KOSPI, KOSDAQ).",
+  "source": "https://www.fsc.go.kr/eng"
+ },
+ "AU": {
+  "code": "AU",
+  "name": "Australia",
+  "region": "Oceania",
+  "currency": "AUD",
+  "regulators": "ASIC (conduct), APRA (prudential), ATO (tax), AFCA (complaints).",
+  "advice": "Australian Financial Services Licence; best-interest duty; RG 255 governs digital (robo) advice.",
+  "protection": "Financial Claims Scheme protects deposits up to A$250,000; Compensation Scheme of Last Resort for some advice failures.",
+  "wrappers": "Superannuation (concessional contributions taxed 15%; earnings concessionally taxed; changes for balances above A$3 million under consideration — verify).",
+  "cgt": "Gains added to income; 50% discount for individuals holding over 12 months.",
+  "dividends": "Dividend imputation (franking credits) refundable; interest at marginal rates.",
+  "nonResidents": "Non-residents generally exempt on listed portfolio holdings (<10%); unfranked dividends 30% withholding (treaty 15%).",
+  "capitalControls": "No controls; foreign income taxable for residents.",
+  "crypto": "Digital asset platforms being brought into AFSL regime; gains subject to CGT.",
+  "kyc": "100-point ID check, Tax File Number.",
+  "markets": "ASX, Cboe Australia.",
+  "source": "https://asic.gov.au"
+ },
+ "NZ": {
+  "code": "NZ",
+  "name": "New Zealand",
+  "region": "Oceania",
+  "currency": "NZD",
+  "regulators": "Financial Markets Authority (FMA), Reserve Bank of NZ, Inland Revenue.",
+  "advice": "Financial advice providers licensed under FMC Act; Code of Professional Conduct.",
+  "protection": "Depositor Compensation Scheme up to NZ$100,000 (from July 2025).",
+  "wrappers": "KiwiSaver (employer and government contributions); PIE funds with capped tax rates.",
+  "cgt": "No general capital-gains tax, but gains taxable if shares bought with purpose of sale; bright-line test for property.",
+  "dividends": "Foreign shares over NZ$50,000 cost taxed under FIF rules (typically 5% fair dividend rate); dividends taxed with imputation credits.",
+  "nonResidents": "NRWT on dividends and interest.",
+  "capitalControls": "No controls.",
+  "crypto": "Taxed as property; FMA oversight of financial products.",
+  "kyc": "Passport/driver licence, IRD number.",
+  "markets": "NZX.",
+  "source": "https://www.fma.govt.nz"
+ },
+ "ID": {
+  "code": "ID",
+  "name": "Indonesia",
+  "region": "Asia",
+  "currency": "IDR",
+  "regulators": "OJK (financial services), Bank Indonesia, DJP (tax).",
+  "advice": "OJK-licensed investment managers and advisers.",
+  "protection": "LPS deposit insurance; SIPF investor protection fund.",
+  "wrappers": "DPLK pension funds; retail government bonds (ORI, SBR, sukuk).",
+  "cgt": "Final tax 0.1% of gross sale value on listed shares (additional 0.5% for founder shares).",
+  "dividends": "Dividends 10% final tax, exempt if reinvested domestically within set period.",
+  "nonResidents": "20% withholding (treaty reductions) on dividends; foreign ownership limits in some sectors.",
+  "capitalControls": "Liberal with reporting.",
+  "crypto": "Supervision moved from Bappebti to OJK in 2025; crypto transactions taxed (VAT and income tax).",
+  "kyc": "KTP ID, NPWP tax ID, SID single investor ID.",
+  "markets": "Indonesia Stock Exchange.",
+  "source": "https://www.ojk.go.id"
+ },
+ "MY": {
+  "code": "MY",
+  "name": "Malaysia",
+  "region": "Asia",
+  "currency": "MYR",
+  "regulators": "Securities Commission Malaysia, Bank Negara Malaysia, LHDN (tax).",
+  "advice": "Capital Markets Services licence; licensed financial planners; digital investment management framework.",
+  "protection": "PIDM deposit insurance up to RM250,000; Capital Market Compensation Fund.",
+  "wrappers": "EPF, Private Retirement Schemes (PRS) with tax relief; ASB/ASNB funds.",
+  "cgt": "Individuals generally not taxed on listed-share gains; CGT introduced 2024 on companies’ unlisted share disposals.",
+  "dividends": "Dividend tax of 2% on individual dividend income above RM100,000 from 2025.",
+  "nonResidents": "Open market; Islamic capital market depth.",
+  "capitalControls": "Residents with no domestic borrowing can invest abroad freely; limits for those with borrowing.",
+  "crypto": "SC-registered digital asset exchanges.",
+  "kyc": "MyKad, CDS account.",
+  "markets": "Bursa Malaysia.",
+  "source": "https://www.sc.com.my"
+ },
+ "PH": {
+  "code": "PH",
+  "name": "Philippines",
+  "region": "Asia",
+  "currency": "PHP",
+  "regulators": "SEC Philippines, Bangko Sentral ng Pilipinas, BIR (tax).",
+  "advice": "SEC-licensed investment houses, brokers and advisers.",
+  "protection": "PDIC up to PHP 1 million (from 2025); SIPF.",
+  "wrappers": "PERA personal retirement accounts; Pag-IBIG MP2.",
+  "cgt": "Stock transaction tax on listed shares reduced to 0.1% under the Capital Markets Efficiency Promotion Act (2025).",
+  "dividends": "Dividends from domestic corporations 10% final tax; interest 20% final tax.",
+  "nonResidents": "Foreign ownership limits in certain sectors.",
+  "capitalControls": "BSP rules on outward investment registration.",
+  "crypto": "SEC CASP rules effective 2025.",
+  "kyc": "Government ID, TIN.",
+  "markets": "Philippine Stock Exchange.",
+  "source": "https://www.sec.gov.ph"
+ },
+ "TH": {
+  "code": "TH",
+  "name": "Thailand",
+  "region": "Asia",
+  "currency": "THB",
+  "regulators": "SEC Thailand, Bank of Thailand, Revenue Department.",
+  "advice": "SEC-licensed investment advisers and planners.",
+  "protection": "DPA deposits up to THB 1 million.",
+  "wrappers": "Thai ESG funds (tax-deductible), RMF retirement funds, provident funds.",
+  "cgt": "Gains on SET-listed shares exempt for individuals.",
+  "dividends": "Dividends 10% final withholding or tax credit option.",
+  "nonResidents": "Foreign ownership limits (NVDRs give economic exposure).",
+  "capitalControls": "Foreign-sourced income remitted to Thailand by residents taxable from 2024 (relief discussed for 2026+) — verify.",
+  "crypto": "SEC-licensed digital asset operators; capital-gain exemption for trades on licensed exchanges (2025–2029).",
+  "kyc": "Thai ID, NDID, suitability test.",
+  "markets": "Stock Exchange of Thailand, mai.",
+  "source": "https://www.sec.or.th"
+ },
+ "VN": {
+  "code": "VN",
+  "name": "Vietnam",
+  "region": "Asia",
+  "currency": "VND",
+  "regulators": "State Securities Commission (SSC), State Bank of Vietnam, Ministry of Finance.",
+  "advice": "Licensed securities companies and fund managers.",
+  "protection": "Deposit Insurance of Vietnam (limits apply).",
+  "wrappers": "Voluntary pension funds.",
+  "cgt": "0.1% tax on gross sale proceeds of securities.",
+  "dividends": "Dividends 5% withholding for individuals.",
+  "nonResidents": "Foreign ownership limits; FTSE Russell upgrade to secondary emerging status effective from September 2026; trading code required.",
+  "capitalControls": "Restricted for individuals.",
+  "crypto": "Digital Technology Industry Law (2025) recognises digital assets; pilot licensed exchanges.",
+  "kyc": "Citizen ID, VNeID.",
+  "markets": "HOSE, HNX, UPCoM.",
+  "source": "https://www.ssc.gov.vn"
+ },
+ "IL": {
+  "code": "IL",
+  "name": "Israel",
+  "region": "Middle East",
+  "currency": "ILS",
+  "regulators": "Israel Securities Authority, Bank of Israel, Capital Market Authority (pensions/insurance), Tax Authority.",
+  "advice": "Licensed investment advisers and portfolio managers.",
+  "protection": "No general investor compensation fund.",
+  "wrappers": "Kupat Gemel, Keren Hishtalmut (tax-exempt study funds), Kupat Gemel Lehashkaa investment savings.",
+  "cgt": "25% on real capital gains (30% for substantial shareholders); additional surtax on high capital income (increased from 2025) — verify.",
+  "dividends": "Dividends 25%/30%.",
+  "nonResidents": "Foreign residents often exempt on TASE-listed share gains.",
+  "capitalControls": "No controls.",
+  "crypto": "Gains taxable as capital gains.",
+  "kyc": "Teudat Zehut, Bank-based KYC.",
+  "markets": "Tel Aviv Stock Exchange.",
+  "source": "https://www.isa.gov.il"
+ },
+ "TR": {
+  "code": "TR",
+  "name": "Türkiye",
+  "region": "Europe/Asia",
+  "currency": "TRY",
+  "regulators": "Capital Markets Board (SPK), Central Bank (CBRT), BDDK (banks), GİB (tax).",
+  "advice": "SPK-licensed intermediaries and portfolio managers.",
+  "protection": "Investor Compensation Center (YTM); TMSF deposits.",
+  "wrappers": "BES private pension system with 30% state contribution.",
+  "cgt": "Gains on BIST equities held >1 year by residents exempt; 0% withholding currently on equity gains for many investors — verify.",
+  "dividends": "Dividends 15% withholding (rate changes periodically).",
+  "nonResidents": "Open access; high inflation and FX risk.",
+  "capitalControls": "Some FX conversion measures; macroprudential rules change frequently.",
+  "crypto": "Crypto Asset Service Providers licensed by SPK since 2024 law.",
+  "kyc": "TC Kimlik, e-Devlet.",
+  "markets": "Borsa İstanbul.",
+  "source": "https://www.spk.gov.tr"
+ },
+ "XX": {
+  "code": "XX",
+  "name": "Any other country (generic framework)",
+  "region": "Global",
+  "currency": "Local",
+  "regulators": "Identify the securities regulator (IOSCO member list), central bank, deposit insurer (IADI member list) and tax authority.",
+  "advice": "Check whether personalised advice and research require a licence (they almost always do); verify any adviser on the regulator’s public register.",
+  "protection": "Find whether an investor compensation scheme exists and its limit; confirm custody segregation at your broker.",
+  "wrappers": "Look for government-backed retirement and savings wrappers; they often beat taxable accounts.",
+  "cgt": "Determine holding-period rules, rates, exemptions and loss offset rules.",
+  "dividends": "Determine dividend and interest taxation and withholding at source.",
+  "nonResidents": "Check foreign ownership limits, registration requirements and repatriation rules; check double tax treaties.",
+  "capitalControls": "Check capital controls and foreign-asset reporting obligations.",
+  "crypto": "Check legality, licensing of exchanges and tax treatment.",
+  "kyc": "Prepare national ID/passport, tax ID, proof of address and source-of-funds evidence.",
+  "markets": "Identify the main exchange, government bond retail channels and fund distribution channels.",
+  "source": "https://www.iosco.org/about/?subsection=membership"
+ }
+};
+
+</script>
+<script>
+/* Condensed from the Global & Local Investor Policy Report (Dec 2026), Parts A–C. */
+window.STI_GUIDES = {
+  residency: {
+    residentCitizen: { rules: 'You have full access to domestic tax wrappers and products. Worldwide income is usually taxable at home. Foreign investments may need reporting (CRS exchanges data automatically between 100+ jurisdictions).',
+      process: ['Complete local KYC with national ID and tax ID.', 'Open bank, broker/demat and (if relevant) pension accounts.', 'Fill tax-advantaged wrappers first.', 'Keep records for annual tax filing.'] },
+    residentCitizenAbroad: { rules: 'You stay a resident citizen at home and act as a foreign investor in the market country: expect withholding on dividends (often reducible with treaty forms such as US W-8BEN), possible foreign-ownership caps and repatriation rules. Your home country taxes the worldwide result, usually with a foreign tax credit.',
+      process: ['Check the market access route and minimums.', 'Complete broker KYC with passport, proof of address and home tax ID.', 'File treaty forms.', 'Report foreign holdings at home as required.'] },
+    nonResidentCitizen: { rules: 'Tax residence usually follows where you live, but some countries (notably the US) tax citizens worldwide. Home-country brokers may restrict or close accounts; special account types often exist (e.g. India NRE/NRO + PIS, Pakistan Roshan Digital Account). Many domestic tax wrappers cannot be funded while non-resident. Watch double-tax treaties, exit/departure taxes and reporting in both countries.',
+      process: ['Determine tax residency under both countries’ tests and the treaty tie-breaker.', 'Inform home-country banks and brokers of your change of status.', 'Use permitted non-resident accounts.', 'Obtain a Tax Residency Certificate to claim treaty rates.', 'File in both jurisdictions where required.'] },
+    foreignInvestor: { rules: 'Access may be via international brokers, local custodians, ETFs or special regimes (e.g. China QFII/Stock Connect, India FPI, Brazil Res. 13). Expect withholding tax on dividends (often reducible with treaty forms such as US W-8BEN), possible foreign-ownership caps, and repatriation rules. Estate or inheritance taxes may apply to locally situated assets.',
+      process: ['Check market access route and minimums.', 'Complete broker KYC with passport, proof of address and tax ID from your residence country.', 'File treaty forms.', 'Report foreign holdings at home as required.'] },
+    foreignResident: { rules: 'You are usually taxed as a resident after meeting day-count or domicile tests; some countries offer special regimes for new arrivals (e.g. UK 4-year FIG regime, Spain Beckham regime). Your home country may still tax you (citizenship taxation) or levy exit taxes.',
+      process: ['Obtain local tax ID and residence permit documentation.', 'Open local accounts; some products require minimum residence.', 'Plan for eventual departure: exit taxes and wrapper portability.'] }
+  },
+  status: {
+    individual: 'Gains, dividends and interest taxed at individual rates. Use loss harvesting where allowed, hold assets long enough for preferential long-term rates, and place tax-inefficient assets inside wrappers.',
+    joint: 'Some countries recognise family units (India HUF) or joint filing (US married filing jointly). Ownership determines who is taxed; gifting between family members may trigger clubbing/attribution rules.',
+    retirement: 'Growth is tax-deferred or tax-free within limits; withdrawals may be taxed or penalised before qualifying age. Contribution caps and eligible investments vary.',
+    entity: 'Corporate or trust tax rates apply; additional rules on passive income, controlled foreign companies, beneficial-ownership registers and enhanced KYC.',
+    exempt: 'Charities, endowments and some sovereign or religious entities may be exempt; still subject to KYC, investment-policy restrictions and sometimes non-reclaimable foreign withholding.'
+  },
+  horizon: {
+    short: 'Money needed soon: equity risk is generally unsuitable regardless of risk appetite.',
+    medium: 'Some growth assets possible, with a glide path toward safety as the date approaches.',
+    long: 'Time to recover from drawdowns: growth assets typically dominate for those who can tolerate volatility.'
+  },
+  assets: {
+    equities: { what: 'Ownership stakes in companies; returns from price changes and dividends.', liq: 'High (listed)', risks: 'Market, company-specific, sector concentration, currency (foreign shares), liquidity in small caps.', process: 'Open broker/demat account → fund it → research (fundamentals, valuation, diversification) → place limit orders → hold in custody → track corporate actions → report gains and dividends for tax.', evidence: 'Over long horizons equities have historically delivered the highest returns of major asset classes but with deep drawdowns (often 30–50% in severe bear markets).' },
+    funds: { what: 'Pooled, professionally managed or index-tracking portfolios.', liq: 'High (ETFs intraday, funds daily)', risks: 'Underlying market risk, tracking error, fees, domicile-specific tax issues (e.g. PFIC for US persons, exit tax in Ireland).', process: 'Choose index vs active → compare total expense ratio, tracking difference, domicile and distribution policy → buy via broker or fund platform (direct plans where available) → automate contributions → rebalance.', evidence: 'SPIVA scorecards show most active funds lag their benchmarks over long periods, supporting low-cost index cores.' },
+    bonds: { what: 'Loans to governments or companies paying interest.', liq: 'Medium', risks: 'Interest-rate (duration), credit/default, inflation, liquidity, currency.', process: 'Decide duration and credit quality → buy via retail government channels (e.g. TreasuryDirect, RBI Retail Direct, Tesouro Direto, Singapore Savings Bonds) or broker/bond funds → ladder maturities → track coupons for tax.', evidence: 'High-quality government bonds have often cushioned equity sell-offs, but in inflationary shocks (e.g. 2022) both fell together.' },
+    cash: { what: 'Savings and term deposits, money-market funds.', liq: 'Very high', risks: 'Inflation eroding purchasing power; bank failure above deposit insurance limits.', process: 'Keep emergency fund (commonly 3–12 months of expenses) → spread across insured institutions → compare real (after-inflation, after-tax) yields.', evidence: 'Cash protects nominal value but has often delivered near-zero or negative real returns over long periods.' },
+    realEstate: { what: 'Physical property or listed real-estate investment trusts.', liq: 'Low (direct), High (listed REITs)', risks: 'Leverage, illiquidity, concentration, regulation (foreign ownership limits, stamp duties), interest rates.', process: 'Direct: due diligence, title checks, financing, stamp duty/registration, rental tax filing. REITs: buy via broker like equities.', evidence: 'Listed REITs behave partly like equities in the short run; direct property returns depend heavily on leverage and local markets.' },
+    gold: { what: 'Physical gold, gold ETFs, sovereign gold bonds where offered, commodity futures/ETFs.', liq: 'High (ETFs), Medium (physical)', risks: 'No cash flow (gold), roll costs (futures), storage, tax treatment can differ from equities.', process: 'Choose form (ETF, physical, government scheme) → check purity and storage → size as diversifier (often a small allocation).', evidence: 'Gold has at times hedged currency debasement and crises but can underperform for long stretches.' },
+    derivatives: { what: 'Futures and options for hedging or speculation.', liq: 'High for major contracts', risks: 'Leverage, total loss, margin calls, complexity. SEBI’s 2023 and 2024 studies found roughly 9 in 10 individual equity F&O traders lost money.', process: 'Appropriateness/knowledge test → margin account → hedging purpose defined → strict position limits → daily monitoring.', evidence: 'Regulator studies across markets consistently show most retail derivative traders lose money.' },
+    crypto: { what: 'Bitcoin, ether, stablecoins, tokens; spot ETFs in some markets.', liq: 'High on major venues, variable elsewhere', risks: 'Extreme volatility, exchange failure, hacks, fraud, regulatory change, tax complexity.', process: 'Confirm legality → use licensed platforms or regulated ETFs → secure custody → keep transaction records for tax → size as speculative allocation.', evidence: 'Drawdowns of 70%+ have occurred repeatedly; regulators warn investors should be prepared to lose all money invested.' },
+    retirement: { what: 'Tax-advantaged pension and retirement accounts (401(k), IRA, SIPP, NPS, CPF/SRS, superannuation, PRS, etc.).', liq: 'Low (locked until retirement age)', risks: 'Lock-in, rule changes, investment choice risk.', process: 'Capture employer match first → choose default or self-select funds → set contribution rates → review glide path.', evidence: 'Tax relief and employer contributions often provide the highest guaranteed ‘return’ available to savers.' },
+    private: { what: 'Private equity, venture capital, private credit, hedge funds, AIFs, PMS.', liq: 'Very low', risks: 'Illiquidity, high fees, valuation opacity, eligibility thresholds (accredited/qualified investor rules).', process: 'Confirm eligibility → due diligence on manager, fees, lock-ups → commit capital over time → monitor capital calls.', evidence: 'Reported outperformance is sensitive to fees, selection and valuation methods; dispersion between managers is very wide.' }
+  },
+  crossBorder: [
+    ['Residence vs source taxation', 'Your residence country usually taxes worldwide income; the source country may withhold tax on dividends and interest.'],
+    ['Double-tax treaties', 'Reduce withholding (commonly to 10–15% on dividends) and allocate taxing rights; claim them with forms such as the US W-8BEN or a Tax Residency Certificate.'],
+    ['Foreign tax credits', 'Your residence country typically credits tax withheld abroad, up to the domestic tax due.'],
+    ['Automatic exchange', 'CRS and FATCA share account information between tax authorities; undeclared foreign accounts are increasingly detected.'],
+    ['Citizenship-based taxation', 'The United States taxes citizens wherever they live; US persons should avoid most non-US funds (PFIC rules).'],
+    ['Estate and inheritance taxes', 'Some countries tax locally situated assets of non-residents (e.g. US estate tax on US-situs assets above $60,000 for non-residents).'],
+    ['Exit taxes', 'Canada, Australia (for some assets), several EU states and others may tax unrealised gains when you emigrate.']
+  ],
+  evidence: [
+    'Morningstar’s Mind the Gap 2026 found investors earned 8.7% a year versus 9.9% for the funds they owned over ten years to 2025: a 1.2-point annual gap from mistimed trades.',
+    'SPIVA scorecards show most active funds underperform benchmarks over long periods (79% of US large-cap funds in 2025).',
+    'Regulator studies (e.g. SEBI 2024) show the large majority of retail derivative traders lose money.',
+    'Practical implications: keep costs low, diversify, automate contributions, rebalance mechanically, avoid leverage you do not understand.'
+  ],
+  redFlags: 'Guaranteed or unusually high returns; pressure to act immediately; unregistered firms or ‘finfluencers’; requests to send money to personal accounts or crypto wallets; trading groups on messaging apps promising tips; recovery-room scams targeting previous victims. Verify on the regulator’s register and warning lists (e.g. FCA Warning List, SEBI intermediary search, SEC Investor.gov, IOSCO I-SCAN).',
+  process: [
+    ['Financial foundation', 'Emergency fund, insurance, high-interest debt cleared', 'Prevents forced selling in downturns'],
+    ['Goals and horizon', 'Define each goal, amount and date', 'Horizon drives how much risk is appropriate'],
+    ['Risk profile', 'Separate risk tolerance (emotional) from risk capacity (financial)', 'Mismatch is the main cause of panic selling'],
+    ['Investment Policy Statement', 'Write target allocation, rebalancing bands, exit rules', 'A written plan reduces behaviour-driven losses'],
+    ['Choose accounts', 'Use tax-advantaged wrappers first', 'Tax drag compounds over time'],
+    ['Select instruments', 'Low-cost diversified core; satellites only with a clear thesis', 'Costs and diversification are the most reliable controllable factors'],
+    ['Execute', 'Licensed broker, limit orders, staged entry if anxious', 'Execution costs and errors'],
+    ['Monitor and rebalance', 'Review quarterly or annually; rebalance when bands are breached', 'Keeps risk aligned with plan'],
+    ['Tax and reporting', 'Keep records; file on time; claim treaty relief', 'Avoids penalties and double taxation'],
+    ['Review life changes', 'Marriage, children, relocation, retirement', 'Persona changes require plan changes']
+  ]
+};
+
+</script>
+<script>
+/*
+ * SmartTaxOnInvestment – calculation engine (pure functions, no DOM).
+ * Works in the browser (window.STI_ENGINE) and in Node (module.exports) so it can be unit tested.
+ *
+ * Model of $1 invested (all values in the investor's home/residence currency, $1 = one unit):
+ *   1. The $1 buys the asset in the MARKET country (less any purchase transaction tax).
+ *   2. Each year the asset earns local nominal return R = (1+real)(1+market inflation)-1, split into an income
+ *      yield (dividends / interest / distributions) and price growth.
+ *   3. Income is taxed every year: source withholding (if market ≠ residence), residence tax with a foreign
+ *      tax credit capped at the residence tax, and a citizenship top-up (US citizens abroad). Net income is reinvested.
+ *   4. Annual value-based taxes (Netherlands Box 3, Swiss wealth tax, Italy IVAFE, Sweden ISK, NZ FIF) and
+ *      Irish 8-year deemed disposal are charged on the value.
+ *   5. The market currency drifts against the home currency by the difference in assumed depreciation vs USD.
+ *   6. At exit: sale transaction tax, source capital-gains tax, residence capital-gains tax (long or short term by
+ *      holding period, with credit for source tax), citizenship top-up; for wrappers the withdrawal rule applies.
+ *   7. Money depreciation: the home-country inflation index converts the result into today's purchasing power.
+ */
+(function (root) {
+  const D0 = (typeof module !== 'undefined' && module.exports) ? require('./tax-data.js') : root.STI_DATA;
+
+  const pick = (v, band) => (v == null ? 0 : Array.isArray(v) ? (v[band] ?? v[v.length - 1]) : v);
+  const clamp0 = (x) => (x > 0 ? x : 0);
+
+  function residency(cit, res, mkt) {
+    if (cit === res && res === mkt) return { id: 'residentCitizen', name: 'Resident citizen' };
+    if (cit === mkt && res !== mkt) return { id: 'nonResidentCitizen', name: 'Non-resident citizen / expat' };
+    if (cit !== mkt && res === mkt) return { id: 'foreignResident', name: 'Foreign resident (non-citizen living in the country)' };
+    if (cit === res) return { id: 'residentCitizenAbroad', name: 'Resident citizen investing abroad (foreign investor in the market)' };
+    return { id: 'foreignInvestor', name: 'Foreign investor (non-citizen, non-resident)' };
+  }
+
+  const horizonOf = (y) => (y < 3 ? 'short' : y < 7 ? 'medium' : 'long');
+  const HORIZON_NAME = { short: 'Short (< 3 years)', medium: 'Medium (3–7 years)', long: 'Long (7+ years)' };
+
+  const INCOME_ASSETS_DIV = ['equities', 'funds', 'private', 'retirement'];
+  const GAIN_SOURCE_ASSETS = ['equities', 'funds', 'realEstate', 'private', 'bonds', 'retirement'];
+
+  /* Rates a given tax country applies to a resident on this asset (individual). */
+  function residentRates(T, asset, band, foreign, years) {
+    const ao = (T.assets || {})[asset] || {};
+    let lt = pick(T.eqLT, band), st = pick(T.eqST, band), ltY = T.ltY || 0;
+    let inc;
+    if (asset === 'bonds' || asset === 'cash' || asset === 'realEstate') inc = pick(T.int, band);
+    else inc = pick(foreign && T.divForeign ? T.divForeign : T.div, band);
+    if (asset === 'derivatives') { lt = st; ltY = Infinity; }
+    if (ao.lt != null) lt = pick(ao.lt, band);
+    if (ao.gain != null) { lt = pick(ao.gain, band); st = lt; }
+    if (ao.ltY != null) ltY = ao.ltY;
+    if (ao.inc != null) inc = pick(ao.inc, band);
+    if (ao.incByYears) { const r = ao.incByYears.find(([y]) => years <= y) || ao.incByYears[ao.incByYears.length - 1]; inc = r[1]; }
+    if (foreign && T.foreign && asset !== 'crypto') {
+      if (T.foreign.gain != null) { lt = pick(T.foreign.gain, band); st = lt; }
+      if (T.foreign.inc != null) inc = pick(T.foreign.inc, band);
+    }
+    let cryptoBlocked = false;
+    if (asset === 'crypto') {
+      const c = T.crypto || {};
+      if (c.banned) cryptoBlocked = true;
+      if (!c.cgt) {
+        const r = pick(c.rate, band);
+        lt = r; st = r; ltY = 0;
+        if (c.zeroAfterYears != null) { lt = 0; ltY = c.zeroAfterYears; }
+        if (c.zeroUntilYear != null && D0.BASE_YEAR + years <= c.zeroUntilYear) { lt = 0; st = 0; }
+      }
+      inc = 0;
+    }
+    return { lt, st, ltY, inc, cryptoBlocked, deemedEvery: ao.deemedEvery || 0 };
+  }
+
+  /* Build every rate the scenario needs. */
+  function buildRates(p, D) {
+    D = D || D0;
+    const C = D.COUNTRIES, R = C[p.res], M = C[p.mkt], Z = C[p.cit];
+    const domestic = p.res === p.mkt;
+    const band = p.band ?? 1;
+    const asset = p.asset;
+    const wrapper = p.status === 'retirement' || (asset === 'retirement' && (p.status === 'individual' || p.status === 'joint'));
+    const rr = residentRates(R, asset, band, !domestic, p.years);
+    const r = { domestic, wrapper, band, notes: [], est: new Set() };
+    r.resLT = rr.lt; r.resST = rr.st; r.ltY = rr.ltY; r.resInc = rr.inc; r.deemedEvery = rr.deemedEvery;
+    r.cryptoBlocked = rr.cryptoBlocked || (asset === 'crypto' && (M.crypto || {}).banned);
+
+    if (p.status === 'entity') { r.resLT = r.resST = r.resInc = R.corp; r.ltY = 0; r.deemedEvery = 0; }
+    if (p.status === 'exempt') { r.resLT = r.resST = r.resInc = 0; r.deemedEvery = 0; }
+    if (wrapper) { r.resLT = r.resST = r.resInc = 0; r.deemedEvery = 0; }
+
+    /* Source (market) taxes for a non-resident */
+    r.srcInc = 0; r.srcLT = 0; r.srcST = 0; r.srcLtY = 0;
+    if (!domestic) {
+      const nr = M.nr || {};
+      const treatyOk = p.treaty !== false && p.status !== 'exempt';
+      const divW = treatyOk ? Math.min(nr.div ?? 0, nr.treaty ?? nr.div ?? 0) : (nr.div ?? 0);
+      if (asset === 'bonds' || asset === 'cash') r.srcInc = nr.int ?? 0;
+      else if (INCOME_ASSETS_DIV.includes(asset) || asset === 'realEstate') r.srcInc = divW;
+      if (asset === 'cash' && nr.citizenCashExempt && p.cit === p.mkt) r.srcInc = 0;
+      if (GAIN_SOURCE_ASSETS.includes(asset) || (asset === 'derivatives' && p.mkt === 'IN')) {
+        const g = nr.cgt ?? 0;
+        r.srcLT = typeof g === 'object' ? g.lt : g; r.srcST = typeof g === 'object' ? g.st : g;
+        if (treatyOk && nr.cgtTreaty != null) { r.srcLT = nr.cgtTreaty; r.srcST = nr.cgtTreaty; }
+        if (asset === 'derivatives') r.srcLT = r.srcST;
+        r.srcLtY = residentRates(M, asset, band, false, p.years).ltY; /* the market's own holding-period rule */
+      }
+    }
+
+    /* Transaction taxes in the market */
+    const tx = M.tx || {};
+    r.txBuy = ((tx.buy || {})[asset] || 0);
+    r.txSell = ((tx.sell || {})[asset] || 0);
+
+    /* Annual value taxes at residence */
+    r.annual = 0;
+    const indiv = p.status === 'individual' || p.status === 'joint';
+    if (indiv && !wrapper && R.annual) r.annual = (asset === 'cash') ? R.annual.savings : R.annual.growth;
+    if (indiv && !wrapper && !domestic && R.foreignAnnual && asset !== 'crypto') r.annual += R.foreignAnnual;
+    if (wrapper && p.res === 'SE' && R.isk) r.annual = R.isk;
+    r.fif = 0;
+    if (indiv && !wrapper && R.fif && !domestic && ['equities', 'funds', 'realEstate', 'private'].includes(asset)) {
+      r.fif = R.fif.rate * pick(R.fif.marg, band) / 100; r.resLT = r.resST = r.resInc = 0;
+    }
+    r.realGains = !!R.realGains && !wrapper && p.status !== 'exempt';
+
+    /* Wrapper withdrawal */
+    r.wrapperMode = p.wrapper || 'free';
+    r.withdrawRate = wrapper && r.wrapperMode === 'deferred' ? pick(R.int, band) : 0;
+
+    /* Citizenship-based taxation (US citizens living elsewhere) and PFIC */
+    r.cit = null;
+    const usPerson = (Z && Z.citizenTax) || p.res === 'US';
+    if (Z && Z.citizenTax && p.res !== p.cit && indiv && !wrapper) {
+      const cr = residentRates(Z, asset, band, p.mkt !== p.cit, p.years);
+      r.cit = { lt: cr.lt, st: cr.st, ltY: cr.ltY, inc: cr.inc };
+    }
+    r.pfic = usPerson && asset === 'funds' && p.mkt !== 'US' && indiv && !wrapper;
+    if (r.pfic) {
+      const top = pick((C.US).eqST, 2);
+      if (p.res === 'US') { r.resLT = r.resST = top; r.resInc = top; }
+      if (r.cit) { r.cit.lt = r.cit.st = top; r.cit.inc = top; }
+    }
+
+    /* Estimate flags used */
+    const est = (T, cc) => (T.est || []).forEach((f) => r.est.add(cc + ':' + f));
+    est(R, p.res); if (!domestic) est(M, p.mkt); if (r.cit) est(Z, p.cit);
+    return r;
+  }
+
+  function simulate(p, A, D) {
+    D = D || D0;
+    A = A || defaultAssumptions(D);
+    const N = Math.max(1, Math.round(p.years));
+    const asset = D.ASSETS.find((a) => a.id === p.asset);
+    const r = buildRates(Object.assign({}, p, { years: N }), D);
+    const realRet = (A.real[p.asset] ?? asset.real) / 100;
+    const inflM = (A.infl[p.mkt] ?? D.COUNTRIES[p.mkt].infl) / 100;
+    const inflR = (A.infl[p.res] ?? D.COUNTRIES[p.res].infl) / 100;
+    const fxM = (A.fx[p.mkt] ?? 0) / 100;
+    const fxR = (A.fx[p.res] ?? 0) / 100;
+    const Rm = (1 + realRet) * (1 + inflM) - 1;
+    const yld = asset.yield === 'all' ? clamp0(Rm) : Math.min(asset.yield / 100, clamp0(Rm));
+    const g = (1 + Rm) / (1 + yld) - 1;
+    const fxStep = (1 - fxM) / (1 - fxR);
+    const amt = p.amount || 1;
+
+    const comp = { txBuy: 0, txSell: 0, srcInc: 0, resInc: 0, citInc: 0, annual: 0, deemed: 0, srcGain: 0, resGain: 0, citGain: 0, withdrawal: 0, relief: 0 };
+    let X = 1;
+    let Vl = 1 - r.txBuy / 100; comp.txBuy = r.txBuy / 100;
+    let Br = 1, Bl = 1;
+    const rows = [];
+    let cumTax = comp.txBuy;
+    for (let t = 1; t <= N; t++) {
+      X *= fxStep;
+      const open = Vl * X;
+      Vl *= (1 + g);
+      const incL = Vl * yld; /* (1+g)(1+y) = 1+R, so a zero-tax path matches the gross value exactly */
+      const incR = incL * X;
+      let sI = 0, rI = 0, cI = 0;
+      if (r.domestic) { rI = incR * r.resInc / 100; }
+      else { sI = incR * r.srcInc / 100; rI = clamp0(incR * r.resInc / 100 - sI); }
+      if (r.cit) cI = clamp0(incR * r.cit.inc / 100 - sI - rI);
+      const tI = sI + rI + cI;
+      comp.srcInc += sI; comp.resInc += rI; comp.citInc += cI;
+      Vl += incL - tI / X; Br += incR - tI; Bl += incL - tI / X;
+      let ann = (Vl * X) * r.annual / 100 + open * r.fif / 100;
+      let dd = 0;
+      if (r.deemedEvery && t % r.deemedEvery === 0 && t < N) {
+        dd = clamp0(Vl * X - ann - Br) * r.resLT / 100;
+      }
+      if (ann + dd > 0) {
+        const before = Vl;
+        Vl -= (ann + dd) / X;
+        const f = Vl / before; Br *= f; Bl *= f;
+        if (dd > 0) { Br = Vl * X; Bl = Vl; }
+      }
+      comp.annual += ann; comp.deemed += dd;
+      cumTax += tI + ann + dd;
+      rows.push({ t, value: Vl * X, income: incR, incomeTax: tI, annualTax: ann + dd, cumTax, infl: Math.pow(1 + inflR, t) });
+    }
+    const valR = Vl * X;
+    const sell = valR * r.txSell / 100; comp.txSell = sell;
+    const proceeds = valR - sell;
+    const gainR = proceeds - Br;
+    const gainL = Vl * (1 - r.txSell / 100) - Bl;
+    const long = N > r.ltY; /* report rules are 'held more than' the threshold */
+    const srcLong = N > r.srcLtY;
+    const srcRate = srcLong ? r.srcLT : r.srcST;
+    const srcG = r.domestic ? 0 : clamp0(gainL) * X * srcRate / 100;
+    let resG = 0, citG = 0;
+    const inflIndex = Math.pow(1 + inflR, N);
+    if (r.wrapper) {
+      if (r.withdrawRate) comp.withdrawal = clamp0(proceeds - srcG - 1) * r.withdrawRate / 100;
+    } else {
+      const base = r.realGains ? proceeds - Br * inflIndex : gainR;
+      const resTot = clamp0(base) * (long ? r.resLT : r.resST) / 100;
+      resG = r.domestic ? resTot : clamp0(resTot - srcG);
+      if (r.cit) { const cl = N > r.cit.ltY; citG = clamp0(clamp0(gainR) * (cl ? r.cit.lt : r.cit.st) / 100 - srcG - resG); }
+    }
+    comp.srcGain = srcG; comp.resGain = resG; comp.citGain = citG;
+    const totalTax = comp.txBuy + comp.txSell + comp.srcInc + comp.resInc + comp.citInc + comp.annual + comp.deemed + srcG + resG + citG + comp.withdrawal - comp.relief;
+    const net = proceeds - srcG - resG - citG - comp.withdrawal + comp.relief;
+    const gross = Math.pow(1 + Rm, N) * Math.pow(fxStep, N);
+    const grossGain = gross - 1;
+    const cagr = (v) => (v > 0 ? Math.pow(v, 1 / N) - 1 : -1);
+    const out = {
+      years: N, asset: p.asset, rates: r, comp, rows,
+      localReturn: Rm, yield: yld, growth: g, fxStep,
+      gross, grossGain, net, proceeds, totalTax,
+      taxPerDollar: totalTax, taxPctOfDollar: totalTax * 100,
+      effRate: grossGain > 0 ? totalTax / grossGain : (totalTax > 0 ? 1 : 0),
+      grossCAGR: cagr(gross), netCAGR: cagr(net), drag: cagr(gross) - cagr(net),
+      inflIndex, depreciation: 1 - 1 / inflIndex, realNet: net / inflIndex, realGross: gross / inflIndex,
+      realCAGR: cagr(net / inflIndex), fxDrift: Math.pow(fxStep, N) - 1, longTerm: long, srcLongTerm: srcLong, amount: amt
+    };
+    out.grade = grade(out);
+    return out;
+  }
+
+  function grade(o) {
+    const e = o.effRate * 100;
+    if (o.grossGain <= 0) return 'n/a';
+    return e < 5 ? 'A' : e < 15 ? 'B' : e < 25 ? 'C' : e < 35 ? 'D' : 'E';
+  }
+
+  function timeline(p, A, D, maxYears) {
+    const out = [];
+    for (let t = 1; t <= (maxYears || 30); t++) out.push(simulate(Object.assign({}, p, { years: t }), A, D));
+    return out;
+  }
+
+  function defaultAssumptions(D) {
+    D = D || D0;
+    const real = {}, infl = {}, fx = {};
+    D.ASSETS.forEach((a) => (real[a.id] = a.real));
+    /* Currency drift default = relative purchasing-power parity against the USD, so a high-inflation market
+       does not look better or worse in home-currency terms merely because of the inflation assumption. */
+    const us = D.COUNTRIES.US.infl / 100;
+    Object.keys(D.COUNTRIES).forEach((c) => { infl[c] = D.COUNTRIES[c].infl; fx[c] = Math.round((1 - (1 + us) / (1 + D.COUNTRIES[c].infl / 100)) * 1000) / 10; });
+    return { real, infl, fx };
+  }
+
+  /* Feasibility and rule flags (policy report Parts A–D). level: block | warn | info */
+  function flags(p, res, D, names) {
+    D = D || D0;
+    const C = D.COUNTRIES, R = C[p.res], M = C[p.mkt], Z = C[p.cit];
+    const nm = (c) => (names && names[c]) || c;
+    const asset = D.ASSETS.find((a) => a.id === p.asset);
+    const st = residency(p.cit, p.res, p.mkt);
+    const f = [];
+    const r = res.rates;
+    if (p.asset === 'crypto') {
+      if ((R.crypto || {}).banned) f.push({ level: 'block', text: `Crypto trading is not permitted for residents of ${nm(p.res)} (report, Part D).` });
+      else if ((M.crypto || {}).banned) f.push({ level: 'block', text: `Crypto trading is banned in ${nm(p.mkt)}; there is no local market to invest in.` });
+      if ((R.crypto || {}).restricted || (M.crypto || {}).restricted) f.push({ level: 'warn', text: 'Regulatory stance on crypto is restrictive (banks barred from crypto dealings).' });
+    }
+    if (!r.domestic && R.controls && R.controls.level !== 'none') {
+      f.push({ level: R.controls.level === 'restricted' ? 'warn' : 'info', text: `Capital controls in ${nm(p.res)}: ${R.controls.note}` });
+    }
+    if (!r.domestic && M.access) f.push({ level: 'info', text: `Access route into ${nm(p.mkt)}: ${M.access}` });
+    if (r.pfic) f.push({ level: 'warn', text: 'US persons holding non-US mutual funds/ETFs face punitive PFIC rules: gains are modelled at the top ordinary rate with no long-term relief.' });
+    if (p.mkt === 'US' && p.res !== 'US' && p.cit !== 'US') f.push({ level: 'warn', text: 'US estate tax can apply to US-situs assets above $60,000 held by non-residents.' });
+    if (r.cit) f.push({ level: 'info', text: `${nm(p.cit)} taxes its citizens on worldwide income: a citizenship top-up applies after foreign tax credits, plus FBAR/FATCA reporting.` });
+    if (st.id === 'nonResidentCitizen' && Z && Z.exitTax) f.push({ level: 'info', text: `${nm(p.cit)} levies a departure (exit) tax on emigration; check whether a deemed disposal applied when you left.` });
+    if ((st.id === 'foreignResident') && R.exitTax) f.push({ level: 'info', text: `If you later leave ${nm(p.res)}, a departure tax on unrealised gains may apply.` });
+    if (r.wrapper && (st.id === 'nonResidentCitizen' || p.cit !== p.res)) f.push({ level: 'warn', text: 'Many domestic tax wrappers cannot be funded while non-resident; confirm eligibility for this wrapper.' });
+    if (r.wrapper && !r.domestic && r.srcInc > 0) f.push({ level: 'info', text: `Foreign withholding of ${fmtPct(r.srcInc)} on income is usually not reclaimable inside a wrapper.` });
+    if (p.asset === 'derivatives') f.push({ level: 'warn', text: 'Regulator studies (e.g. SEBI 2023/2024) found roughly 9 in 10 individual F&O traders lost money. Appropriateness test and margin account required.' });
+    if (p.asset === 'private') f.push({ level: 'info', text: 'Private markets are usually restricted to accredited / qualified investors; very low liquidity and lock-ups.' });
+    const hz = horizonOf(p.years);
+    if (hz === 'short' && asset.riskN >= 4) f.push({ level: 'warn', text: 'Short horizon (< 3 years): equity-type risk is generally unsuitable regardless of risk appetite (Part C.3).' });
+    if (p.risk && D.RISK[p.risk] && asset.riskN > D.RISK[p.risk].maxRisk) f.push({ level: 'warn', text: `${asset.short} (risk: ${asset.risk}) is above a ${D.RISK[p.risk].name.toLowerCase()} risk profile.` });
+    if (r.annual && R.annual) f.push({ level: 'info', text: p.res === 'NL' ? 'Netherlands Box 3 taxes a deemed return on net assets each year instead of actual gains (move to actual returns planned for 2028).' : `${nm(p.res)} levies an annual tax on net assets (cantonal wealth tax, modelled at ${fmtPct(R.annual.growth)} a year).` });
+    if (r.fif) f.push({ level: 'info', text: 'NZ foreign investment fund rules: 5% fair dividend rate on foreign shares above NZ$50,000 cost, taxed at your marginal rate instead of dividends and gains.' });
+    if (r.deemedEvery) f.push({ level: 'info', text: 'Irish/EU-domiciled funds: exit tax and 8-year deemed disposal (tax charged on unrealised gains every 8 years).' });
+    if (r.realGains) f.push({ level: 'info', text: 'Israel taxes real (inflation-adjusted) capital gains: only growth above inflation is taxed.' });
+    if (p.res === 'TH' && !r.domestic) f.push({ level: 'info', text: 'Thailand taxes foreign income remitted by residents; this model assumes proceeds are remitted.' });
+    if (p.res === 'KR' && !r.domestic) f.push({ level: 'info', text: 'Korea taxes residents’ overseas share gains at 22% (modelled).' });
+    if (p.res === 'BR' && !r.domestic) f.push({ level: 'info', text: 'Brazil taxes residents’ offshore investment income at 15% (2024 law).' });
+    if (p.res === 'SA' || p.mkt === 'SA') f.push({ level: 'info', text: C.SA.note });
+    if (p.status === 'entity') f.push({ level: 'info', text: `Entity rate used: ${fmtPct(R.corp)} corporate/trust rate in ${nm(p.res)}; participation exemptions, CFC and passive-income rules may change this.` });
+    if (p.status === 'exempt') f.push({ level: 'info', text: 'Tax-exempt entities may still bear non-reclaimable foreign withholding (statutory rate modelled, no treaty).' });
+    if (r.est.size) f.push({ level: 'info', text: 'Some rates are illustrative estimates where the report says “marginal rate” or “verify”; see the Assumptions tab.', est: true });
+    const verdict = f.some((x) => x.level === 'block') ? 'blocked' : f.some((x) => x.level === 'warn') ? 'caution' : 'feasible';
+    return { list: f, verdict, residency: st, horizon: hz };
+  }
+
+  function fmtPct(x) { return (Math.round(x * 100) / 100) + '%'; }
+
+  /* Model allocation midpoints from Part C.3, normalised to 100. */
+  function modelAllocation(risk, horizon, D) {
+    D = D || D0;
+    const rg = D.ALLOC[risk][horizon];
+    const mid = rg.map(([a, b]) => (a + b) / 2);
+    const s = mid.reduce((x, y) => x + y, 0);
+    const [gw, df, cs] = mid.map((m) => (m * 100) / s);
+    return { growth: gw, defensive: df, cash: cs, ranges: rg };
+  }
+
+  const api = { residency, horizonOf, HORIZON_NAME, buildRates, simulate, timeline, flags, defaultAssumptions, modelAllocation, pick, grade };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.STI_ENGINE = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* SmartTaxOnInvestment – UI. Depends on STI_DATA, STI_CHAPTERS, STI_GUIDES, STI_ENGINE. */
+{
+  const E = window.STI_ENGINE, BASE = window.STI_DATA, CH = window.STI_CHAPTERS, G = window.STI_GUIDES;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('sti.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('sti.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
+  };
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const CODES = Object.keys(BASE.COUNTRIES);
+  const NAMES = {}; CODES.forEach((c) => (NAMES[c] = CH[c] ? CH[c].name.replace(' (generic framework)', ' (generic)') : c));
+  const nm = (c) => NAMES[c] || c;
+  const assetOf = (id) => BASE.ASSETS.find((a) => a.id === id);
+
+  const DEFAULT = { cit: 'IN', res: 'AE', mkt: 'IN', status: 'individual', wrapper: 'free', band: 1, risk: 'moderate', asset: 'equities', years: 10, amount: 10000, treaty: true };
+  const PRESETS = [
+    ['Indian NRI in Dubai buying Indian shares', { cit: 'IN', res: 'AE', mkt: 'IN', status: 'individual', band: 1, risk: 'moderate', asset: 'equities', years: 10 }],
+    ['US expat in London buying UK funds', { cit: 'US', res: 'GB', mkt: 'GB', status: 'individual', band: 2, risk: 'moderate', asset: 'funds', years: 10 }],
+    ['Singapore resident buying US shares', { cit: 'SG', res: 'SG', mkt: 'US', status: 'individual', band: 1, risk: 'aggressive', asset: 'equities', years: 15 }],
+    ['German saver in German ETFs', { cit: 'DE', res: 'DE', mkt: 'DE', status: 'individual', band: 1, risk: 'moderate', asset: 'funds', years: 20 }],
+    ['British retiree in Spain holding gilts', { cit: 'GB', res: 'ES', mkt: 'GB', status: 'individual', band: 1, risk: 'conservative', asset: 'bonds', years: 7 }],
+    ['Canadian couple, joint account, index funds', { cit: 'CA', res: 'CA', mkt: 'CA', status: 'joint', band: 1, risk: 'moderate', asset: 'funds', years: 25 }],
+    ['Australian super fund member', { cit: 'AU', res: 'AU', mkt: 'AU', status: 'retirement', wrapper: 'free', band: 1, risk: 'aggressive', asset: 'funds', years: 30 }],
+    ['UK charity investing in US shares', { cit: 'GB', res: 'GB', mkt: 'US', status: 'exempt', band: 1, risk: 'moderate', asset: 'equities', years: 10 }],
+    ['Mainland China resident buying Hong Kong shares', { cit: 'CN', res: 'CN', mkt: 'HK', status: 'individual', band: 1, risk: 'moderate', asset: 'equities', years: 5 }],
+    ['Brazilian resident holding crypto', { cit: 'BR', res: 'BR', mkt: 'BR', status: 'individual', band: 1, risk: 'aggressive', asset: 'crypto', years: 3 }],
+    ['Japanese holding cash at home (inflation check)', { cit: 'JP', res: 'JP', mkt: 'JP', status: 'individual', band: 1, risk: 'conservative', asset: 'cash', years: 10 }],
+    ['Dutch investor in a family holding company', { cit: 'NL', res: 'NL', mkt: 'US', status: 'entity', band: 1, risk: 'moderate', asset: 'equities', years: 12 }]
+  ];
+
+  let S = Object.assign({}, DEFAULT, store.get('persona', {}));
+  let A = store.get('assump', null) || E.defaultAssumptions(BASE);
+  let TO = store.get('taxov', {});
+  let D = buildData();
+  let view = 'calculator';
+  let R, F, TL;
+
+  function buildData() {
+    const d = clone(BASE);
+    Object.keys(TO).forEach((c) => { if (d.COUNTRIES[c]) d.COUNTRIES[c] = Object.assign({}, d.COUNTRIES[c], TO[c]); });
+    return d;
+  }
+
+  /* ---------- formatting ---------- */
+  const money = (x, dp = 2) => (x < 0 ? '−$' : '$') + Math.abs(x).toFixed(dp);
+  const cents = (x) => { const c = x * 100; return (c >= 10 ? c.toFixed(1) : c.toFixed(2)).replace(/\.0+$/, '') + '¢'; };
+  const pct = (x, dp = 1) => (x * 100).toFixed(dp) + '%';
+  const amt = (x) => (x < 0 ? '−' : '') + '$' + Math.round(Math.abs(x)).toLocaleString('en-US');
+  const rateTxt = (r) => (Math.round(r * 1000) / 1000) + '%';
+
+  /* ---------- persona controls ---------- */
+  function fillSelects() {
+    const opts = CODES.map((c) => `<option value="${c}">${esc(nm(c))}</option>`).join('');
+    ['cit', 'res', 'mkt', 'rsCountry', 'cmpA', 'cmpB', 'cmpC', 'asTaxCountry'].forEach((id) => ($(id).innerHTML = opts));
+    $('preset').innerHTML = '<option value="">Example personas…</option>' + PRESETS.map((p, i) => `<option value="${i}">${esc(p[0])}</option>`).join('');
+    $('status').innerHTML = BASE.STATUSES.map((s) => `<button type="button" data-v="${s.id}">${esc(s.name)}</button>`).join('');
+    $('asset').innerHTML = BASE.ASSETS.map((a) => `<button type="button" data-v="${a.id}">${esc(a.short)}<small>Risk: ${esc(a.risk)}</small></button>`).join('');
+  }
+
+  function segBind(id, key, conv) {
+    $(id).addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-v]'); if (!b) return;
+      S[key] = conv ? conv(b.dataset.v) : b.dataset.v; update();
+    });
+  }
+  const segSet = (id, v) => $(id).querySelectorAll('button[data-v]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === String(v))));
+
+  function renderPersona() {
+    $('cit').value = S.cit; $('res').value = S.res; $('mkt').value = S.mkt;
+    segSet('status', S.status); segSet('wrapper', S.wrapper); segSet('band', S.band); segSet('risk', S.risk); segSet('asset', S.asset);
+    $('years').value = S.years; $('yearsOut').textContent = S.years + (S.years === 1 ? ' year' : ' years');
+    $('amount').value = S.amount; $('treaty').checked = S.treaty !== false;
+    const wrap = S.status === 'retirement' || S.asset === 'retirement';
+    $('wrapField').hidden = !wrap;
+    const st = F.residency, hz = F.horizon;
+    $('statusBox').innerHTML = `<b>${esc(st.name)}</b><br><span class="muted">${esc(nm(S.cit))} citizen, tax resident in ${esc(nm(S.res))}, investing in ${esc(nm(S.mkt))}.</span>`;
+    $('statusHint').textContent = G.status[S.status];
+    $('horizonHint').textContent = `${E.HORIZON_NAME[hz]}: ${G.horizon[hz]}`;
+  }
+
+  /* ---------- compute ---------- */
+  function compute() {
+    R = E.simulate(S, A, D);
+    F = E.flags(S, R, D, NAMES);
+    TL = E.timeline(S, A, D, 30);
+  }
+
+  function update(skipSave) {
+    S.years = Math.min(30, Math.max(1, +S.years || 1));
+    compute();
+    renderPersona();
+    renderSticky();
+    renderView();
+    if (!skipSave) store.set('persona', S);
+  }
+
+  function renderSticky() {
+    $('stickyResult').innerHTML = `<span>Tax per $1: <b>${cents(R.totalTax)}</b></span><span>Net ${money(R.net)}</span><span>Today ${money(R.realNet)}</span><span>Grade ${esc(R.grade)}</span>`;
+  }
+
+  function renderView() {
+    ({ calculator: renderCalc, timeline: renderTimeline, compare: renderCompare, portfolio: renderPortfolio, research: renderResearch, assumptions: renderAssumptions })[view]();
+  }
+
+  /* ---------- calculator ---------- */
+  function taxParts(r) {
+    const c = r.comp;
+    return {
+      src: c.srcInc + c.srcGain,
+      home: c.resInc + c.resGain + c.withdrawal - c.relief + c.deemed,
+      other: c.txBuy + c.txSell + c.annual + c.citInc + c.citGain
+    };
+  }
+
+  function renderCalc() {
+    const a = assetOf(S.asset);
+    const N = R.years;
+    $('calcTitle').textContent = R.totalTax > 0.00005
+      ? `Exit after ${N} ${N === 1 ? 'year' : 'years'}: ${cents(R.totalTax)} of every $1 goes to tax`
+      : `Exit after ${N} ${N === 1 ? 'year' : 'years'}: no tax on this $1`;
+    $('calcSub').textContent = `${a.name} in ${nm(S.mkt)}. $1 grows to ${money(R.gross)} before tax and ${money(R.net)} after tax, worth ${money(R.realNet)} in today’s money in ${nm(S.res)}.`;
+    const v = $('verdict'); v.className = 'verdict ' + F.verdict; v.textContent = { feasible: 'Feasible', caution: 'Feasible with cautions', blocked: 'Not permitted' }[F.verdict];
+
+    /* dollar bar */
+    const p = taxParts(R);
+    const forgone = Math.max(0, R.gross - R.net - R.totalTax);
+    const inflLoss = Math.max(0, R.net - R.realNet);
+    const realNet = Math.max(0, Math.min(R.realNet, R.net));
+    const segs = [
+      ['seg-net', realNet, 'Kept in today’s money', 'var(--net)'],
+      ['seg-infl', inflLoss, 'Lost to inflation', 'var(--infl)'],
+      ['seg-tax', p.home, 'Home-country tax', 'var(--brick)'],
+      ['seg-tax2', p.src, 'Tax at source (market)', 'var(--brick2)'],
+      ['seg-tax3', p.other + forgone, 'Other taxes and growth forgone on tax', 'var(--brick3)']
+    ];
+    const scale = Math.max(R.gross, 1, segs.reduce((s, x) => s + x[1], 0));
+    $('dbar').innerHTML = segs.map(([cls, val, lab]) => `<div class="${cls}" style="width:${(Math.max(0, val) / scale) * 100}%" title="${esc(lab)}: ${money(val, 3)}"></div>`).join('') +
+      `<div class="dmark" style="left:${(1 / scale) * 100}%"></div>`;
+    const lastRight = (R.gross / scale) * 100;
+    $('dscale').innerHTML = `<span style="left:${Math.min(96, (1 / scale) * 100)}%">your $1</span>` + (Math.abs(lastRight - 100 / scale) > 14 ? `<span style="left:${Math.min(94, lastRight)}%">${money(R.gross)} before tax</span>` : '');
+    $('dscaleTop').innerHTML = '';
+    $('barTitle').textContent = `Where $1 ends up after ${N} ${N === 1 ? 'year' : 'years'}`;
+    $('legend').innerHTML = segs.filter((s) => s[1] > 0.0004).map(([cls, val, lab, col]) =>
+      `<span><i style="background:${cls === 'seg-infl' ? 'repeating-linear-gradient(135deg,var(--infl) 0 3px,transparent 3px 6px);border:1px solid var(--infl)' : col}"></i>${esc(lab)} <b>${money(val)}</b></span>`).join('');
+
+    /* KPIs */
+    const fxTxt = S.res === S.mkt ? 'same currency' : `${CH[S.mkt].currency} vs ${CH[S.res].currency}`;
+    const k = [
+      ['tax', 'Tax per $1 invested', cents(R.totalTax), `${pct(R.totalTax)} of principal`],
+      ['', 'Effective rate on the gain', R.grossGain > 0 ? pct(R.effRate) : 'n/a', `gain before tax ${money(R.grossGain)}`],
+      ['', 'Net at exit', money(R.net), `${pct(R.netCAGR)} a year after tax`],
+      ['', 'In today’s money', money(R.realNet), `${pct(R.realCAGR)} a year real`],
+      ['', 'Tax drag', (R.drag * 100).toFixed(2) + ' pts', `${pct(R.grossCAGR)} → ${pct(R.netCAGR)} a year`],
+      ['', 'Money depreciation', '×' + (1 / R.inflIndex).toFixed(2), `$1 buys ${cents(1 / R.inflIndex)} of today’s goods`],
+      ['', 'Currency drift', (R.fxDrift >= 0 ? '+' : '') + pct(R.fxDrift), fxTxt],
+      ['', 'Tax efficiency', R.grade, 'A best, E worst']
+    ];
+    $('kpis').innerHTML = k.map(([c, kk, vv, d]) => `<div class="kpi ${c}"><div class="k">${esc(kk)}</div><div class="v">${esc(vv)}</div><div class="d">${esc(d)}</div></div>`).join('');
+
+    renderNote();
+    drawTimeline();
+    $('flags').innerHTML = F.list.map((f) => `<li class="${f.level}">${esc(f.text)}${f.est ? ' <a href="#assumptions">Review</a>' : ''}</li>`).join('') || '<li>No special restrictions found for this persona.</li>';
+  }
+
+  function renderNote() {
+    const r = R.rates, c = R.comp, m = S.amount || 1;
+    const lt = R.longTerm;
+    const L = [];
+    const add = (item, rate, v, cls) => L.push({ item, rate, v, cls });
+    add('Invested', '', 1, '');
+    add(`Value at exit before tax (${pct(R.localReturn)} a year in ${CH[S.mkt].currency}${S.res !== S.mkt ? ', currency drift ' + pct(R.fxStep - 1) + ' a year' : ''})`, '', R.gross, '');
+    const t = (item, rate, v) => { if (v > 0.000005) add(item, rate, -v, 'taxrow'); };
+    t(`Purchase tax in ${nm(S.mkt)}`, rateTxt(r.txBuy), c.txBuy);
+    t(`Withholding at source on income (${nm(S.mkt)})`, rateTxt(r.srcInc), c.srcInc);
+    t(`Home tax on income (${nm(S.res)}${r.domestic ? '' : ', after foreign tax credit'})`, rateTxt(r.resInc), c.resInc);
+    t(`Citizenship top-up on income (${nm(S.cit)})`, r.cit ? rateTxt(r.cit.inc) : '', c.citInc);
+    t('Annual value taxes (wealth, deemed return, IVAFE, ISK or FIF)', r.fif ? rateTxt(r.fif) + ' of value' : rateTxt(r.annual) + ' of value', c.annual);
+    t('Deemed disposal every 8 years', rateTxt(r.resLT), c.deemed);
+    t(`Sale tax in ${nm(S.mkt)}`, rateTxt(r.txSell), c.txSell);
+    t(`Capital-gains tax at source (${nm(S.mkt)}, ${R.srcLongTerm ? 'long' : 'short'} term)`, rateTxt(R.srcLongTerm ? r.srcLT : r.srcST), c.srcGain);
+    t(`Capital-gains tax at home (${nm(S.res)}, ${lt ? 'long' : 'short'} term${r.realGains ? ', real gain only' : ''})`, rateTxt(lt ? r.resLT : r.resST), c.resGain);
+    t(`Citizenship top-up on gains (${nm(S.cit)})`, r.cit ? rateTxt(R.years > r.cit.ltY ? r.cit.lt : r.cit.st) : '', c.citGain);
+    t('Wrapper withdrawal tax on gains', rateTxt(r.withdrawRate), c.withdrawal);
+    add('Total tax paid', R.grossGain > 0 ? pct(R.effRate) + ' of gain' : '', -R.totalTax, 'total taxrow');
+    const forgone = Math.max(0, R.gross - R.net - R.totalTax);
+    if (forgone > 0.0005) add('Growth forgone on tax paid along the way', '', -forgone, '');
+    add('Net proceeds', pct(R.netCAGR) + ' a year', R.net, 'total');
+    add(`In today’s money (÷ ${R.inflIndex.toFixed(3)} inflation index, ${rateTxt(A.infl[S.res])} a year)`, pct(R.realCAGR) + ' a year', R.realNet, '');
+    $('note').innerHTML = `<thead><tr><th>Item</th><th class="n">Rate</th><th class="n">Per $1</th><th class="n">On ${amt(m)}</th></tr></thead><tbody>` +
+      L.map((x) => `<tr class="${x.cls}"><td>${esc(x.item)}</td><td class="n">${esc(x.rate)}</td><td class="n">${money(x.v, 3)}</td><td class="n">${amt(x.v * m)}</td></tr>`).join('') + '</tbody>';
+    const yl = (y) => `${y} ${y === 1 ? 'year' : 'years'}`;
+    const thrOf = (y) => (y === Infinity ? 'always short-term' : y ? `long-term rates after more than ${yl(y)}` : 'no holding-period distinction');
+    const thr = `${nm(S.res)}: ${thrOf(r.ltY)}` + (!r.domestic && (r.srcLT || r.srcST) ? `; ${nm(S.mkt)}: ${thrOf(r.srcLtY)}` : '');
+    $('noteRule').textContent = `Rates from the report. ${thr}. Allowances that do not scale to $1 are ignored.`;
+  }
+
+  /* ---------- charts ---------- */
+  const observers = {};
+  function chart(figId, drawFn) {
+    const fig = $(figId), svg = fig.querySelector('svg');
+    const draw = () => { const W = svg.clientWidth, H = svg.clientHeight; if (W > 0 && H > 0) drawFn(svg, W, H); };
+    if (!observers[figId]) { observers[figId] = new ResizeObserver(draw); observers[figId].observe(svg); }
+    fig._draw = draw; draw();
+  }
+  const niceMax = (v) => { const p = Math.pow(10, Math.floor(Math.log10(v || 1))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; };
+
+  function lineChart(svg, W, H, o) {
+    const narrow = W < 520;
+    const m = { l: 46, r: narrow ? 14 : 118, t: 14, b: 30 };
+    const xs = (t) => m.l + ((t - 1) / 29) * (W - m.l - m.r);
+    const ymax = niceMax(o.ymax), ymin = o.ymin || 0;
+    const lead = ymax / Math.pow(10, Math.floor(Math.log10(ymax)));
+    const divs = lead === 2.5 || lead === 5 || lead === 10 ? 5 : 4;
+    const ys = (v) => H - m.b - ((v - ymin) / (ymax - ymin)) * (H - m.t - m.b);
+    let s = '';
+    for (let i = 0; i <= divs; i++) { const v = ymin + (i * (ymax - ymin)) / divs; s += `<line x1="${m.l}" x2="${W - m.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--rule)"/><text x="${m.l - 6}" y="${ys(v) + 4}" text-anchor="end">${o.fmtY(v)}</text>`; }
+    [1, 5, 10, 15, 20, 25, 30].filter((t, i) => !narrow || i % 2 === 0 || t === 30).forEach((t) => (s += `<text x="${xs(t)}" y="${H - 8}" text-anchor="middle">${t}${t === 30 ? (narrow ? 'y' : ' yrs') : ''}</text>`));
+    if (o.base != null) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${ys(o.base)}" y2="${ys(o.base)}" stroke="var(--brick)" stroke-dasharray="4 4"/>`;
+    (o.areas || []).forEach((a) => {
+      const top = a.top.map((v, i) => `${xs(i + 1)},${ys(v)}`).join(' ');
+      const bot = a.bot.map((v, i) => `${xs(i + 1)},${ys(v)}`).reverse().join(' ');
+      s += `<polygon points="${top} ${bot}" fill="${a.fill}" opacity="${a.op || 1}"/>`;
+    });
+    const ends = [];
+    o.series.forEach((se) => {
+      s += `<polyline points="${se.v.map((v, i) => `${xs(i + 1)},${ys(v)}`).join(' ')}" fill="none" stroke="${se.col}" stroke-width="${se.w || 2}" ${se.dash ? 'stroke-dasharray="5 4"' : ''}/>`;
+      ends.push({ y: ys(se.v[29]), lab: se.lab, cls: se.cls || '' });
+    });
+    if (!narrow) {
+      ends.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 16) ends[i].y = ends[i - 1].y + 16;
+      ends.forEach((e) => (s += `<text x="${W - m.r + 8}" y="${e.y + 4}" class="${e.cls}">${esc(e.lab)}</text>`));
+    }
+    const N = S.years;
+    s += `<line x1="${xs(N)}" x2="${xs(N)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--ink)" stroke-width="1.5"/>`;
+    o.dots.forEach((d) => (s += `<circle cx="${xs(N)}" cy="${ys(d.v)}" r="4.5" fill="${d.col}" stroke="var(--panel)" stroke-width="2"/>`));
+    const lx = xs(N) + (xs(N) > (W - m.r) * 0.7 ? -8 : 8), anchor = xs(N) > (W - m.r) * 0.7 ? 'end' : 'start';
+    s += `<text x="${lx}" y="${m.t + 12}" text-anchor="${anchor}" class="lab">${esc(o.markLab)}</text>`;
+    s += `<rect x="${m.l}" y="${m.t}" width="${Math.max(0, W - m.l - m.r)}" height="${Math.max(0, H - m.t - m.b)}" fill="transparent" style="cursor:pointer" data-hit="1"/>`;
+    svg.innerHTML = s;
+    svg.querySelector('[data-hit]').onclick = (e) => {
+      const bb = svg.getBoundingClientRect(); const t = Math.round(1 + ((e.clientX - bb.left - m.l) / (W - m.l - m.r)) * 29);
+      S.years = Math.min(30, Math.max(1, t)); update();
+    };
+  }
+
+  function drawTimeline() {
+    chart('tlFig', (svg, W, H) => {
+      const g = TL.map((x) => x.gross), n = TL.map((x) => x.net), rl = TL.map((x) => x.realNet);
+      lineChart(svg, W, H, {
+        ymax: Math.max(...g, 1.2), fmtY: (v) => '$' + (Number.isInteger(v) ? v : v.toFixed(v * 4 % 1 ? 2 : 1)), base: 1,
+        areas: [{ top: g, bot: n, fill: 'var(--brick)', op: 0.28 }],
+        series: [{ v: g, col: 'var(--brick)', w: 1.5, lab: 'Before tax', cls: 'labr' }, { v: n, col: 'var(--ink)', w: 3, lab: 'After tax', cls: 'lab' }, { v: rl, col: 'var(--mute)', w: 2, dash: true, lab: 'Today’s money' }],
+        dots: [{ v: R.gross, col: 'var(--brick)' }, { v: R.net, col: 'var(--ink)' }, { v: R.realNet, col: 'var(--mute)' }],
+        markLab: `Year ${S.years}: ${money(R.net)} after tax`
+      });
+    });
+  }
+
+  /* ---------- timeline view ---------- */
+  function renderTimeline() {
+    const best = TL.reduce((b, x) => (x.effRate < b.effRate ? x : b), TL[0]);
+    const lowYear = TL.findIndex((x) => x.rates.ltY !== Infinity && x.longTerm) + 1;
+    $('tlTitle').textContent = `Exiting in year ${S.years}, tax takes ${pct(R.effRate)} of the gain; inflation takes ${pct(R.depreciation)} of purchasing power`;
+    $('tlSub').textContent = `Lowest effective rate in the next 30 years: ${pct(best.effRate)} in year ${best.years}.` + (R.rates.ltY && R.rates.ltY !== Infinity && lowYear > 0 ? ` Long-term rates start in year ${lowYear}.` : '') + ' Click a chart to change the exit year.';
+    chart('taxFig', (svg, W, H) => {
+      const tp = TL.map((x) => x.totalTax * 100), er = TL.map((x) => x.effRate * 100), dp = TL.map((x) => x.depreciation * 100);
+      lineChart(svg, W, H, {
+        ymax: Math.max(...tp, ...er, ...dp, 5), fmtY: (v) => v.toFixed(0) + '%',
+        series: [{ v: tp, col: 'var(--brick)', w: 3, lab: 'Tax % of $1', cls: 'labr' }, { v: er, col: 'var(--ink)', w: 2, lab: 'Rate on gain', cls: 'lab' }, { v: dp, col: 'var(--mute)', w: 2, dash: true, lab: 'Inflation loss' }],
+        dots: [{ v: R.totalTax * 100, col: 'var(--brick)' }, { v: R.effRate * 100, col: 'var(--ink)' }],
+        markLab: `Year ${S.years}: ${cents(R.totalTax)} per $1`
+      });
+    });
+    $('deprRule').textContent = `${nm(S.res)} inflation assumed at ${rateTxt(A.infl[S.res])} a year: $1 kept as notes buys ${cents(1 / R.inflIndex)} of today’s goods after ${S.years} years. Black: your $1 after tax, in today’s money.`;
+    chart('deprFig', (svg, W, H) => {
+      const pp = TL.map((x) => 1 / x.inflIndex), rl = TL.map((x) => x.realNet);
+      lineChart(svg, W, H, {
+        ymax: Math.max(...rl, 1.1), fmtY: (v) => '$' + (Number.isInteger(v) ? v : v.toFixed(v * 4 % 1 ? 2 : 1)), base: 1,
+        areas: [{ top: TL.map(() => 1), bot: pp, fill: 'var(--infl)', op: 0.5 }],
+        series: [{ v: pp, col: 'var(--mute)', w: 2, lab: '$1 in cash' }, { v: rl, col: 'var(--ink)', w: 3, lab: 'Invested, real', cls: 'lab' }],
+        dots: [{ v: 1 / R.inflIndex, col: 'var(--mute)' }, { v: R.realNet, col: 'var(--ink)' }],
+        markLab: `×${(1 / R.inflIndex).toFixed(2)}`
+      });
+    });
+    const m = S.amount || 1;
+    $('ytable').innerHTML = '<thead><tr><th>Year</th><th class="n">Value held</th><th class="n">Income</th><th class="n">Tax on income</th><th class="n">Value taxes</th><th class="n">Tax if sold now</th><th class="n">Net if sold</th><th class="n">Today’s money</th></tr></thead><tbody>' +
+      R.rows.map((row, i) => { const x = TL[i]; return `<tr${row.t === S.years ? ' class="sel"' : ''}><td>${row.t}</td><td class="n">${amt(row.value * m)}</td><td class="n">${amt(row.income * m)}</td><td class="n">${amt(row.incomeTax * m)}</td><td class="n">${amt(row.annualTax * m)}</td><td class="n">${amt(x.totalTax * m)}</td><td class="n">${amt(x.net * m)}</td><td class="n">${amt(x.realNet * m)}</td></tr>`; }).join('') + '</tbody>';
+  }
+
+  /* ---------- compare ---------- */
+  function barRow(o, scale, sel, key) {
+    const p = taxParts(o.r);
+    const tax = Math.max(0, o.r.gross - o.r.realNet - Math.max(0, o.r.net - o.r.realNet));
+    const w = (v) => Math.max(0, (v / scale) * 100);
+    return `<div class="r${sel ? ' sel' : ''}" data-k="${key}" role="button" tabindex="0"><div>${esc(o.label)}<span class="tag ${o.f.verdict}">${{ feasible: 'ok', caution: 'caution', blocked: 'blocked' }[o.f.verdict]}</span></div>
+      <div class="track${o.f.verdict === 'blocked' ? ' x' : ''}"><div style="width:${w(Math.min(o.r.realNet, o.r.net))}%;background:var(--net)"></div><div class="seg-infl" style="width:${w(Math.max(0, o.r.net - o.r.realNet))}%"></div><div style="width:${w(tax)}%;background:var(--brick)"></div></div>
+      <div class="n">${cents(o.r.totalTax)}</div><div class="n">${money(o.r.realNet)}</div></div>`;
+  }
+  const sorters = { real: (a, b) => b.r.realNet - a.r.realNet, tax: (a, b) => a.r.totalTax - b.r.totalTax, eff: (a, b) => a.r.effRate - b.r.effRate };
+
+  function renderCompare() {
+    const sort = $('cmpSort').value;
+    const rows = CODES.map((c) => { const p = Object.assign({}, S, { mkt: c }); const r = E.simulate(p, A, D); return { key: c, label: nm(c), r, f: E.flags(p, r, D, NAMES) }; });
+    rows.sort((a, b) => (a.f.verdict === 'blocked') - (b.f.verdict === 'blocked') || sorters[sort](a, b));
+    const ok = rows.filter((x) => x.f.verdict !== 'blocked');
+    const top = ok[0];
+    $('cmpTitle').textContent = top ? `For this persona, ${top.label} keeps the most: ${money(top.r.realNet)} in today’s money from $1 after ${S.years} years` : 'No market is open to this persona for this asset';
+    const scale = Math.max(...rows.map((x) => x.r.gross), 1);
+    const head = '<div class="r head"><div>Market</div><div>Real value | inflation | tax and drag</div><div class="n">Tax / $1</div><div class="n">Today</div></div>';
+    $('mktBars').innerHTML = head + rows.map((o) => barRow(o, scale, o.key === S.mkt, o.key)).join('');
+    const arows = BASE.ASSETS.map((a) => { const p = Object.assign({}, S, { asset: a.id }); const r = E.simulate(p, A, D); return { key: a.id, label: a.short, r, f: E.flags(p, r, D, NAMES) }; });
+    arows.sort((a, b) => (a.f.verdict === 'blocked') - (b.f.verdict === 'blocked') || sorters[sort](a, b));
+    $('assetCmpTitle').textContent = `Asset classes in ${nm(S.mkt)} for the same persona`;
+    const sc2 = Math.max(...arows.map((x) => x.r.gross), 1);
+    $('assetBars').innerHTML = head.replace('Market', 'Asset class') + arows.map((o) => barRow(o, sc2, o.key === S.asset, o.key)).join('') +
+      '<p class="rule">Asset returns are assumptions (Assumptions tab); risk differs widely, so compare tax efficiency, not just the end value.</p>';
+  }
+
+  /* ---------- portfolio ---------- */
+  let PF = store.get('pf', null);
+  if (!PF) PF = { name: 'My plan', amount: 100000, holdings: modelHoldings() };
+
+  function modelHoldings() {
+    const m = E.modelAllocation(S.risk, E.horizonOf(S.years), BASE);
+    const h = [
+      { asset: 'funds', mkt: S.mkt, w: m.growth * 0.6 }, { asset: 'equities', mkt: S.mkt, w: m.growth * 0.25 }, { asset: 'realEstate', mkt: S.res, w: m.growth * 0.15 },
+      { asset: 'bonds', mkt: S.res, w: m.defensive * 0.85 }, { asset: 'gold', mkt: S.res, w: m.defensive * 0.15 }, { asset: 'cash', mkt: S.res, w: m.cash }
+    ].map((x) => Object.assign(x, { w: Math.round(x.w * 10) / 10 }));
+    const diff = Math.round((100 - h.reduce((s, x) => s + x.w, 0)) * 10) / 10; h[0].w = Math.round((h[0].w + diff) * 10) / 10;
+    return h.filter((x) => x.w > 0);
+  }
+
+  function pfCompute() {
+    return PF.holdings.map((h) => { const p = Object.assign({}, S, { asset: h.asset, mkt: h.mkt }); const r = E.simulate(p, A, D); return { h, r, f: E.flags(p, r, D, NAMES) }; });
+  }
+
+  function renderPortfolio() {
+    const rows = pfCompute();
+    const tw = PF.holdings.reduce((s, h) => s + (+h.w || 0), 0);
+    const amtTot = PF.amount || 0;
+    const tot = rows.reduce((s, x) => { const v = amtTot * (+x.h.w || 0) / 100; s.inv += v; s.gross += v * x.r.gross; s.tax += v * x.r.totalTax; s.net += v * x.r.net; s.real += v * x.r.realNet; return s; }, { inv: 0, gross: 0, tax: 0, net: 0, real: 0 });
+    $('pfTitle').textContent = tot.inv > 0 ? `${PF.name}: ${cents(tot.tax / tot.inv)} of every $1 goes to tax over ${S.years} years` : 'Build a portfolio';
+    $('pfSub').textContent = `${amt(tot.inv)} invested becomes ${amt(tot.net)} after tax (${amt(tot.real)} in today’s money). Tax paid ${amt(tot.tax)}. Persona: ${F.residency.name.toLowerCase()}, ${nm(S.res)} tax resident, ${BASE.RISK[S.risk].name.toLowerCase()} risk.`;
+    $('pfName').value = PF.name; $('pfAmount').value = PF.amount;
+    const aopts = (v) => BASE.ASSETS.map((a) => `<option value="${a.id}"${a.id === v ? ' selected' : ''}>${esc(a.short)}</option>`).join('');
+    const mopts = (v) => CODES.map((c) => `<option value="${c}"${c === v ? ' selected' : ''}>${esc(nm(c))}</option>`).join('');
+    $('pfTable').innerHTML = '<thead><tr><th>Asset class</th><th>Market</th><th class="n">Weight %</th><th class="n">Invested</th><th class="n">Tax / $1</th><th class="n">Tax paid</th><th class="n">Net</th><th class="n">Today</th><th></th></tr></thead><tbody>' +
+      rows.map((x, i) => { const v = amtTot * (+x.h.w || 0) / 100; return `<tr><td><select data-i="${i}" data-f="asset" aria-label="Asset class">${aopts(x.h.asset)}</select></td><td><select data-i="${i}" data-f="mkt" aria-label="Market">${mopts(x.h.mkt)}</select></td>
+        <td class="n"><input type="number" data-i="${i}" data-f="w" value="${x.h.w}" min="0" max="100" step="0.5" style="width:6em" aria-label="Weight"></td><td class="n">${amt(v)}</td><td class="n">${cents(x.r.totalTax)}${x.f.verdict !== 'feasible' ? `<span class="tag ${x.f.verdict}">${x.f.verdict}</span>` : ''}</td><td class="n">${amt(v * x.r.totalTax)}</td><td class="n">${amt(v * x.r.net)}</td><td class="n">${amt(v * x.r.realNet)}</td>
+        <td><button class="btn sm ghost" type="button" data-del="${i}" aria-label="Remove holding">Remove</button></td></tr>`; }).join('') +
+      `<tr class="total"><td colspan="2">Total${Math.abs(tw - 100) > 0.05 ? ` <span class="tag blocked">weights sum to ${tw.toFixed(1)}%</span>` : ''}</td><td class="n">${tw.toFixed(1)}</td><td class="n">${amt(tot.inv)}</td><td class="n">${tot.inv ? cents(tot.tax / tot.inv) : ''}</td><td class="n">${amt(tot.tax)}</td><td class="n">${amt(tot.net)}</td><td class="n">${amt(tot.real)}</td><td></td></tr></tbody>`;
+    /* allocation check */
+    const kind = { growth: 0, defensive: 0, cash: 0 };
+    PF.holdings.forEach((h) => (kind[assetOf(h.asset).kind] += +h.w || 0));
+    const m = E.modelAllocation(S.risk, E.horizonOf(S.years), BASE);
+    const lab = ['Growth', 'Defensive', 'Cash'], keys = ['growth', 'defensive', 'cash'];
+    $('pfAlloc').innerHTML = `<div class="alloc">${keys.map((k, i) => `<div class="a-${['growth', 'def', 'cash'][i]}" style="width:${kind[k]}%">${kind[k] >= 9 ? lab[i] + ' ' + kind[k].toFixed(0) + '%' : ''}</div>`).join('')}</div>
+      <table><thead><tr><th>Bucket</th><th class="n">Yours</th><th class="n">Range</th><th>Check</th></tr></thead><tbody>${keys.map((k, i) => { const [lo, hi] = m.ranges[i]; const okk = kind[k] >= lo - 0.05 && kind[k] <= hi + 0.05; return `<tr><td>${lab[i]}</td><td class="n">${kind[k].toFixed(1)}%</td><td class="n">${lo}–${hi}%</td><td>${okk ? 'Within range' : '<b style="color:var(--brick)">Outside range</b>'}</td></tr>`; }).join('')}</tbody></table>
+      <p class="rule">${esc(BASE.RISK[S.risk].name)} profile, ${esc(E.HORIZON_NAME[E.horizonOf(S.years)].toLowerCase())} horizon. Ranges are the report’s educational reference points (Part C.3), not recommendations.</p>`;
+    renderSaved();
+  }
+
+  function renderSaved() {
+    const list = store.get('pfs', []);
+    $('pfSaved').innerHTML = list.length ? '<table><tbody>' + list.map((p, i) => `<tr><td>${esc(p.name)}<div class="rule">${p.holdings.length} holdings, ${amt(p.amount)}, saved ${esc(p.saved || '')}</div></td><td class="n"><button class="btn sm" type="button" data-load="${i}">Load</button> <button class="btn sm ghost" type="button" data-rm="${i}">Delete</button></td></tr>`).join('') + '</tbody></table>'
+      : '<p class="muted small">Nothing saved yet. Save keeps portfolios in this browser only.</p>';
+  }
+
+  function pfChanged() { store.set('pf', PF); renderPortfolio(); }
+
+  function pfCsv() {
+    const rows = pfCompute();
+    const head = 'asset,market,weight_pct,invested,tax_per_dollar,tax_paid,net,real_today,verdict';
+    return [head].concat(rows.map((x) => { const v = PF.amount * x.h.w / 100; return [assetOf(x.h.asset).short, nm(x.h.mkt), x.h.w, v.toFixed(2), x.r.totalTax.toFixed(4), (v * x.r.totalTax).toFixed(2), (v * x.r.net).toFixed(2), (v * x.r.realNet).toFixed(2), x.f.verdict].map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','); })).join('\n');
+  }
+
+  /* ---------- research ---------- */
+  const TOPICS = [['regulators', 'Regulators'], ['advice', 'Advice and licensing'], ['protection', 'Investor and deposit protection'], ['wrappers', 'Tax-advantaged accounts'], ['cgt', 'Capital-gains taxation'], ['dividends', 'Dividend and interest taxation'], ['nonResidents', 'Non-residents and expats'], ['capitalControls', 'Investing abroad / capital controls'], ['crypto', 'Crypto-assets'], ['kyc', 'Account opening and KYC'], ['markets', 'Markets and retail channels'], ['source', 'Official source']];
+  const link = (u) => /^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(u);
+
+  function renderResearch() {
+    const st = F.residency;
+    const gr = G.residency[st.id];
+    const c = CH[S.res], m = CH[S.mkt], a = G.assets[S.asset];
+    const rg = BASE.ALLOC[S.risk][F.horizon];
+    $('pbTitle').textContent = `Playbook: ${st.name}`;
+    $('playbook').innerHTML = `<div class="cards">
+      <div class="card"><h3>Rules to know</h3><p>${esc(gr.rules)}</p></div>
+      <div class="card"><h3>Process</h3><ol style="padding-left:18px;margin:0">${gr.process.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
+      <div class="card"><h3>Your tax home: ${esc(c.name)}</h3><p><b>Gains:</b> ${esc(c.cgt)}</p><p><b>Income:</b> ${esc(c.dividends)}</p><p><b>Wrappers:</b> ${esc(c.wrappers)}</p></div>
+      <div class="card"><h3>The market: ${esc(m.name)}</h3><p><b>Non-residents:</b> ${esc(m.nonResidents)}</p><p><b>Protection:</b> ${esc(m.protection)}</p><p><b>KYC:</b> ${esc(m.kyc)}</p></div>
+      ${S.cit !== S.res && S.cit !== S.mkt ? `<div class="card"><h3>Your citizenship: ${esc(CH[S.cit].name)}</h3><p>${esc(CH[S.cit].nonResidents)}</p></div>` : ''}
+      <div class="card"><h3>Moving money out of ${esc(c.name)}</h3><p>${esc(c.capitalControls)}</p></div>
+      <div class="card"><h3>${esc(BASE.STATUSES.find((x) => x.id === S.status).long)}</h3><p>${esc(G.status[S.status])}</p></div>
+      <div class="card"><h3>${esc(BASE.RISK[S.risk].name)}, ${esc(E.HORIZON_NAME[F.horizon])}</h3><p>${esc(BASE.RISK[S.risk].text)} ${esc(G.horizon[F.horizon])}</p><p class="rule">Illustrative ranges: growth ${rg[0][0]}–${rg[0][1]}%, defensive ${rg[1][0]}–${rg[1][1]}%, cash ${rg[2][0]}–${rg[2][1]}%.</p></div>
+      <div class="card"><h3>${esc(assetOf(S.asset).name)}</h3><p>${esc(a.what)} Liquidity: ${esc(a.liq)}.</p><p><b>Key risks:</b> ${esc(a.risks)}</p><p><b>Process:</b> ${esc(a.process)}</p></div></div>`;
+    if (!$('rsCountry').dataset.touched) $('rsCountry').value = S.mkt;
+    renderChapter();
+    if (!$('cmpA').dataset.touched) { $('cmpA').value = S.res; $('cmpB').value = S.mkt; $('cmpC').value = S.cit !== S.res && S.cit !== S.mkt ? S.cit : (S.res === 'XX' ? 'US' : 'XX'); }
+    renderCmpTable();
+    $('assetGuides').innerHTML = BASE.ASSETS.map((x) => { const g = G.assets[x.id]; return `<details${x.id === S.asset ? ' open' : ''}><summary>${esc(x.name)} <span class="muted small">risk ${esc(x.risk)}, liquidity ${esc(g.liq)}</span></summary><p>${esc(g.what)}</p><p><b>Key risks:</b> ${esc(g.risks)}</p><p><b>Process:</b> ${esc(g.process)}</p><p><b>Evidence:</b> ${esc(g.evidence)}</p></details>`; }).join('');
+    $('crossBorder').innerHTML = G.crossBorder.map(([h, t]) => `<div class="card"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('') + `<div class="card"><h3>Costs, behaviour and evidence</h3><ul style="padding-left:18px;margin:0">${G.evidence.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    $('process').innerHTML = '<thead><tr><th>Step</th><th>What to do</th><th>Why it matters</th></tr></thead><tbody>' + G.process.map((r, i) => `<tr><td>${i + 1}. ${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('') + '</tbody>';
+    $('redFlags').textContent = G.redFlags;
+    runSearch();
+  }
+
+  function renderChapter() {
+    const c = CH[$('rsCountry').value];
+    $('chapter').innerHTML = `<div class="card"><h3>${esc(c.name)}</h3><p>Region: ${esc(c.region)}. Currency: ${esc(c.currency)}.</p><p class="rule">${esc((D.COUNTRIES[c.code] || {}).access || '')}</p></div>` +
+      TOPICS.map(([k, l]) => `<div class="card"><h3>${esc(l)}</h3><p>${k === 'source' ? link(c[k]) : esc(c[k])}</p></div>`).join('');
+  }
+
+  function renderCmpTable() {
+    const cs = ['cmpA', 'cmpB', 'cmpC'].map((id) => CH[$(id).value]);
+    $('cmpTable').innerHTML = `<thead><tr><th>Topic</th>${cs.map((c) => `<th>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>` +
+      TOPICS.map(([k, l]) => `<tr><td><b>${esc(l)}</b></td>${cs.map((c) => `<td>${k === 'source' ? link(c[k]) : esc(c[k])}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  }
+
+  function runSearch() {
+    const q = $('rsSearch').value.trim();
+    if (q.length < 2) { $('rsHits').innerHTML = '<p class="rule">Type at least two letters to search all 36 country chapters.</p>'; return; }
+    const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    const hits = [];
+    CODES.forEach((code) => TOPICS.forEach(([k, l]) => { const t = CH[code][k] || ''; if (re.test(t)) hits.push({ code, l, t }); re.lastIndex = 0; }));
+    $('rsHits').innerHTML = `<p class="rule">${hits.length} ${hits.length === 1 ? 'match' : 'matches'}${hits.length > 60 ? ', first 60 shown' : ''}.</p>` +
+      '<div class="scroll"><table class="stack"><thead><tr><th>Country</th><th>Topic</th><th>Text</th></tr></thead><tbody>' +
+      hits.slice(0, 60).map((h) => `<tr><td>${esc(nm(h.code))}</td><td>${esc(h.l)}</td><td>${esc(h.t).replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), (x) => `<mark>${x}</mark>`)}</td></tr>`).join('') + '</tbody></table></div>';
+  }
+
+  /* ---------- assumptions ---------- */
+  function renderAssumptions() {
+    $('asReturns').innerHTML = '<thead><tr><th>Asset class</th><th class="n">Real return %</th><th class="n">Income yield</th></tr></thead><tbody>' +
+      BASE.ASSETS.map((a) => `<tr><td>${esc(a.name)}</td><td class="n"><input type="number" step="0.1" data-real="${a.id}" value="${A.real[a.id]}" style="width:6em" aria-label="Real return for ${esc(a.short)}"></td><td class="n">${a.yield === 'all' ? 'all income' : a.yield + '%'}</td></tr>`).join('') + '</tbody>';
+    $('asCountries').innerHTML = '<thead><tr><th>Country</th><th>Currency</th><th class="n">Inflation % a year</th><th class="n">Currency drift % a year</th></tr></thead><tbody>' +
+      CODES.map((c) => `<tr><td>${esc(nm(c))}</td><td>${esc(CH[c].currency)}</td><td class="n"><input type="number" step="0.1" data-infl="${c}" value="${A.infl[c]}" style="width:6em" aria-label="Inflation ${esc(nm(c))}"></td><td class="n"><input type="number" step="0.1" data-fx="${c}" value="${A.fx[c]}" style="width:6em" aria-label="Currency drift ${esc(nm(c))}"></td></tr>`).join('') + '</tbody>';
+    if (!$('asTaxCountry').dataset.touched) $('asTaxCountry').value = S.res;
+    renderTaxJson();
+    $('sources').innerHTML = '<thead><tr><th>Country</th><th>Official source</th></tr></thead><tbody>' + CODES.map((c) => `<tr><td>${esc(nm(c))}</td><td>${link(CH[c].source)}</td></tr>`).join('') +
+      '<tr><td>Global</td><td>IOSCO, OECD CRS, IADI, FATF</td></tr></tbody>';
+  }
+
+  function renderTaxJson() {
+    const c = $('asTaxCountry').value;
+    const o = Object.assign({}, D.COUNTRIES[c]); delete o.infl;
+    const est = o.est || []; delete o.est;
+    $('asTaxJson').value = JSON.stringify(o, null, 1);
+    $('asEst').textContent = (TO[c] ? 'Edited values in use. ' : 'Report values in use. ') + (est.length ? `Estimated fields (report says “marginal rate” or “verify”): ${est.join(', ')}.` : 'All figures as stated in the report.');
+  }
+
+  /* ---------- misc ---------- */
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); }
+  async function copy(text, okMsg) {
+    try { await navigator.clipboard.writeText(text); toast(okMsg); }
+    catch (e) { showOut(text); toast('Copy was blocked: the text is in the box below the table.'); }
+  }
+  function showOut(text) {
+    let ta = $('pfOut');
+    if (!ta) { ta = document.createElement('textarea'); ta.id = 'pfOut'; ta.setAttribute('aria-label', 'Export'); $('pfTable').parentNode.after(ta); }
+    ta.value = text; ta.focus(); ta.select();
+  }
+
+  function route() {
+    const h = (location.hash || '#calculator').slice(1);
+    view = ['calculator', 'timeline', 'compare', 'portfolio', 'research', 'assumptions'].includes(h) ? h : 'calculator';
+    document.querySelectorAll('.view').forEach((v) => (v.hidden = v.id !== 'v-' + view));
+    document.querySelectorAll('.tabs a').forEach((a) => (a.getAttribute('href') === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    renderView();
+  }
+
+  /* ---------- events ---------- */
+  function bind() {
+    ['cit', 'res', 'mkt'].forEach((id) => $(id).addEventListener('change', () => { S[id] = $(id).value; update(); }));
+    $('mktHome').onclick = () => { S.mkt = S.res; update(); };
+    $('mktCit').onclick = () => { S.mkt = S.cit; update(); };
+    segBind('status', 'status'); segBind('wrapper', 'wrapper'); segBind('band', 'band', Number); segBind('risk', 'risk'); segBind('asset', 'asset');
+    $('years').addEventListener('input', () => { S.years = +$('years').value; update(); });
+    $('amount').addEventListener('input', () => { S.amount = Math.max(1, +$('amount').value || 1); update(); });
+    $('treaty').addEventListener('change', () => { S.treaty = $('treaty').checked; update(); });
+    $('reset').onclick = () => { S = Object.assign({}, DEFAULT); update(); toast('Persona reset'); };
+    $('preset').addEventListener('change', () => { const p = PRESETS[+$('preset').value]; if (p) { S = Object.assign({}, DEFAULT, { amount: S.amount }, p[1]); update(); toast(p[0]); } $('preset').value = ''; });
+    $('copyLink').onclick = () => copy(`SmartTaxOnInvestment scenario: ${nm(S.cit)} citizen, ${nm(S.res)} resident (${F.residency.name}), ${assetOf(S.asset).name} in ${nm(S.mkt)}, ${BASE.STATUSES.find((x) => x.id === S.status).long}, exit after ${S.years} years. Tax per $1: ${cents(R.totalTax)} (${R.grossGain > 0 ? pct(R.effRate) : 'n/a'} of the gain). $1 becomes ${money(R.net)} after tax, ${money(R.realNet)} in today’s money. Verdict: ${F.verdict}.`, 'Scenario summary copied');
+    window.addEventListener('hashchange', route);
+    $('cmpSort').addEventListener('change', renderCompare);
+    const pickRow = (box, key) => $(box).addEventListener('click', (e) => { const r = e.target.closest('.r[data-k]'); if (r) { S[key] = r.dataset.k; update(); } });
+    pickRow('mktBars', 'mkt'); pickRow('assetBars', 'asset');
+    ['mktBars', 'assetBars'].forEach((b) => $(b).addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.k) { e.preventDefault(); e.target.click(); } }));
+    /* portfolio */
+    $('pfName').addEventListener('change', () => { PF.name = $('pfName').value.trim() || 'My plan'; pfChanged(); });
+    $('pfAmount').addEventListener('change', () => { PF.amount = Math.max(0, +$('pfAmount').value || 0); pfChanged(); });
+    $('pfModel').onclick = () => { PF.holdings = modelHoldings(); pfChanged(); toast('Model allocation applied from Part C.3'); };
+    $('pfAdd').onclick = () => { PF.holdings.push({ asset: 'funds', mkt: S.mkt, w: 0 }); pfChanged(); };
+    $('pfTable').addEventListener('change', (e) => { const t = e.target; if (t.dataset.i == null) return; const h = PF.holdings[+t.dataset.i]; h[t.dataset.f] = t.dataset.f === 'w' ? Math.max(0, +t.value || 0) : t.value; pfChanged(); });
+    $('pfTable').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (b) { PF.holdings.splice(+b.dataset.del, 1); pfChanged(); } });
+    $('pfSave').onclick = () => { const list = store.get('pfs', []); const d = new Date(); const rec = Object.assign(clone(PF), { saved: d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }); const i = list.findIndex((p) => p.name === PF.name); if (i >= 0) list[i] = rec; else list.push(rec); store.set('pfs', list); renderSaved(); toast('Saved in this browser'); };
+    $('pfSaved').addEventListener('click', (e) => { const list = store.get('pfs', []); const l = e.target.closest('[data-load]'), r = e.target.closest('[data-rm]'); if (l) { PF = clone(list[+l.dataset.load]); delete PF.saved; pfChanged(); toast('Loaded ' + PF.name); } if (r) { list.splice(+r.dataset.rm, 1); store.set('pfs', list); renderSaved(); } });
+    $('pfCsv').onclick = () => copy(pfCsv(), 'CSV copied');
+    $('pfJson').onclick = () => { const text = JSON.stringify({ persona: S, portfolio: PF }, null, 2); try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = (PF.name || 'portfolio').replace(/[^\w-]+/g, '_') + '.json'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { /* downloads blocked */ } showOut(text); toast('JSON ready (also shown below the table)'); };
+    $('pfImport').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; try { const o = JSON.parse(await f.text()); const p = o.portfolio || o; if (!Array.isArray(p.holdings)) throw new Error('no holdings'); PF = { name: String(p.name || 'Imported'), amount: +p.amount || 0, holdings: p.holdings.filter((h) => assetOf(h.asset) && CH[h.mkt]).map((h) => ({ asset: h.asset, mkt: h.mkt, w: +h.w || 0 })) }; pfChanged(); toast('Imported ' + PF.name); } catch (err) { toast('That file is not a SmartTax portfolio JSON'); } e.target.value = ''; });
+    /* research */
+    $('rsSearch').addEventListener('input', runSearch);
+    $('rsCountry').addEventListener('change', () => { $('rsCountry').dataset.touched = '1'; renderChapter(); });
+    ['cmpA', 'cmpB', 'cmpC'].forEach((id) => $(id).addEventListener('change', () => { $('cmpA').dataset.touched = '1'; renderCmpTable(); }));
+    /* assumptions */
+    $('v-assumptions').addEventListener('change', (e) => {
+      const t = e.target; const v = parseFloat(t.value);
+      if (t.dataset.real) A.real[t.dataset.real] = isNaN(v) ? BASE.ASSETS.find((a) => a.id === t.dataset.real).real : v;
+      else if (t.dataset.infl) A.infl[t.dataset.infl] = isNaN(v) ? 0 : Math.max(-5, Math.min(100, v));
+      else if (t.dataset.fx) A.fx[t.dataset.fx] = isNaN(v) ? 0 : Math.max(-20, Math.min(60, v));
+      else return;
+      store.set('assump', A); compute(); renderSticky(); toast('Assumption updated');
+    });
+    $('asReset').onclick = () => { A = E.defaultAssumptions(BASE); TO = {}; store.set('assump', A); store.set('taxov', TO); D = buildData(); update(); toast('All assumptions reset'); };
+    $('asTaxCountry').addEventListener('change', () => { $('asTaxCountry').dataset.touched = '1'; renderTaxJson(); });
+    $('asTaxApply').onclick = () => { const c = $('asTaxCountry').value; try { const o = JSON.parse($('asTaxJson').value); if (typeof o !== 'object' || Array.isArray(o) || o === null) throw new Error(); TO[c] = o; store.set('taxov', TO); D = buildData(); update(); toast('Tax table updated for ' + nm(c)); } catch (e) { toast('Not valid JSON: nothing changed'); } };
+    $('asTaxReset').onclick = () => { const c = $('asTaxCountry').value; delete TO[c]; store.set('taxov', TO); D = buildData(); update(); toast('Report values restored for ' + nm(c)); };
+  }
+
+  fillSelects();
+  bind();
+  compute();
+  renderPersona();
+  renderSticky();
+  route();
+}
+
+</script>
+</body>
+</html>

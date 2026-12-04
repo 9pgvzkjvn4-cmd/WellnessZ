@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartTaxOnInvestment</title>
+<meta name="description" content="Persona-based investment tax calculator, portfolio manager and policy research tool: how much of each $1 goes to tax by exit year.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">SmartTax<b>On</b>Investment</div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#calculator">Calculator</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#compare">Compare options</a>
+    <a href="#portfolio">Portfolio manager</a>
+    <a href="#research">Research</a>
+    <a href="#assumptions">Assumptions</a>
+  </nav>
+  <div class="toolbar">
+    <label class="sr" for="preset" style="position:absolute;left:-9999px">Example persona</label>
+    <select id="preset" aria-label="Example persona" style="width:auto;min-width:220px"></select>
+    <button class="btn sm ghost" id="copyLink" type="button">Copy scenario</button>
+  </div>
+</header>
+<div class="sticky-result" id="stickyResult" aria-live="polite"></div>
+
+<div class="wrap">
+  <aside class="persona" aria-label="Investor persona">
+    <h2 style="margin-bottom:14px">Investor persona</h2>
+    <div class="field"><label for="cit">Citizenship</label><select id="cit"></select></div>
+    <div class="field"><label for="res">Country of residence (tax home)</label><select id="res"></select></div>
+    <div class="field"><label for="mkt">Market to invest in</label><select id="mkt"></select>
+      <div class="seg" style="margin-top:6px"><button type="button" class="btn sm" id="mktHome">Home market</button><button type="button" class="btn sm" id="mktCit">Citizenship market</button></div></div>
+    <div class="statusbox" id="statusBox"></div>
+    <div class="field"><span class="lbl">Investor category</span><div class="seg" id="status"></div><div class="hint" id="statusHint"></div></div>
+    <div class="field" id="wrapField"><span class="lbl">Wrapper type</span><div class="seg" id="wrapper">
+      <button type="button" data-v="free">Tax-free growth</button><button type="button" data-v="deferred">Tax-deferred</button></div>
+      <div class="hint">Tax-free: ISA, Roth IRA, TFSA, NISA style. Tax-deferred: gains taxed as income on withdrawal.</div></div>
+    <div class="field"><span class="lbl">Income bracket</span><div class="seg" id="band">
+      <button type="button" data-v="0">Lower</button><button type="button" data-v="1">Middle</button><button type="button" data-v="2">Top</button></div>
+      <div class="hint">Used where rates depend on income (e.g. US 0/15/20%, UK 18/24%).</div></div>
+    <div class="field"><span class="lbl">Risk profile</span><div class="seg" id="risk">
+      <button type="button" data-v="conservative">Conservative</button><button type="button" data-v="moderate">Moderate</button><button type="button" data-v="aggressive">Aggressive</button></div></div>
+    <div class="field"><span class="lbl">Asset class</span><div class="assets" id="asset"></div></div>
+    <div class="field"><label for="years">Exit after <b id="yearsOut"></b></label>
+      <input type="range" id="years" min="1" max="30" step="1">
+      <div class="hint" id="horizonHint"></div></div>
+    <div class="field"><label for="amount">Amount for the tax note</label><input type="number" id="amount" min="1" step="100" inputmode="decimal">
+      <div class="hint">Figures are per $1; this scales the note and portfolio. $1 means one unit of your home currency.</div></div>
+    <div class="field"><label class="switch"><input type="checkbox" id="treaty"> Claim double-tax treaty relief (W-8BEN / TRC)</label><div class="hint">Untick when no treaty exists between your home and the market (e.g. Singapore and the US).</div></div>
+    <button type="button" class="btn ghost sm" id="reset">Reset persona</button>
+  </aside>
+
+  <main class="main">
+    <!-- CALCULATOR -->
+    <section class="view" id="v-calculator" aria-labelledby="calcTitle">
+      <div class="lead">
+        <div><h1 id="calcTitle"></h1><p class="sub" id="calcSub"></p></div>
+        <span class="verdict" id="verdict"></span>
+      </div>
+      <div class="panel">
+        <h3 id="barTitle">Where $1 ends up at exit</h3>
+        <div class="dollar"><div class="dscale" id="dscaleTop"></div><div class="dbar" id="dbar"></div><div class="dscale" id="dscale"></div></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="panel">
+        <h3>Value of $1 by exit year</h3>
+        <p class="rule">Before tax, after all taxes, and after tax in today&rsquo;s money. The marker is your exit year; click the chart to move it.</p>
+        <div class="fig" id="tlFig"><svg role="img" aria-label="Timeline of $1 by exit year"></svg></div>
+      </div>
+      <div class="grid2 section">
+        <div class="panel">
+          <h3>Contract note per $1</h3>
+          <p class="rule" id="noteRule"></p>
+          <div class="scroll"><table id="note"></table></div>
+        </div>
+        <div class="panel">
+          <h3>Feasibility and rules that apply</h3>
+          <ul class="flags" id="flags"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="view" id="v-timeline" hidden aria-labelledby="tlTitle">
+      <div class="lead"><div><h1 id="tlTitle"></h1><p class="sub" id="tlSub"></p></div></div>
+      <div class="grid2">
+        <div class="panel"><h3>Share of $1 paid as tax, by exit year</h3><p class="rule">Brick: tax as % of the $1 invested. Black: effective rate on the gain. Grey: purchasing power lost to inflation.</p>
+          <div class="fig" id="taxFig"><svg role="img" aria-label="Tax share by exit year"></svg></div></div>
+        <div class="panel"><h3>Money depreciation</h3><p class="rule" id="deprRule"></p>
+          <div class="fig short" id="deprFig"><svg role="img" aria-label="Purchasing power of $1"></svg></div></div>
+      </div>
+      <div class="section"><h2>Year by year for the chosen exit</h2>
+        <div class="scroll"><table id="ytable" class="stack"></table></div></div>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="view" id="v-compare" hidden aria-labelledby="cmpTitle">
+      <div class="lead"><div><h1 id="cmpTitle"></h1><p class="sub">Same persona, asset and exit year in every market the report covers. Bars show what $1 becomes in today&rsquo;s money; brick is tax. Click a row to switch market.</p></div>
+        <div class="inline"><label class="small" for="cmpSort">Sort by</label><select id="cmpSort"><option value="real">Real value kept</option><option value="tax">Least tax</option><option value="eff">Lowest effective rate</option></select></div></div>
+      <div class="panel hbars" id="mktBars"></div>
+      <div class="section"><h2 id="assetCmpTitle"></h2>
+        <div class="panel hbars" id="assetBars"></div></div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="view" id="v-portfolio" hidden aria-labelledby="pfTitle">
+      <div class="lead"><div><h1 id="pfTitle"></h1><p class="sub" id="pfSub"></p></div></div>
+      <div class="panel">
+        <div class="inline" style="margin-bottom:10px">
+          <label class="small" for="pfName">Portfolio</label><input type="text" id="pfName" style="flex:2 1 200px">
+          <label class="small" for="pfAmount">Amount</label><input type="number" id="pfAmount" min="1" step="1000" inputmode="decimal">
+        </div>
+        <div class="inline" style="margin-bottom:12px">
+          <button class="btn primary" type="button" id="pfModel">Apply model allocation</button>
+          <button class="btn" type="button" id="pfAdd">Add holding</button>
+          <button class="btn" type="button" id="pfSave">Save</button>
+          <button class="btn" type="button" id="pfCsv">Copy CSV</button>
+          <button class="btn" type="button" id="pfJson">Download JSON</button>
+          <label class="btn" for="pfImport" style="display:inline-flex;align-items:center">Import JSON<input type="file" id="pfImport" accept="application/json,.json" hidden></label>
+        </div>
+        <div class="scroll"><table id="pfTable"></table></div>
+      </div>
+      <div class="grid2 section">
+        <div class="panel"><h3>Allocation against the Part C.3 range</h3><div id="pfAlloc"></div></div>
+        <div class="panel"><h3>Saved portfolios</h3><div id="pfSaved"></div></div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="view" id="v-research" hidden aria-labelledby="rsTitle">
+      <div class="lead"><div><h1 id="rsTitle">Policy research</h1><p class="sub">Country chapters, persona playbook and asset guides from the Global &amp; Local Investor Policy Report, December 2026 edition.</p></div></div>
+      <div class="panel">
+        <div class="inline"><label class="small" for="rsSearch">Search all countries</label><input type="search" id="rsSearch" placeholder="e.g. withholding, ISA, crypto, exit tax" style="flex:3 1 260px"></div>
+        <div id="rsHits"></div>
+      </div>
+      <div class="section"><h2 id="pbTitle"></h2><div id="playbook"></div></div>
+      <div class="section"><div class="inline" style="margin-bottom:10px"><h2 style="flex:none;margin-right:8px">Country chapter</h2><select id="rsCountry" style="max-width:320px"></select></div>
+        <div class="cards" id="chapter"></div></div>
+      <div class="section"><h2>Compare countries side by side</h2>
+        <div class="inline" style="margin-bottom:10px"><select id="cmpA"></select><select id="cmpB"></select><select id="cmpC"></select></div>
+        <div class="scroll"><table id="cmpTable" class="stack"></table></div></div>
+      <div class="section"><h2>Asset-class guides</h2><div id="assetGuides"></div></div>
+      <div class="section"><h2>Cross-border tax mechanics</h2><div class="cards" id="crossBorder"></div></div>
+      <div class="section"><h2>The universal investment process</h2><div class="scroll"><table id="process" class="stack"></table></div>
+        <p class="small"><b>Red flags of investment fraud:</b> <span id="redFlags"></span></p></div>
+    </section>
+
+    <!-- ASSUMPTIONS -->
+    <section class="view" id="v-assumptions" hidden aria-labelledby="asTitle">
+      <div class="lead"><div><h1 id="asTitle">Assumptions, method and sources</h1><p class="sub">Tax rules come from the report. Returns, inflation and currency drift are assumptions you can change; every chart updates.</p></div>
+        <button class="btn" type="button" id="asReset">Reset all assumptions</button></div>
+      <div class="grid2">
+        <div class="panel"><h3>Expected real return by asset class (% a year, after fees)</h3><div class="scroll"><table id="asReturns"></table></div></div>
+        <div class="panel"><h3>Method</h3>
+          <ol class="small" style="padding-left:18px;margin:0">
+            <li>$1 buys the asset in the market country, less any purchase tax (e.g. UK 0.5% stamp duty).</li>
+            <li>It earns the real return plus the market&rsquo;s inflation, split into income and price growth.</li>
+            <li>Income is taxed yearly: source withholding, then home tax with a foreign tax credit, then any citizenship top-up. Net income is reinvested.</li>
+            <li>Annual value taxes apply where the report describes them: Netherlands Box 3, Swiss wealth tax, Italy IVAFE, Sweden ISK, NZ FIF, Irish 8-year deemed disposal.</li>
+            <li>The market currency drifts against your home currency by the difference in their depreciation against the USD (purchasing-power parity by default).</li>
+            <li>At exit: sale tax, source capital-gains tax, home capital-gains tax (long or short term by holding period, credit for source tax), citizenship top-up; wrappers follow their withdrawal rule.</li>
+            <li>Money depreciation divides the result by your home inflation index to show today&rsquo;s purchasing power.</li>
+          </ol>
+          <p class="small">Simplifications: annual allowances and exemptions (e.g. UK &pound;3,000, India &#8377;1.25 lakh) are ignored because they do not scale to $1; losses, surcharges on very high incomes and state or local taxes are not modelled.</p></div>
+      </div>
+      <div class="section panel"><h3>Inflation and currency drift by country</h3><p class="rule">Currency drift is the annual depreciation against the US dollar (negative means it strengthens). Defaults follow relative purchasing-power parity with US inflation, so inflation alone does not favour a market; override either column to test a view.</p>
+        <div class="scroll"><table id="asCountries"></table></div></div>
+      <div class="section panel"><h3>Tax table for one country</h3>
+        <div class="inline" style="margin-bottom:8px"><select id="asTaxCountry" style="max-width:300px"></select><button class="btn" type="button" id="asTaxApply">Apply edits</button><button class="btn ghost" type="button" id="asTaxReset">Restore report values</button></div>
+        <p class="rule" id="asEst"></p>
+        <textarea id="asTaxJson" spellcheck="false" aria-label="Tax table JSON"></textarea></div>
+      <div class="section"><h2>Official sources (report appendix)</h2><div class="scroll"><table id="sources" class="stack"></table></div></div>
+    </section>
+
+    <p class="disclaimer">Educational use only. This tool applies the Global &amp; Local Investor Policy Report (December 2026), which summarises publicly available rules. It is not investment, tax or legal advice and does not consider your personal circumstances. Rates change often; items marked verify were in flux. Confirm with the official source and a licensed professional. No return is guaranteed; projected values are illustrations from your assumptions.</p>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="tax-data.js"></script>
+<script src="chapters.js"></script>
+<script src="guides.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

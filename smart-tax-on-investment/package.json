@@ -1,0 +1,10 @@
+{
+  "name": "smart-tax-on-investment",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Persona-based investment tax calculator, portfolio manager and policy research tool (Global & Local Investor Policy Report, Dec 2026).",
+  "scripts": {
+    "test": "node --test tests/engine.test.js",
+    "build": "python3 tools/build.py"
+  }
+}
