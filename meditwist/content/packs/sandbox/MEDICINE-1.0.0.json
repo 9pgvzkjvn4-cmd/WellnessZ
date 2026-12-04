@@ -1,0 +1,608 @@
+{
+  "packCode": "MEDICINE",
+  "version": "1.0.0",
+  "specialtyCode": "MEDICINE",
+  "sourceCode": "NICE",
+  "title": "General internal medicine (illustrative)",
+  "cards": [
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000004001",
+      "title": "Individual HbA1c targets (illustrative)",
+      "statement": "Agree an individual HbA1c target with each adult with type 2 diabetes, relaxing it for frailty or high hypoglycaemia risk.",
+      "plainLanguage": "Your diabetes target is chosen together with you and fits your health.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG28 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-01-25",
+      "keywords": [
+        "hba1c",
+        "type 2 diabetes",
+        "glycaemic control",
+        "target"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "व्यक्तिगत HbA1c लक्ष्य (illustrative)",
+          "statement": "टाइप दो मधुमेह वाले हर वयस्क के साथ व्यक्तिगत HbA1c लक्ष्य तय करें, कमज़ोरी या हाइपोग्लाइसीमिया के अधिक जोखिम में इसे ढीला रखें।",
+          "plainLanguage": "आपका मधुमेह लक्ष्य आपके साथ मिलकर और आपके स्वास्थ्य के अनुसार चुना जाता है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "أهداف HbA1c الفردية (illustrative)",
+          "statement": "اتفق مع كل بالغ مصاب بالسكري من النوع الثاني على هدف فردي لـ HbA1c، مع تخفيفه عند الوهن أو ارتفاع خطر نقص السكر.",
+          "plainLanguage": "يُحدَّد هدف السكري بالاتفاق معك وبما يناسب صحتك."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000004002",
+      "title": "Annual diabetic foot check (illustrative)",
+      "statement": "Examine the feet of people with diabetes at least yearly for sensation, pulses, deformity and skin damage, and refer active foot problems urgently.",
+      "plainLanguage": "Look at your feet every day and have them checked every year.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG19 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-02-18",
+      "keywords": [
+        "diabetic foot",
+        "foot check",
+        "neuropathy",
+        "ulcer"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "वार्षिक मधुमेह पैर जाँच (illustrative)",
+          "statement": "मधुमेह वाले लोगों के पैरों की कम से कम वर्ष में एक बार संवेदना, नाड़ी, विकृति और त्वचा क्षति के लिए जाँच करें, और सक्रिय समस्याओं को तुरंत रेफर करें।",
+          "plainLanguage": "रोज़ अपने पैर देखें और हर साल उनकी जाँच कराएँ।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "الفحص السنوي للقدم السكرية (illustrative)",
+          "statement": "افحص أقدام مرضى السكري سنوياً على الأقل للإحساس والنبض والتشوه وتلف الجلد، وأحِل مشكلات القدم النشطة بشكل عاجل.",
+          "plainLanguage": "انظر إلى قدميك كل يوم واجعل الطبيب يفحصهما كل عام."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000004003",
+      "title": "Kidney function in diabetes (illustrative)",
+      "statement": "Check eGFR and urine albumin-to-creatinine ratio at least yearly in diabetes, and consider kidney-protective therapy when albuminuria or reduced eGFR is present.",
+      "plainLanguage": "Blood and urine tests show how well your kidneys are working.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "KDIGO",
+      "sourceReference": "KDIGO diabetes in CKD guideline (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-04-30",
+      "keywords": [
+        "kidney function",
+        "egfr",
+        "albuminuria",
+        "diabetic kidney disease",
+        "ckd"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "मधुमेह में गुर्दे की कार्यक्षमता (illustrative)",
+          "statement": "मधुमेह में कम से कम वर्ष में एक बार eGFR और मूत्र एल्ब्यूमिन-क्रिएटिनिन अनुपात जाँचें; एल्ब्यूमिनुरिया या घटे eGFR पर गुर्दा-रक्षक उपचार पर विचार करें।",
+          "plainLanguage": "खून और पेशाब की जाँच से पता चलता है कि आपके गुर्दे कितना अच्छा काम कर रहे हैं।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "وظائف الكلى في السكري (illustrative)",
+          "statement": "افحص eGFR ونسبة الألبومين إلى الكرياتينين في البول سنوياً على الأقل لدى مرضى السكري، وفكّر في علاج واقٍ للكلى عند وجود بيلة ألبومينية أو انخفاض eGFR.",
+          "plainLanguage": "تُظهر تحاليل الدم والبول مدى كفاءة عمل كليتيك."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000004004",
+      "title": "COPD inhaler review (illustrative)",
+      "statement": "Review symptoms, exacerbation history and inhaler technique before stepping up inhaled therapy in COPD.",
+      "plainLanguage": "Make sure you are using your inhaler well before it is changed.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "GOLD",
+      "sourceReference": "GOLD COPD report (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-05-31",
+      "keywords": [
+        "copd",
+        "inhaler review",
+        "bronchodilator",
+        "inhaler technique"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "सीओपीडी इनहेलर समीक्षा (illustrative)",
+          "statement": "सीओपीडी की इनहेल्ड चिकित्सा बढ़ाने से पहले लक्षण, तीव्रता का इतिहास और इनहेलर तकनीक की समीक्षा करें।",
+          "plainLanguage": "इनहेलर बदलने से पहले पक्का करें कि आप उसे सही तरीके से उपयोग कर रहे हैं।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "مراجعة بخاخات الانسداد الرئوي المزمن (illustrative)",
+          "statement": "راجع الأعراض وتاريخ التفاقمات وتقنية استخدام البخاخ قبل تصعيد العلاج الاستنشاقي للانسداد الرئوي المزمن.",
+          "plainLanguage": "تأكد من أنك تستخدم البخاخ بشكل صحيح قبل تغييره."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000004005",
+      "title": "Oral steroids for COPD exacerbation (illustrative)",
+      "statement": "Offer a short course of oral corticosteroid for a COPD exacerbation with increased breathlessness, unless contraindicated.",
+      "plainLanguage": "A short course of steroid medicine can help settle a bad flare of your COPD.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG115 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-06-30",
+      "keywords": [
+        "copd exacerbation",
+        "corticosteroid",
+        "steroids",
+        "flare"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "सीओपीडी तीव्रता में मौखिक स्टेरॉयड (illustrative)",
+          "statement": "बढ़ी हुई साँस फूलने वाली सीओपीडी तीव्रता में, विरोधाभास न हो तो मौखिक कॉर्टिकोस्टेरॉयड का छोटा कोर्स दें।",
+          "plainLanguage": "स्टेरॉयड दवा का छोटा कोर्स सीओपीडी के बिगड़ने को शांत करने में मदद कर सकता है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "الستيرويدات الفموية في تفاقم الانسداد الرئوي المزمن (illustrative)",
+          "statement": "قدّم دورة قصيرة من الكورتيكوستيرويد الفموي لتفاقم الانسداد الرئوي المزمن مع زيادة ضيق النفس، ما لم يوجد مانع.",
+          "plainLanguage": "دورة قصيرة من دواء الستيرويد قد تساعد على تهدئة اشتداد المرض."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000004006",
+      "title": "Pulmonary rehabilitation (illustrative)",
+      "statement": "Offer pulmonary rehabilitation to people with COPD who are limited by breathlessness, including soon after a hospital admission for an exacerbation.",
+      "plainLanguage": "An exercise and breathing course helps you do more with less breathlessness.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "BTS",
+      "sourceReference": "BTS pulmonary rehabilitation guideline (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-07-31",
+      "keywords": [
+        "pulmonary rehabilitation",
+        "copd",
+        "exercise",
+        "breathlessness"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "फुफ्फुसीय पुनर्वास (illustrative)",
+          "statement": "साँस फूलने से सीमित सीओपीडी वाले लोगों को, अस्पताल में भर्ती के तुरंत बाद भी, फुफ्फुसीय पुनर्वास दें।",
+          "plainLanguage": "व्यायाम और साँस का एक कोर्स आपको कम साँस फूलने के साथ अधिक काम करने में मदद करता है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "إعادة التأهيل الرئوي (illustrative)",
+          "statement": "قدّم إعادة التأهيل الرئوي لمرضى الانسداد الرئوي المزمن الذين يحدّ ضيق النفس من نشاطهم، بما في ذلك بعد دخول المستشفى بسبب تفاقم.",
+          "plainLanguage": "برنامج تمارين وتنفس يساعدك على القيام بالمزيد مع ضيق نفس أقل."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000004007",
+      "title": "Pneumonia severity scoring (illustrative)",
+      "statement": "Use a validated severity score such as CURB-65 together with clinical judgement to guide place of care and antibiotic choice in community-acquired pneumonia.",
+      "plainLanguage": "A simple score helps decide whether you can be treated at home or need hospital care.",
+      "grade": 2,
+      "strength": "Conditional",
+      "sourceCode": "BTS",
+      "sourceReference": "BTS community-acquired pneumonia guideline (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-02-05",
+      "keywords": [
+        "pneumonia",
+        "curb-65",
+        "severity score",
+        "community-acquired pneumonia",
+        "antibiotics"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "निमोनिया गंभीरता स्कोरिंग (illustrative)",
+          "statement": "समुदाय-अर्जित निमोनिया में देखभाल का स्थान और एंटीबायोटिक चुनने के लिए CURB-65 जैसे मान्य स्कोर और नैदानिक निर्णय का उपयोग करें।",
+          "plainLanguage": "एक सरल स्कोर तय करने में मदद करता है कि आपका इलाज घर पर हो सकता है या अस्पताल में।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "تقييم شدة الالتهاب الرئوي (illustrative)",
+          "statement": "استخدم مقياس شدة معتمداً مثل CURB-65 مع الحكم السريري لتحديد مكان الرعاية واختيار المضاد الحيوي في الالتهاب الرئوي المكتسب من المجتمع.",
+          "plainLanguage": "يساعد مقياس بسيط على تحديد إن كان يمكن علاجك في المنزل أو تحتاج إلى المستشفى."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000004008",
+      "title": "VTE prophylaxis in medical inpatients (illustrative)",
+      "statement": "Assess VTE and bleeding risk on admission, offer pharmacological prophylaxis when VTE risk outweighs bleeding risk, and reassess regularly.",
+      "plainLanguage": "In hospital you may be offered a medicine or stockings to help prevent blood clots.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG89 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-08-31",
+      "keywords": [
+        "vte prophylaxis",
+        "thromboprophylaxis",
+        "blood clots",
+        "dvt",
+        "heparin"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "चिकित्सा रोगियों में वीटीई रोकथाम (illustrative)",
+          "statement": "भर्ती पर वीटीई और रक्तस्राव जोखिम आँकें, वीटीई जोखिम अधिक होने पर दवा से रोकथाम दें और नियमित पुनर्मूल्यांकन करें।",
+          "plainLanguage": "अस्पताल में खून के थक्के रोकने के लिए आपको दवा या मोज़े दिए जा सकते हैं।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "الوقاية من الجلطات الوريدية لدى مرضى الباطنة (illustrative)",
+          "statement": "قيّم خطر الجلطات الوريدية والنزف عند الدخول، وقدّم الوقاية الدوائية عندما يفوق خطر الجلطة خطر النزف، وأعد التقييم بانتظام.",
+          "plainLanguage": "في المستشفى قد تُعطى دواءً أو جوارب ضاغطة للمساعدة على منع جلطات الدم."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000004009",
+      "title": "Acute kidney injury recognition (illustrative)",
+      "statement": "Detect acute kidney injury by a rise in creatinine or a fall in urine output, review nephrotoxic medicines and assess fluid status promptly.",
+      "plainLanguage": "Your kidneys can be strained when you are unwell, so the team checks blood tests and may pause some medicines.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "KDIGO",
+      "sourceReference": "KDIGO acute kidney injury guideline (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-09-30",
+      "keywords": [
+        "acute kidney injury",
+        "aki",
+        "creatinine",
+        "nephrotoxic"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "तीव्र गुर्दा चोट की पहचान (illustrative)",
+          "statement": "क्रिएटिनिन बढ़ने या मूत्र उत्पादन घटने से तीव्र गुर्दा चोट पहचानें, गुर्दे को हानि पहुँचाने वाली दवाओं की समीक्षा करें और तरल स्थिति तुरंत आँकें।",
+          "plainLanguage": "बीमार होने पर आपके गुर्दों पर दबाव पड़ सकता है, इसलिए टीम खून की जाँच करती है और कुछ दवाएँ रोक सकती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "التعرف على إصابة الكلى الحادة (illustrative)",
+          "statement": "اكتشف إصابة الكلى الحادة بارتفاع الكرياتينين أو انخفاض إدرار البول، وراجع الأدوية الضارة بالكلى، وقيّم حالة السوائل فوراً.",
+          "plainLanguage": "قد تتأثر كليتاك عندما تكون مريضاً، لذلك يفحص الفريق الدم وقد يوقف بعض الأدوية مؤقتاً."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000004010",
+      "title": "Smoking cessation support (illustrative)",
+      "statement": "Ask every patient about smoking, advise stopping, and offer behavioural support together with medicines such as varenicline or nicotine replacement.",
+      "plainLanguage": "Stopping smoking works best with support and medicine together.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG209 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-10-31",
+      "keywords": [
+        "smoking cessation",
+        "nicotine replacement",
+        "varenicline",
+        "tobacco"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "धूम्रपान छोड़ने में सहायता (illustrative)",
+          "statement": "हर रोगी से धूम्रपान के बारे में पूछें, छोड़ने की सलाह दें, और वैरेनिकलीन या निकोटीन प्रतिस्थापन जैसी दवा के साथ व्यवहारिक सहायता दें।",
+          "plainLanguage": "धूम्रपान छोड़ना सहायता और दवा के साथ सबसे अच्छा काम करता है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "دعم الإقلاع عن التدخين (illustrative)",
+          "statement": "اسأل كل مريض عن التدخين، وانصحه بالإقلاع، وقدّم دعماً سلوكياً مع أدوية مثل الفارينيكلين أو بدائل النيكوتين.",
+          "plainLanguage": "يكون الإقلاع عن التدخين أنجح مع الدعم والدواء معاً."
+        }
+      ]
+    }
+  ],
+  "pathways": [
+    {
+      "pathwayId": "7a2e9c40-0000-4000-8000-000000004001",
+      "definition": {
+        "code": "T2DM-REVIEW",
+        "title": "Type 2 diabetes review (illustrative)",
+        "specialtyCode": "MEDICINE",
+        "sourceReference": "NICE NG28 (illustrative summary)",
+        "fields": [
+          {
+            "path": "diagnosis.evidence",
+            "label": "Evidence statement",
+            "kind": "Evidence",
+            "section": "Evidence",
+            "value": "Review adults with type 2 diabetes at least yearly: agree an individual HbA1c target and check feet, kidney function, eyes and cardiovascular risk.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "monitoring.hba1cTarget",
+            "label": "Usual HbA1c target",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "7.0",
+            "unit": "%",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "monitoring.reviewMonths",
+            "label": "Full review interval",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "12",
+            "unit": "months",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "monitoring.systolic",
+            "label": "Clinic systolic target",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "140",
+            "unit": "mmHg",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "treatment.firstLine",
+            "label": "First-line glucose-lowering drug (local formulary)",
+            "kind": "Drug",
+            "section": "Dose",
+            "value": "metformin",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "treatment.firstLineDose",
+            "label": "Dose",
+            "kind": "Text",
+            "section": "Dose",
+            "value": "Dose per local formulary",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "administration.timing",
+            "label": "Taking the medicine",
+            "kind": "Text",
+            "section": "Administration",
+            "value": "Take with or after food to reduce stomach upset; ask about tolerance at each review.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "escalation.contact",
+            "label": "Escalation contact",
+            "kind": "Contact",
+            "section": "Administration",
+            "value": "Diabetes specialist nurse (see local escalation contacts)",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "interactions.check",
+            "label": "Interactions and sick days",
+            "kind": "Text",
+            "section": "Interactions",
+            "value": "Check kidney function and current medicines using the local formulary before starting or changing treatment, and give sick-day advice per local guidance.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.summary",
+            "label": "What this means for you",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "Your yearly diabetes review checks your sugar control, feet, kidneys, eyes and heart health.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.questions",
+            "label": "Questions to ask",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "What is my personal sugar target?\nHow can I look after my feet?\nShould I pause any medicine when I am ill?",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          }
+        ],
+        "translations": [
+          {
+            "languageCode": "hi",
+            "fields": {
+              "plain.summary": "आपकी वार्षिक मधुमेह समीक्षा में शुगर नियंत्रण, पैर, गुर्दे, आँखें और दिल की सेहत जाँची जाती है।",
+              "plain.questions": "मेरा व्यक्तिगत शुगर लक्ष्य क्या है?\nमैं अपने पैरों की देखभाल कैसे करूँ?\nबीमार होने पर क्या मुझे कोई दवा रोकनी चाहिए?"
+            }
+          },
+          {
+            "languageCode": "ar",
+            "fields": {
+              "plain.summary": "تفحص مراجعة السكري السنوية ضبط السكر والقدمين والكليتين والعينين وصحة القلب.",
+              "plain.questions": "ما هدف السكر الخاص بي؟\nكيف أعتني بقدمي؟\nهل يجب أن أوقف أي دواء عندما أمرض؟"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pathwayId": "7a2e9c40-0000-4000-8000-000000004002",
+      "definition": {
+        "code": "COPD-EXAC",
+        "title": "COPD exacerbation (illustrative)",
+        "specialtyCode": "MEDICINE",
+        "sourceReference": "GOLD COPD report and NICE NG115 (illustrative summary)",
+        "fields": [
+          {
+            "path": "diagnosis.evidence",
+            "label": "Evidence statement",
+            "kind": "Evidence",
+            "section": "Evidence",
+            "value": "For a COPD exacerbation, increase short-acting bronchodilator use, consider a short oral corticosteroid course, and give antibiotics only for purulent sputum or signs of pneumonia.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "monitoring.spo2Escalate",
+            "label": "Oxygen saturation below which to escalate",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "88",
+            "unit": "%",
+            "isLocked": false,
+            "stricterWhen": "Higher"
+          },
+          {
+            "path": "monitoring.respiratoryRate",
+            "label": "Respiratory rate prompting urgent review",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "25",
+            "unit": "breaths/min",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "monitoring.reviewHours",
+            "label": "Clinical review within",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "48",
+            "unit": "hours",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "treatment.steroid",
+            "label": "Oral corticosteroid (local formulary)",
+            "kind": "Drug",
+            "section": "Dose",
+            "value": "prednisolone",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "treatment.steroidDose",
+            "label": "Dose",
+            "kind": "Text",
+            "section": "Dose",
+            "value": "Dose per local formulary",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "administration.oxygen",
+            "label": "Oxygen and inhalers",
+            "kind": "Text",
+            "section": "Administration",
+            "value": "Give controlled oxygen to the target saturation range per local protocol, and check inhaler technique before discharge.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "escalation.contact",
+            "label": "Escalation contact",
+            "kind": "Contact",
+            "section": "Administration",
+            "value": "Respiratory on-call registrar (see local escalation contacts)",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "interactions.check",
+            "label": "Interactions",
+            "kind": "Text",
+            "section": "Interactions",
+            "value": "Check for diabetes, recent steroid courses and interacting antibiotics using the local formulary before prescribing.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.summary",
+            "label": "What this means for you",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "A COPD flare is treated with more reliever inhaler use, a short course of steroid medicine and sometimes antibiotics.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.questions",
+            "label": "Questions to ask",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "How do I know if this is a flare?\nDo I need antibiotics?\nCan I join a breathing exercise programme?",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          }
+        ],
+        "translations": [
+          {
+            "languageCode": "hi",
+            "fields": {
+              "plain.summary": "सीओपीडी के बिगड़ने का इलाज राहत इनहेलर के अधिक उपयोग, स्टेरॉयड दवा के छोटे कोर्स और कभी-कभी एंटीबायोटिक से किया जाता है।",
+              "plain.questions": "मुझे कैसे पता चले कि यह बिगड़ना है?\nक्या मुझे एंटीबायोटिक की ज़रूरत है?\nक्या मैं साँस के व्यायाम कार्यक्रम में शामिल हो सकता हूँ?"
+            }
+          },
+          {
+            "languageCode": "ar",
+            "fields": {
+              "plain.summary": "يُعالج اشتداد الانسداد الرئوي المزمن بزيادة استخدام بخاخ الإسعاف ودورة قصيرة من دواء الستيرويد وأحياناً بالمضادات الحيوية.",
+              "plain.questions": "كيف أعرف أن هذا اشتداد للمرض؟\nهل أحتاج إلى مضادات حيوية؟\nهل يمكنني الانضمام إلى برنامج تمارين التنفس؟"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

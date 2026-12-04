@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/database/">
+    <Project Path="database/MediTwist.DbMigrator/MediTwist.DbMigrator.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/MediTwist.Application/MediTwist.Application.csproj" />
+    <Project Path="src/MediTwist.Domain/MediTwist.Domain.csproj" />
+  </Folder>
+</Solution>

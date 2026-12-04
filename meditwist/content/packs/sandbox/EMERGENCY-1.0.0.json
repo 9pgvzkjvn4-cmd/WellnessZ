@@ -1,0 +1,606 @@
+{
+  "packCode": "EMERGENCY",
+  "version": "1.0.0",
+  "specialtyCode": "EMERGENCY",
+  "sourceCode": "NICE",
+  "title": "Emergency medicine (illustrative)",
+  "cards": [
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000001001",
+      "title": "Sepsis risk stratification (illustrative)",
+      "statement": "Assess anyone with suspected infection for sepsis using a structured risk tool covering mental state, breathing, circulation and skin, and escalate high-risk patients for immediate senior review.",
+      "plainLanguage": "If you have an infection and feel very unwell, the team checks you quickly for sepsis, a serious reaction to infection.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG51 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-01-15",
+      "keywords": [
+        "sepsis",
+        "infection",
+        "early warning score",
+        "risk stratification"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "सेप्सिस जोखिम मूल्यांकन (illustrative)",
+          "statement": "संदिग्ध संक्रमण वाले हर व्यक्ति में संरचित जोखिम उपकरण से सेप्सिस का आकलन करें और उच्च जोखिम वाले रोगियों को तुरंत वरिष्ठ समीक्षा के लिए भेजें।",
+          "plainLanguage": "अगर आपको संक्रमण है और आप बहुत बीमार महसूस करते हैं, तो टीम जल्दी से सेप्सिस की जाँच करती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "تقييم خطر الإنتان (illustrative)",
+          "statement": "قيّم كل شخص مشتبه بإصابته بعدوى للكشف عن الإنتان باستخدام أداة منظمة لتقدير الخطر، وأحِل المرضى ذوي الخطر المرتفع لمراجعة عاجلة من طبيب أقدم.",
+          "plainLanguage": "إذا كانت لديك عدوى وتشعر بتوعك شديد، يفحصك الفريق بسرعة للكشف عن الإنتان."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000001002",
+      "title": "Blood cultures before antibiotics (illustrative)",
+      "statement": "Take blood cultures before the first antibiotic dose in suspected sepsis, provided this does not delay treatment.",
+      "plainLanguage": "A blood sample is taken to find the germ, but this should not hold up your medicine.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG51 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-02-10",
+      "keywords": [
+        "blood cultures",
+        "sepsis",
+        "antibiotics",
+        "microbiology"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "एंटीबायोटिक से पहले रक्त कल्चर (illustrative)",
+          "statement": "संदिग्ध सेप्सिस में पहली एंटीबायोटिक से पहले रक्त कल्चर लें, बशर्ते इससे उपचार में देरी न हो।",
+          "plainLanguage": "कीटाणु पहचानने के लिए खून का नमूना लिया जाता है, लेकिन इससे आपकी दवा में देरी नहीं होनी चाहिए।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "مزارع الدم قبل المضادات الحيوية (illustrative)",
+          "statement": "خذ مزارع الدم قبل أول مضاد حيوي عند الاشتباه بالإنتان، بشرط ألا يؤخر ذلك العلاج.",
+          "plainLanguage": "تؤخذ عينة دم لمعرفة الجرثومة، لكن ذلك يجب ألا يؤخر دواءك."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000001003",
+      "title": "Lactate measurement in suspected sepsis (illustrative)",
+      "statement": "Measure venous or arterial lactate in suspected sepsis; a raised lactate signals higher risk and should prompt fluid resuscitation and senior review.",
+      "plainLanguage": "A blood test helps show how hard your body is working to fight the infection.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG51 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-05-31",
+      "keywords": [
+        "lactate",
+        "sepsis",
+        "blood gas",
+        "perfusion"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "संदिग्ध सेप्सिस में लैक्टेट माप (illustrative)",
+          "statement": "संदिग्ध सेप्सिस में लैक्टेट मापें; बढ़ा हुआ लैक्टेट अधिक जोखिम दर्शाता है और तरल पुनर्जीवन तथा वरिष्ठ समीक्षा की आवश्यकता बताता है।",
+          "plainLanguage": "एक रक्त परीक्षण दिखाता है कि आपका शरीर संक्रमण से कितनी मेहनत से लड़ रहा है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "قياس اللاكتات عند الاشتباه بالإنتان (illustrative)",
+          "statement": "قِس اللاكتات عند الاشتباه بالإنتان؛ ارتفاع اللاكتات يدل على خطر أعلى ويستدعي الإنعاش بالسوائل ومراجعة طبيب أقدم.",
+          "plainLanguage": "يساعد فحص دم على معرفة مدى الجهد الذي يبذله جسمك لمقاومة العدوى."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000001004",
+      "title": "ECG in acute chest pain (illustrative)",
+      "statement": "Record a standard ECG promptly in anyone with acute chest pain and have it reviewed by a clinician without delay.",
+      "plainLanguage": "A quick heart tracing is done to look for signs of a heart attack.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE CG95 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-02-20",
+      "keywords": [
+        "chest pain",
+        "ecg",
+        "acute coronary syndrome",
+        "stemi"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "तीव्र सीने के दर्द में ईसीजी (illustrative)",
+          "statement": "तीव्र सीने के दर्द वाले हर व्यक्ति का तुरंत ईसीजी रिकॉर्ड करें और बिना देरी के चिकित्सक से उसकी समीक्षा कराएँ।",
+          "plainLanguage": "दिल के दौरे के संकेत देखने के लिए दिल की एक त्वरित जाँच की जाती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "تخطيط القلب في ألم الصدر الحاد (illustrative)",
+          "statement": "سجّل تخطيط القلب فوراً لكل شخص يعاني من ألم صدر حاد، واطلب من طبيب مراجعته دون تأخير.",
+          "plainLanguage": "يُجرى تخطيط سريع للقلب للبحث عن علامات النوبة القلبية."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000001005",
+      "title": "High-sensitivity troponin testing (illustrative)",
+      "statement": "Use high-sensitivity troponin with a validated rapid rule-in and rule-out protocol to assess suspected myocardial infarction.",
+      "plainLanguage": "Blood tests check for damage to the heart muscle and are sometimes repeated a few hours later.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "ESC",
+      "sourceReference": "ESC acute coronary syndromes guideline (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-06-30",
+      "keywords": [
+        "troponin",
+        "chest pain",
+        "myocardial infarction",
+        "rule out"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "उच्च-संवेदनशील ट्रोपोनिन परीक्षण (illustrative)",
+          "statement": "संदिग्ध हृदयाघात के आकलन के लिए मान्य त्वरित रूल-इन और रूल-आउट प्रोटोकॉल के साथ उच्च-संवेदनशील ट्रोपोनिन का उपयोग करें।",
+          "plainLanguage": "रक्त परीक्षण दिल की मांसपेशी को हुए नुकसान की जाँच करते हैं और कभी-कभी कुछ घंटों बाद दोहराए जाते हैं।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "فحص التروبونين عالي الحساسية (illustrative)",
+          "statement": "استخدم التروبونين عالي الحساسية مع بروتوكول سريع معتمد للتأكيد أو الاستبعاد لتقييم الاشتباه باحتشاء عضلة القلب.",
+          "plainLanguage": "تفحص تحاليل الدم وجود ضرر في عضلة القلب، وقد تُعاد بعد بضع ساعات."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000001006",
+      "title": "Anaphylaxis first-line treatment (illustrative)",
+      "statement": "Give intramuscular adrenaline promptly for suspected anaphylaxis, repeat it if there is no improvement, and call for help early.",
+      "plainLanguage": "A severe allergic reaction needs an adrenaline injection straight away.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "RCUK",
+      "sourceReference": "RCUK anaphylaxis guidance (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-07-31",
+      "keywords": [
+        "anaphylaxis",
+        "allergy",
+        "adrenaline",
+        "epinephrine"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "एनाफिलेक्सिस का प्रथम उपचार (illustrative)",
+          "statement": "संदिग्ध एनाफिलेक्सिस में तुरंत इंट्रामस्क्युलर एड्रेनालिन दें, सुधार न होने पर दोहराएँ और जल्दी मदद बुलाएँ।",
+          "plainLanguage": "गंभीर एलर्जी प्रतिक्रिया में तुरंत एड्रेनालिन का इंजेक्शन चाहिए।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "العلاج الأولي للتأق (illustrative)",
+          "statement": "أعطِ الأدرينالين في العضل فوراً عند الاشتباه بالتأق، وكرّره إذا لم يحدث تحسن، واطلب المساعدة مبكراً.",
+          "plainLanguage": "رد الفعل التحسسي الشديد يحتاج إلى حقنة أدرينالين فوراً."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000001007",
+      "title": "Head injury CT imaging (illustrative)",
+      "statement": "Request CT head imaging promptly after head injury with reduced consciousness, suspected skull fracture, repeated vomiting, seizure or anticoagulant use.",
+      "plainLanguage": "After a head injury, a scan may be needed to check for bleeding.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG232 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-08-31",
+      "keywords": [
+        "head injury",
+        "ct head",
+        "concussion",
+        "anticoagulant"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "सिर की चोट में सीटी इमेजिंग (illustrative)",
+          "statement": "चेतना में कमी, खोपड़ी फ्रैक्चर की आशंका, बार-बार उल्टी, दौरे या रक्त पतला करने वाली दवा के उपयोग वाली सिर की चोट में तुरंत सीटी स्कैन कराएँ।",
+          "plainLanguage": "सिर की चोट के बाद रक्तस्राव की जाँच के लिए स्कैन की आवश्यकता हो सकती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "التصوير المقطعي في إصابة الرأس (illustrative)",
+          "statement": "اطلب تصويراً مقطعياً للرأس فوراً عند إصابة الرأس مع انخفاض الوعي أو اشتباه كسر الجمجمة أو القيء المتكرر أو النوبة أو استخدام مضادات التخثر.",
+          "plainLanguage": "بعد إصابة الرأس قد تحتاج إلى صورة للتأكد من عدم وجود نزيف."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000001008",
+      "title": "Stroke recognition with FAST (illustrative)",
+      "statement": "Use a rapid screening tool such as FAST to recognise suspected stroke outside hospital and transfer directly to a hyperacute stroke unit.",
+      "plainLanguage": "A drooping face, arm weakness or speech problems mean you should call for emergency help at once.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG128 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-09-30",
+      "keywords": [
+        "stroke",
+        "fast",
+        "face arm speech",
+        "thrombolysis"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "FAST से स्ट्रोक की पहचान (illustrative)",
+          "statement": "अस्पताल के बाहर संदिग्ध स्ट्रोक पहचानने के लिए FAST जैसे त्वरित उपकरण का उपयोग करें और सीधे विशेष स्ट्रोक इकाई में भेजें।",
+          "plainLanguage": "चेहरा लटकना, बाँह में कमजोरी या बोलने में दिक्कत हो तो तुरंत आपातकालीन मदद बुलाएँ।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "التعرف على السكتة الدماغية باستخدام FAST (illustrative)",
+          "statement": "استخدم أداة فحص سريعة مثل FAST للتعرف على السكتة المشتبه بها خارج المستشفى، وانقل المريض مباشرة إلى وحدة السكتة الحادة.",
+          "plainLanguage": "تدلّي الوجه أو ضعف الذراع أو صعوبة الكلام تعني الاتصال بالطوارئ فوراً."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000001009",
+      "title": "Hypoglycaemia emergency treatment (illustrative)",
+      "statement": "Treat hypoglycaemia promptly with fast-acting oral glucose if the person can swallow, or intravenous glucose or intramuscular glucagon if not, then recheck capillary glucose.",
+      "plainLanguage": "Low blood sugar is treated quickly with sugar by mouth, or with an injection if you cannot swallow.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "ADA",
+      "sourceReference": "ADA Standards of Care (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-10-31",
+      "keywords": [
+        "hypoglycaemia",
+        "low blood sugar",
+        "glucose",
+        "glucagon"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "हाइपोग्लाइसीमिया का आपातकालीन उपचार (illustrative)",
+          "statement": "निगल सकने पर तेज़ असर वाले मौखिक ग्लूकोज़ से, अन्यथा नसों में ग्लूकोज़ या मांसपेशी में ग्लूकागन से हाइपोग्लाइसीमिया का तुरंत उपचार करें, फिर शुगर दोबारा जाँचें।",
+          "plainLanguage": "कम ब्लड शुगर का इलाज तुरंत मुँह से चीनी देकर, या निगल न पाने पर इंजेक्शन से किया जाता है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "العلاج الإسعافي لنقص سكر الدم (illustrative)",
+          "statement": "عالج نقص سكر الدم فوراً بالغلوكوز الفموي سريع المفعول إذا كان المريض قادراً على البلع، أو بالغلوكوز الوريدي أو الغلوكاغون العضلي إن لم يكن، ثم أعد قياس السكر.",
+          "plainLanguage": "يُعالج انخفاض السكر بسرعة بالسكر عن طريق الفم، أو بحقنة إذا لم تستطع البلع."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000001010",
+      "title": "Fluid resuscitation in shock (illustrative)",
+      "statement": "Give intravenous crystalloid boluses for hypovolaemia or septic shock, volume per local protocol, reassessing after each bolus for response and fluid overload.",
+      "plainLanguage": "Fluids through a drip help support your blood pressure, and the team checks you after each one.",
+      "grade": 2,
+      "strength": "Conditional",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE CG174 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-11-30",
+      "keywords": [
+        "fluids",
+        "resuscitation",
+        "crystalloid",
+        "shock",
+        "hypotension"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "शॉक में तरल पुनर्जीवन (illustrative)",
+          "statement": "हाइपोवोलेमिया या सेप्टिक शॉक में नसों से क्रिस्टलॉयड बोलस दें, मात्रा स्थानीय प्रोटोकॉल के अनुसार, और हर बोलस के बाद प्रतिक्रिया व तरल अधिभार का पुनर्मूल्यांकन करें।",
+          "plainLanguage": "ड्रिप से दिए गए तरल आपके रक्तचाप को सहारा देते हैं, और हर बार के बाद टीम आपकी जाँच करती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "الإنعاش بالسوائل في الصدمة (illustrative)",
+          "statement": "أعطِ دفعات من المحاليل البلورية وريدياً في نقص الحجم أو الصدمة الإنتانية، بحجم وفق البروتوكول المحلي، وأعد التقييم بعد كل دفعة.",
+          "plainLanguage": "تساعد السوائل عبر الوريد على دعم ضغط دمك، ويفحصك الفريق بعد كل دفعة."
+        }
+      ]
+    }
+  ],
+  "pathways": [
+    {
+      "pathwayId": "7a2e9c40-0000-4000-8000-000000001001",
+      "definition": {
+        "code": "SEPSIS-ADULT",
+        "title": "Suspected sepsis in adults: first hour (illustrative)",
+        "specialtyCode": "EMERGENCY",
+        "sourceReference": "NICE NG51 (illustrative summary)",
+        "fields": [
+          {
+            "path": "diagnosis.evidence",
+            "label": "Evidence statement",
+            "kind": "Evidence",
+            "section": "Evidence",
+            "value": "Assess adults with suspected infection using a structured early warning score and arrange senior review within the first hour for anyone at high risk of sepsis.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "monitoring.respiratoryRate",
+            "label": "High-risk respiratory rate",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "25",
+            "unit": "breaths/min",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "monitoring.heartRate",
+            "label": "High-risk heart rate",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "130",
+            "unit": "beats/min",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "monitoring.systolic",
+            "label": "High-risk systolic blood pressure (at or below)",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "90",
+            "unit": "mmHg",
+            "isLocked": false,
+            "stricterWhen": "Higher"
+          },
+          {
+            "path": "treatment.antibiotic",
+            "label": "Empirical antibiotic (local formulary)",
+            "kind": "Drug",
+            "section": "Dose",
+            "value": "piperacillin-tazobactam",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "treatment.antibioticDose",
+            "label": "Dose",
+            "kind": "Text",
+            "section": "Dose",
+            "value": "Dose per local formulary",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "administration.fluids",
+            "label": "Fluids and timing",
+            "kind": "Text",
+            "section": "Administration",
+            "value": "Give the first antibiotic within the first hour. Give intravenous crystalloid if hypotensive or lactate is raised, volume per local protocol, and reassess after each bolus.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "escalation.contact",
+            "label": "Escalation contact",
+            "kind": "Contact",
+            "section": "Administration",
+            "value": "Critical care outreach team (see local escalation contacts)",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "interactions.check",
+            "label": "Interactions",
+            "kind": "Text",
+            "section": "Interactions",
+            "value": "Check allergy status and current medicines for interactions using the local formulary before the first antibiotic.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.summary",
+            "label": "What this means for you",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "Sepsis is a serious reaction to infection. The team will check you often, take blood tests and give antibiotics and fluids quickly.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.questions",
+            "label": "Questions to ask",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "Do I have sepsis?\nWhich germ is causing my infection?\nWhen should I start to feel better?",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          }
+        ],
+        "translations": [
+          {
+            "languageCode": "hi",
+            "fields": {
+              "plain.summary": "सेप्सिस संक्रमण के प्रति शरीर की एक गंभीर प्रतिक्रिया है। टीम आपकी बार-बार जाँच करेगी, रक्त परीक्षण करेगी और जल्दी से एंटीबायोटिक व तरल देगी।",
+              "plain.questions": "क्या मुझे सेप्सिस है?\nमेरा संक्रमण किस कीटाणु से हुआ है?\nमुझे कब बेहतर महसूस होना शुरू होगा?"
+            }
+          },
+          {
+            "languageCode": "ar",
+            "fields": {
+              "plain.summary": "الإنتان رد فعل خطير للجسم تجاه العدوى. سيفحصك الفريق كثيراً ويجري تحاليل دم ويعطيك المضادات الحيوية والسوائل بسرعة.",
+              "plain.questions": "هل أنا مصاب بالإنتان؟\nما الجرثومة المسببة لعدواي؟\nمتى سأبدأ بالشعور بتحسن؟"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "pathwayId": "7a2e9c40-0000-4000-8000-000000001002",
+      "definition": {
+        "code": "CHEST-PAIN",
+        "title": "Chest pain triage (illustrative)",
+        "specialtyCode": "EMERGENCY",
+        "sourceReference": "NICE CG95 (illustrative summary)",
+        "fields": [
+          {
+            "path": "diagnosis.evidence",
+            "label": "Evidence statement",
+            "kind": "Evidence",
+            "section": "Evidence",
+            "value": "Record and review an ECG promptly in acute chest pain, and use high-sensitivity troponin to rule acute coronary syndrome in or out.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "triage.ecgMinutes",
+            "label": "Time to first ECG",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "10",
+            "unit": "minutes",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "monitoring.systolic",
+            "label": "Systolic blood pressure for immediate escalation (at or below)",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "90",
+            "unit": "mmHg",
+            "isLocked": false,
+            "stricterWhen": "Higher"
+          },
+          {
+            "path": "monitoring.troponin",
+            "label": "Troponin testing",
+            "kind": "Text",
+            "section": "Monitoring",
+            "value": "Repeat high-sensitivity troponin at the interval set by the local assay protocol.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "treatment.antiplatelet",
+            "label": "Antiplatelet (local formulary)",
+            "kind": "Drug",
+            "section": "Dose",
+            "value": "aspirin",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "treatment.antiplateletDose",
+            "label": "Dose",
+            "kind": "Text",
+            "section": "Dose",
+            "value": "Dose per local formulary",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "administration.timing",
+            "label": "Giving antiplatelet therapy",
+            "kind": "Text",
+            "section": "Administration",
+            "value": "Give once contraindications are checked, unless already taken before arrival; record the time given.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "escalation.contact",
+            "label": "Escalation contact",
+            "kind": "Contact",
+            "section": "Administration",
+            "value": "On-call cardiology registrar (see local escalation contacts)",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "interactions.check",
+            "label": "Interactions",
+            "kind": "Text",
+            "section": "Interactions",
+            "value": "Check for anticoagulant use, bleeding risk and allergy before giving antiplatelet therapy.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.summary",
+            "label": "What this means for you",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "Chest pain has many causes. The team will do a heart tracing and blood tests to check your heart.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.questions",
+            "label": "Questions to ask",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "What could be causing my chest pain?\nDo I need to stay in hospital?\nWhat should I do if the pain comes back?",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          }
+        ],
+        "translations": [
+          {
+            "languageCode": "hi",
+            "fields": {
+              "plain.summary": "सीने के दर्द के कई कारण होते हैं। टीम आपके दिल की जाँच के लिए ईसीजी और रक्त परीक्षण करेगी।",
+              "plain.questions": "मेरे सीने में दर्द का कारण क्या हो सकता है?\nक्या मुझे अस्पताल में रुकना होगा?\nदर्द फिर से हो तो मुझे क्या करना चाहिए?"
+            }
+          },
+          {
+            "languageCode": "ar",
+            "fields": {
+              "plain.summary": "لألم الصدر أسباب كثيرة. سيجري الفريق تخطيطاً للقلب وتحاليل دم لفحص قلبك.",
+              "plain.questions": "ما الذي قد يسبب ألم صدري؟\nهل أحتاج إلى البقاء في المستشفى؟\nماذا أفعل إذا عاد الألم؟"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

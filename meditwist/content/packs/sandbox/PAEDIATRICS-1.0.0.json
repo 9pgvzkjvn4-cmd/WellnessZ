@@ -1,0 +1,408 @@
+{
+  "packCode": "PAEDIATRICS",
+  "version": "1.0.0",
+  "specialtyCode": "PAEDIATRICS",
+  "sourceCode": "BTS",
+  "title": "Paediatrics (illustrative)",
+  "cards": [
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000003001",
+      "title": "Acute asthma severity in children (illustrative)",
+      "statement": "Classify acute asthma severity in children using oxygen saturation, work of breathing, ability to talk or feed, and heart and respiratory rate, and escalate life-threatening features immediately.",
+      "plainLanguage": "The team checks your child's breathing and oxygen to see how serious the attack is.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "BTS",
+      "sourceReference": "BTS/SIGN asthma guideline (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-01-31",
+      "keywords": [
+        "asthma",
+        "severity",
+        "wheeze",
+        "child",
+        "oxygen saturation"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "बच्चों में तीव्र अस्थमा की गंभीरता (illustrative)",
+          "statement": "बच्चों में तीव्र अस्थमा की गंभीरता ऑक्सीजन संतृप्ति, साँस लेने के प्रयास, बोलने या खाने की क्षमता और हृदय व श्वसन दर से आँकें, और जानलेवा लक्षणों पर तुरंत आगे बढ़ाएँ।",
+          "plainLanguage": "टीम आपके बच्चे की साँस और ऑक्सीजन जाँचती है ताकि पता चले कि दौरा कितना गंभीर है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "شدة نوبة الربو الحادة عند الأطفال (illustrative)",
+          "statement": "صنّف شدة الربو الحاد عند الأطفال باستخدام تشبع الأكسجين وجهد التنفس والقدرة على الكلام أو الرضاعة ومعدل القلب والتنفس، وصعّد فوراً عند وجود علامات مهددة للحياة.",
+          "plainLanguage": "يفحص الفريق تنفس طفلك والأكسجين لمعرفة مدى شدة النوبة."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000003002",
+      "title": "Inhaler technique and spacers (illustrative)",
+      "statement": "Check inhaler technique at every review and use a spacer with pressurised inhalers in children, adding a face mask for younger children.",
+      "plainLanguage": "Using a spacer helps more of the medicine reach your child's lungs.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "GINA",
+      "sourceReference": "GINA strategy report (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-02-12",
+      "keywords": [
+        "inhaler technique",
+        "spacer",
+        "asthma",
+        "education"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "इनहेलर तकनीक और स्पेसर (illustrative)",
+          "statement": "हर समीक्षा में इनहेलर तकनीक जाँचें और बच्चों में दबावयुक्त इनहेलर के साथ स्पेसर दें, छोटे बच्चों के लिए फेस मास्क के साथ।",
+          "plainLanguage": "स्पेसर के उपयोग से दवा आपके बच्चे के फेफड़ों तक बेहतर पहुँचती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "تقنية استخدام البخاخ والفاصل (illustrative)",
+          "statement": "تحقق من تقنية استخدام البخاخ في كل مراجعة، واستخدم الفاصل مع البخاخات المضغوطة للأطفال، مع قناع وجه للأطفال الأصغر.",
+          "plainLanguage": "استخدام الفاصل يساعد على وصول مزيد من الدواء إلى رئتي طفلك."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000003003",
+      "title": "Fever in under-fives (illustrative)",
+      "statement": "Assess febrile children under five with a traffic-light system for serious illness and arrange urgent review for any red feature.",
+      "plainLanguage": "The team looks for warning signs to decide whether your child with a fever needs more care.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG143 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-04-30",
+      "keywords": [
+        "fever",
+        "febrile child",
+        "under fives",
+        "traffic light",
+        "serious illness"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "पाँच वर्ष से कम आयु में बुखार (illustrative)",
+          "statement": "पाँच वर्ष से कम आयु के बुखार वाले बच्चों में गंभीर बीमारी के लिए ट्रैफ़िक-लाइट प्रणाली से आकलन करें और किसी भी लाल संकेत पर तुरंत समीक्षा कराएँ।",
+          "plainLanguage": "टीम चेतावनी संकेत देखती है ताकि तय कर सके कि बुखार वाले बच्चे को और देखभाल चाहिए या नहीं।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "الحمى عند الأطفال دون الخامسة (illustrative)",
+          "statement": "قيّم الأطفال المصابين بالحمى دون سن الخامسة بنظام إشارات المرور للمرض الخطير، ورتّب مراجعة عاجلة عند وجود أي علامة حمراء.",
+          "plainLanguage": "يبحث الفريق عن علامات التحذير ليقرر إن كان طفلك المحموم يحتاج إلى رعاية إضافية."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000003004",
+      "title": "Bronchiolitis supportive care (illustrative)",
+      "statement": "Manage bronchiolitis with supportive care such as feeding support and oxygen when saturation is low; do not routinely use bronchodilators, steroids or antibiotics.",
+      "plainLanguage": "Most babies with this chest infection need help with feeding and breathing rather than medicines.",
+      "grade": 1,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE NG9 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-06-30",
+      "keywords": [
+        "bronchiolitis",
+        "infant",
+        "rsv",
+        "feeding",
+        "supportive care"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "ब्रोंकियोलाइटिस में सहायक देखभाल (illustrative)",
+          "statement": "ब्रोंकियोलाइटिस का प्रबंधन भोजन सहायता और कम संतृप्ति पर ऑक्सीजन जैसी सहायक देखभाल से करें; ब्रोंकोडाइलेटर, स्टेरॉयड या एंटीबायोटिक नियमित रूप से न दें।",
+          "plainLanguage": "इस छाती के संक्रमण वाले अधिकतर शिशुओं को दवाओं की नहीं, बल्कि दूध पिलाने और साँस में मदद की ज़रूरत होती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "الرعاية الداعمة في التهاب القصيبات (illustrative)",
+          "statement": "عالج التهاب القصيبات بالرعاية الداعمة مثل دعم التغذية والأكسجين عند انخفاض التشبع، ولا تستخدم موسعات القصبات أو الستيرويدات أو المضادات الحيوية بشكل روتيني.",
+          "plainLanguage": "معظم الرضع المصابين بهذه العدوى الصدرية يحتاجون إلى مساعدة في الرضاعة والتنفس، لا إلى أدوية."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000003005",
+      "title": "Dehydration in gastroenteritis (illustrative)",
+      "statement": "Assess dehydration clinically in children with gastroenteritis, use oral rehydration solution first, and move to intravenous fluids for shock or persistent vomiting.",
+      "plainLanguage": "Small, frequent sips of a special drink help replace the fluid your child has lost.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE CG84 (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-07-31",
+      "keywords": [
+        "dehydration",
+        "gastroenteritis",
+        "oral rehydration",
+        "diarrhoea",
+        "vomiting"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "गैस्ट्रोएंटेराइटिस में निर्जलीकरण (illustrative)",
+          "statement": "गैस्ट्रोएंटेराइटिस वाले बच्चों में निर्जलीकरण का नैदानिक आकलन करें, पहले ओरल रिहाइड्रेशन घोल दें, और शॉक या लगातार उल्टी पर नसों से तरल दें।",
+          "plainLanguage": "एक खास घोल के छोटे-छोटे घूँट बार-बार देने से आपके बच्चे का खोया हुआ पानी वापस आता है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "الجفاف في التهاب المعدة والأمعاء (illustrative)",
+          "statement": "قيّم الجفاف سريرياً عند الأطفال المصابين بالتهاب المعدة والأمعاء، واستخدم محلول الإماهة الفموي أولاً، وانتقل إلى السوائل الوريدية عند الصدمة أو القيء المستمر.",
+          "plainLanguage": "رشفات صغيرة ومتكررة من مشروب خاص تعوّض السوائل التي فقدها طفلك."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000003006",
+      "title": "Croup assessment and treatment (illustrative)",
+      "statement": "Assess croup severity by stridor, chest recession and agitation; give a single oral corticosteroid for all but the mildest cases and nebulised adrenaline for severe distress.",
+      "plainLanguage": "Croup causes a barking cough, and a medicine can calm the swelling in the throat.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "RCPCH",
+      "sourceReference": "RCPCH croup guidance (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-02-26",
+      "keywords": [
+        "croup",
+        "stridor",
+        "barking cough",
+        "corticosteroid"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "क्रुप का आकलन और उपचार (illustrative)",
+          "statement": "स्ट्रिडोर, छाती धँसने और बेचैनी से क्रुप की गंभीरता आँकें; बहुत हल्के मामलों को छोड़कर एकल मौखिक कॉर्टिकोस्टेरॉयड दें और गंभीर परेशानी में नेबुलाइज़्ड एड्रेनालिन दें।",
+          "plainLanguage": "क्रुप में भौंकने जैसी खाँसी होती है, और एक दवा गले की सूजन शांत कर सकती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "تقييم الخانوق وعلاجه (illustrative)",
+          "statement": "قيّم شدة الخانوق بالصرير والانسحاب الصدري والتهيج، وأعطِ جرعة واحدة من الكورتيكوستيرويد الفموي لجميع الحالات عدا الأخف، والأدرينالين بالرذاذ في الضائقة الشديدة.",
+          "plainLanguage": "يسبب الخانوق سعالاً يشبه النباح، ويمكن لدواء أن يهدئ تورم الحلق."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000003007",
+      "title": "Febrile seizure first episode (illustrative)",
+      "statement": "After a first simple febrile seizure, look for the cause of the fever, reassure parents, and admit if the seizure was complex or the child remains unwell.",
+      "plainLanguage": "Fits with fever are frightening but usually harmless, and the team will look for the cause of the fever.",
+      "grade": 3,
+      "strength": "Conditional",
+      "sourceCode": "NICE",
+      "sourceReference": "NICE febrile seizure summary (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-09-30",
+      "keywords": [
+        "febrile seizure",
+        "convulsion",
+        "fever",
+        "fit"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "पहला ज्वर दौरा (illustrative)",
+          "statement": "पहले साधारण ज्वर दौरे के बाद बुखार का कारण खोजें, माता-पिता को आश्वस्त करें, और दौरा जटिल हो या बच्चा अस्वस्थ रहे तो भर्ती करें।",
+          "plainLanguage": "बुखार के साथ दौरे डरावने होते हैं पर आमतौर पर हानिरहित होते हैं, और टीम बुखार का कारण खोजेगी।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "النوبة الحموية الأولى (illustrative)",
+          "statement": "بعد أول نوبة حموية بسيطة، ابحث عن سبب الحمى وطمئن الوالدين، وأدخل الطفل المستشفى إذا كانت النوبة معقدة أو بقي الطفل متوعكاً.",
+          "plainLanguage": "التشنجات مع الحمى مخيفة لكنها غالباً غير ضارة، وسيبحث الفريق عن سبب الحمى."
+        }
+      ]
+    },
+    {
+      "cardId": "3f1c2a10-0000-4000-8000-000000003008",
+      "title": "Safeguarding concerns in children (illustrative)",
+      "statement": "Consider maltreatment when injuries or presentations do not fit the history, record concerns clearly and follow local safeguarding procedures without delay.",
+      "plainLanguage": "The team has a duty to keep every child safe and may ask some extra questions.",
+      "grade": 2,
+      "strength": "Strong",
+      "sourceCode": "RCPCH",
+      "sourceReference": "RCPCH child protection guidance (illustrative summary)",
+      "languageCode": "en",
+      "reviewDue": "2027-11-30",
+      "keywords": [
+        "safeguarding",
+        "child protection",
+        "maltreatment",
+        "non-accidental injury"
+      ],
+      "translations": [
+        {
+          "languageCode": "hi",
+          "title": "बच्चों की सुरक्षा संबंधी चिंताएँ (illustrative)",
+          "statement": "जब चोटें या लक्षण बताए गए इतिहास से मेल न खाएँ तो दुर्व्यवहार पर विचार करें, चिंताएँ स्पष्ट दर्ज करें और बिना देरी स्थानीय सुरक्षा प्रक्रियाओं का पालन करें।",
+          "plainLanguage": "हर बच्चे को सुरक्षित रखना टीम का कर्तव्य है और वह कुछ अतिरिक्त प्रश्न पूछ सकती है।"
+        },
+        {
+          "languageCode": "ar",
+          "title": "مخاوف حماية الطفل (illustrative)",
+          "statement": "فكّر في احتمال سوء المعاملة عندما لا تتوافق الإصابات أو الأعراض مع القصة، ووثّق المخاوف بوضوح، واتبع إجراءات الحماية المحلية دون تأخير.",
+          "plainLanguage": "من واجب الفريق الحفاظ على سلامة كل طفل، وقد يطرح بعض الأسئلة الإضافية."
+        }
+      ]
+    }
+  ],
+  "pathways": [
+    {
+      "pathwayId": "7a2e9c40-0000-4000-8000-000000003001",
+      "definition": {
+        "code": "ASTHMA-CHILD",
+        "title": "Acute asthma in children (illustrative)",
+        "specialtyCode": "PAEDIATRICS",
+        "sourceReference": "BTS/SIGN asthma guideline (illustrative summary)",
+        "fields": [
+          {
+            "path": "diagnosis.evidence",
+            "label": "Evidence statement",
+            "kind": "Evidence",
+            "section": "Evidence",
+            "value": "Assess severity using oxygen saturation, work of breathing, ability to talk and peak flow where possible, and give inhaled bronchodilator promptly.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "monitoring.spo2",
+            "label": "Oxygen saturation below which the attack is severe",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "92",
+            "unit": "%",
+            "isLocked": false,
+            "stricterWhen": "Higher"
+          },
+          {
+            "path": "monitoring.respiratoryRate",
+            "label": "Respiratory rate suggesting severe asthma (over five years)",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "30",
+            "unit": "breaths/min",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "monitoring.reassessMinutes",
+            "label": "Reassess after each bronchodilator within",
+            "kind": "Threshold",
+            "section": "Monitoring",
+            "value": "15",
+            "unit": "minutes",
+            "isLocked": false,
+            "stricterWhen": "Lower"
+          },
+          {
+            "path": "treatment.bronchodilator",
+            "label": "Reliever bronchodilator (local formulary)",
+            "kind": "Drug",
+            "section": "Dose",
+            "value": "salbutamol",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "treatment.bronchodilatorDose",
+            "label": "Dose",
+            "kind": "Text",
+            "section": "Dose",
+            "value": "Dose per local formulary",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "administration.device",
+            "label": "Giving the reliever",
+            "kind": "Text",
+            "section": "Administration",
+            "value": "Use a spacer, with a face mask for younger children; use an oxygen-driven nebuliser if the attack is severe.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "escalation.contact",
+            "label": "Escalation contact",
+            "kind": "Contact",
+            "section": "Administration",
+            "value": "On-call paediatric registrar (see local escalation contacts)",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "interactions.check",
+            "label": "Interactions",
+            "kind": "Text",
+            "section": "Interactions",
+            "value": "Check reliever and steroid use at home before giving more, and check current medicines using the local formulary.",
+            "unit": null,
+            "isLocked": true,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.summary",
+            "label": "What this means for you",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "Your child's breathing will be checked often, and they will get reliever medicine through a spacer or nebuliser.",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          },
+          {
+            "path": "plain.questions",
+            "label": "Questions to ask",
+            "kind": "Text",
+            "section": "PlainLanguage",
+            "value": "How do I know if an attack is serious?\nHow should my child use the spacer?\nWhen should we come back to hospital?",
+            "unit": null,
+            "isLocked": false,
+            "stricterWhen": "NotApplicable"
+          }
+        ],
+        "translations": [
+          {
+            "languageCode": "hi",
+            "fields": {
+              "plain.summary": "आपके बच्चे की साँस की बार-बार जाँच होगी, और उसे स्पेसर या नेबुलाइज़र से राहत देने वाली दवा दी जाएगी।",
+              "plain.questions": "मुझे कैसे पता चले कि दौरा गंभीर है?\nमेरे बच्चे को स्पेसर कैसे इस्तेमाल करना चाहिए?\nहमें अस्पताल कब वापस आना चाहिए?"
+            }
+          },
+          {
+            "languageCode": "ar",
+            "fields": {
+              "plain.summary": "سيُفحص تنفس طفلك كثيراً، وسيحصل على دواء الإسعاف عبر الفاصل أو جهاز الرذاذ.",
+              "plain.questions": "كيف أعرف أن النوبة خطيرة؟\nكيف يجب أن يستخدم طفلي الفاصل؟\nمتى يجب أن نعود إلى المستشفى؟"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
