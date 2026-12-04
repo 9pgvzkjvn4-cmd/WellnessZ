@@ -19,3 +19,6 @@ sandbox/workspaces.local.json
 
 # Delivery archive (built from Git, sent separately)
 MediTwist-Sandbox-Deliverables.zip
+
+# The pack publisher PUBLIC key must ship (the repository root ignores *.pem). Private keys stay in sandbox/.keys/.
+!content/packs/signed/publisher-public.pem
