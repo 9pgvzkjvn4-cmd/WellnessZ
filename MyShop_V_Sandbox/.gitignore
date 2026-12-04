@@ -1,0 +1,10 @@
+bin/
+obj/
+node_modules/
+web/dist/
+src/MyShop.Api/wwwroot/
+src/MyShop.Api/data/
+release/
+*.zip
+sandbox/.env
+TestResults/

@@ -1,0 +1,9 @@
+**/bin
+**/obj
+**/node_modules
+web/dist
+src/MyShop.Api/wwwroot
+**/*.zip
+.git
+docs/screenshots
+tests/e2e/node_modules

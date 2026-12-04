@@ -1,0 +1,90 @@
+[
+  {
+    "file": "01-platform-clients.png",
+    "note": "Platform console: all demo clients, status, GMV, last reset time"
+  },
+  {
+    "file": "02-platform-invite.png",
+    "note": "Manage a client: reset, suspend, extend, delete, persona shortcuts and one-time invite links"
+  },
+  {
+    "file": "03-platform-new-client.png",
+    "note": "Create a new demo client from a market template"
+  },
+  {
+    "file": "04-invite.png",
+    "note": "Invite page: signs the viewer in as a presenter and shows the demo staff credentials"
+  },
+  {
+    "file": "05-store-home.png",
+    "note": "Storefront (French by default): reorder reminders, Pulse, sponsored items, sandbox ribbon"
+  },
+  {
+    "file": "06-store-search.png",
+    "note": "Search with facets; sponsored items are always labelled"
+  },
+  {
+    "file": "07-store-product.png",
+    "note": "Product page: stock per store, element ratings, similar products"
+  },
+  {
+    "file": "08-store-checkout.png",
+    "note": "Checkout with sandbox test cards (FakePsp): approved, declined, 3-D Secure"
+  },
+  {
+    "file": "09-store-3ds.png",
+    "note": "Simulated 3-D Secure challenge"
+  },
+  {
+    "file": "10-store-order.png",
+    "note": "Order confirmation with live tracking timeline"
+  },
+  {
+    "file": "11-store-pulse.png",
+    "note": "Pulse: shoppers say whether they would buy a product at a target price"
+  },
+  {
+    "file": "12-store-rewards.png",
+    "note": "Loyalty: balance, tier progress, brand-funded bonuses, ledger"
+  },
+  {
+    "file": "13-admin-kpis.png",
+    "note": "Owner dashboard: KPI tree and daily GMV"
+  },
+  {
+    "file": "14-admin-stepup.png",
+    "note": "Publishing configuration needs step-up (authenticator); presenters can fill the demo code"
+  },
+  {
+    "file": "15-admin-pulse-board.png",
+    "note": "Pulse board: committed buyers per district against the sourcing threshold"
+  },
+  {
+    "file": "16-admin-sourcing.png",
+    "note": "Sealed-bid sourcing: ranking with explanations, one-click purchase order"
+  },
+  {
+    "file": "17-admin-picks.png",
+    "note": "Warehouse tablet view: pick, pack, ready"
+  },
+  {
+    "file": "18-partner-supplier.png",
+    "note": "Supplier portal: sealed bids"
+  },
+  {
+    "file": "19-partner-rider.png",
+    "note": "Rider app: pick up, deliver, proof photo"
+  },
+  {
+    "file": "20-partner-brand.png",
+    "note": "Brand portal: Pulse results by district (aggregated only)"
+  },
+  {
+    "file": "21-inbox.png",
+    "note": "Demo Inbox: every SMS and e-mail lands here"
+  },
+  {
+    "file": "22-store-dubai-rtl.png",
+    "note": "A second client (Dubai, AED) in Arabic, right-to-left; fully isolated from Paris"
+  }
+]

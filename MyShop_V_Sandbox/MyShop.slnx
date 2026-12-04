@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MyShop.Domain/MyShop.Domain.csproj" />
+    <Project Path="src/MyShop.Application/MyShop.Application.csproj" />
+    <Project Path="src/MyShop.Infrastructure/MyShop.Infrastructure.csproj" />
+    <Project Path="src/MyShop.Api/MyShop.Api.csproj" />
+    <Project Path="src/MyShop.DbMigrator/MyShop.DbMigrator.csproj" />
+  </Folder>
+  <Folder Name="/sandbox/">
+    <Project Path="sandbox/seed/MyShop.Seed.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MyShop.Tests/MyShop.Tests.csproj" />
+  </Folder>
+</Solution>
