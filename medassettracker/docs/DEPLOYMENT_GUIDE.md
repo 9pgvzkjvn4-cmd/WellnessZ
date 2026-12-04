@@ -16,20 +16,20 @@ The guide then covers operations (migrations, verification, backup and restore, 
 ## 1. What you deploy
 
 ```
-              browser (EN / AR-RTL)             REST clients (X-API-Key)        webhook receivers
-                     │  HTTPS                          │                               ▲ HMAC-SHA256 signed
-                     ▼                                 ▼                               │
-        ┌──────────────────────────────────────────────────────────────────────────────┴───┐
-        │ Apache Tomcat 10.1  ·  Java 21  ·  /medassettracker  (medassettracker.war)        │
-        │ Spring Boot 3.5 · Spring Security · Thymeleaf · Flyway · background jobs          │
-        └───────────────┬───────────────────────────────────────────────┬──────────────────┘
-                        │ JDBC (TLS in pre-prod) as mat_app              │ SMTP          │ files
-                        ▼                                                ▼               ▼
-        ┌───────────────────────────────────────────┐          mail relay      document store
-        │ Percona Distribution for PostgreSQL 17    │                          (MAT_STORAGE_FS_ROOT)
-        │ pg_tde (encryption at rest) · pgaudit     │
-        │ RLS on every tenant table · audit chain   │
-        └───────────────────────────────────────────┘
+     browser (EN / AR-RTL)          REST clients (X-API-Key)          webhook receivers
+            │ HTTPS                        │                                ▲ HMAC-SHA256 signed
+            ▼                              ▼                                │
+┌──────────────────────────────────────────────────────────────────────────────────────┐
+│ Apache Tomcat 10.1 / Java 21 / /medassettracker (medassettracker.war)                │
+│ Spring Boot 3.5 / Spring Security / Thymeleaf / Flyway / background jobs             │
+└──────────────────────────────────────────────────────────────────────────────────────┘
+            │ JDBC as mat_app (TLS in pre-prod)            │ SMTP                    │ files
+            ▼                                              ▼                         ▼
+┌──────────────────────────────────────────┐          mail relay              document store
+│ Percona Distribution for PostgreSQL 17   │                               (MAT_STORAGE_FS_ROOT)
+│ pg_tde (encryption at rest) / pgaudit    │
+│ RLS on every tenant table / audit chain  │
+└──────────────────────────────────────────┘
 ```
 
 ### Database roles

@@ -44,11 +44,11 @@ The first start creates the database and roles and enables encryption. It then a
 | `database/verify/` | Stage exit checks S0–S4 |
 | `database/config/` | `postgresql.conf` / `pg_hba.conf` templates for dev and pre-prod |
 | `deploy/` | Docker Compose stack, Tomcat `setenv.sh` / `setenv.bat` examples |
-| `docs/` | Deployment guide, dev users, backlog coverage |
+| `docs/` | **Deployment guide (PDF and Markdown)**, dev users, backlog coverage |
 | `source/` | Complete source code, Maven build and master-data generator |
 | `tests/` | `smoke.py` (route and role smoke test) and `flows.py` (48 end-to-end business checks) |
 
-Start with **[docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md)**. Demo sign-ins are in [docs/DEV_USERS.md](docs/DEV_USERS.md). [docs/BACKLOG_COVERAGE.md](docs/BACKLOG_COVERAGE.md) shows what is built and what is not.
+Start with the deployment guide: **[docs/MedAssetTracker_Deployment_Guide.pdf](docs/MedAssetTracker_Deployment_Guide.pdf)** (same content as [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md); dev sign-ins are its Appendix A). Demo sign-ins are in [docs/DEV_USERS.md](docs/DEV_USERS.md). [docs/BACKLOG_COVERAGE.md](docs/BACKLOG_COVERAGE.md) shows what is built and what is not.
 
 ## Build from source
 

@@ -10,6 +10,8 @@ MVN="${MVN:-./mvnw}"
 if [ "${1:-}" != "--skip-build" ]; then
   "$MVN" -B -q clean package
 fi
+# Deployment guide PDF (needs markdown-it-py and Node.js Playwright; the committed PDF is used if this fails)
+python3 tools/docs/build-pdf.py >/dev/null || echo "WARNING: PDF not regenerated; using docs/MedAssetTracker_Deployment_Guide.pdf as committed" >&2
 [ -f target/medassettracker.war ] || { echo "target/medassettracker.war missing" >&2; exit 1; }
 NAME="medassettracker-$VERSION"
 STAGE="$ROOT/dist/$NAME"
@@ -27,7 +29,7 @@ cp README.md "$STAGE/"
 # source/ is a complete, buildable checkout (the container tests read database/bootstrap from it)
 cp -r pom.xml mvnw mvnw.cmd .mvn src database deploy docs README.md "$STAGE/source/"
 rm -f "$STAGE/source/deploy/.env"
-mkdir -p "$STAGE/source/tools" && cp -r tools/seed tools/test tools/build-dist.sh "$STAGE/source/tools/"
+mkdir -p "$STAGE/source/tools" && cp -r tools/seed tools/test tools/docs tools/build-dist.sh "$STAGE/source/tools/"
 find "$STAGE" -name __pycache__ -type d -prune -exec rm -rf {} +
 cp tools/test/*.py "$STAGE/tests/"
 echo "$VERSION" > "$STAGE/VERSION"
