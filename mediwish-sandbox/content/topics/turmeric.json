@@ -1,0 +1,369 @@
+{
+  "slug": "turmeric",
+  "kind": "herb",
+  "canonical_name": "Turmeric",
+  "scientific_name": "Curcuma longa L.",
+  "traditions": [
+    "ayurveda",
+    "tcm",
+    "western_herbal",
+    "modern"
+  ],
+  "flagship": true,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "root",
+  "names": [
+    {
+      "name": "Turmeric",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Curcuma longa",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "हल्दी",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "हरिद्रा",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "haridra",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "haridrā",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "姜黄",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "jiāng huáng",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    },
+    {
+      "name": "jiang huang",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    },
+    {
+      "name": "CurcuMax Ultra",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Turmeric",
+      "tagline": "A golden rhizome used in Ayurveda, Chinese medicine and kitchens worldwide.",
+      "summary_short": "Turmeric is the dried underground stem of Curcuma longa, a plant in the ginger family. Ayurveda calls it haridra and Chinese medicine calls it jiang huang. Research on joint pain is modest, and concentrated supplements carry real safety concerns.",
+      "summary_full": "Turmeric has been a food, dye and medicine in South and East Asia for centuries. Ayurvedic texts describe haridra as pungent, bitter, dry and heating, and link it to the skin, wounds and swelling. Chinese materia medica describes jiang huang as a herb that moves blood and qi and relieves pain. Much modern interest centres on curcumin, one of its yellow pigments.\n\nIn people, the best-studied use is knee osteoarthritis: short trials suggest a small effect on pain at most, and a 2026 Cochrane review rated the evidence as low certainty. Effects against cancer seen in cells and animals have not been shown in people. Turmeric in food is generally regarded as safe, but supplements, especially high-absorption curcumin products, have been linked to liver injury, and turmeric may add to the bleeding risk of warfarin and similar medicines."
+    },
+    "hi": {
+      "title": "हल्दी",
+      "tagline": "आयुर्वेद, चीनी चिकित्सा और दुनिया भर की रसोई में प्रयुक्त सुनहरी गाँठ।",
+      "summary_short": "हल्दी करकुमा लोंगा (Curcuma longa) नामक पौधे का सूखा प्रकंद है, जो अदरक के कुल का पौधा है। आयुर्वेद में इसे हरिद्रा और चीनी चिकित्सा में जियांग हुआंग कहा जाता है। जोड़ों के दर्द पर शोध के नतीजे सीमित हैं, और गाढ़े सप्लीमेंट्स से जुड़ी सुरक्षा चिंताएँ वास्तविक हैं।",
+      "summary_full": "दक्षिण और पूर्वी एशिया में हल्दी सदियों से भोजन, रंग और औषधि के रूप में उपयोग होती रही है। आयुर्वेदिक ग्रंथ हरिद्रा को कटु, तिक्त, रूक्ष और उष्ण बताते हैं और इसे त्वचा, घाव तथा सूजन से जोड़ते हैं। चीनी औषधि-ग्रंथ जियांग हुआंग को ऐसी जड़ी-बूटी बताते हैं जो रक्त और ची (qi) को गतिशील करती है और दर्द कम करती है। आधुनिक रुचि मुख्यतः करक्यूमिन पर है, जो इसका एक पीला रंजक है।\n\nमनुष्यों में सबसे अधिक अध्ययन घुटने के ऑस्टियोआर्थराइटिस पर हुआ है: छोटे और कम अवधि के परीक्षणों में दर्द पर अधिक से अधिक हल्का असर दिखा, और 2026 की एक कोक्रेन समीक्षा ने इस साक्ष्य को कम निश्चितता वाला माना। कोशिकाओं और पशुओं में दिखे कैंसर-रोधी प्रभाव मनुष्यों में सिद्ध नहीं हुए हैं। भोजन में हल्दी को सामान्यतः सुरक्षित माना जाता है, पर सप्लीमेंट्स, विशेषकर अधिक अवशोषण वाले करक्यूमिन उत्पाद, लीवर की क्षति से जोड़े गए हैं, और हल्दी वारफेरिन जैसी दवाओं के साथ रक्तस्राव का जोखिम बढ़ा सकती है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "ayurveda",
+      "original_script_text": "हरिद्रा कटुका तिक्ता रूक्षोष्णा कफपित्तनुत् ।\nवर्ण्या त्वग्दोषमेहास्रशोथपाण्डुव्रणापहा ॥",
+      "transliteration": "haridrā kaṭukā tiktā rūkṣoṣṇā kaphapittanut |\nvarṇyā tvagdoṣamehāsraśothapāṇḍuvraṇāpahā ||",
+      "translation": {
+        "en": "Haridra is pungent and bitter, dry and heating, and settles kapha and pitta. It is good for the complexion and is said to counter skin disorders, meha (urinary disorders), blood disorders, swelling, pallor (pandu) and wounds.",
+        "hi": "हरिद्रा कटु और तिक्त, रूक्ष और उष्ण होती है तथा कफ और पित्त को शांत करती है। यह वर्ण (रंगत) के लिए हितकर है और त्वचा-रोग, मेह (मूत्र संबंधी विकार), रक्त-विकार, शोथ (सूजन), पाण्डु (पीलापन) और व्रण (घाव) को दूर करने वाली बताई गई है।"
+      },
+      "source": "classical-bhavaprakasha",
+      "locator": "Haritakyadi varga, Haridra (verse numbering varies by edition)"
+    },
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO describes the official drug as the dried rhizome of Curcuma longa, with quality tests for its yellow curcuminoid pigments.",
+            "hi": "WHO के अनुसार आधिकारिक औषधि करकुमा लोंगा का सूखा प्रकंद है, जिसकी गुणवत्ता उसके पीले करक्यूमिनॉइड रंजकों से जाँची जाती है।"
+          },
+          "source": "who-monographs-vol1",
+          "locator": "Rhizoma Curcumae Longae"
+        },
+        {
+          "text": {
+            "en": "The Ayurvedic Pharmacopoeia of India lists Haridra as the dried rhizome, with identity and purity standards.",
+            "hi": "भारतीय आयुर्वेदिक भेषजसंहिता (API) हरिद्रा को सूखे प्रकंद के रूप में, पहचान और शुद्धता के मानकों के साथ सूचीबद्ध करती है।"
+          },
+          "source": "ayush-api-part1-vol1",
+          "locator": "Haridra (Rhizome)"
+        },
+        {
+          "text": {
+            "en": "The Chinese Pharmacopoeia lists jiang huang (Curcumae Longae Rhizoma) as the processed dried rhizome.",
+            "hi": "चीनी भेषजसंहिता जियांग हुआंग (Curcumae Longae Rhizoma) को संसाधित सूखे प्रकंद के रूप में सूचीबद्ध करती है।"
+          },
+          "source": "other-chinese-pharmacopoeia-2020",
+          "locator": "Curcumae Longae Rhizoma (Jianghuang)"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "In Ayurveda, haridra is used both inside the kitchen and in classical formulas, and is applied as a paste to the skin. In Chinese medicine, jiang huang is grouped with herbs that invigorate the blood and is usually combined with other herbs in a formula rather than used alone. Modern supplements are very different from culinary turmeric: many are concentrated curcumin extracts, often with black pepper (piperine) or other additives added to increase absorption.",
+        "hi": "आयुर्वेद में हरिद्रा का उपयोग रसोई में भी होता है और शास्त्रीय योगों में भी, तथा इसका लेप त्वचा पर लगाया जाता है। चीनी चिकित्सा में जियांग हुआंग को रक्त को गतिशील करने वाली औषधियों के समूह में रखा जाता है और प्रायः अकेले नहीं, बल्कि अन्य जड़ी-बूटियों के साथ योग में दिया जाता है। आधुनिक सप्लीमेंट्स रसोई की हल्दी से बहुत भिन्न होते हैं: कई गाढ़े करक्यूमिन अर्क होते हैं, जिनमें अवशोषण बढ़ाने के लिए अक्सर काली मिर्च (पिपेरिन) या अन्य पदार्थ मिलाए जाते हैं।"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "turmeric-c1",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "warfarin",
+      "approach": null,
+      "statement": {
+        "en": "Turmeric supplements may increase the risk of bleeding in people taking warfarin or antiplatelet medicines.",
+        "hi": "वारफेरिन या एंटीप्लेटलेट दवाएँ लेने वाले लोगों में हल्दी के सप्लीमेंट्स रक्तस्राव का जोखिम बढ़ा सकते हैं।"
+      },
+      "badge": "safety_alert",
+      "rationale": "An NIH drug database (LactMed) notes a possible added bleeding risk with warfarin and antiplatelet drugs; NCCIH advises checking with a clinician because herbs and medicines can interact.",
+      "sources": [
+        {
+          "id": "pmid-30000906",
+          "locator": "Summary of use",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-turmeric",
+          "locator": "Keep in Mind",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "turmeric-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Liver injury, sometimes severe, has been reported with turmeric and curcumin supplements, especially high-absorption products.",
+        "hi": "हल्दी और करक्यूमिन सप्लीमेंट्स, विशेषकर अधिक अवशोषण वाले उत्पादों, के साथ लीवर की क्षति के मामले दर्ज हुए हैं, जो कभी-कभी गंभीर होती है।"
+      },
+      "badge": "safety_alert",
+      "rationale": "A 2023 case series from the US Drug-Induced Liver Injury Network described 10 cases, including one death; NCCIH also warns about bioavailable curcumin formulations.",
+      "sources": [
+        {
+          "id": "pmid-36252717",
+          "locator": "Results and conclusion",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-turmeric",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "turmeric-c3",
+      "claim_type": "traditional_indication",
+      "tradition": "ayurveda",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Ayurveda describes haridra as pungent, bitter and heating, and traditionally uses it for skin conditions, wounds and swelling.",
+        "hi": "आयुर्वेद हरिद्रा को कटु, तिक्त और उष्ण बताता है, और परंपरागत रूप से इसका उपयोग त्वचा-रोगों, घावों और सूजन में होता रहा है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Based on the classical Bhavaprakasha Nighantu entry for haridra and an NCCIH fact sheet on its traditional use; this describes tradition, not tested effectiveness.",
+      "sources": [
+        {
+          "id": "classical-bhavaprakasha",
+          "locator": "Haritakyadi varga, Haridra",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-turmeric",
+          "locator": "Background",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "turmeric-c4",
+      "claim_type": "traditional_indication",
+      "tradition": "tcm",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Chinese materia medica describes jiang huang (姜黄) as a herb that moves blood and qi and relieves pain.",
+        "hi": "चीनी औषधि-ग्रंथ जियांग हुआंग (姜黄) को ऐसी जड़ी-बूटी बताते हैं जो रक्त और ची (qi) को गतिशील करती है और दर्द कम करती है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Based on a standard English-language Chinese materia medica textbook; it reports how the tradition classifies the herb, not clinical proof.",
+      "sources": [
+        {
+          "id": "other-bensky-materia-medica",
+          "locator": "Herbs that invigorate the blood: Jiang huang",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-turmeric",
+          "locator": "Background",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "turmeric-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "knee-osteoarthritis-pain",
+      "approach": null,
+      "statement": {
+        "en": "In short trials, turmeric or curcumin gave at most a small reduction in knee osteoarthritis pain, possibly too small to matter.",
+        "hi": "कम अवधि के परीक्षणों में हल्दी या करक्यूमिन से घुटने के ऑस्टियोआर्थराइटिस के दर्द में अधिक से अधिक हल्की कमी दिखी, जो शायद व्यावहारिक रूप से महत्वपूर्ण न हो।"
+      },
+      "badge": "limited",
+      "rationale": "A 2026 Cochrane review of 9 trials (1,245 people, all up to 3 months) found low-certainty evidence of little to no meaningful difference from placebo; an earlier 2016 meta-analysis was more positive but small.",
+      "sources": [
+        {
+          "id": "pmid-43051256",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-27533649",
+          "locator": "Results",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-32926799",
+          "locator": "Results",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "turmeric-c6",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "cancer",
+      "approach": null,
+      "statement": {
+        "en": "Curcumin slows cancer cells in lab and animal studies, but studies in people have not shown that turmeric or curcumin shrinks or prevents cancer.",
+        "hi": "प्रयोगशाला और पशु अध्ययनों में करक्यूमिन कैंसर कोशिकाओं को धीमा करता है, पर मनुष्यों पर हुए अध्ययनों में यह नहीं दिखा कि हल्दी या करक्यूमिन कैंसर को घटाता या रोकता है।"
+      },
+      "badge": "not_supported",
+      "rationale": "A 2021 systematic review of clinical studies in colon cancer found no tumour regression with curcumin alone, and a 2018 placebo-controlled trial found no reduction in pre-cancerous polyps; human evidence remains thin.",
+      "sources": [
+        {
+          "id": "pmid-34539398",
+          "locator": "Abstract",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-29802852",
+          "locator": "Results",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-turmeric",
+          "locator": "What Have We Learned?",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "turmeric-c7",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Turmeric supplements may be unsafe in pregnancy; amounts normally used in food are a different matter.",
+        "hi": "गर्भावस्था में हल्दी के सप्लीमेंट्स असुरक्षित हो सकते हैं; भोजन में सामान्य रूप से प्रयुक्त मात्रा की बात अलग है।"
+      },
+      "badge": "safety_alert",
+      "rationale": "NCCIH fact sheet states that turmeric supplements during pregnancy may be unsafe and that little is known about larger-than-food amounts while breastfeeding.",
+      "sources": [
+        {
+          "id": "nccih-turmeric",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-30000906",
+          "locator": "Summary of use",
+          "supports": "context"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "haridra",
+      "relation": "same_as_in_tradition",
+      "claim": "turmeric-c3"
+    },
+    {
+      "to": "jiang-huang",
+      "relation": "same_as_in_tradition",
+      "claim": "turmeric-c4"
+    },
+    {
+      "to": "knee-osteoarthritis-pain",
+      "relation": "studied_for",
+      "claim": "turmeric-c5"
+    },
+    {
+      "to": "cancer",
+      "relation": "studied_for",
+      "claim": "turmeric-c6"
+    },
+    {
+      "to": "warfarin",
+      "relation": "interacts_with",
+      "claim": "turmeric-c1"
+    }
+  ],
+  "related": [
+    "ginger",
+    "knee-osteoarthritis-pain",
+    "ashwagandha",
+    "tradition-ayurveda",
+    "tradition-tcm"
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "slug": "ashwagandha",
+  "kind": "herb",
+  "canonical_name": "Ashwagandha",
+  "scientific_name": "Withania somnifera (L.) Dunal",
+  "traditions": [
+    "ayurveda",
+    "modern"
+  ],
+  "flagship": true,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "root",
+  "names": [
+    {
+      "name": "Ashwagandha",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Withania somnifera",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "Indian ginseng",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "winter cherry",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "अश्वगंधा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "अश्वगन्धा",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "aśvagandhā",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "ashvagandha",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Ashwagandha",
+      "tagline": "An Ayurvedic rejuvenating root now sold worldwide for stress and sleep.",
+      "summary_short": "Ashwagandha is the root of Withania somnifera, a shrub used in Ayurveda as a rasayana, a rejuvenating and strength-building herb. Small trials suggest it may help stress and sleep, but the evidence is low certainty. Rare but serious liver injury has been reported.",
+      "summary_full": "Ayurveda has long valued ashwagandha as a rasayana and as a herb that builds strength and nourishes the body; the Charaka Samhita lists it among strength-promoting and nourishing herbs. Its name refers to the smell of the fresh root, said to resemble a horse.\n\nToday ashwagandha extracts are promoted for stress, anxiety, sleep and athletic performance. Meta-analyses of small randomised trials report improvements in stress, anxiety scores and sleep, but the trials used different extracts, were short and often small, and the certainty of evidence is low. Safety questions are growing: liver injury has been reported in several countries, and ashwagandha is not advised in pregnancy or for people with thyroid or autoimmune conditions."
+    },
+    "hi": {
+      "title": "अश्वगंधा",
+      "tagline": "आयुर्वेद की रसायन जड़, जो अब दुनिया भर में तनाव और नींद के लिए बेची जाती है।",
+      "summary_short": "अश्वगंधा विथानिया सोम्निफेरा नामक झाड़ी की जड़ है, जिसे आयुर्वेद में रसायन यानी कायाकल्प और बल बढ़ाने वाली औषधि माना जाता है। छोटे परीक्षण संकेत देते हैं कि यह तनाव और नींद में सहायक हो सकती है, पर साक्ष्य की निश्चितता कम है। लीवर की दुर्लभ पर गंभीर क्षति के मामले दर्ज हुए हैं।",
+      "summary_full": "आयुर्वेद में अश्वगंधा को लंबे समय से रसायन तथा बल और पोषण देने वाली औषधि के रूप में महत्व दिया गया है; चरक संहिता इसे बल्य और बृंहणीय औषधियों में गिनाती है। इसका नाम ताज़ी जड़ की गंध से जुड़ा है, जिसे घोड़े की गंध जैसा बताया जाता है।\n\nआज अश्वगंधा के अर्क तनाव, चिंता, नींद और खेल-प्रदर्शन के लिए प्रचारित किए जाते हैं। छोटे यादृच्छिक परीक्षणों के मेटा-विश्लेषणों में तनाव, चिंता के अंकों और नींद में सुधार बताया गया है, पर परीक्षणों में अलग-अलग अर्क उपयोग हुए, वे कम अवधि के और अक्सर छोटे थे, और साक्ष्य की निश्चितता कम है। सुरक्षा के प्रश्न बढ़ रहे हैं: कई देशों में लीवर की क्षति के मामले सामने आए हैं, और गर्भावस्था में या थायरॉइड अथवा ऑटोइम्यून रोग वाले लोगों के लिए अश्वगंधा की सलाह नहीं दी जाती।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "ayurveda",
+      "translation": {
+        "en": "The Charaka Samhita places ashwagandha in two of its groups of fifty herbal classes: herbs that promote strength (balya) and herbs that nourish and build the body (brimhaniya).",
+        "hi": "चरक संहिता अश्वगंधा को अपने पचास महाकषायों में से दो समूहों में रखती है: बल बढ़ाने वाली (बल्य) और शरीर का पोषण व वृद्धि करने वाली (बृंहणीय) औषधियाँ।"
+      },
+      "source": "classical-charaka-samhita",
+      "locator": "Sutrasthana, chapter 4 (Shadvirechanashatashritiya), balya and brimhaniya groups"
+    },
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "The Ayurvedic Pharmacopoeia of India includes Ashwagandha as the dried root, with identity and purity standards.",
+            "hi": "भारतीय आयुर्वेदिक भेषजसंहिता (API) अश्वगंधा को सूखी जड़ के रूप में, पहचान और शुद्धता के मानकों के साथ शामिल करती है।"
+          },
+          "source": "ayush-api-part1-vol1",
+          "locator": "Ashwagandha (Root)"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "In Ayurveda, rasayana herbs are meant to support vitality over time and are traditionally given within a wider regimen of diet and daily routine, often as a powder taken with milk or ghee. Commercial extracts differ widely: some use root only, others root and leaf, and they are standardised to different amounts of withanolides, so results from one product do not automatically apply to another.",
+        "hi": "आयुर्वेद में रसायन औषधियों का उद्देश्य समय के साथ जीवन-शक्ति को सहारा देना है, और इन्हें परंपरागत रूप से आहार और दिनचर्या की व्यापक योजना के भीतर, प्रायः दूध या घी के साथ चूर्ण के रूप में दिया जाता है। बाज़ार के अर्क बहुत भिन्न होते हैं: कुछ में केवल जड़ होती है, कुछ में जड़ और पत्ती दोनों, और उनमें विथानोलाइड्स की मात्रा अलग-अलग होती है, इसलिए एक उत्पाद के नतीजे अपने आप दूसरे पर लागू नहीं होते।"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "ashwagandha-c1",
+      "claim_type": "traditional_indication",
+      "tradition": "ayurveda",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Ayurveda describes ashwagandha as a rasayana, a rejuvenating herb traditionally used to build strength and nourish the body.",
+        "hi": "आयुर्वेद अश्वगंधा को रसायन, यानी कायाकल्प करने वाली औषधि बताता है, जिसका परंपरागत उपयोग बल बढ़ाने और शरीर के पोषण के लिए होता रहा है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Based on the Charaka Samhita, which lists ashwagandha among strength-promoting and nourishing herbs, and an NCCIH fact sheet on its long Ayurvedic use.",
+      "sources": [
+        {
+          "id": "classical-charaka-samhita",
+          "locator": "Sutrasthana 4, balya and brimhaniya groups",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ashwagandha",
+          "locator": "Background",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ashwagandha-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "anxiety",
+      "approach": null,
+      "statement": {
+        "en": "Small trials suggest ashwagandha extracts may lower stress and anxiety scores, but the evidence is low certainty.",
+        "hi": "छोटे परीक्षण संकेत देते हैं कि अश्वगंधा के अर्क तनाव और चिंता के अंक कम कर सकते हैं, पर साक्ष्य की निश्चितता कम है।"
+      },
+      "badge": "limited",
+      "rationale": "A 2022 meta-analysis of 12 small RCTs (about 1,000 adults) found lower stress and anxiety scores than placebo, but results varied widely and certainty was rated low; NCCIH calls the anxiety evidence unclear.",
+      "sources": [
+        {
+          "id": "pmid-36017529",
+          "locator": "Abstract",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ashwagandha",
+          "locator": "What Have We Learned?",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "ashwagandha-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "insomnia",
+      "approach": null,
+      "statement": {
+        "en": "Ashwagandha extract showed a small improvement in sleep in a handful of short trials.",
+        "hi": "कुछ कम अवधि के परीक्षणों में अश्वगंधा के अर्क से नींद में हल्का सुधार दिखा।"
+      },
+      "badge": "limited",
+      "rationale": "A 2021 meta-analysis of 5 RCTs (400 participants) found a small benefit for overall sleep, larger in people with insomnia; trials were few and long-term safety data are limited.",
+      "sources": [
+        {
+          "id": "pmid-34559859",
+          "locator": "Results and conclusion",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ashwagandha",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ashwagandha-c4",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Rare but serious liver injury has been reported with ashwagandha supplements, including deaths in people with existing liver disease.",
+        "hi": "अश्वगंधा सप्लीमेंट्स के साथ लीवर की दुर्लभ पर गंभीर क्षति के मामले दर्ज हुए हैं, जिनमें पहले से लीवर रोग वाले लोगों की मृत्यु भी शामिल है।"
+      },
+      "badge": "safety_alert",
+      "rationale": "Case series from India (2023) and from Iceland and the US Drug-Induced Liver Injury Network (2020) describe supplement-linked liver injury; NCCIH also notes this risk.",
+      "sources": [
+        {
+          "id": "pmid-37756041",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-31991029",
+          "locator": "Abstract",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ashwagandha",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ashwagandha-c5",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Ashwagandha should be avoided in pregnancy and breastfeeding, and is not advised for people with thyroid or autoimmune conditions.",
+        "hi": "गर्भावस्था और स्तनपान के दौरान अश्वगंधा से बचना चाहिए, और थायरॉइड या ऑटोइम्यून रोग वाले लोगों के लिए इसकी सलाह नहीं दी जाती।"
+      },
+      "badge": "safety_alert",
+      "rationale": "NCCIH fact sheet advises avoidance in pregnancy and breastfeeding and notes it is not recommended with thyroid or autoimmune disorders or before surgery.",
+      "sources": [
+        {
+          "id": "nccih-ashwagandha",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ashwagandha-c6",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Ashwagandha may interact with medicines for diabetes, blood pressure, thyroid, seizures, sedation and immune suppression.",
+        "hi": "अश्वगंधा डायबिटीज़, रक्तचाप, थायरॉइड, दौरे, नींद लाने वाली और प्रतिरक्षा दबाने वाली दवाओं के साथ परस्पर क्रिया कर सकती है।"
+      },
+      "badge": "safety_alert",
+      "rationale": "NCCIH fact sheet lists these possible medicine interactions; evidence comes mainly from pharmacology and case reports rather than trials.",
+      "sources": [
+        {
+          "id": "nccih-ashwagandha",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "anxiety",
+      "relation": "studied_for",
+      "claim": "ashwagandha-c2"
+    },
+    {
+      "to": "insomnia",
+      "relation": "studied_for",
+      "claim": "ashwagandha-c3"
+    }
+  ],
+  "related": [
+    "insomnia",
+    "ginseng",
+    "turmeric",
+    "tradition-ayurveda"
+  ]
+}

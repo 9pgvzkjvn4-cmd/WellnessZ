@@ -1,0 +1,44 @@
+/* MediWish design tokens (build plan C0). Workspace branding overrides --brand and --accent at runtime. */
+@font-face { font-family: 'Fraunces'; src: url('/fonts/fraunces-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('/fonts/fraunces-latin-wght-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans Devanagari'; src: url('/fonts/noto-sans-devanagari-devanagari-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+
+:root {
+  --brand: #0F766E;
+  --accent: #F5B54A;
+  --brand-ink: color-mix(in srgb, var(--brand) 70%, #000);
+  --brand-soft: color-mix(in srgb, var(--brand) 10%, #fff);
+  --brand-line: color-mix(in srgb, var(--brand) 25%, #fff);
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, #fff);
+  --deep: color-mix(in srgb, var(--brand) 45%, #062420);
+
+  --ink: #13221F;
+  --ink-2: #33433F;
+  --muted: #5E6D69;
+  --bg: #F6F4EE;
+  --card: #FFFFFF;
+  --line: #E2DED3;
+  --line-2: #EFECE4;
+  --focus: #2563EB;
+
+  --strong-bg: #DCFCE7; --strong-ink: #14532D; --strong-dot: #16A34A;
+  --moderate-bg: #ECFCCB; --moderate-ink: #365314; --moderate-dot: #65A30D;
+  --limited-bg: #FEF3C7; --limited-ink: #7C2D12; --limited-dot: #D97706;
+  --traditional-bg: #EDE9FE; --traditional-ink: #4C1D95; --traditional-dot: #7C3AED;
+  --notsupported-bg: #E5E7EB; --notsupported-ink: #1F2937; --notsupported-dot: #4B5563;
+  --safety-bg: #FEE2E2; --safety-ink: #7F1D1D; --safety-dot: #DC2626;
+
+  --tier-a: #F5B54A; --tier-b: #2DD4BF; --tier-c: #A5B4FC; --tier-d: #FDBA74; --tier-x: #DC2626;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, 'Noto Sans Devanagari', serif;
+  --font-body: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --step--1: 0.8125rem; --step-0: 1rem; --step-1: 1.125rem; --step-2: 1.375rem; --step-3: 1.75rem; --step-4: 2.25rem; --step-5: 3rem;
+  --r-sm: 6px; --r: 10px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --shadow-1: 0 1px 2px rgba(16, 33, 31, .06), 0 1px 1px rgba(16, 33, 31, .04);
+  --shadow-2: 0 4px 16px rgba(16, 33, 31, .08), 0 1px 3px rgba(16, 33, 31, .06);
+  --shadow-3: 0 18px 48px rgba(16, 33, 31, .18);
+}

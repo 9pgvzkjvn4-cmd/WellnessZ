@@ -1,0 +1,270 @@
+{
+  "slug": "acupuncture",
+  "kind": "practice",
+  "canonical_name": "Acupuncture",
+  "scientific_name": null,
+  "traditions": [
+    "tcm",
+    "modern"
+  ],
+  "flagship": true,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "needle",
+  "names": [
+    {
+      "name": "Acupuncture",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "针刺",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "zhēn cì",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    },
+    {
+      "name": "针灸",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "zhēn jiǔ",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    },
+    {
+      "name": "एक्यूपंक्चर",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Acupuncture",
+      "tagline": "Fine needles at chosen points: a Chinese practice now studied worldwide for pain.",
+      "summary_short": "Acupuncture inserts thin needles into the skin at specific points. In traditional Chinese medicine it is said to regulate the flow of qi along channels called meridians. Large analyses show it helps some chronic pain more than sham needling, though part of the benefit appears to be non-specific.",
+      "summary_full": "Acupuncture grew out of Chinese medicine, where classical texts such as the Huangdi Neijing describe a network of channels (jing luo) through which qi and blood circulate, with points along them that can be needled to restore balance. Practice today ranges from traditional styles to 'medical' or 'Western' acupuncture based on anatomy and neurophysiology.\n\nThe strongest research is in chronic pain. An individual patient data meta-analysis of about 20,000 people found acupuncture better than both sham and no acupuncture for back and neck pain, osteoarthritis, chronic headache and shoulder pain, with the gap over sham being modest. Evidence for insomnia and many other conditions is weaker. Serious harms are rare when sterile single-use needles are used by trained practitioners, but infections, punctured lungs and nerve injury have occurred with poor technique."
+    },
+    "hi": {
+      "title": "एक्यूपंक्चर",
+      "tagline": "चुने हुए बिंदुओं पर बारीक सुइयाँ: एक चीनी पद्धति, जिस पर आज दुनिया भर में दर्द के लिए शोध होता है।",
+      "summary_short": "एक्यूपंक्चर में त्वचा के विशिष्ट बिंदुओं पर पतली सुइयाँ लगाई जाती हैं। पारंपरिक चीनी चिकित्सा के अनुसार यह मेरिडियन कहलाने वाले मार्गों पर ची (qi) के प्रवाह को नियमित करता है। बड़े विश्लेषण दिखाते हैं कि कुछ पुराने दर्दों में यह नकली (शैम) सुई लगाने से अधिक मदद करता है, हालाँकि लाभ का एक हिस्सा गैर-विशिष्ट प्रतीत होता है।",
+      "summary_full": "एक्यूपंक्चर चीनी चिकित्सा से विकसित हुआ है, जहाँ हुआंगदी नेइजिंग जैसे शास्त्रीय ग्रंथ मार्गों (जिंग लुओ) के एक जाल का वर्णन करते हैं, जिनमें ची और रक्त प्रवाहित होते हैं, और जिन पर स्थित बिंदुओं में सुई लगाकर संतुलन लौटाया जा सकता है। आज की प्रथा पारंपरिक शैलियों से लेकर शरीर-रचना और तंत्रिका-विज्ञान पर आधारित 'मेडिकल' या 'पश्चिमी' एक्यूपंक्चर तक फैली है।\n\nसबसे मज़बूत शोध पुराने दर्द पर है। लगभग 20,000 लोगों के व्यक्तिगत आँकड़ों के एक मेटा-विश्लेषण में कमर व गर्दन के दर्द, ऑस्टियोआर्थराइटिस, पुराने सिरदर्द और कंधे के दर्द में एक्यूपंक्चर नकली एक्यूपंक्चर और बिना एक्यूपंक्चर, दोनों से बेहतर पाया गया, पर नकली की तुलना में अंतर साधारण था। अनिद्रा और कई अन्य स्थितियों के लिए साक्ष्य कमज़ोर है। प्रशिक्षित चिकित्सकों द्वारा कीटाणुरहित, एक बार उपयोग वाली सुइयों से किए जाने पर गंभीर नुकसान दुर्लभ हैं, पर गलत तकनीक से संक्रमण, फेफड़े में छेद और तंत्रिका-क्षति के मामले हुए हैं।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "tcm",
+      "translation": {
+        "en": "The Lingshu (Spiritual Pivot) of the Yellow Emperor's Inner Classic sets out the main channels, their pathways through the body and the disorders linked to each, and treats knowledge of the channels as the basis for needling.",
+        "hi": "पीत सम्राट के आंतरिक ग्रंथ का लिंगशू (आध्यात्मिक धुरी) भाग मुख्य मार्गों (चैनलों), शरीर में उनके रास्तों और प्रत्येक से जुड़े विकारों का वर्णन करता है, और मार्गों के ज्ञान को सुई-चिकित्सा का आधार मानता है।"
+      },
+      "source": "classical-huangdi-neijing-lingshu",
+      "locator": "Lingshu, chapter 10 (Jingmai, 'The Channels')"
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "A traditional acupuncturist chooses points from a pattern diagnosis based on questioning, pulse and tongue, and may add moxibustion (warming with burning mugwort) or cupping. Sessions are usually repeated over several weeks. Research trials often compare real acupuncture with 'sham' procedures, such as needles that retract or needling off the traditional points, to separate specific from non-specific effects.",
+        "hi": "पारंपरिक एक्यूपंक्चर चिकित्सक प्रश्नों, नाड़ी और जीभ के आधार पर किए गए लक्षण-समूह निदान से बिंदु चुनते हैं, और साथ में मोक्सीबस्शन (जलती हुई मगवर्ट से सेंक) या कपिंग जोड़ सकते हैं। सत्र आम तौर पर कई सप्ताह तक दोहराए जाते हैं। शोध परीक्षण अक्सर असली एक्यूपंक्चर की तुलना 'शैम' (नकली) प्रक्रियाओं से करते हैं, जैसे भीतर सिमट जाने वाली सुइयाँ या पारंपरिक बिंदुओं से हटकर सुई लगाना, ताकि विशिष्ट और गैर-विशिष्ट प्रभावों को अलग किया जा सके।"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "acupuncture-c1",
+      "claim_type": "traditional_indication",
+      "tradition": "tcm",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Traditional Chinese medicine describes acupuncture as needling points on channels (meridians) to regulate the flow of qi.",
+        "hi": "पारंपरिक चीनी चिकित्सा एक्यूपंक्चर को मार्गों (मेरिडियन) पर स्थित बिंदुओं में सुई लगाकर ची (qi) के प्रवाह को नियमित करने की विधि बताती है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Based on the Lingshu's account of the channels and a National Cancer Institute summary of the traditional theory; qi and meridians are traditional concepts, not anatomical structures confirmed by research.",
+      "sources": [
+        {
+          "id": "classical-huangdi-neijing-lingshu",
+          "locator": "Lingshu, chapter 10",
+          "supports": "supports"
+        },
+        {
+          "id": "other-nci-acupuncture-pdq",
+          "locator": "What is acupuncture?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "acupuncture-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "chronic-pain",
+      "approach": null,
+      "statement": {
+        "en": "For chronic back, neck, osteoarthritis, headache and shoulder pain, acupuncture gave more relief than sham or no acupuncture, though the gain over sham was modest.",
+        "hi": "पुराने कमर, गर्दन, ऑस्टियोआर्थराइटिस, सिर और कंधे के दर्द में एक्यूपंक्चर से नकली एक्यूपंक्चर या बिना एक्यूपंक्चर की तुलना में अधिक राहत मिली, हालाँकि नकली की तुलना में लाभ साधारण था।"
+      },
+      "badge": "moderate",
+      "rationale": "Individual patient data meta-analyses of high-quality RCTs (2012, about 18,000 people; 2018 update, about 20,000) found benefit over both controls for each pain condition, with effects persisting over time.",
+      "sources": [
+        {
+          "id": "pmid-22965186",
+          "locator": "Results",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-29198932",
+          "locator": "Results",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-acupuncture-effectiveness-and-safety",
+          "locator": "Research on pain",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "acupuncture-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": null,
+      "statement": {
+        "en": "Clinical guidelines list acupuncture among first-line non-drug options for chronic low back pain.",
+        "hi": "क्लिनिकल दिशानिर्देश पुराने कमर दर्द के लिए एक्यूपंक्चर को बिना दवा वाले प्रथम विकल्पों में गिनाते हैं।"
+      },
+      "badge": "moderate",
+      "rationale": "The 2017 American College of Physicians guideline recommends acupuncture for chronic low back pain based on moderate-quality evidence, consistent with the individual patient data meta-analysis.",
+      "sources": [
+        {
+          "id": "pmid-28192789",
+          "locator": "Recommendation 2",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-29198932",
+          "locator": "Results",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "acupuncture-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "knee-osteoarthritis-pain",
+      "approach": null,
+      "statement": {
+        "en": "For knee osteoarthritis, acupuncture beats sham only slightly, and much of its benefit may come from expectation or placebo effects.",
+        "hi": "घुटने के ऑस्टियोआर्थराइटिस में एक्यूपंक्चर नकली प्रक्रिया से केवल थोड़ा बेहतर रहता है, और इसका अधिकांश लाभ अपेक्षा या प्लेसीबो प्रभाव से आ सकता है।"
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane review found statistically significant but clinically small benefits over sham; the 2019 ACR/Arthritis Foundation guideline gives only a conditional recommendation.",
+      "sources": [
+        {
+          "id": "pmid-20091527",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-31908149",
+          "locator": "Results",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "acupuncture-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "insomnia",
+      "approach": null,
+      "statement": {
+        "en": "Trials of acupuncture for insomnia are too flawed to show whether it helps.",
+        "hi": "अनिद्रा के लिए एक्यूपंक्चर के परीक्षण इतने त्रुटिपूर्ण हैं कि उनसे यह स्पष्ट नहीं होता कि यह मदद करता है या नहीं।"
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane review of 33 trials found small effects in studies at high risk of bias, with likely publication bias, and judged the evidence insufficient.",
+      "sources": [
+        {
+          "id": "pmid-22972087",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "acupuncture-c6",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Serious complications are rare when trained practitioners use sterile single-use needles, but infections, punctured lungs and nerve injury have occurred.",
+        "hi": "प्रशिक्षित चिकित्सकों द्वारा कीटाणुरहित, एक बार उपयोग वाली सुइयाँ प्रयोग करने पर गंभीर जटिलताएँ दुर्लभ हैं, पर संक्रमण, फेफड़े में छेद और तंत्रिका-क्षति के मामले हुए हैं।"
+      },
+      "badge": "safety_alert",
+      "rationale": "A 2004 cumulative review found the serious-event rate very low and judged some events, such as trauma and some infections, avoidable; NCCIH notes US rules require sterile single-use needles and most states license practitioners.",
+      "sources": [
+        {
+          "id": "pmid-15551936",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-acupuncture-effectiveness-and-safety",
+          "locator": "Is acupuncture safe?",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "chronic-pain",
+      "relation": "studied_for",
+      "claim": "acupuncture-c2"
+    },
+    {
+      "to": "low-back-pain",
+      "relation": "studied_for",
+      "claim": "acupuncture-c3"
+    },
+    {
+      "to": "knee-osteoarthritis-pain",
+      "relation": "studied_for",
+      "claim": "acupuncture-c4"
+    },
+    {
+      "to": "insomnia",
+      "relation": "studied_for",
+      "claim": "acupuncture-c5"
+    }
+  ],
+  "related": [
+    "low-back-pain",
+    "knee-osteoarthritis-pain",
+    "insomnia",
+    "tradition-tcm",
+    "qi-and-yin-yang"
+  ]
+}

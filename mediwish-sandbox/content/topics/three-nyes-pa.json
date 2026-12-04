@@ -1,0 +1,183 @@
+{
+  "slug": "three-nyes-pa",
+  "kind": "concept",
+  "canonical_name": "The three nyes pa (rlung, mkhris pa, bad kan)",
+  "scientific_name": null,
+  "traditions": [
+    "sowa_rigpa"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "draft",
+  "icon": "wind",
+  "names": [
+    {
+      "name": "Three nyes pa",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Three humours of Tibetan medicine",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "तीन न्येस-पा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "ཉེས་པ་གསུམ་",
+      "lang": "bo",
+      "script": "Tibt",
+      "type": "classical",
+      "tradition": "sowa_rigpa"
+    },
+    {
+      "name": "nyes pa gsum",
+      "lang": "bo",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "sowa_rigpa"
+    },
+    {
+      "name": "རླུང་",
+      "lang": "bo",
+      "script": "Tibt",
+      "type": "classical",
+      "tradition": "sowa_rigpa"
+    },
+    {
+      "name": "rlung",
+      "lang": "bo",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "sowa_rigpa"
+    },
+    {
+      "name": "མཁྲིས་པ་",
+      "lang": "bo",
+      "script": "Tibt",
+      "type": "classical",
+      "tradition": "sowa_rigpa"
+    },
+    {
+      "name": "mkhris pa",
+      "lang": "bo",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "sowa_rigpa"
+    },
+    {
+      "name": "བད་ཀན་",
+      "lang": "bo",
+      "script": "Tibt",
+      "type": "classical",
+      "tradition": "sowa_rigpa"
+    },
+    {
+      "name": "bad kan",
+      "lang": "bo",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "sowa_rigpa"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "The three nyes pa (rlung, mkhris pa, bad kan)",
+      "tagline": "Sowa Rigpa's three dynamics of wind, bile and phlegm.",
+      "summary_short": "Sowa Rigpa describes three nyes pa — rlung (wind), mkhris pa (bile) and bad kan (phlegm) — as the dynamics that sustain body and mind. In balance they support health; when disturbed by diet, behaviour, season or the mind, they give rise to illness.",
+      "summary_full": "The rGyud bzhi (Four Tantras) presents the three nyes pa as the foundation of physiology. Rlung governs movement — breath, circulation, speech and the activity of the mind; mkhris pa governs heat — digestion, metabolism, complexion and drive; and bad kan governs cohesion and coolness — body structure, lubrication of the joints, sleep and stability. Each has five subtypes with particular locations and functions. The word nyes pa can be translated as \"fault\", reflecting the teaching that the same dynamics that sustain life become the source of disease when disturbed.\n\nSowa Rigpa links the three nyes pa to the Buddhist three mental poisons: attachment or desire with rlung, aversion or anger with mkhris pa, and confusion or ignorance with bad kan. Practitioners assess them through pulse reading, urine examination and questioning, and guide care through diet, behaviour, medicines and external therapies. The scheme resembles Ayurveda's three doshas, reflecting historical exchange, but the Tibetan system has its own texts and clinical methods. Modern researchers have begun to build questionnaires for Tibetan constitution types."
+    },
+    "hi": {
+      "title": "तीन न्येस-पा (लुंग, त्रिपा, बेकन)",
+      "tagline": "सोवा-रिग्पा के वायु, पित्त और कफ — तीन गतिशील तत्व।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "three-nyes-pa-c1",
+      "claim_type": "identity",
+      "tradition": "sowa_rigpa",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The rGyud bzhi describes three nyes pa — rlung, mkhris pa and bad kan — that support the body when balanced and lead to illness when disturbed."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Tibetan medical text (tier B); a scholarly dataset of its disease categories (tier C) is context.",
+      "sources": [
+        {
+          "id": "classical-rgyud-bzhi",
+          "locator": "Root Tantra and Explanatory Tantra",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-32181292",
+          "locator": "Abstract",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "three-nyes-pa-c2",
+      "claim_type": "identity",
+      "tradition": "sowa_rigpa",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Sowa Rigpa links rlung, mkhris pa and bad kan to the mental poisons of attachment, aversion and confusion."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Tibetan medical text (tier B).",
+      "sources": [
+        {
+          "id": "classical-rgyud-bzhi",
+          "locator": "Explanatory Tantra, chapter on the causes of disease",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "three-nyes-pa-c3",
+      "claim_type": "mechanism",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "A study of nearly 1,000 Tibetan adults built a constitution questionnaire based on the rGyud bzhi whose results matched expert assessments in most cases; it measures constitution type, not health outcomes."
+      },
+      "badge": "limited",
+      "rationale": "One observational measurement study (tier B); agreement with experts does not show that constitution types predict health.",
+      "sources": [
+        {
+          "id": "pmid-38637264",
+          "locator": "Abstract",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "tradition-sowa-rigpa",
+      "relation": "related_concept",
+      "claim": "three-nyes-pa-c1"
+    },
+    {
+      "to": "doshas",
+      "relation": "related_concept",
+      "claim": "three-nyes-pa-c1"
+    }
+  ],
+  "related": [
+    "tradition-sowa-rigpa",
+    "doshas",
+    "four-humours"
+  ]
+}

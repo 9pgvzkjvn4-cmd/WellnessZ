@@ -1,0 +1,131 @@
+{
+  "slug": "panchakarma",
+  "kind": "practice",
+  "canonical_name": "Panchakarma",
+  "scientific_name": null,
+  "traditions": [
+    "ayurveda",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "drop",
+  "names": [
+    {
+      "name": "Panchakarma",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "पंचकर्म",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "पञ्चकर्म",
+      "lang": "sa",
+      "script": "Deva",
+      "type": "classical",
+      "tradition": "ayurveda"
+    },
+    {
+      "name": "pañcakarma",
+      "lang": "sa",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "ayurveda"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Panchakarma",
+      "tagline": "Ayurveda's five classical purification procedures.",
+      "summary_short": "Panchakarma (\"five actions\") is Ayurveda's set of intensive cleansing procedures, intended to clear aggravated doshas from the body. It is traditionally carried out in stages under close supervision, with preparation beforehand and a careful recovery diet afterwards.",
+      "summary_full": "The Charaka Samhita lists the five main procedures as therapeutic vomiting (vamana), purgation (virechana), two kinds of medicated enema (niruha, decoction-based, and anuvasana, oil-based) and nasal administration (nasya); the Sushruta tradition counts bloodletting (raktamokshana) among them. Treatment begins with preparatory therapies — internal and external oiling (snehana) and sweating therapy (swedana) — and ends with a graded return to normal diet (samsarjana krama). Classical texts consider the procedures unsuitable for some people, such as those who are very weak, very young or elderly, or pregnant, and expect a qualified physician to select and supervise them. Many wellness resorts now sell shortened \"detox\" packages that differ from the classical procedures.\n\nResearch is limited. Small studies, mostly in healthy volunteers or single patients, have reported changes in well-being or blood markers, but large controlled trials showing clinical benefit for specific diseases are lacking. Purging and induced vomiting can cause fluid and salt loss and dehydration, and in hospital monitoring Panchakarma procedures accounted for a large share of reported adverse reactions."
+    },
+    "hi": {
+      "title": "पंचकर्म",
+      "tagline": "आयुर्वेद की पाँच शास्त्रीय शोधन प्रक्रियाएँ।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "panchakarma-c1",
+      "claim_type": "identity",
+      "tradition": "ayurveda",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The Charaka Samhita describes five purification procedures — therapeutic vomiting, purgation, two kinds of enema and nasal therapy — intended to clear aggravated doshas."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Sanskrit text (tier B); describes the tradition's method, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-charaka-samhita",
+          "locator": "Siddhisthana, chapter 1, and Sutrasthana, chapter 2",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "panchakarma-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "In a small quasi-randomised study of healthy adults, a six-day Ayurvedic residential programme with Panchakarma-style therapies improved self-rated well-being compared with a holiday at the same retreat."
+      },
+      "badge": "limited",
+      "rationale": "A single small controlled study without true randomisation (tier B); it did not test any disease outcome.",
+      "sources": [
+        {
+          "id": "pmid-27351443",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "panchakarma-c3",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "In a year-long hospital monitoring study in India, Panchakarma procedures accounted for the largest share of reported adverse reactions to Ayurvedic treatment, most often affecting digestion."
+      },
+      "badge": "safety_alert",
+      "rationale": "From a prospective pharmacovigilance study in an Ayurvedic teaching hospital (tier B observational).",
+      "sources": [
+        {
+          "id": "pmid-27011712",
+          "locator": "Results",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "doshas",
+      "relation": "related_concept",
+      "claim": "panchakarma-c1"
+    },
+    {
+      "to": "tradition-ayurveda",
+      "relation": "related_concept",
+      "claim": "panchakarma-c1"
+    }
+  ],
+  "related": [
+    "doshas",
+    "tradition-ayurveda",
+    "triphala"
+  ]
+}

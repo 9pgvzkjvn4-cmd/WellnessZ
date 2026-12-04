@@ -1,0 +1,170 @@
+{
+  "slug": "homeopathic-dilution",
+  "kind": "practice",
+  "canonical_name": "Homeopathic dilution and potentisation",
+  "scientific_name": null,
+  "traditions": [
+    "homeopathy",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "drop",
+  "names": [
+    {
+      "name": "Homeopathic dilution",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Potentisation",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "होम्योपैथिक तनुकरण (पोटेंसी)",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "Potenzierung",
+      "lang": "de",
+      "script": "Latn",
+      "type": "classical",
+      "tradition": "homeopathy"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Homeopathic dilution and potentisation",
+      "tagline": "Repeated dilution and shaking — the method at the heart of homeopathy, and its biggest scientific problem.",
+      "summary_short": "Homeopathic remedies are made by repeatedly diluting a starting substance and shaking it vigorously at each step, a process called potentisation. Many common remedies are diluted so far that no molecule of the original substance is likely to remain.",
+      "summary_full": "In the decimal (X or D) scale each step is a 1-in-10 dilution, and in the centesimal (C) scale each step is 1-in-100; the LM or Q scale uses 1-in-50,000 steps. After about twelve centesimal steps the dilution passes the point at which, by Avogadro's number, even one molecule of the starting substance is unlikely to remain. Hahnemann taught that dilution with succussion (forceful shaking) releases a medicinal power that acts on the vital force, and classical homeopaths regard higher dilutions as stronger.\n\nThis idea conflicts with established chemistry and physics, and proposed explanations, such as a \"memory of water\", have not been established. Systematic assessments of clinical trials, including Australia's NHMRC review in 2015, found no reliable evidence that homeopathy works better than placebo for any health condition; one review of individualised homeopathy reported a possible small effect but judged the trials to be of low or unclear quality. Choosing homeopathy instead of effective care, or delaying care, can lead to serious harm."
+    },
+    "hi": {
+      "title": "होम्योपैथिक तनुकरण और पोटेंटाइज़ेशन",
+      "tagline": "बार-बार तनुकरण और झटके — होम्योपैथी की मूल विधि, और इसकी सबसे बड़ी वैज्ञानिक समस्या।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "homeopathic-dilution-c1",
+      "claim_type": "identity",
+      "tradition": "homeopathy",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Many homeopathic products are diluted so much that no molecules of the original substance remain."
+      },
+      "badge": "traditional_use",
+      "rationale": "Describes how the tradition prepares remedies, as stated in an NCCIH fact sheet (tier C), with the Organon (tier B) as context.",
+      "sources": [
+        {
+          "id": "nccih-homeopathy",
+          "locator": "Overview",
+          "supports": "supports"
+        },
+        {
+          "id": "classical-organon",
+          "locator": "§§ 269–270 (6th edition)",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "homeopathic-dilution-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Assessments of clinical trials have found no reliable evidence that highly diluted homeopathic remedies work better than placebo for any health condition."
+      },
+      "badge": "not_supported",
+      "rationale": "A tier A government assessment of systematic reviews and a tier A comparative analysis of placebo-controlled trials both found no reliable specific effect.",
+      "sources": [
+        {
+          "id": "nhmrc-homeopathy",
+          "locator": "Information Paper, conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-16125589",
+          "locator": "Interpretation",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "homeopathic-dilution-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "A 2014 review of individualised homeopathy reported a possible small effect beyond placebo, but the authors judged the overall quality of the trials to be low or unclear."
+      },
+      "badge": "limited",
+      "rationale": "One tier A systematic review in which most trials were at high or unclear risk of bias; it is shown for balance and does not outweigh the broader assessments.",
+      "sources": [
+        {
+          "id": "pmid-25480654",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "homeopathic-dilution-c4",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Using homeopathy in place of effective medical care, or delaying a visit to a health professional, can cause harm."
+      },
+      "badge": "safety_alert",
+      "rationale": "NCCIH (tier C) advises against using homeopathy to replace effective conventional care or to postpone seeing a provider.",
+      "sources": [
+        {
+          "id": "nccih-homeopathy",
+          "locator": "More To Consider",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "vital-force",
+      "relation": "related_concept",
+      "claim": "homeopathic-dilution-c1"
+    },
+    {
+      "to": "placebo",
+      "relation": "related_concept",
+      "claim": "homeopathic-dilution-c2"
+    },
+    {
+      "to": "tradition-homeopathy",
+      "relation": "related_concept",
+      "claim": "homeopathic-dilution-c1"
+    },
+    {
+      "to": "arnica",
+      "relation": "related_concept",
+      "claim": "homeopathic-dilution-c1"
+    }
+  ],
+  "related": [
+    "vital-force",
+    "tradition-homeopathy",
+    "placebo",
+    "arnica"
+  ]
+}

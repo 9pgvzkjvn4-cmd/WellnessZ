@@ -1,0 +1,345 @@
+{
+  "slug": "ginger",
+  "kind": "herb",
+  "canonical_name": "Ginger",
+  "scientific_name": "Zingiber officinale Roscoe",
+  "traditions": [
+    "ayurveda",
+    "tcm",
+    "western_herbal",
+    "modern"
+  ],
+  "flagship": true,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "root",
+  "names": [
+    {
+      "name": "Ginger",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Zingiber officinale",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "अदरक",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "सोंठ",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "शुण्ठी",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "śuṇṭhī",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "shunthi",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "आर्द्रक",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "ārdraka",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "विश्वभेषज",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "生姜",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "shēng jiāng",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    },
+    {
+      "name": "干姜",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "gān jiāng",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Ginger",
+      "tagline": "A warming kitchen root prized in Ayurveda and Chinese medicine, and studied for nausea.",
+      "summary_short": "Ginger is the rhizome of Zingiber officinale. Ayurveda uses fresh ginger (ardraka) and dried ginger (shunthi) for digestion, and Chinese medicine uses fresh ginger (sheng jiang) for chills and nausea. Research suggests ginger may ease nausea in pregnancy, though the evidence is of limited quality.",
+      "summary_full": "Ginger is one of the most widely shared remedies across traditions. Ayurvedic texts distinguish fresh ginger (ardraka) from dried ginger (shunthi) and value both as warming and digestive; one classical epithet for dried ginger is vishvabheshaja, the 'universal medicine'. In Chinese medicine, fresh ginger (sheng jiang) is used to warm and disperse cold in the early stage of a chill and to settle vomiting, while dried ginger (gan jiang) is used to warm the interior.\n\nModern research has focused on nausea. Reviews of small trials suggest ginger may reduce nausea in pregnancy, but trial quality is mixed. For nausea from chemotherapy the results are inconsistent, and most studies of motion sickness have not shown a benefit. Ginger is widely eaten as food; supplements can cause heartburn or stomach upset, and anyone on blood thinners should ask a clinician before using concentrated products."
+    },
+    "hi": {
+      "title": "अदरक",
+      "tagline": "आयुर्वेद और चीनी चिकित्सा में सम्मानित गर्म तासीर वाली जड़, जिस पर मतली के लिए शोध हुआ है।",
+      "summary_short": "अदरक ज़िंजिबर ऑफ़िसिनेल का प्रकंद है। आयुर्वेद पाचन के लिए ताज़ी अदरक (आर्द्रक) और सूखी अदरक (शुण्ठी या सोंठ) का उपयोग करता है, और चीनी चिकित्सा ठंड लगने और मतली में ताज़ी अदरक (शेंग जियांग) का उपयोग करती है। शोध संकेत देता है कि अदरक गर्भावस्था की मतली में कुछ राहत दे सकती है, हालाँकि साक्ष्य की गुणवत्ता सीमित है।",
+      "summary_full": "अदरक उन औषधियों में से है जो लगभग हर परंपरा में मिलती हैं। आयुर्वेदिक ग्रंथ ताज़ी अदरक (आर्द्रक) और सूखी अदरक (शुण्ठी) में अंतर करते हैं और दोनों को उष्ण तथा पाचक मानते हैं; सूखी अदरक का एक शास्त्रीय नाम विश्वभेषज, यानी 'सार्वभौमिक औषधि', है। चीनी चिकित्सा में ताज़ी अदरक (शेंग जियांग) का उपयोग ठंड लगने की शुरुआती अवस्था में शरीर को गर्म करने और उल्टी शांत करने के लिए होता है, जबकि सूखी अदरक (गान जियांग) भीतर को गर्म करने के लिए प्रयुक्त होती है।\n\nआधुनिक शोध का केंद्र मतली रहा है। छोटे परीक्षणों की समीक्षाएँ संकेत देती हैं कि अदरक गर्भावस्था की मतली कम कर सकती है, पर परीक्षणों की गुणवत्ता मिश्रित है। कीमोथेरेपी से होने वाली मतली पर नतीजे असंगत हैं, और यात्रा में होने वाली मतली (मोशन सिकनेस) के अधिकांश अध्ययनों में लाभ नहीं दिखा। अदरक भोजन के रूप में व्यापक रूप से खाई जाती है; सप्लीमेंट्स से सीने में जलन या पेट की गड़बड़ी हो सकती है, और रक्त पतला करने वाली दवाएँ लेने वाले लोगों को गाढ़े उत्पादों से पहले चिकित्सक से पूछना चाहिए।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "tcm",
+      "translation": {
+        "en": "The Shennong Bencao Jing describes dried ginger as acrid and warm, used for fullness in the chest, cough with rising qi, and to warm the middle; it adds that the fresh root is especially good.",
+        "hi": "शेननोंग बेनकाओ जिंग सूखी अदरक को तीखी और गर्म बताता है, जिसका उपयोग छाती में भारीपन, ऊपर उठती ची के साथ खाँसी, और उदर-मध्य को गर्म करने में होता है; साथ ही कहता है कि ताज़ी जड़ विशेष रूप से अच्छी है।"
+      },
+      "source": "classical-shennong-bencao-jing",
+      "locator": "Entry for gan jiang (dried ginger); placement varies between reconstructions"
+    },
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO describes the official drug as the dried rhizome of Zingiber officinale.",
+            "hi": "WHO के अनुसार आधिकारिक औषधि ज़िंजिबर ऑफ़िसिनेल का सूखा प्रकंद है।"
+          },
+          "source": "who-monographs-vol1",
+          "locator": "Rhizoma Zingiberis"
+        },
+        {
+          "text": {
+            "en": "The Ayurvedic Pharmacopoeia of India lists Shunthi as the dried rhizome.",
+            "hi": "भारतीय आयुर्वेदिक भेषजसंहिता (API) शुण्ठी को सूखे प्रकंद के रूप में सूचीबद्ध करती है।"
+          },
+          "source": "ayush-api-part1-vol1",
+          "locator": "Shunthi (Rhizome)"
+        },
+        {
+          "text": {
+            "en": "The Chinese Pharmacopoeia lists fresh ginger (sheng jiang) as a separate monograph from dried ginger.",
+            "hi": "चीनी भेषजसंहिता ताज़ी अदरक (शेंग जियांग) को सूखी अदरक से अलग मोनोग्राफ़ के रूप में सूचीबद्ध करती है।"
+          },
+          "source": "other-chinese-pharmacopoeia-2020",
+          "locator": "Zingiberis Rhizoma Recens (Shengjiang)"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Both Ayurveda and Chinese medicine treat fresh and dried ginger as different medicines with different actions, and both often add ginger to formulas to aid digestion or to balance other ingredients. In Chinese medicine, sheng jiang and jujube dates appear together in many classical decoctions. In everyday Indian practice, ginger is taken in food and teas; this page does not describe home doses.",
+        "hi": "आयुर्वेद और चीनी चिकित्सा, दोनों ताज़ी और सूखी अदरक को अलग-अलग गुणों वाली अलग औषधियाँ मानते हैं, और दोनों प्रायः पाचन में सहायता या अन्य घटकों को संतुलित करने के लिए योगों में अदरक मिलाते हैं। चीनी चिकित्सा में शेंग जियांग और जुजुबी (चीनी बेर) कई शास्त्रीय काढ़ों में साथ-साथ आते हैं। भारतीय घरों में अदरक भोजन और चाय में ली जाती है; यह पृष्ठ घरेलू मात्राएँ नहीं बताता।"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "ginger-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "nausea-in-pregnancy",
+      "approach": null,
+      "statement": {
+        "en": "Ginger may modestly reduce nausea in early pregnancy, but the trials are small and of mixed quality.",
+        "hi": "अदरक गर्भावस्था के शुरुआती दौर की मतली को कुछ हद तक कम कर सकती है, पर परीक्षण छोटे और मिश्रित गुणवत्ता के हैं।"
+      },
+      "badge": "limited",
+      "rationale": "A 2014 meta-analysis of 12 RCTs (1,278 women) found less nausea than placebo but no clear effect on vomiting; a 2015 Cochrane review judged the ginger evidence limited and inconsistent.",
+      "sources": [
+        {
+          "id": "pmid-24642205",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-26348534",
+          "locator": "Main results",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ginger",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ginger-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "chemotherapy-induced-nausea",
+      "approach": null,
+      "statement": {
+        "en": "Added to standard anti-sickness medicines, ginger has not clearly reduced chemotherapy-related nausea, though it may lessen early vomiting.",
+        "hi": "मानक मतली-रोधी दवाओं के साथ लेने पर अदरक से कीमोथेरेपी से जुड़ी मतली स्पष्ट रूप से कम नहीं हुई, हालाँकि यह शुरुआती उल्टी कुछ कम कर सकती है।"
+      },
+      "badge": "limited",
+      "rationale": "A 2022 systematic review of 23 RCTs found no significant difference for nausea overall, with a possible effect on acute vomiting in a subgroup; NCCIH calls the benefit uncertain.",
+      "sources": [
+        {
+          "id": "pmid-36501010",
+          "locator": "Abstract",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ginger",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ginger-c3",
+      "claim_type": "traditional_indication",
+      "tradition": "tcm",
+      "condition": "common-cold",
+      "approach": null,
+      "statement": {
+        "en": "Chinese medicine traditionally uses fresh ginger (sheng jiang) to disperse cold at the start of a chill and to settle vomiting.",
+        "hi": "चीनी चिकित्सा में परंपरागत रूप से ताज़ी अदरक (शेंग जियांग) का उपयोग ठंड लगने की शुरुआत में ठंड को दूर करने और उल्टी शांत करने के लिए होता है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Based on a standard Chinese materia medica textbook and the Shennong Bencao Jing entry for ginger; this records traditional use, not tested effect.",
+      "sources": [
+        {
+          "id": "other-bensky-materia-medica",
+          "locator": "Warm, acrid herbs that release the exterior: Sheng jiang",
+          "supports": "supports"
+        },
+        {
+          "id": "classical-shennong-bencao-jing",
+          "locator": "Gan jiang entry",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ginger-c4",
+      "claim_type": "traditional_indication",
+      "tradition": "ayurveda",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Ayurveda describes dried ginger (shunthi) and fresh ginger (ardraka) as warming herbs traditionally used to kindle digestion and appetite.",
+        "hi": "आयुर्वेद सूखी अदरक (शुण्ठी) और ताज़ी अदरक (आर्द्रक) को उष्ण औषधियाँ बताता है, जिनका परंपरागत उपयोग अग्नि (पाचन) और भूख बढ़ाने के लिए होता रहा है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Based on the classical Bhavaprakasha Nighantu entries for shunthi and ardraka; this describes the tradition, not clinical proof.",
+      "sources": [
+        {
+          "id": "classical-bhavaprakasha",
+          "locator": "Haritakyadi varga, Shunthi and Ardraka",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ginger",
+          "locator": "Background",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "ginger-c5",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "warfarin",
+      "approach": null,
+      "statement": {
+        "en": "Ginger supplements can cause heartburn or stomach upset, and may add to bleeding risk in people taking warfarin.",
+        "hi": "अदरक के सप्लीमेंट्स से सीने में जलन या पेट की गड़बड़ी हो सकती है, और वारफेरिन लेने वाले लोगों में ये रक्तस्राव का जोखिम बढ़ा सकते हैं।"
+      },
+      "badge": "safety_alert",
+      "rationale": "NCCIH lists digestive side effects and advises checking for interactions; a 2021 systematic review of warfarin interactions names ginger among items linked to higher bleeding risk.",
+      "sources": [
+        {
+          "id": "nccih-ginger",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-32478963",
+          "locator": "Conclusion",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "nausea-in-pregnancy",
+      "relation": "studied_for",
+      "claim": "ginger-c1"
+    },
+    {
+      "to": "chemotherapy-induced-nausea",
+      "relation": "studied_for",
+      "claim": "ginger-c2"
+    },
+    {
+      "to": "sheng-jiang",
+      "relation": "same_as_in_tradition",
+      "claim": "ginger-c3"
+    },
+    {
+      "to": "shunthi",
+      "relation": "same_as_in_tradition",
+      "claim": "ginger-c4"
+    },
+    {
+      "to": "common-cold",
+      "relation": "treats_traditionally",
+      "claim": "ginger-c3"
+    },
+    {
+      "to": "warfarin",
+      "relation": "interacts_with",
+      "claim": "ginger-c5"
+    }
+  ],
+  "related": [
+    "turmeric",
+    "common-cold",
+    "ginseng",
+    "tradition-ayurveda",
+    "tradition-tcm"
+  ]
+}

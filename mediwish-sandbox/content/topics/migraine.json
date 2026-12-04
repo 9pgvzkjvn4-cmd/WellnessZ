@@ -1,0 +1,203 @@
+{
+  "slug": "migraine",
+  "kind": "condition",
+  "canonical_name": "Migraine",
+  "scientific_name": null,
+  "traditions": [
+    "modern",
+    "tcm",
+    "western_herbal",
+    "yoga"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "brain",
+  "names": [
+    {
+      "name": "Migraine",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Migraine headache",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "माइग्रेन",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "अधकपारी",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Migraine",
+      "tagline": "Recurring, often one-sided headaches: comparing medicines, acupuncture, herbs and yoga.",
+      "summary_short": "Migraine is a common brain condition causing attacks of throbbing headache, often with nausea and sensitivity to light. Attack medicines such as triptans and preventive medicines have strong evidence; acupuncture has moderate evidence for prevention, while herbs and yoga are less certain.",
+      "summary_full": "Migraine attacks can last hours to days and may be preceded by an aura. A clinician can confirm the diagnosis and rule out other causes; a sudden, severe or unusual headache, or one with weakness, confusion or fever, needs urgent medical care.\n\nTriptans relieve many attacks, and several prescribed medicines reduce how often attacks happen. Acupuncture reduced attack frequency in a Cochrane review, with a small effect over sham. Feverfew has mixed, low-quality evidence. Butterbur root extract was once recommended for prevention, but safety concerns about liver damage led a major neurology body to withdraw that recommendation. Small trials suggest yoga may reduce headache frequency."
+    },
+    "hi": {
+      "title": "माइग्रेन",
+      "tagline": "बार-बार होने वाला, अक्सर आधे सिर का दर्द: दवाओं, एक्यूपंक्चर, जड़ी-बूटियों और योग की तुलना।",
+      "summary_short": "माइग्रेन मस्तिष्क की एक आम स्थिति है, जिसमें धड़कता हुआ सिरदर्द, मतली और रोशनी से परेशानी होती है। ट्रिप्टान जैसी दौरे की दवाओं और रोकथाम की दवाओं के प्रमाण मज़बूत हैं; रोकथाम में एक्यूपंक्चर के मध्यम प्रमाण हैं, जबकि जड़ी-बूटियाँ और योग कम निश्चित हैं।",
+      "summary_full": "माइग्रेन का दौरा घंटों से दिनों तक चल सकता है। अचानक, बहुत तेज़ या असामान्य सिरदर्द, या कमज़ोरी, भ्रम या बुखार के साथ सिरदर्द हो तो तुरंत चिकित्सा सहायता लें।\n\nट्रिप्टान कई दौरों में राहत देते हैं, और कुछ दवाएँ दौरों की आवृत्ति घटाती हैं। कोक्रेन समीक्षा में एक्यूपंक्चर से दौरे कम हुए। फ़ीवरफ़्यू के प्रमाण मिले-जुले हैं, और बटरबर की सिफ़ारिश लीवर सुरक्षा चिंताओं के कारण वापस ली गई।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "migraine-c5",
+      "claim_type": "safety",
+      "tradition": "western_herbal",
+      "condition": "liver-injury",
+      "approach": "Butterbur",
+      "statement": {
+        "en": "Butterbur products can contain liver-damaging alkaloids, and a neurology guideline body withdrew its earlier recommendation of butterbur because of safety concerns."
+      },
+      "badge": "safety_alert",
+      "rationale": "Safety information from an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "nccih-butterbur",
+          "locator": "What Have We Learned?; What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "migraine-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "migraine",
+      "approach": "Triptans for attacks",
+      "statement": {
+        "en": "Triptans such as sumatriptan relieve migraine attacks better than placebo, though they cause more side effects than placebo."
+      },
+      "badge": "strong",
+      "rationale": "An overview of Cochrane systematic reviews of randomised trials.",
+      "sources": [
+        {
+          "id": "pmid-24865446",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "migraine-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "migraine",
+      "approach": "Preventive medicines",
+      "statement": {
+        "en": "Several prescribed medicines, including some beta-blockers and anti-seizure drugs, reduce how often migraine attacks occur."
+      },
+      "badge": "strong",
+      "rationale": "Evidence-based guideline from the American Academy of Neurology and American Headache Society (Level A).",
+      "sources": [
+        {
+          "id": "pmid-22529202",
+          "locator": "Results and recommendations",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "migraine-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "tcm",
+      "condition": "migraine",
+      "approach": "Acupuncture",
+      "approach_topic": "acupuncture",
+      "statement": {
+        "en": "Adding acupuncture to usual care reduced how often migraines occur, with a small effect over sham acupuncture, in a Cochrane review."
+      },
+      "badge": "moderate",
+      "rationale": "Cochrane systematic review of randomised trials, including sham-controlled trials.",
+      "sources": [
+        {
+          "id": "pmid-27351677",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "migraine-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "western_herbal",
+      "condition": "migraine",
+      "approach": "Feverfew",
+      "statement": {
+        "en": "Feverfew may slightly reduce how often migraines occur, but the evidence is mixed and of low quality."
+      },
+      "badge": "limited",
+      "rationale": "Cochrane systematic review of randomised trials rated the evidence low quality; NCCIH agrees results are mixed.",
+      "sources": [
+        {
+          "id": "pmid-25892430",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-feverfew",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "migraine-c6",
+      "claim_type": "clinical_effect",
+      "tradition": "yoga",
+      "condition": "migraine",
+      "approach": "Yoga",
+      "statement": {
+        "en": "Small trials suggest yoga may reduce how often migraine headaches occur, but the studies vary widely."
+      },
+      "badge": "limited",
+      "rationale": "Meta-analysis of small randomised trials with marked heterogeneity.",
+      "sources": [
+        {
+          "id": "pmid-35660369",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-headaches-what-you-need-to-know",
+          "locator": "Complementary approaches",
+          "supports": "context"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "acupuncture",
+      "relation": "related_concept",
+      "claim": "migraine-c3"
+    },
+    {
+      "to": "ginger",
+      "relation": "related_concept"
+    }
+  ],
+  "related": [
+    "acupuncture",
+    "ginger",
+    "meditation",
+    "tai-chi",
+    "placebo",
+    "nausea-in-pregnancy"
+  ]
+}

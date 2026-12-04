@@ -1,0 +1,2266 @@
+[
+  {
+    "term": "Ayurveda",
+    "lang": "sa",
+    "say_as": "aa-yur-vay-duh",
+    "ipa": "aːjʊrʋeːd̪ə",
+    "tradition": "ayurveda",
+    "say_as_hi": "आयुर्वेद"
+  },
+  {
+    "term": "Charaka Samhita",
+    "lang": "sa",
+    "say_as": "chuh-ruh-kuh sum-hi-taa",
+    "ipa": "t͡ʃərəkə səmɦɪt̪aː",
+    "tradition": "ayurveda",
+    "say_as_hi": "चरक संहिता"
+  },
+  {
+    "term": "Sushruta Samhita",
+    "lang": "sa",
+    "say_as": "soosh-roo-tuh sum-hi-taa",
+    "ipa": "suʃrʊt̪ə səmɦɪt̪aː",
+    "tradition": "ayurveda",
+    "say_as_hi": "सुश्रुत संहिता"
+  },
+  {
+    "term": "Ashtanga Hridaya",
+    "lang": "sa",
+    "say_as": "ush-taan-guh hri-duh-yuh",
+    "ipa": "əʂʈaːŋɡə ɦr̩d̪əjə",
+    "tradition": "ayurveda",
+    "say_as_hi": "अष्टांग हृदय"
+  },
+  {
+    "term": "Vagbhata",
+    "lang": "sa",
+    "say_as": "vaag-bhuh-tuh",
+    "ipa": "ʋaːɡbʱəʈə",
+    "tradition": "ayurveda",
+    "say_as_hi": "वाग्भट"
+  },
+  {
+    "term": "Charaka",
+    "lang": "sa",
+    "say_as": "chuh-ruh-kuh",
+    "ipa": "t͡ʃərəkə",
+    "tradition": "ayurveda",
+    "say_as_hi": "चरक"
+  },
+  {
+    "term": "Sushruta",
+    "lang": "sa",
+    "say_as": "soosh-roo-tuh",
+    "ipa": "suʃrʊt̪ə",
+    "tradition": "ayurveda",
+    "say_as_hi": "सुश्रुत"
+  },
+  {
+    "term": "Bhavaprakasha",
+    "lang": "sa",
+    "say_as": "bhaa-vuh-pruh-kaa-shuh",
+    "ipa": "bʱaːʋəprəkaːʃə",
+    "tradition": "ayurveda",
+    "say_as_hi": "भावप्रकाश"
+  },
+  {
+    "term": "Madhava Nidana",
+    "lang": "sa",
+    "say_as": "maa-dhuh-vuh ni-daa-nuh",
+    "ipa": "maːd̪ʱəʋə nɪd̪aːnə",
+    "tradition": "ayurveda",
+    "say_as_hi": "माधव निदान"
+  },
+  {
+    "term": "Sharngadhara Samhita",
+    "lang": "sa",
+    "say_as": "shaarn-guh-dhuh-ruh sum-hi-taa",
+    "ipa": "ʃaːrŋɡəd̪ʱərə səmɦɪt̪aː",
+    "tradition": "ayurveda",
+    "say_as_hi": "शार्ङ्गधर संहिता"
+  },
+  {
+    "term": "haridra",
+    "lang": "sa",
+    "say_as": "huh-ri-draa",
+    "ipa": "ɦərɪd̪raː",
+    "tradition": "ayurveda",
+    "say_as_hi": "हरिद्रा"
+  },
+  {
+    "term": "ashwagandha",
+    "lang": "sa",
+    "say_as": "ush-wuh-gun-dhaa",
+    "ipa": "əʃʋəɡən̪d̪ʱaː",
+    "tradition": "ayurveda",
+    "say_as_hi": "अश्वगंधा"
+  },
+  {
+    "term": "rasayana",
+    "lang": "sa",
+    "say_as": "ruh-saa-yuh-nuh",
+    "ipa": "rəsaːjənə",
+    "tradition": "ayurveda",
+    "say_as_hi": "रसायन"
+  },
+  {
+    "term": "dosha",
+    "lang": "sa",
+    "say_as": "doh-shuh",
+    "ipa": "d̪oːʂə",
+    "tradition": "ayurveda",
+    "say_as_hi": "दोष"
+  },
+  {
+    "term": "vata",
+    "lang": "sa",
+    "say_as": "vaa-tuh",
+    "ipa": "ʋaːt̪ə",
+    "tradition": "ayurveda",
+    "say_as_hi": "वात"
+  },
+  {
+    "term": "pitta",
+    "lang": "sa",
+    "say_as": "pit-tuh",
+    "ipa": "pɪt̪t̪ə",
+    "tradition": "ayurveda",
+    "say_as_hi": "पित्त"
+  },
+  {
+    "term": "kapha",
+    "lang": "sa",
+    "say_as": "kuh-fuh",
+    "ipa": "kəpʰə",
+    "tradition": "ayurveda",
+    "say_as_hi": "कफ"
+  },
+  {
+    "term": "agni",
+    "lang": "sa",
+    "say_as": "ug-nee",
+    "ipa": "əɡnɪ",
+    "tradition": "ayurveda",
+    "say_as_hi": "अग्नि"
+  },
+  {
+    "term": "jatharagni",
+    "lang": "sa",
+    "say_as": "juh-tuh-raag-nee",
+    "ipa": "d͡ʒəʈʰəraːɡnɪ",
+    "tradition": "ayurveda",
+    "say_as_hi": "जठराग्नि"
+  },
+  {
+    "term": "ama",
+    "lang": "sa",
+    "say_as": "aa-muh",
+    "ipa": "aːmə",
+    "tradition": "ayurveda",
+    "say_as_hi": "आम"
+  },
+  {
+    "term": "ojas",
+    "lang": "sa",
+    "say_as": "oh-jus",
+    "ipa": "oːd͡ʒəs",
+    "tradition": "ayurveda",
+    "say_as_hi": "ओजस्"
+  },
+  {
+    "term": "prakriti",
+    "lang": "sa",
+    "say_as": "pruh-kri-tee",
+    "ipa": "prəkr̩t̪ɪ",
+    "tradition": "ayurveda",
+    "say_as_hi": "प्रकृति"
+  },
+  {
+    "term": "vikriti",
+    "lang": "sa",
+    "say_as": "vi-kri-tee",
+    "ipa": "ʋɪkr̩t̪ɪ",
+    "tradition": "ayurveda",
+    "say_as_hi": "विकृति"
+  },
+  {
+    "term": "dinacharya",
+    "lang": "sa",
+    "say_as": "di-nuh-chur-yuh",
+    "ipa": "d̪ɪnət͡ʃərjaː",
+    "tradition": "ayurveda",
+    "say_as_hi": "दिनचर्या"
+  },
+  {
+    "term": "ritucharya",
+    "lang": "sa",
+    "say_as": "ri-too-chur-yuh",
+    "ipa": "r̩t̪ʊt͡ʃərjaː",
+    "tradition": "ayurveda",
+    "say_as_hi": "ऋतुचर्या"
+  },
+  {
+    "term": "panchakarma",
+    "lang": "sa",
+    "say_as": "punch-uh-kur-muh",
+    "ipa": "pən̪t͡ʃəkərmə",
+    "tradition": "ayurveda",
+    "say_as_hi": "पंचकर्म"
+  },
+  {
+    "term": "triphala",
+    "lang": "sa",
+    "say_as": "tri-fuh-laa",
+    "ipa": "t̪rɪpʰəlaː",
+    "tradition": "ayurveda",
+    "say_as_hi": "त्रिफला"
+  },
+  {
+    "term": "shirodhara",
+    "lang": "sa",
+    "say_as": "shi-roh-dhaa-raa",
+    "ipa": "ʃɪroːd̪ʱaːraː",
+    "tradition": "ayurveda",
+    "say_as_hi": "शिरोधारा"
+  },
+  {
+    "term": "abhyanga",
+    "lang": "sa",
+    "say_as": "uh-bhyun-guh",
+    "ipa": "əbʱjəŋɡə",
+    "tradition": "ayurveda",
+    "say_as_hi": "अभ्यंग"
+  },
+  {
+    "term": "pancha mahabhuta",
+    "lang": "sa",
+    "say_as": "pun-chuh muh-haa-bhoo-tuh",
+    "ipa": "pən̪t͡ʃə məɦaːbʱuːt̪ə",
+    "tradition": "ayurveda",
+    "say_as_hi": "पंच महाभूत"
+  },
+  {
+    "term": "akasha",
+    "lang": "sa",
+    "say_as": "aa-kaa-shuh",
+    "ipa": "aːkaːʃə",
+    "tradition": "ayurveda",
+    "say_as_hi": "आकाश"
+  },
+  {
+    "term": "vayu",
+    "lang": "sa",
+    "say_as": "vaa-yoo",
+    "ipa": "ʋaːjʊ",
+    "tradition": "ayurveda",
+    "say_as_hi": "वायु"
+  },
+  {
+    "term": "tejas",
+    "lang": "sa",
+    "say_as": "tay-jus",
+    "ipa": "t̪eːd͡ʒəs",
+    "tradition": "ayurveda",
+    "say_as_hi": "तेजस्"
+  },
+  {
+    "term": "jala",
+    "lang": "sa",
+    "say_as": "juh-luh",
+    "ipa": "d͡ʒələ",
+    "tradition": "ayurveda",
+    "say_as_hi": "जल"
+  },
+  {
+    "term": "prithvi",
+    "lang": "sa",
+    "say_as": "prith-vee",
+    "ipa": "pr̩t̪ʰʋiː",
+    "tradition": "ayurveda",
+    "say_as_hi": "पृथ्वी"
+  },
+  {
+    "term": "rasa",
+    "lang": "sa",
+    "say_as": "ruh-suh",
+    "ipa": "rəsə",
+    "tradition": "ayurveda",
+    "say_as_hi": "रस"
+  },
+  {
+    "term": "virya",
+    "lang": "sa",
+    "say_as": "veer-yuh",
+    "ipa": "ʋiːrjə",
+    "tradition": "ayurveda",
+    "say_as_hi": "वीर्य"
+  },
+  {
+    "term": "vipaka",
+    "lang": "sa",
+    "say_as": "vi-paa-kuh",
+    "ipa": "ʋɪpaːkə",
+    "tradition": "ayurveda",
+    "say_as_hi": "विपाक"
+  },
+  {
+    "term": "prabhava",
+    "lang": "sa",
+    "say_as": "pruh-bhaa-vuh",
+    "ipa": "prəbʱaːʋə",
+    "tradition": "ayurveda",
+    "say_as_hi": "प्रभाव"
+  },
+  {
+    "term": "guna",
+    "lang": "sa",
+    "say_as": "goo-nuh",
+    "ipa": "ɡʊɳə",
+    "tradition": "ayurveda",
+    "say_as_hi": "गुण"
+  },
+  {
+    "term": "dhatu",
+    "lang": "sa",
+    "say_as": "dhaa-too",
+    "ipa": "d̪ʱaːt̪ʊ",
+    "tradition": "ayurveda",
+    "say_as_hi": "धातु"
+  },
+  {
+    "term": "mala",
+    "lang": "sa",
+    "say_as": "muh-luh",
+    "ipa": "mələ",
+    "tradition": "ayurveda",
+    "say_as_hi": "मल"
+  },
+  {
+    "term": "srotas",
+    "lang": "sa",
+    "say_as": "sroh-tus",
+    "ipa": "sroːt̪əs",
+    "tradition": "ayurveda",
+    "say_as_hi": "स्रोतस्"
+  },
+  {
+    "term": "rasa shastra",
+    "lang": "sa",
+    "say_as": "ruh-suh shaa-struh",
+    "ipa": "rəsə ʃaːst̪rə",
+    "tradition": "ayurveda",
+    "say_as_hi": "रस शास्त्र"
+  },
+  {
+    "term": "shodhana",
+    "lang": "sa",
+    "say_as": "shoh-dhuh-nuh",
+    "ipa": "ʃoːd̪ʱənə",
+    "tradition": "ayurveda",
+    "say_as_hi": "शोधन"
+  },
+  {
+    "term": "bhasma",
+    "lang": "sa",
+    "say_as": "bhus-muh",
+    "ipa": "bʱəsmə",
+    "tradition": "ayurveda",
+    "say_as_hi": "भस्म"
+  },
+  {
+    "term": "vaidya",
+    "lang": "sa",
+    "say_as": "vaid-yuh",
+    "ipa": "ʋəɪd̪jə",
+    "tradition": "ayurveda",
+    "say_as_hi": "वैद्य"
+  },
+  {
+    "term": "vamana",
+    "lang": "sa",
+    "say_as": "vuh-muh-nuh",
+    "ipa": "ʋəmənə",
+    "tradition": "ayurveda",
+    "say_as_hi": "वमन"
+  },
+  {
+    "term": "virechana",
+    "lang": "sa",
+    "say_as": "vi-ray-chuh-nuh",
+    "ipa": "ʋɪreːt͡ʃənə",
+    "tradition": "ayurveda",
+    "say_as_hi": "विरेचन"
+  },
+  {
+    "term": "basti",
+    "lang": "sa",
+    "say_as": "bus-tee",
+    "ipa": "bəst̪ɪ",
+    "tradition": "ayurveda",
+    "say_as_hi": "बस्ति"
+  },
+  {
+    "term": "nasya",
+    "lang": "sa",
+    "say_as": "nus-yuh",
+    "ipa": "nəsjə",
+    "tradition": "ayurveda",
+    "say_as_hi": "नस्य"
+  },
+  {
+    "term": "raktamokshana",
+    "lang": "sa",
+    "say_as": "ruk-tuh-mohk-shuh-nuh",
+    "ipa": "rəkt̪əmoːkʂəɳə",
+    "tradition": "ayurveda",
+    "say_as_hi": "रक्तमोक्षण"
+  },
+  {
+    "term": "guduchi",
+    "lang": "sa",
+    "say_as": "goo-doo-chee",
+    "ipa": "ɡʊɖuːt͡ʃiː",
+    "tradition": "ayurveda",
+    "say_as_hi": "गुडूची"
+  },
+  {
+    "term": "brahmi",
+    "lang": "sa",
+    "say_as": "braah-mee",
+    "ipa": "braːɦmiː",
+    "tradition": "ayurveda",
+    "say_as_hi": "ब्राह्मी"
+  },
+  {
+    "term": "amalaki",
+    "lang": "sa",
+    "say_as": "aa-muh-luh-kee",
+    "ipa": "aːmələkiː",
+    "tradition": "ayurveda",
+    "say_as_hi": "आमलकी"
+  },
+  {
+    "term": "haritaki",
+    "lang": "sa",
+    "say_as": "huh-ree-tuh-kee",
+    "ipa": "ɦəriːt̪əkiː",
+    "tradition": "ayurveda",
+    "say_as_hi": "हरीतकी"
+  },
+  {
+    "term": "bibhitaki",
+    "lang": "sa",
+    "say_as": "bi-bhee-tuh-kee",
+    "ipa": "bɪbʱiːt̪əkiː",
+    "tradition": "ayurveda",
+    "say_as_hi": "बिभीतकी"
+  },
+  {
+    "term": "tulsi",
+    "lang": "sa",
+    "say_as": "tool-see",
+    "ipa": "t̪ʊlsiː",
+    "tradition": "ayurveda",
+    "say_as_hi": "तुलसी"
+  },
+  {
+    "term": "shatavari",
+    "lang": "sa",
+    "say_as": "shuh-taa-vuh-ree",
+    "ipa": "ʃət̪aːʋəriː",
+    "tradition": "ayurveda",
+    "say_as_hi": "शतावरी"
+  },
+  {
+    "term": "guggulu",
+    "lang": "sa",
+    "say_as": "goog-goo-loo",
+    "ipa": "ɡʊɡɡʊlʊ",
+    "tradition": "ayurveda",
+    "say_as_hi": "गुग्गुलु"
+  },
+  {
+    "term": "shilajit",
+    "lang": "sa",
+    "say_as": "shi-laa-jeet",
+    "ipa": "ʃɪlaːd͡ʒiːt̪",
+    "tradition": "ayurveda",
+    "say_as_hi": "शिलाजीत"
+  },
+  {
+    "term": "trikatu",
+    "lang": "sa",
+    "say_as": "tri-kuh-too",
+    "ipa": "t̪rɪkəʈʊ",
+    "tradition": "ayurveda",
+    "say_as_hi": "त्रिकटु"
+  },
+  {
+    "term": "chyawanprash",
+    "lang": "sa",
+    "say_as": "chyuh-vun-praash",
+    "ipa": "t͡ʃjəʋənpraːʃ",
+    "tradition": "ayurveda",
+    "say_as_hi": "च्यवनप्राश"
+  },
+  {
+    "term": "brahma muhurta",
+    "lang": "sa",
+    "say_as": "bruh-muh moo-hoor-tuh",
+    "ipa": "brəɦmə mʊɦuːrt̪ə",
+    "tradition": "ayurveda",
+    "say_as_hi": "ब्रह्म मुहूर्त"
+  },
+  {
+    "term": "nadi pariksha",
+    "lang": "sa",
+    "say_as": "naa-dee puh-reek-shaa",
+    "ipa": "naːɖiː pəriːkʂaː",
+    "tradition": "ayurveda",
+    "say_as_hi": "नाड़ी परीक्षा"
+  },
+  {
+    "term": "sattva",
+    "lang": "sa",
+    "say_as": "sut-tvuh",
+    "ipa": "sət̪t̪ʋə",
+    "tradition": "ayurveda",
+    "say_as_hi": "सत्त्व"
+  },
+  {
+    "term": "rajas",
+    "lang": "sa",
+    "say_as": "ruh-jus",
+    "ipa": "rəd͡ʒəs",
+    "tradition": "ayurveda",
+    "say_as_hi": "रजस्"
+  },
+  {
+    "term": "tamas",
+    "lang": "sa",
+    "say_as": "tuh-mus",
+    "ipa": "t̪əməs",
+    "tradition": "ayurveda",
+    "say_as_hi": "तमस्"
+  },
+  {
+    "term": "AYUSH",
+    "lang": "en",
+    "say_as": "aa-yoosh",
+    "ipa": "aːjʊʃ",
+    "tradition": "ayurveda",
+    "say_as_hi": "आयुष"
+  },
+  {
+    "term": "Patanjali",
+    "lang": "sa",
+    "say_as": "puh-tun-juh-lee",
+    "ipa": "pət̪ən̪d͡ʒəlɪ",
+    "tradition": "yoga",
+    "say_as_hi": "पतंजलि"
+  },
+  {
+    "term": "Yoga Sutras",
+    "lang": "sa",
+    "say_as": "yoh-guh soo-truhz",
+    "ipa": "joːɡə suːt̪rəz",
+    "tradition": "yoga",
+    "say_as_hi": "योग सूत्र"
+  },
+  {
+    "term": "Hatha Yoga Pradipika",
+    "lang": "sa",
+    "say_as": "huh-tuh yoh-guh pruh-dee-pi-kaa",
+    "ipa": "ɦəʈʰə joːɡə prəd̪iːpɪkaː",
+    "tradition": "yoga",
+    "say_as_hi": "हठयोग प्रदीपिका"
+  },
+  {
+    "term": "pranayama",
+    "lang": "sa",
+    "say_as": "praa-nuh-yaa-muh",
+    "ipa": "praːɳaːjaːmə",
+    "tradition": "yoga",
+    "say_as_hi": "प्राणायाम"
+  },
+  {
+    "term": "asana",
+    "lang": "sa",
+    "say_as": "aa-suh-nuh",
+    "ipa": "aːsənə",
+    "tradition": "yoga",
+    "say_as_hi": "आसन"
+  },
+  {
+    "term": "dhyana",
+    "lang": "sa",
+    "say_as": "dhyaa-nuh",
+    "ipa": "d̪ʱjaːnə",
+    "tradition": "yoga",
+    "say_as_hi": "ध्यान"
+  },
+  {
+    "term": "prana",
+    "lang": "sa",
+    "say_as": "praa-nuh",
+    "ipa": "praːɳə",
+    "tradition": "yoga",
+    "say_as_hi": "प्राण"
+  },
+  {
+    "term": "yama",
+    "lang": "sa",
+    "say_as": "yuh-muh",
+    "ipa": "jəmə",
+    "tradition": "yoga",
+    "say_as_hi": "यम"
+  },
+  {
+    "term": "niyama",
+    "lang": "sa",
+    "say_as": "ni-yuh-muh",
+    "ipa": "nɪjəmə",
+    "tradition": "yoga",
+    "say_as_hi": "नियम"
+  },
+  {
+    "term": "chakra",
+    "lang": "sa",
+    "say_as": "chuk-ruh",
+    "ipa": "t͡ʃəkrə",
+    "tradition": "yoga",
+    "say_as_hi": "चक्र"
+  },
+  {
+    "term": "nadi",
+    "lang": "sa",
+    "say_as": "naa-dee",
+    "ipa": "naːɖiː",
+    "tradition": "yoga",
+    "say_as_hi": "नाड़ी"
+  },
+  {
+    "term": "yoga nidra",
+    "lang": "sa",
+    "say_as": "yoh-guh nid-raa",
+    "ipa": "joːɡə nɪd̪raː",
+    "tradition": "yoga",
+    "say_as_hi": "योग निद्रा"
+  },
+  {
+    "term": "qi",
+    "lang": "zh",
+    "say_as": "chee",
+    "ipa": "t͡ɕʰi",
+    "tradition": "tcm",
+    "say_as_hi": "ची"
+  },
+  {
+    "term": "yin",
+    "lang": "zh",
+    "say_as": "yin",
+    "ipa": "in",
+    "tradition": "tcm",
+    "say_as_hi": "यिन"
+  },
+  {
+    "term": "yang",
+    "lang": "zh",
+    "say_as": "yahng",
+    "ipa": "jɑŋ",
+    "tradition": "tcm",
+    "say_as_hi": "यांग"
+  },
+  {
+    "term": "jiang huang",
+    "lang": "zh",
+    "say_as": "jyahng hwahng",
+    "ipa": "t͡ɕjɑŋ xwɑŋ",
+    "tradition": "tcm",
+    "say_as_hi": "च्यांग ह्वांग"
+  },
+  {
+    "term": "ren shen",
+    "lang": "zh",
+    "say_as": "run shun",
+    "ipa": "ʐən ʂən",
+    "tradition": "tcm",
+    "say_as_hi": "रन शन"
+  },
+  {
+    "term": "huang qi",
+    "lang": "zh",
+    "say_as": "hwahng chee",
+    "ipa": "xwɑŋ t͡ɕʰi",
+    "tradition": "tcm",
+    "say_as_hi": "ह्वांग ची"
+  },
+  {
+    "term": "gan cao",
+    "lang": "zh",
+    "say_as": "gahn tsow",
+    "ipa": "kän t͡sʰɑʊ",
+    "tradition": "tcm",
+    "say_as_hi": "गान त्साओ"
+  },
+  {
+    "term": "dang gui",
+    "lang": "zh",
+    "say_as": "dahng gway",
+    "ipa": "tɑŋ kweɪ",
+    "tradition": "tcm",
+    "say_as_hi": "दांग ग्वेई"
+  },
+  {
+    "term": "ma huang",
+    "lang": "zh",
+    "say_as": "mah hwahng",
+    "ipa": "ma xwɑŋ",
+    "tradition": "tcm",
+    "say_as_hi": "मा ह्वांग"
+  },
+  {
+    "term": "dan shen",
+    "lang": "zh",
+    "say_as": "dahn shun",
+    "ipa": "tän ʂən",
+    "tradition": "tcm",
+    "say_as_hi": "दान शन"
+  },
+  {
+    "term": "he shou wu",
+    "lang": "zh",
+    "say_as": "huh shoh woo",
+    "ipa": "xɤ ʂoʊ u",
+    "tradition": "tcm",
+    "say_as_hi": "ह शोउ वू"
+  },
+  {
+    "term": "huang lian",
+    "lang": "zh",
+    "say_as": "hwahng lyen",
+    "ipa": "xwɑŋ ljɛn",
+    "tradition": "tcm",
+    "say_as_hi": "ह्वांग ल्येन"
+  },
+  {
+    "term": "wu wei zi",
+    "lang": "zh",
+    "say_as": "woo way dzuh",
+    "ipa": "u weɪ t͡sɨ",
+    "tradition": "tcm",
+    "say_as_hi": "वू वेई ज़ी"
+  },
+  {
+    "term": "gou qi zi",
+    "lang": "zh",
+    "say_as": "goh chee dzuh",
+    "ipa": "koʊ t͡ɕʰi t͡sɨ",
+    "tradition": "tcm",
+    "say_as_hi": "गोउ ची ज़ी"
+  },
+  {
+    "term": "ge gen",
+    "lang": "zh",
+    "say_as": "guh gun",
+    "ipa": "kɤ kən",
+    "tradition": "tcm",
+    "say_as_hi": "गे गन"
+  },
+  {
+    "term": "guang fang ji",
+    "lang": "zh",
+    "say_as": "gwahng fahng jee",
+    "ipa": "kwɑŋ fɑŋ t͡ɕi",
+    "tradition": "tcm",
+    "say_as_hi": "ग्वांग फ़ांग जी"
+  },
+  {
+    "term": "mu tong",
+    "lang": "zh",
+    "say_as": "moo tohng",
+    "ipa": "mu tʰʊŋ",
+    "tradition": "tcm",
+    "say_as_hi": "मु थोंग"
+  },
+  {
+    "term": "xiao yao san",
+    "lang": "zh",
+    "say_as": "shyow yow sahn",
+    "ipa": "ɕjɑʊ jɑʊ sän",
+    "tradition": "tcm",
+    "say_as_hi": "श्याओ याओ सान"
+  },
+  {
+    "term": "si jun zi tang",
+    "lang": "zh",
+    "say_as": "suh jwin dzuh tahng",
+    "ipa": "sɨ t͡ɕyn t͡sɨ tʰɑŋ",
+    "tradition": "tcm",
+    "say_as_hi": "सी च्युन ज़ी थांग"
+  },
+  {
+    "term": "Huangdi Neijing",
+    "lang": "zh",
+    "say_as": "hwahng-dee nay-jing",
+    "ipa": "xwɑŋti neɪt͡ɕiŋ",
+    "tradition": "tcm",
+    "say_as_hi": "ह्वांगदी नेइजिंग"
+  },
+  {
+    "term": "Shennong Bencao Jing",
+    "lang": "zh",
+    "say_as": "shun-nohng bun-tsow jing",
+    "ipa": "ʂənnʊŋ pənt͡sʰɑʊ t͡ɕiŋ",
+    "tradition": "tcm",
+    "say_as_hi": "शननोंग बनत्साओ जिंग"
+  },
+  {
+    "term": "Shang Han Lun",
+    "lang": "zh",
+    "say_as": "shahng hahn lwun",
+    "ipa": "ʂɑŋ xän lwən",
+    "tradition": "tcm",
+    "say_as_hi": "शांग हान लुन"
+  },
+  {
+    "term": "Zhang Zhongjing",
+    "lang": "zh",
+    "say_as": "jahng johng-jing",
+    "ipa": "ʈ͡ʂɑŋ ʈ͡ʂʊŋt͡ɕiŋ",
+    "tradition": "tcm",
+    "say_as_hi": "चांग चोंगजिंग"
+  },
+  {
+    "term": "Li Shizhen",
+    "lang": "zh",
+    "say_as": "lee shir-jun",
+    "ipa": "li ʂʐ̩ʈ͡ʂən",
+    "tradition": "tcm",
+    "say_as_hi": "ली शिचन"
+  },
+  {
+    "term": "Bencao Gangmu",
+    "lang": "zh",
+    "say_as": "bun-tsow gahng-moo",
+    "ipa": "pənt͡sʰɑʊ kɑŋmu",
+    "tradition": "tcm",
+    "say_as_hi": "बनत्साओ गांगमू"
+  },
+  {
+    "term": "zang fu",
+    "lang": "zh",
+    "say_as": "dzahng foo",
+    "ipa": "t͡sɑŋ fu",
+    "tradition": "tcm",
+    "say_as_hi": "ज़ांग फ़ू"
+  },
+  {
+    "term": "wu xing",
+    "lang": "zh",
+    "say_as": "woo shing",
+    "ipa": "u ɕiŋ",
+    "tradition": "tcm",
+    "say_as_hi": "वू शिंग"
+  },
+  {
+    "term": "jing luo",
+    "lang": "zh",
+    "say_as": "jing lwoh",
+    "ipa": "t͡ɕiŋ lwɔ",
+    "tradition": "tcm",
+    "say_as_hi": "जिंग लुओ"
+  },
+  {
+    "term": "jing",
+    "lang": "zh",
+    "say_as": "jing",
+    "ipa": "t͡ɕiŋ",
+    "tradition": "tcm",
+    "say_as_hi": "जिंग"
+  },
+  {
+    "term": "shen",
+    "lang": "zh",
+    "say_as": "shun",
+    "ipa": "ʂən",
+    "tradition": "tcm",
+    "say_as_hi": "शन"
+  },
+  {
+    "term": "xue",
+    "lang": "zh",
+    "say_as": "shweh",
+    "ipa": "ɕɥɛ",
+    "tradition": "tcm",
+    "say_as_hi": "श्वे"
+  },
+  {
+    "term": "wei qi",
+    "lang": "zh",
+    "say_as": "way chee",
+    "ipa": "weɪ t͡ɕʰi",
+    "tradition": "tcm",
+    "say_as_hi": "वेई ची"
+  },
+  {
+    "term": "san jiao",
+    "lang": "zh",
+    "say_as": "sahn jyow",
+    "ipa": "sän t͡ɕjɑʊ",
+    "tradition": "tcm",
+    "say_as_hi": "सान च्याओ"
+  },
+  {
+    "term": "bian zheng",
+    "lang": "zh",
+    "say_as": "byen jung",
+    "ipa": "pjɛn ʈ͡ʂəŋ",
+    "tradition": "tcm",
+    "say_as_hi": "ब्येन चंग"
+  },
+  {
+    "term": "tui na",
+    "lang": "zh",
+    "say_as": "tway nah",
+    "ipa": "tʰweɪ na",
+    "tradition": "tcm",
+    "say_as_hi": "थुई ना"
+  },
+  {
+    "term": "qigong",
+    "lang": "zh",
+    "say_as": "chee-gohng",
+    "ipa": "t͡ɕʰikʊŋ",
+    "tradition": "tcm",
+    "say_as_hi": "चीगोंग"
+  },
+  {
+    "term": "tai chi",
+    "lang": "zh",
+    "say_as": "tie chee",
+    "ipa": "tʰaɪ t͡ɕi",
+    "tradition": "tcm",
+    "say_as_hi": "ताई ची"
+  },
+  {
+    "term": "taijiquan",
+    "lang": "zh",
+    "say_as": "tie-jee-chwen",
+    "ipa": "tʰaɪt͡ɕit͡ɕʰɥɛn",
+    "tradition": "tcm",
+    "say_as_hi": "ताईजीच्वान"
+  },
+  {
+    "term": "zhen jiu",
+    "lang": "zh",
+    "say_as": "jun jyoh",
+    "ipa": "ʈ͡ʂən t͡ɕjoʊ",
+    "tradition": "tcm",
+    "say_as_hi": "चन च्यू"
+  },
+  {
+    "term": "gua sha",
+    "lang": "zh",
+    "say_as": "gwah shah",
+    "ipa": "kwa ʂa",
+    "tradition": "tcm",
+    "say_as_hi": "ग्वा शा"
+  },
+  {
+    "term": "moxibustion",
+    "lang": "en",
+    "say_as": "mok-si-bus-chun",
+    "ipa": "ˌmɒksɪˈbʌstʃən",
+    "tradition": "tcm",
+    "say_as_hi": "मॉक्सीबस्चन"
+  },
+  {
+    "term": "acupuncture",
+    "lang": "en",
+    "say_as": "ak-yoo-punk-chur",
+    "ipa": "ˈækjʊˌpʌŋktʃə",
+    "tradition": "tcm",
+    "say_as_hi": "एक्यूपंक्चर"
+  },
+  {
+    "term": "Unani",
+    "lang": "ar",
+    "say_as": "yoo-naa-nee",
+    "ipa": "juːnaːniː",
+    "tradition": "unani",
+    "say_as_hi": "यूनानी"
+  },
+  {
+    "term": "tibb",
+    "lang": "ar",
+    "say_as": "tibb",
+    "ipa": "tˤibb",
+    "tradition": "unani",
+    "say_as_hi": "तिब्ब"
+  },
+  {
+    "term": "Ibn Sina",
+    "lang": "ar",
+    "say_as": "ib-un see-naa",
+    "ipa": "ibn siːnaː",
+    "tradition": "unani",
+    "say_as_hi": "इब्न सीना"
+  },
+  {
+    "term": "Avicenna",
+    "lang": "la",
+    "say_as": "av-i-sen-uh",
+    "ipa": "ˌævɪˈsɛnə",
+    "tradition": "unani",
+    "say_as_hi": "एविसेना"
+  },
+  {
+    "term": "al-Qanun fi al-Tibb",
+    "lang": "ar",
+    "say_as": "al kaa-noon fit tibb",
+    "ipa": "al qaːnuːn fiː tˤ tˤibb",
+    "tradition": "unani",
+    "say_as_hi": "अल-क़ानून फ़ी अल-तिब्ब"
+  },
+  {
+    "term": "al-Razi",
+    "lang": "ar",
+    "say_as": "ar raa-zee",
+    "ipa": "ar raːziː",
+    "tradition": "unani",
+    "say_as_hi": "अल-राज़ी"
+  },
+  {
+    "term": "Rhazes",
+    "lang": "la",
+    "say_as": "ray-zeez",
+    "ipa": "ˈreɪziːz",
+    "tradition": "unani",
+    "say_as_hi": "रेज़ीज़"
+  },
+  {
+    "term": "Kitab al-Hawi",
+    "lang": "ar",
+    "say_as": "ki-taab al haa-wee",
+    "ipa": "kitaːb al ħaːwiː",
+    "tradition": "unani",
+    "say_as_hi": "किताब अल-हावी"
+  },
+  {
+    "term": "Hippocrates",
+    "lang": "en",
+    "say_as": "hip-ok-ruh-teez",
+    "ipa": "hɪˈpɒkrətiːz",
+    "tradition": "unani",
+    "say_as_hi": "हिप्पोक्रेटीज़"
+  },
+  {
+    "term": "Galen",
+    "lang": "en",
+    "say_as": "gay-lun",
+    "ipa": "ˈɡeɪlən",
+    "tradition": "unani",
+    "say_as_hi": "गैलेन"
+  },
+  {
+    "term": "mizaj",
+    "lang": "ar",
+    "say_as": "mi-zaaj",
+    "ipa": "mizaːd͡ʒ",
+    "tradition": "unani",
+    "say_as_hi": "मिज़ाज"
+  },
+  {
+    "term": "akhlat",
+    "lang": "ar",
+    "say_as": "akh-laat",
+    "ipa": "ʔaxlaːtˤ",
+    "tradition": "unani",
+    "say_as_hi": "अख़लात"
+  },
+  {
+    "term": "khilt",
+    "lang": "ar",
+    "say_as": "khilt",
+    "ipa": "xiltˤ",
+    "tradition": "unani",
+    "say_as_hi": "ख़िल्त"
+  },
+  {
+    "term": "dam",
+    "lang": "ar",
+    "say_as": "dum",
+    "ipa": "dam",
+    "tradition": "unani",
+    "say_as_hi": "दम"
+  },
+  {
+    "term": "balgham",
+    "lang": "ar",
+    "say_as": "bul-gham",
+    "ipa": "balɣam",
+    "tradition": "unani",
+    "say_as_hi": "बलग़म"
+  },
+  {
+    "term": "safra",
+    "lang": "ar",
+    "say_as": "suf-raa",
+    "ipa": "sˤafraːʔ",
+    "tradition": "unani",
+    "say_as_hi": "सफ़रा"
+  },
+  {
+    "term": "sauda",
+    "lang": "ar",
+    "say_as": "saw-daa",
+    "ipa": "sawdaːʔ",
+    "tradition": "unani",
+    "say_as_hi": "सौदा"
+  },
+  {
+    "term": "arkan",
+    "lang": "ar",
+    "say_as": "ar-kaan",
+    "ipa": "ʔarkaːn",
+    "tradition": "unani",
+    "say_as_hi": "अरकान"
+  },
+  {
+    "term": "tabiyat",
+    "lang": "ar",
+    "say_as": "tuh-bee-ut",
+    "ipa": "tˤabiːʕa",
+    "tradition": "unani",
+    "say_as_hi": "तबीअत"
+  },
+  {
+    "term": "asbab sitta zaruriya",
+    "lang": "ar",
+    "say_as": "us-baab sit-tuh zuh-roo-ree-yuh",
+    "ipa": "ʔasbaːb sitta dˤaruːrijja",
+    "tradition": "unani",
+    "say_as_hi": "असबाब सित्ता ज़रूरिया"
+  },
+  {
+    "term": "hijama",
+    "lang": "ar",
+    "say_as": "hi-jaa-muh",
+    "ipa": "ħid͡ʒaːma",
+    "tradition": "unani",
+    "say_as_hi": "हिजामा"
+  },
+  {
+    "term": "ilaj bil tadbeer",
+    "lang": "ar",
+    "say_as": "ee-laaj bit tud-beer",
+    "ipa": "ʕilaːd͡ʒ bit tadbiːr",
+    "tradition": "unani",
+    "say_as_hi": "इलाज बित-तदबीर"
+  },
+  {
+    "term": "ilaj bil ghiza",
+    "lang": "ar",
+    "say_as": "ee-laaj bil ghi-zaa",
+    "ipa": "ʕilaːd͡ʒ bil ɣiðaːʔ",
+    "tradition": "unani",
+    "say_as_hi": "इलाज बिल-ग़िज़ा"
+  },
+  {
+    "term": "hakim",
+    "lang": "ar",
+    "say_as": "huh-keem",
+    "ipa": "ħakiːm",
+    "tradition": "unani",
+    "say_as_hi": "हकीम"
+  },
+  {
+    "term": "nabz",
+    "lang": "ar",
+    "say_as": "nubz",
+    "ipa": "nabdˤ",
+    "tradition": "unani",
+    "say_as_hi": "नब्ज़"
+  },
+  {
+    "term": "majoon",
+    "lang": "ar",
+    "say_as": "maa-joon",
+    "ipa": "maʕd͡ʒuːn",
+    "tradition": "unani",
+    "say_as_hi": "माजून"
+  },
+  {
+    "term": "khamira",
+    "lang": "ar",
+    "say_as": "kha-mee-raa",
+    "ipa": "xamiːra",
+    "tradition": "unani",
+    "say_as_hi": "ख़मीरा"
+  },
+  {
+    "term": "dalk",
+    "lang": "ar",
+    "say_as": "dulk",
+    "ipa": "dalk",
+    "tradition": "unani",
+    "say_as_hi": "दलक"
+  },
+  {
+    "term": "Siddha",
+    "lang": "ta",
+    "say_as": "sid-huh",
+    "ipa": "sit̪t̪ə",
+    "tradition": "siddha",
+    "say_as_hi": "सिद्ध"
+  },
+  {
+    "term": "siddhar",
+    "lang": "ta",
+    "say_as": "sit-thar",
+    "ipa": "sit̪t̪ar",
+    "tradition": "siddha",
+    "say_as_hi": "सित्तर"
+  },
+  {
+    "term": "Agathiyar",
+    "lang": "ta",
+    "say_as": "uh-guh-thi-yur",
+    "ipa": "aɡat̪t̪ijar",
+    "tradition": "siddha",
+    "say_as_hi": "अगत्तियर"
+  },
+  {
+    "term": "Thirumoolar",
+    "lang": "ta",
+    "say_as": "thi-roo-moo-lur",
+    "ipa": "t̪iɾumuːlar",
+    "tradition": "siddha",
+    "say_as_hi": "तिरुमूलर"
+  },
+  {
+    "term": "Thirumanthiram",
+    "lang": "ta",
+    "say_as": "thi-roo-mun-thi-rum",
+    "ipa": "t̪iɾuman̪t̪iɾam",
+    "tradition": "siddha",
+    "say_as_hi": "तिरुमंतिरम्"
+  },
+  {
+    "term": "varmam",
+    "lang": "ta",
+    "say_as": "vur-mum",
+    "ipa": "ʋarmam",
+    "tradition": "siddha",
+    "say_as_hi": "वर्मम्"
+  },
+  {
+    "term": "vatham",
+    "lang": "ta",
+    "say_as": "vaa-thum",
+    "ipa": "ʋaːt̪am",
+    "tradition": "siddha",
+    "say_as_hi": "वातम्"
+  },
+  {
+    "term": "pitham",
+    "lang": "ta",
+    "say_as": "pit-thum",
+    "ipa": "pit̪t̪am",
+    "tradition": "siddha",
+    "say_as_hi": "पित्तम्"
+  },
+  {
+    "term": "kabam",
+    "lang": "ta",
+    "say_as": "kuh-bum",
+    "ipa": "kabam",
+    "tradition": "siddha",
+    "say_as_hi": "कबम्"
+  },
+  {
+    "term": "naadi",
+    "lang": "ta",
+    "say_as": "naa-dee",
+    "ipa": "naːɖi",
+    "tradition": "siddha",
+    "say_as_hi": "नाडि"
+  },
+  {
+    "term": "envagai thervu",
+    "lang": "ta",
+    "say_as": "en-vuh-guy thair-voo",
+    "ipa": "eɳʋaɡai t̪eːrʋu",
+    "tradition": "siddha",
+    "say_as_hi": "एण्वगै तेर्वु"
+  },
+  {
+    "term": "kayakalpam",
+    "lang": "ta",
+    "say_as": "kaa-yuh-kul-pum",
+    "ipa": "kaːjakalpam",
+    "tradition": "siddha",
+    "say_as_hi": "कायकल्पम्"
+  },
+  {
+    "term": "chooranam",
+    "lang": "ta",
+    "say_as": "choo-ruh-num",
+    "ipa": "t͡ʃuːɾaɳam",
+    "tradition": "siddha",
+    "say_as_hi": "चूरणम्"
+  },
+  {
+    "term": "parpam",
+    "lang": "ta",
+    "say_as": "par-pum",
+    "ipa": "parpam",
+    "tradition": "siddha",
+    "say_as_hi": "पर्पम्"
+  },
+  {
+    "term": "chendooram",
+    "lang": "ta",
+    "say_as": "chen-doo-rum",
+    "ipa": "t͡ʃenduːɾam",
+    "tradition": "siddha",
+    "say_as_hi": "चेंदूरम्"
+  },
+  {
+    "term": "nilavembu kudineer",
+    "lang": "ta",
+    "say_as": "ni-luh-vem-boo koo-di-neer",
+    "ipa": "nilaʋembu kuɖiniːr",
+    "tradition": "siddha",
+    "say_as_hi": "निलवेम्बु कुडिनीर"
+  },
+  {
+    "term": "thokkanam",
+    "lang": "ta",
+    "say_as": "thohk-kuh-num",
+    "ipa": "t̪okkaɳam",
+    "tradition": "siddha",
+    "say_as_hi": "तोक्कणम्"
+  },
+  {
+    "term": "Sowa Rigpa",
+    "lang": "bo",
+    "say_as": "soh-wuh rig-puh",
+    "ipa": "soːwa rikpa",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "सोवा रिग्पा"
+  },
+  {
+    "term": "rGyud bzhi",
+    "lang": "bo",
+    "say_as": "gyoo shee",
+    "ipa": "cyʔ ɕi",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "ग्युद शी"
+  },
+  {
+    "term": "Four Tantras",
+    "lang": "en",
+    "say_as": "for tan-truhz",
+    "ipa": "fɔː ˈtæntrəz",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "फ़ोर तंत्राज़"
+  },
+  {
+    "term": "rlung",
+    "lang": "bo",
+    "say_as": "loong",
+    "ipa": "luŋ",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "लुंग"
+  },
+  {
+    "term": "mkhris-pa",
+    "lang": "bo",
+    "say_as": "tree-puh",
+    "ipa": "ʈʰipa",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "ठिपा"
+  },
+  {
+    "term": "bad-kan",
+    "lang": "bo",
+    "say_as": "pay-ken",
+    "ipa": "peːkɛn",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "पेकेन"
+  },
+  {
+    "term": "nyes-pa",
+    "lang": "bo",
+    "say_as": "nyay-puh",
+    "ipa": "ɲeːpa",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "ञेपा"
+  },
+  {
+    "term": "amchi",
+    "lang": "bo",
+    "say_as": "um-chee",
+    "ipa": "amt͡ɕʰi",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "आमची"
+  },
+  {
+    "term": "Yuthok Yonten Gonpo",
+    "lang": "bo",
+    "say_as": "yoo-tohk yon-ten gon-poh",
+    "ipa": "jutʰok jœntɛn ɡœnpo",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "युथोक योनतेन गोनपो"
+  },
+  {
+    "term": "Sangye Menla",
+    "lang": "bo",
+    "say_as": "sung-gyay men-luh",
+    "ipa": "saŋɟe mɛnla",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "सांग्ये मेनला"
+  },
+  {
+    "term": "Men-Tsee-Khang",
+    "lang": "bo",
+    "say_as": "men tsee kahng",
+    "ipa": "mɛn t͡siː kʰaŋ",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "मेन-त्सी-खांग"
+  },
+  {
+    "term": "rinchen rilbu",
+    "lang": "bo",
+    "say_as": "rin-chen ril-boo",
+    "ipa": "rint͡ɕʰɛn rilpu",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "रिनछेन रिलबु"
+  },
+  {
+    "term": "Desi Sangye Gyatso",
+    "lang": "bo",
+    "say_as": "day-see sung-gyay gyum-tsoh",
+    "ipa": "teːsi saŋɟe ɟamt͡so",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "देसी सांग्ये ग्यात्सो"
+  },
+  {
+    "term": "Blue Beryl",
+    "lang": "en",
+    "say_as": "bloo ber-ul",
+    "ipa": "bluː ˈbɛrəl",
+    "tradition": "sowa_rigpa",
+    "say_as_hi": "ब्लू बेरिल"
+  },
+  {
+    "term": "Kampo",
+    "lang": "ja",
+    "say_as": "kahm-poh",
+    "ipa": "kampoː",
+    "tradition": "kampo",
+    "say_as_hi": "काम्पो"
+  },
+  {
+    "term": "kakkonto",
+    "lang": "ja",
+    "say_as": "kahk-kohn-toh",
+    "ipa": "kakkoːntoː",
+    "tradition": "kampo",
+    "say_as_hi": "काक्कोन्तो"
+  },
+  {
+    "term": "sho",
+    "lang": "ja",
+    "say_as": "shoh",
+    "ipa": "ɕoː",
+    "tradition": "kampo",
+    "say_as_hi": "शो"
+  },
+  {
+    "term": "yokukansan",
+    "lang": "ja",
+    "say_as": "yoh-koo-kahn-sahn",
+    "ipa": "jokɯkansaɴ",
+    "tradition": "kampo",
+    "say_as_hi": "योकुकानसान"
+  },
+  {
+    "term": "daikenchuto",
+    "lang": "ja",
+    "say_as": "dye-ken-choo-toh",
+    "ipa": "daikent͡ɕɯːtoː",
+    "tradition": "kampo",
+    "say_as_hi": "दाइकेनचूतो"
+  },
+  {
+    "term": "shosaikoto",
+    "lang": "ja",
+    "say_as": "shoh-sye-koh-toh",
+    "ipa": "ɕoːsaikoːtoː",
+    "tradition": "kampo",
+    "say_as_hi": "शोसाइकोतो"
+  },
+  {
+    "term": "rikkunshito",
+    "lang": "ja",
+    "say_as": "rik-koon-shee-toh",
+    "ipa": "rikkɯɲɕitoː",
+    "tradition": "kampo",
+    "say_as_hi": "रिक्कुनशितो"
+  },
+  {
+    "term": "hochuekkito",
+    "lang": "ja",
+    "say_as": "hoh-choo-ek-kee-toh",
+    "ipa": "hot͡ɕɯekkitoː",
+    "tradition": "kampo",
+    "say_as_hi": "होचूएक्कितो"
+  },
+  {
+    "term": "fukushin",
+    "lang": "ja",
+    "say_as": "foo-koo-shin",
+    "ipa": "ɸɯkɯɕiɴ",
+    "tradition": "kampo",
+    "say_as_hi": "फ़ुकुशिन"
+  },
+  {
+    "term": "ki ketsu sui",
+    "lang": "ja",
+    "say_as": "kee ket-soo soo-ee",
+    "ipa": "ki ket͡sɯ sɯi",
+    "tradition": "kampo",
+    "say_as_hi": "की केत्सु सुई"
+  },
+  {
+    "term": "Shokanron",
+    "lang": "ja",
+    "say_as": "shoh-kahn-rohn",
+    "ipa": "ɕoːkaɴɾoɴ",
+    "tradition": "kampo",
+    "say_as_hi": "शोकानरोन"
+  },
+  {
+    "term": "Yoshimasu Todo",
+    "lang": "ja",
+    "say_as": "yoh-shee-mah-soo toh-doh",
+    "ipa": "joɕimasɯ toːdoː",
+    "tradition": "kampo",
+    "say_as_hi": "योशिमासु तोदो"
+  },
+  {
+    "term": "homeopathy",
+    "lang": "en",
+    "say_as": "hoh-mee-op-uh-thee",
+    "ipa": "ˌhoʊmiˈɒpəθi",
+    "tradition": "homeopathy",
+    "say_as_hi": "होम्योपैथी"
+  },
+  {
+    "term": "Samuel Hahnemann",
+    "lang": "en",
+    "say_as": "sam-yoo-ul hah-nuh-mun",
+    "ipa": "ˈsæmjuəl ˈhɑːnəmən",
+    "tradition": "homeopathy",
+    "say_as_hi": "सैमुअल हैनिमैन"
+  },
+  {
+    "term": "Organon of the Medical Art",
+    "lang": "en",
+    "say_as": "or-guh-non uv thuh med-i-kul art",
+    "ipa": "ˈɔːɡənɒn əv ðə ˈmɛdɪkəl ɑːt",
+    "tradition": "homeopathy",
+    "say_as_hi": "ऑर्गेनन ऑफ़ द मेडिकल आर्ट"
+  },
+  {
+    "term": "similia similibus curentur",
+    "lang": "la",
+    "say_as": "si-mi-lee-uh si-mi-li-bus koo-ren-toor",
+    "ipa": "sɪˈmɪli.a sɪˈmɪlɪbʊs kuːˈrɛntʊr",
+    "tradition": "homeopathy",
+    "say_as_hi": "सिमिलिया सिमिलिबस क्यूरेंटर"
+  },
+  {
+    "term": "potentisation",
+    "lang": "en",
+    "say_as": "poh-ten-ty-zay-shun",
+    "ipa": "pəʊˌtɛntaɪˈzeɪʃən",
+    "tradition": "homeopathy",
+    "say_as_hi": "पोटेंटाइज़ेशन"
+  },
+  {
+    "term": "succussion",
+    "lang": "en",
+    "say_as": "suh-kush-un",
+    "ipa": "səˈkʌʃən",
+    "tradition": "homeopathy",
+    "say_as_hi": "सक्कशन"
+  },
+  {
+    "term": "centesimal",
+    "lang": "en",
+    "say_as": "sen-tes-i-mul",
+    "ipa": "sɛnˈtɛsɪməl",
+    "tradition": "homeopathy",
+    "say_as_hi": "सेंटेसिमल"
+  },
+  {
+    "term": "miasm",
+    "lang": "en",
+    "say_as": "my-az-um",
+    "ipa": "ˈmaɪæzəm",
+    "tradition": "homeopathy",
+    "say_as_hi": "मायाज़्म"
+  },
+  {
+    "term": "Arnica montana",
+    "lang": "la",
+    "say_as": "ar-ni-kuh mon-tan-uh",
+    "ipa": "ˈɑːnɪkə mɒnˈtænə",
+    "tradition": "homeopathy",
+    "say_as_hi": "आर्निका मोंटाना"
+  },
+  {
+    "term": "Nux vomica",
+    "lang": "la",
+    "say_as": "nuks vom-i-kuh",
+    "ipa": "nʌks ˈvɒmɪkə",
+    "tradition": "homeopathy",
+    "say_as_hi": "नक्स वोमिका"
+  },
+  {
+    "term": "Belladonna",
+    "lang": "la",
+    "say_as": "bel-uh-don-uh",
+    "ipa": "ˌbɛləˈdɒnə",
+    "tradition": "homeopathy",
+    "say_as_hi": "बेलाडोना"
+  },
+  {
+    "term": "Oscillococcinum",
+    "lang": "la",
+    "say_as": "os-i-loh-kok-si-num",
+    "ipa": "ˌɒsɪləʊˈkɒksɪnəm",
+    "tradition": "homeopathy",
+    "say_as_hi": "ऑसिलोकॉक्सिनम"
+  },
+  {
+    "term": "De Materia Medica",
+    "lang": "la",
+    "say_as": "day muh-teer-ee-uh med-i-kuh",
+    "ipa": "deɪ məˈtɪəriə ˈmɛdɪkə",
+    "tradition": "western_herbal",
+    "say_as_hi": "डे मटेरिया मेडिका"
+  },
+  {
+    "term": "materia medica",
+    "lang": "la",
+    "say_as": "muh-teer-ee-uh med-i-kuh",
+    "ipa": "məˈtɪəriə ˈmɛdɪkə",
+    "tradition": "western_herbal",
+    "say_as_hi": "मटेरिया मेडिका"
+  },
+  {
+    "term": "Dioscorides",
+    "lang": "en",
+    "say_as": "dy-os-kor-i-deez",
+    "ipa": "ˌdaɪɒsˈkɒrɪdiːz",
+    "tradition": "western_herbal",
+    "say_as_hi": "डायोस्कोरिडीज़"
+  },
+  {
+    "term": "Culpeper",
+    "lang": "en",
+    "say_as": "kul-pep-er",
+    "ipa": "ˈkʌlpɛpə",
+    "tradition": "western_herbal",
+    "say_as_hi": "कल्पेपर"
+  },
+  {
+    "term": "Hildegard of Bingen",
+    "lang": "en",
+    "say_as": "hil-duh-gard uv bing-un",
+    "ipa": "ˈhɪldəɡɑːd əv ˈbɪŋən",
+    "tradition": "western_herbal",
+    "say_as_hi": "हिल्डेगार्ड ऑफ़ बिंगन"
+  },
+  {
+    "term": "Echinacea purpurea",
+    "lang": "la",
+    "say_as": "ek-i-nay-shuh pur-pyoo-ree-uh",
+    "ipa": "ˌɛkɪˈneɪʃə pɜːˈpjʊəriə",
+    "tradition": "western_herbal",
+    "say_as_hi": "एकिनेशिया पर्प्यूरिया"
+  },
+  {
+    "term": "Hypericum perforatum",
+    "lang": "la",
+    "say_as": "hy-per-i-kum per-for-ay-tum",
+    "ipa": "haɪˈpɛrɪkəm ˌpɜːfəˈreɪtəm",
+    "tradition": "western_herbal",
+    "say_as_hi": "हाइपेरिकम पर्फ़ोरेटम"
+  },
+  {
+    "term": "Valeriana officinalis",
+    "lang": "la",
+    "say_as": "vuh-leer-ee-ay-nuh oh-fis-i-nay-lis",
+    "ipa": "vəˌlɪəriˈeɪnə əˌfɪsɪˈneɪlɪs",
+    "tradition": "western_herbal",
+    "say_as_hi": "वेलेरियाना ऑफ़िसिनेलिस"
+  },
+  {
+    "term": "Silybum marianum",
+    "lang": "la",
+    "say_as": "sil-i-bum mair-ee-ay-num",
+    "ipa": "ˈsɪlɪbəm ˌmɛəriˈeɪnəm",
+    "tradition": "western_herbal",
+    "say_as_hi": "सिलिबम मेरियानम"
+  },
+  {
+    "term": "Ginkgo biloba",
+    "lang": "la",
+    "say_as": "gink-goh by-loh-buh",
+    "ipa": "ˈɡɪŋkɡəʊ baɪˈləʊbə",
+    "tradition": "western_herbal",
+    "say_as_hi": "जिंको बाइलोबा"
+  },
+  {
+    "term": "Matricaria chamomilla",
+    "lang": "la",
+    "say_as": "mat-ri-kair-ee-uh kam-oh-mil-uh",
+    "ipa": "ˌmætrɪˈkɛəriə ˌkæməˈmɪlə",
+    "tradition": "western_herbal",
+    "say_as_hi": "मैट्रिकेरिया कैमोमिला"
+  },
+  {
+    "term": "Zingiber officinale",
+    "lang": "la",
+    "say_as": "zin-ji-ber oh-fis-i-nay-lee",
+    "ipa": "ˈzɪndʒɪbə əˌfɪsɪˈneɪli",
+    "tradition": "western_herbal",
+    "say_as_hi": "ज़िंजिबर ऑफ़िसिनेल"
+  },
+  {
+    "term": "Symphytum officinale",
+    "lang": "la",
+    "say_as": "sim-fi-tum oh-fis-i-nay-lee",
+    "ipa": "ˈsɪmfɪtəm əˌfɪsɪˈneɪli",
+    "tradition": "western_herbal",
+    "say_as_hi": "सिम्फ़ाइटम ऑफ़िसिनेल"
+  },
+  {
+    "term": "Piper methysticum",
+    "lang": "la",
+    "say_as": "py-per meth-is-ti-kum",
+    "ipa": "ˈpaɪpə məˈθɪstɪkəm",
+    "tradition": "western_herbal",
+    "say_as_hi": "पाइपर मेथिस्टिकम"
+  },
+  {
+    "term": "naturopathy",
+    "lang": "en",
+    "say_as": "nay-chur-op-uh-thee",
+    "ipa": "ˌneɪtʃəˈrɒpəθi",
+    "tradition": "naturopathy",
+    "say_as_hi": "नेचरोपैथी"
+  },
+  {
+    "term": "vis medicatrix naturae",
+    "lang": "la",
+    "say_as": "vis med-i-kay-triks nuh-tyoo-ree",
+    "ipa": "vɪs ˌmɛdɪˈkeɪtrɪks nəˈtjʊəriː",
+    "tradition": "naturopathy",
+    "say_as_hi": "विस मेडिकाट्रिक्स नेचुरी"
+  },
+  {
+    "term": "hydrotherapy",
+    "lang": "en",
+    "say_as": "hy-droh-ther-uh-pee",
+    "ipa": "ˌhaɪdrəʊˈθɛrəpi",
+    "tradition": "naturopathy",
+    "say_as_hi": "हाइड्रोथेरेपी"
+  },
+  {
+    "term": "Sebastian Kneipp",
+    "lang": "en",
+    "say_as": "seh-bas-tee-un k-nype",
+    "ipa": "zeˈbastjan ˈknaɪp",
+    "tradition": "naturopathy",
+    "say_as_hi": "सेबास्टियन नाइप"
+  },
+  {
+    "term": "Curcuma longa",
+    "lang": "la",
+    "say_as": "kur-kyoo-muh long-guh",
+    "ipa": "ˈkɜːkjʊmə ˈlɒŋɡə",
+    "tradition": "modern",
+    "say_as_hi": "कुरकुमा लोंगा"
+  },
+  {
+    "term": "Withania somnifera",
+    "lang": "la",
+    "say_as": "wi-than-ee-uh som-nif-er-uh",
+    "ipa": "wɪˈθæniə sɒmˈnɪfərə",
+    "tradition": "modern",
+    "say_as_hi": "विथानिया सोम्निफेरा"
+  },
+  {
+    "term": "Panax ginseng",
+    "lang": "la",
+    "say_as": "pan-aks jin-seng",
+    "ipa": "ˈpænæks ˈdʒɪnsɛŋ",
+    "tradition": "modern",
+    "say_as_hi": "पैनेक्स जिनसेंग"
+  },
+  {
+    "term": "Astragalus membranaceus",
+    "lang": "la",
+    "say_as": "uh-strag-uh-lus mem-bruh-nay-shus",
+    "ipa": "əˈstræɡələs ˌmɛmbrəˈneɪʃəs",
+    "tradition": "modern",
+    "say_as_hi": "एस्ट्रागैलस मेम्ब्रानेशियस"
+  },
+  {
+    "term": "Glycyrrhiza glabra",
+    "lang": "la",
+    "say_as": "gly-si-ry-zuh glay-bruh",
+    "ipa": "ˌɡlɪsɪˈraɪzə ˈɡleɪbrə",
+    "tradition": "modern",
+    "say_as_hi": "ग्लाइसीराइज़ा ग्लैब्रा"
+  },
+  {
+    "term": "Glycyrrhiza uralensis",
+    "lang": "la",
+    "say_as": "gly-si-ry-zuh yoo-ruh-len-sis",
+    "ipa": "ˌɡlɪsɪˈraɪzə ˌjʊərəˈlɛnsɪs",
+    "tradition": "modern",
+    "say_as_hi": "ग्लाइसीराइज़ा यूरालेन्सिस"
+  },
+  {
+    "term": "Ephedra sinica",
+    "lang": "la",
+    "say_as": "ef-ed-ruh sin-i-kuh",
+    "ipa": "ˈɛfɪdrə ˈsɪnɪkə",
+    "tradition": "modern",
+    "say_as_hi": "एफ़ेड्रा साइनिका"
+  },
+  {
+    "term": "Bacopa monnieri",
+    "lang": "la",
+    "say_as": "buh-koh-puh mon-yer-ee",
+    "ipa": "bəˈkəʊpə mɒnˈjɛri",
+    "tradition": "modern",
+    "say_as_hi": "बकोपा मोनिएरी"
+  },
+  {
+    "term": "Terminalia chebula",
+    "lang": "la",
+    "say_as": "ter-mi-nay-lee-uh keb-yoo-luh",
+    "ipa": "ˌtɜːmɪˈneɪliə ˈkɛbjʊlə",
+    "tradition": "modern",
+    "say_as_hi": "टर्मिनेलिया चेबुला"
+  },
+  {
+    "term": "Terminalia bellirica",
+    "lang": "la",
+    "say_as": "ter-mi-nay-lee-uh bel-eer-i-kuh",
+    "ipa": "ˌtɜːmɪˈneɪliə bɛˈlɪrɪkə",
+    "tradition": "modern",
+    "say_as_hi": "टर्मिनेलिया बेलिरिका"
+  },
+  {
+    "term": "Phyllanthus emblica",
+    "lang": "la",
+    "say_as": "fi-lan-thus em-bli-kuh",
+    "ipa": "fɪˈlænθəs ˈɛmblɪkə",
+    "tradition": "modern",
+    "say_as_hi": "फ़िलैन्थस एम्ब्लिका"
+  },
+  {
+    "term": "Tinospora cordifolia",
+    "lang": "la",
+    "say_as": "tin-os-por-uh kor-di-foh-lee-uh",
+    "ipa": "tɪˈnɒspərə ˌkɔːdɪˈfəʊliə",
+    "tradition": "modern",
+    "say_as_hi": "टिनोस्पोरा कॉर्डिफ़ोलिया"
+  },
+  {
+    "term": "Ocimum tenuiflorum",
+    "lang": "la",
+    "say_as": "os-i-mum ten-yoo-i-flor-um",
+    "ipa": "ˈɒsɪməm ˌtɛnjuɪˈflɔːrəm",
+    "tradition": "modern",
+    "say_as_hi": "ओसिमम टेनुइफ़्लोरम"
+  },
+  {
+    "term": "Azadirachta indica",
+    "lang": "la",
+    "say_as": "az-uh-di-rak-tuh in-di-kuh",
+    "ipa": "ˌæzədɪˈræktə ˈɪndɪkə",
+    "tradition": "modern",
+    "say_as_hi": "एज़ाडिरैक्टा इंडिका"
+  },
+  {
+    "term": "Asparagus racemosus",
+    "lang": "la",
+    "say_as": "uh-spar-uh-gus ras-i-moh-sus",
+    "ipa": "əˈspærəɡəs ˌræsɪˈməʊsəs",
+    "tradition": "modern",
+    "say_as_hi": "एस्पेरेगस रेसिमोसस"
+  },
+  {
+    "term": "Commiphora wightii",
+    "lang": "la",
+    "say_as": "kom-i-for-uh wy-tee-eye",
+    "ipa": "ˌkɒmɪˈfɔːrə ˈwaɪtiaɪ",
+    "tradition": "modern",
+    "say_as_hi": "कॉमिफ़ोरा वाइटियाई"
+  },
+  {
+    "term": "Angelica sinensis",
+    "lang": "la",
+    "say_as": "an-jel-i-kuh si-nen-sis",
+    "ipa": "ænˈdʒɛlɪkə sɪˈnɛnsɪs",
+    "tradition": "modern",
+    "say_as_hi": "एंजेलिका साइनेन्सिस"
+  },
+  {
+    "term": "Salvia miltiorrhiza",
+    "lang": "la",
+    "say_as": "sal-vee-uh mil-tee-or-ry-zuh",
+    "ipa": "ˈsælviə ˌmɪltiəˈraɪzə",
+    "tradition": "modern",
+    "say_as_hi": "साल्विया मिल्टियोराइज़ा"
+  },
+  {
+    "term": "Schisandra chinensis",
+    "lang": "la",
+    "say_as": "skiz-an-druh chi-nen-sis",
+    "ipa": "skɪˈzændrə tʃɪˈnɛnsɪs",
+    "tradition": "modern",
+    "say_as_hi": "शिसैन्ड्रा चाइनेन्सिस"
+  },
+  {
+    "term": "Lycium barbarum",
+    "lang": "la",
+    "say_as": "lis-ee-um bar-buh-rum",
+    "ipa": "ˈlɪsiəm ˈbɑːbərəm",
+    "tradition": "modern",
+    "say_as_hi": "लाइसियम बार्बेरम"
+  },
+  {
+    "term": "Reynoutria multiflora",
+    "lang": "la",
+    "say_as": "ray-noo-tree-uh mul-ti-flor-uh",
+    "ipa": "reɪˈnuːtriə ˌmʌltɪˈflɔːrə",
+    "tradition": "modern",
+    "say_as_hi": "रेनूट्रिया मल्टीफ़्लोरा"
+  },
+  {
+    "term": "Coptis chinensis",
+    "lang": "la",
+    "say_as": "kop-tis chi-nen-sis",
+    "ipa": "ˈkɒptɪs tʃɪˈnɛnsɪs",
+    "tradition": "modern",
+    "say_as_hi": "कॉप्टिस चाइनेन्सिस"
+  },
+  {
+    "term": "Pueraria lobata",
+    "lang": "la",
+    "say_as": "pyoo-uh-rair-ee-uh loh-bay-tuh",
+    "ipa": "ˌpjʊəˈrɛəriə ləʊˈbeɪtə",
+    "tradition": "modern",
+    "say_as_hi": "प्यूरेरिया लोबाटा"
+  },
+  {
+    "term": "Aristolochia",
+    "lang": "la",
+    "say_as": "uh-ris-toh-loh-kee-uh",
+    "ipa": "əˌrɪstəˈləʊkiə",
+    "tradition": "modern",
+    "say_as_hi": "एरिस्टोलोकिया"
+  },
+  {
+    "term": "curcumin",
+    "lang": "en",
+    "say_as": "kur-kyoo-min",
+    "ipa": "ˈkɜːkjʊmɪn",
+    "tradition": "modern",
+    "say_as_hi": "करक्यूमिन"
+  },
+  {
+    "term": "withanolides",
+    "lang": "en",
+    "say_as": "wi-than-uh-lydz",
+    "ipa": "wɪˈθænəlaɪdz",
+    "tradition": "modern",
+    "say_as_hi": "विथानोलाइड"
+  },
+  {
+    "term": "ginsenosides",
+    "lang": "en",
+    "say_as": "jin-sen-oh-sydz",
+    "ipa": "dʒɪnˈsɛnəsaɪdz",
+    "tradition": "modern",
+    "say_as_hi": "जिनसेनोसाइड"
+  },
+  {
+    "term": "glycyrrhizin",
+    "lang": "en",
+    "say_as": "gly-si-ry-zin",
+    "ipa": "ˌɡlɪsɪˈraɪzɪn",
+    "tradition": "modern",
+    "say_as_hi": "ग्लाइसीराइज़िन"
+  },
+  {
+    "term": "aristolochic acid",
+    "lang": "en",
+    "say_as": "uh-ris-toh-loh-kik as-id",
+    "ipa": "əˌrɪstəˈləʊkɪk ˈæsɪd",
+    "tradition": "modern",
+    "say_as_hi": "एरिस्टोलोकिक एसिड"
+  },
+  {
+    "term": "pyrrolizidine",
+    "lang": "en",
+    "say_as": "pi-roh-liz-i-deen",
+    "ipa": "ˌpɪrəˈlɪzɪdiːn",
+    "tradition": "modern",
+    "say_as_hi": "पाइरोलिज़िडीन"
+  },
+  {
+    "term": "pyrrolizidine alkaloids",
+    "lang": "en",
+    "say_as": "pi-roh-liz-i-deen al-kuh-loydz",
+    "ipa": "ˌpɪrəˈlɪzɪdiːn ˈælkəlɔɪdz",
+    "tradition": "modern",
+    "say_as_hi": "पाइरोलिज़िडीन एल्कलॉइड"
+  },
+  {
+    "term": "berberine",
+    "lang": "en",
+    "say_as": "bur-buh-reen",
+    "ipa": "ˈbɜːbəriːn",
+    "tradition": "modern",
+    "say_as_hi": "बर्बेरीन"
+  },
+  {
+    "term": "piperine",
+    "lang": "en",
+    "say_as": "pip-uh-reen",
+    "ipa": "ˈpɪpəriːn",
+    "tradition": "modern",
+    "say_as_hi": "पिपेरीन"
+  },
+  {
+    "term": "ephedrine",
+    "lang": "en",
+    "say_as": "ef-uh-drin",
+    "ipa": "ˈɛfɪdrɪn",
+    "tradition": "modern",
+    "say_as_hi": "एफ़ेड्रीन"
+  },
+  {
+    "term": "hepatotoxicity",
+    "lang": "en",
+    "say_as": "hep-uh-toh-tok-sis-i-tee",
+    "ipa": "ˌhɛpətəʊtɒkˈsɪsɪti",
+    "tradition": "modern",
+    "say_as_hi": "हेपेटोटॉक्सिसिटी"
+  },
+  {
+    "term": "nephrotoxicity",
+    "lang": "en",
+    "say_as": "nef-roh-tok-sis-i-tee",
+    "ipa": "ˌnɛfrəʊtɒkˈsɪsɪti",
+    "tradition": "modern",
+    "say_as_hi": "नेफ़्रोटॉक्सिसिटी"
+  },
+  {
+    "term": "hypokalaemia",
+    "lang": "en",
+    "say_as": "hy-poh-kuh-lee-mee-uh",
+    "ipa": "ˌhaɪpəʊkəˈliːmiə",
+    "tradition": "modern",
+    "say_as_hi": "हाइपोकैलीमिया"
+  },
+  {
+    "term": "pseudoaldosteronism",
+    "lang": "en",
+    "say_as": "syoo-doh-al-dos-ter-oh-niz-um",
+    "ipa": "ˌsjuːdəʊælˈdɒstərəʊnɪzəm",
+    "tradition": "modern",
+    "say_as_hi": "स्यूडोएल्डोस्टेरोनिज़्म"
+  },
+  {
+    "term": "interstitial pneumonia",
+    "lang": "en",
+    "say_as": "in-ter-stish-ul nyoo-moh-nee-uh",
+    "ipa": "ˌɪntəˈstɪʃəl njuːˈməʊniə",
+    "tradition": "modern",
+    "say_as_hi": "इंटरस्टिशियल न्यूमोनिया"
+  },
+  {
+    "term": "pharmacokinetics",
+    "lang": "en",
+    "say_as": "far-muh-koh-ki-net-iks",
+    "ipa": "ˌfɑːməkəʊkɪˈnɛtɪks",
+    "tradition": "modern",
+    "say_as_hi": "फ़ार्माकोकाइनेटिक्स"
+  },
+  {
+    "term": "pharmacovigilance",
+    "lang": "en",
+    "say_as": "far-muh-koh-vij-i-lunss",
+    "ipa": "ˌfɑːməkəʊˈvɪdʒɪləns",
+    "tradition": "modern",
+    "say_as_hi": "फ़ार्माकोविजिलेंस"
+  },
+  {
+    "term": "pharmacopoeia",
+    "lang": "en",
+    "say_as": "far-muh-koh-pee-uh",
+    "ipa": "ˌfɑːməkəˈpiːə",
+    "tradition": "modern",
+    "say_as_hi": "फ़ार्माकोपिया"
+  },
+  {
+    "term": "cytochrome P450",
+    "lang": "en",
+    "say_as": "sy-toh-krohm pee four fif-tee",
+    "ipa": "ˈsaɪtəʊkrəʊm piː fɔː ˈfɪfti",
+    "tradition": "modern",
+    "say_as_hi": "साइटोक्रोम पी फ़ोर फ़िफ़्टी"
+  },
+  {
+    "term": "CYP3A4",
+    "lang": "en",
+    "say_as": "sip three ay four",
+    "ipa": "sɪp θriː eɪ fɔː",
+    "tradition": "modern",
+    "say_as_hi": "सिप थ्री ए फ़ोर"
+  },
+  {
+    "term": "warfarin",
+    "lang": "en",
+    "say_as": "wor-fuh-rin",
+    "ipa": "ˈwɔːfərɪn",
+    "tradition": "modern",
+    "say_as_hi": "वारफेरिन"
+  },
+  {
+    "term": "osteoarthritis",
+    "lang": "en",
+    "say_as": "os-tee-oh-ar-thry-tis",
+    "ipa": "ˌɒstiəʊɑːˈθraɪtɪs",
+    "tradition": "modern",
+    "say_as_hi": "ऑस्टियोआर्थराइटिस"
+  },
+  {
+    "term": "GRADE",
+    "lang": "en",
+    "say_as": "grayd",
+    "ipa": "ɡreɪd",
+    "tradition": "modern",
+    "say_as_hi": "ग्रेड"
+  },
+  {
+    "term": "meta-analysis",
+    "lang": "en",
+    "say_as": "met-uh uh-nal-i-sis",
+    "ipa": "ˌmɛtə əˈnælɪsɪs",
+    "tradition": "modern",
+    "say_as_hi": "मेटा-एनालिसिस"
+  },
+  {
+    "term": "systematic review",
+    "lang": "en",
+    "say_as": "sis-tuh-mat-ik ri-vyoo",
+    "ipa": "ˌsɪstəˈmætɪk rɪˈvjuː",
+    "tradition": "modern",
+    "say_as_hi": "सिस्टमैटिक रिव्यू"
+  },
+  {
+    "term": "randomised controlled trial",
+    "lang": "en",
+    "say_as": "ran-duh-myzd kun-trohld try-ul",
+    "ipa": "ˈrændəmaɪzd kənˈtrəʊld ˈtraɪəl",
+    "tradition": "modern",
+    "say_as_hi": "रैंडमाइज़्ड कंट्रोल्ड ट्रायल"
+  },
+  {
+    "term": "Cochrane",
+    "lang": "en",
+    "say_as": "kok-run",
+    "ipa": "ˈkɒkrən",
+    "tradition": "modern",
+    "say_as_hi": "कॉकरेन"
+  },
+  {
+    "term": "placebo",
+    "lang": "en",
+    "say_as": "pluh-see-boh",
+    "ipa": "pləˈsiːbəʊ",
+    "tradition": "modern",
+    "say_as_hi": "प्लेसीबो"
+  },
+  {
+    "term": "nocebo",
+    "lang": "en",
+    "say_as": "noh-see-boh",
+    "ipa": "nəʊˈsiːbəʊ",
+    "tradition": "modern",
+    "say_as_hi": "नोसीबो"
+  },
+  {
+    "term": "heterogeneity",
+    "lang": "en",
+    "say_as": "het-uh-roh-juh-nee-i-tee",
+    "ipa": "ˌhɛtərəʊdʒəˈniːɪti",
+    "tradition": "modern",
+    "say_as_hi": "हेटरोजेनिटी"
+  },
+  {
+    "term": "confidence interval",
+    "lang": "en",
+    "say_as": "kon-fi-dunss in-ter-vul",
+    "ipa": "ˈkɒnfɪdəns ˈɪntəvəl",
+    "tradition": "modern",
+    "say_as_hi": "कॉन्फ़िडेंस इंटरवल"
+  },
+  {
+    "term": "PubMed",
+    "lang": "en",
+    "say_as": "pub-med",
+    "ipa": "ˈpʌbmɛd",
+    "tradition": "modern",
+    "say_as_hi": "पबमेड"
+  },
+  {
+    "term": "PMID",
+    "lang": "en",
+    "say_as": "pee em eye dee",
+    "ipa": "piː ɛm aɪ diː",
+    "tradition": "modern",
+    "say_as_hi": "पी एम आई डी"
+  },
+  {
+    "term": "NCCIH",
+    "lang": "en",
+    "say_as": "en see see eye aych",
+    "ipa": "ɛn siː siː aɪ eɪtʃ",
+    "tradition": "modern",
+    "say_as_hi": "एन सी सी आई एच"
+  },
+  {
+    "term": "ICD-11",
+    "lang": "en",
+    "say_as": "eye see dee e-lev-un",
+    "ipa": "aɪ siː diː ɪˈlɛvən",
+    "tradition": "modern",
+    "say_as_hi": "आई सी डी इलेवन"
+  }
+]

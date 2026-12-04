@@ -1,0 +1,155 @@
+{
+  "slug": "tradition-ayurveda",
+  "kind": "tradition",
+  "canonical_name": "Ayurveda",
+  "scientific_name": null,
+  "traditions": [
+    "ayurveda"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "lotus",
+  "names": [
+    {
+      "name": "Ayurveda",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "आयुर्वेद",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "आयुर्वेदः",
+      "lang": "sa",
+      "script": "Deva",
+      "type": "classical",
+      "tradition": "ayurveda"
+    },
+    {
+      "name": "āyurveda",
+      "lang": "sa",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "ayurveda"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Ayurveda",
+      "tagline": "India's \"knowledge of life\", built on the balance of three doshas.",
+      "summary_short": "Ayurveda is the classical medical system of the Indian subcontinent; its name means \"knowledge of life\". It explains health as a balance of three doshas, digestive fire and body tissues, and uses diet, daily routine, herbal and mineral preparations and cleansing procedures.",
+      "summary_full": "Ayurveda has roots in Vedic India. Its core classical texts, the Charaka Samhita (internal medicine) and the Sushruta Samhita (surgery), took shape over several centuries around the turn of the common era, and Vagbhata's Ashtanga Hridaya (about the seventh century CE) later brought their teaching together. These three are called the Brihat Trayi, the \"great three\". Later works such as the Bhavaprakasha (sixteenth century) added new plants and preparations.\n\nAyurveda describes the body through five elements (pancha mahabhuta), three doshas (vata, pitta and kapha), seven tissues (dhatu), digestive and metabolic fire (agni) and waste products (mala). Each person has an inborn constitution (prakriti); illness is understood as dosha imbalance, and care aims to restore balance through diet, routine, herbs, purification therapies such as panchakarma and rejuvenation (rasayana). In India, Ayurveda is an officially recognised system under the Ministry of Ayush; education is regulated by the National Commission for Indian System of Medicine, research is led by the Central Council for Research in Ayurvedic Sciences (CCRAS), and the Ayurvedic Pharmacopoeia of India sets quality standards. WHO includes Ayurveda in its traditional medicine strategies, and its Global Traditional Medicine Centre is based in Jamnagar, India."
+    },
+    "hi": {
+      "title": "आयुर्वेद",
+      "tagline": "भारत का \"जीवन का ज्ञान\", जो तीन दोषों के संतुलन पर आधारित है।",
+      "summary_short": "आयुर्वेद भारतीय उपमहाद्वीप की शास्त्रीय चिकित्सा पद्धति है; इसके नाम का अर्थ है \"जीवन का ज्ञान\"। यह स्वास्थ्य को तीन दोषों, जठराग्नि और शरीर की धातुओं के संतुलन के रूप में समझाता है और आहार, दिनचर्या, वनस्पति व खनिज औषधियों तथा शोधन प्रक्रियाओं का उपयोग करता है।",
+      "summary_full": "आयुर्वेद की जड़ें वैदिक भारत में हैं। इसके मूल शास्त्रीय ग्रंथ, चरक संहिता (काय चिकित्सा) और सुश्रुत संहिता (शल्य चिकित्सा), ईसवी सन् की शुरुआत के आसपास कई सदियों में विकसित हुए, और बाद में लगभग सातवीं सदी में वाग्भट के अष्टांगहृदय ने इनकी शिक्षाओं को एक साथ प्रस्तुत किया। इन तीनों को बृहत्त्रयी कहा जाता है। सोलहवीं सदी के भावप्रकाश जैसे बाद के ग्रंथों ने नई वनस्पतियाँ और योग जोड़े।\n\nआयुर्वेद शरीर को पंचमहाभूत, तीन दोषों (वात, पित्त, कफ), सात धातुओं, अग्नि और मलों के माध्यम से समझाता है। हर व्यक्ति की जन्मजात प्रकृति होती है; रोग को दोषों का असंतुलन माना जाता है और उपचार का लक्ष्य आहार, दिनचर्या, औषधियों, पंचकर्म जैसी शोधन चिकित्साओं और रसायन के माध्यम से संतुलन लौटाना होता है। भारत में आयुर्वेद आयुष मंत्रालय के अंतर्गत एक मान्यता-प्राप्त पद्धति है; शिक्षा का नियमन भारतीय चिकित्सा पद्धति राष्ट्रीय आयोग (NCISM) करता है, शोध का नेतृत्व केंद्रीय आयुर्वेदीय विज्ञान अनुसंधान परिषद (CCRAS) करती है और आयुर्वेदिक फ़ार्माकोपिया ऑफ़ इंडिया गुणवत्ता मानक तय करता है। विश्व स्वास्थ्य संगठन अपनी पारंपरिक चिकित्सा रणनीतियों में आयुर्वेद को शामिल करता है, और उसका वैश्विक पारंपरिक चिकित्सा केंद्र भारत के जामनगर में स्थित है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "ayurveda",
+      "original_script_text": "वायुः पित्तं कफश्चेति त्रयो दोषाः समासतः। विकृताविकृता देहं घ्नन्ति ते वर्तयन्ति च॥",
+      "transliteration": "vāyuḥ pittaṃ kaphaś ceti trayo doṣāḥ samāsataḥ | vikṛtāvikṛtā dehaṃ ghnanti te vartayanti ca ||",
+      "translation": {
+        "en": "In brief, the doshas are three: vata, pitta and kapha. When disturbed they harm the body; when in balance they sustain it.",
+        "hi": "संक्षेप में दोष तीन हैं — वात, पित्त और कफ। विकृत होने पर ये शरीर को हानि पहुँचाते हैं और सम अवस्था में इसे धारण करते हैं।"
+      },
+      "source": "classical-ashtanga-hridaya",
+      "locator": "Sutrasthana 1.6 (verse numbering varies by edition)"
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Key texts: Charaka Samhita; Sushruta Samhita; Ashtanga Hridaya and Ashtanga Sangraha of Vagbhata (together with the first two, the Brihat Trayi); Madhava Nidana (diagnosis); Sharngadhara Samhita (pharmacy); Bhavaprakasha (materia medica); the Ayurvedic Pharmacopoeia of India and Ayurvedic Formulary of India.\n\nRegulators and research councils: Ministry of Ayush, Government of India; National Commission for Indian System of Medicine (NCISM, education and practice); Central Council for Research in Ayurvedic Sciences (CCRAS); Pharmacopoeia Commission for Indian Medicine & Homoeopathy (PCIM&H); All India Institute of Ayurveda, New Delhi; WHO Traditional Medicine Strategy and the WHO Global Traditional Medicine Centre, Jamnagar."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "tradition-ayurveda-c1",
+      "claim_type": "identity",
+      "tradition": "ayurveda",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Classical Ayurvedic texts describe health as a balanced state of the three doshas — vata, pitta and kapha — together with digestive fire and the body tissues.",
+        "hi": "शास्त्रीय आयुर्वेदिक ग्रंथ स्वास्थ्य को तीन दोषों — वात, पित्त और कफ — के साथ-साथ अग्नि और धातुओं की संतुलित अवस्था के रूप में बताते हैं।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Sanskrit texts (tier B); describes what the tradition teaches, not a tested health effect.",
+      "sources": [
+        {
+          "id": "classical-ashtanga-hridaya",
+          "locator": "Sutrasthana 1.6",
+          "supports": "supports"
+        },
+        {
+          "id": "classical-charaka-samhita",
+          "locator": "Sutrasthana, chapter 1",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ayurvedic-medicine",
+          "locator": "What Is Ayurvedic Medicine?",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "tradition-ayurveda-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Some Ayurvedic products, especially mineral-based rasa shastra preparations, have been found to contain lead, mercury or arsenic.",
+        "hi": "कुछ आयुर्वेदिक उत्पादों में, विशेषकर खनिज-आधारित रसशास्त्र योगों में, सीसा, पारा या आर्सेनिक पाया गया है।"
+      },
+      "badge": "safety_alert",
+      "rationale": "A laboratory analysis of products bought online (tier B observational) and an NCCIH fact sheet (tier C) both report toxic metals in some products.",
+      "sources": [
+        {
+          "id": "pmid-18728265",
+          "locator": "Results",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ayurvedic-medicine",
+          "locator": "Is Ayurvedic Medicine Safe?",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "doshas",
+      "relation": "related_concept",
+      "claim": "tradition-ayurveda-c1"
+    },
+    {
+      "to": "panchakarma",
+      "relation": "related_concept",
+      "claim": "tradition-ayurveda-c1"
+    }
+  ],
+  "related": [
+    "doshas",
+    "panchakarma",
+    "turmeric",
+    "ashwagandha",
+    "triphala",
+    "holy-basil",
+    "brahmi",
+    "guduchi",
+    "neem"
+  ]
+}

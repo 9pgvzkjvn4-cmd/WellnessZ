@@ -1,0 +1,192 @@
+{
+  "slug": "qi-and-yin-yang",
+  "kind": "concept",
+  "canonical_name": "Qi and yin–yang",
+  "scientific_name": null,
+  "traditions": [
+    "tcm",
+    "kampo"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "draft",
+  "icon": "yin",
+  "names": [
+    {
+      "name": "Qi",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Yin and yang",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "ची और यिन-यांग",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "气",
+      "lang": "zh",
+      "script": "Hans",
+      "type": "classical",
+      "tradition": "tcm"
+    },
+    {
+      "name": "氣",
+      "lang": "zh",
+      "script": "Hant",
+      "type": "classical",
+      "tradition": "tcm"
+    },
+    {
+      "name": "qì",
+      "lang": "zh",
+      "script": "Latn",
+      "type": "pinyin",
+      "tradition": "tcm"
+    },
+    {
+      "name": "阴阳",
+      "lang": "zh",
+      "script": "Hans",
+      "type": "classical",
+      "tradition": "tcm"
+    },
+    {
+      "name": "陰陽",
+      "lang": "zh",
+      "script": "Hant",
+      "type": "classical",
+      "tradition": "tcm"
+    },
+    {
+      "name": "yīn yáng",
+      "lang": "zh",
+      "script": "Latn",
+      "type": "pinyin",
+      "tradition": "tcm"
+    },
+    {
+      "name": "気",
+      "lang": "ja",
+      "script": "Jpan",
+      "type": "classical",
+      "tradition": "kampo"
+    },
+    {
+      "name": "ki",
+      "lang": "ja",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "kampo"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Qi and yin–yang",
+      "tagline": "Chinese medicine's core ideas of vital activity and complementary opposites.",
+      "summary_short": "Qi is often translated as \"vital energy\" or \"vital activity\": in Chinese medicine it is what animates, warms, protects and moves the body. Yin and yang are paired, complementary aspects of everything — such as cold and hot, rest and activity — whose dynamic balance is linked to health.",
+      "summary_full": "The idea of qi is older than Chinese medicine; in Chinese philosophy it refers to the basic stuff and activity of the universe. The Huangdi Neijing applies it to the body: qi is formed from food and air, flows through channels (jing luo) and organ systems, and takes different forms, such as defensive qi (wei qi) and nutritive qi (ying qi). Yin–yang theory describes how paired qualities oppose, depend on and transform into each other; the body's substance and fluids are yin, for example, while its warmth and activity are yang. Together with the five phases (wu xing: wood, fire, earth, metal and water), these ideas let practitioners describe a person's pattern of disharmony, such as qi deficiency or excess heat.\n\nThese are philosophical and clinical concepts, not substances that a laboratory can measure. Research on Chinese medicine therefore tests specific practices — such as acupuncture, herbal formulas or tai chi — against defined health outcomes, rather than testing whether qi exists. Japanese Kampo uses the related concept of ki (気), together with blood (ketsu) and fluids (sui)."
+    },
+    "hi": {
+      "title": "ची और यिन-यांग",
+      "tagline": "चीनी चिकित्सा की जीवन-शक्ति और पूरक विपरीतों की मूल अवधारणाएँ।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "tcm",
+      "original_script_text": "陰陽者，天地之道也，萬物之綱紀，變化之父母，生殺之本始，神明之府也。",
+      "transliteration": "Yīn yáng zhě, tiān dì zhī dào yě, wàn wù zhī gāng jì, biàn huà zhī fù mǔ, shēng shā zhī běn shǐ, shén míng zhī fǔ yě.",
+      "translation": {
+        "en": "Yin and yang are the way of heaven and earth, the framework of all things, the parents of change, the root of life and death, and the dwelling of the spirit.",
+        "hi": "यिन और यांग आकाश और पृथ्वी का मार्ग हैं, सभी वस्तुओं का ढाँचा, परिवर्तन के जनक, जीवन और मृत्यु का मूल, और चेतना का निवास।"
+      },
+      "source": "classical-huangdi-neijing-suwen",
+      "locator": "Suwen, chapter 5 (Yin Yang Ying Xiang Da Lun), opening passage"
+    }
+  ],
+  "claims": [
+    {
+      "id": "qi-and-yin-yang-c1",
+      "claim_type": "identity",
+      "tradition": "tcm",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The Huangdi Neijing describes yin and yang as the underlying pattern of change in nature and in the body."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Chinese medical text (tier B).",
+      "sources": [
+        {
+          "id": "classical-huangdi-neijing-suwen",
+          "locator": "Suwen, chapter 5",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "qi-and-yin-yang-c2",
+      "claim_type": "identity",
+      "tradition": "tcm",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Chinese medicine describes qi as a vital activity flowing through channels and organs, and links many illnesses to qi that is deficient, excessive or blocked."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Chinese medical text (tier B); NCCIH's overview of TCM (tier C) is context.",
+      "sources": [
+        {
+          "id": "classical-huangdi-neijing-suwen",
+          "locator": "Suwen, chapter 39 (Ju Tong Lun), on illnesses arising from qi",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-traditional-chinese-medicine",
+          "locator": "What Is Traditional Chinese Medicine?",
+          "supports": "context"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "tradition-tcm",
+      "relation": "related_concept",
+      "claim": "qi-and-yin-yang-c1"
+    },
+    {
+      "to": "tai-chi",
+      "relation": "related_concept",
+      "claim": "qi-and-yin-yang-c2"
+    },
+    {
+      "to": "acupuncture",
+      "relation": "related_concept",
+      "claim": "qi-and-yin-yang-c2"
+    },
+    {
+      "to": "kampo-formula-logic",
+      "relation": "related_concept",
+      "claim": "qi-and-yin-yang-c2"
+    }
+  ],
+  "related": [
+    "tradition-tcm",
+    "tai-chi",
+    "acupuncture",
+    "kampo-formula-logic",
+    "cupping",
+    "ginseng",
+    "astragalus"
+  ]
+}

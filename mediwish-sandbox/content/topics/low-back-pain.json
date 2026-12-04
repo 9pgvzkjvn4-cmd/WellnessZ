@@ -1,0 +1,266 @@
+{
+  "slug": "low-back-pain",
+  "kind": "condition",
+  "canonical_name": "Low back pain",
+  "scientific_name": null,
+  "traditions": [
+    "modern",
+    "yoga",
+    "tcm",
+    "western_herbal",
+    "ayurveda"
+  ],
+  "flagship": true,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "bone",
+  "names": [
+    {
+      "name": "Low back pain",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Lower back pain",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "कमर दर्द",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "कटिशूल",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "kaṭiśūla",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "腰痛",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "yāo tòng",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Low back pain",
+      "tagline": "One of the most common reasons for lost working days, and the many ways people seek relief.",
+      "summary_short": "Most low back pain is 'non-specific', meaning no single structural cause is found, and many episodes improve within weeks. Exercise has the best evidence for chronic back pain, and yoga, acupuncture and spinal manipulation are among guideline-recommended options with smaller or less certain effects. A few warning signs need urgent medical care.",
+      "summary_full": "Low back pain affects most people at some point in life. Ayurveda discusses back and hip pain under vata disorders such as katishula and gridhrasi (a sciatica-like pain running down the leg), Chinese medicine links it to cold, damp, stagnation or kidney deficiency, and yoga traditions offer postures and breathing practices.\n\nFor chronic non-specific low back pain, a Cochrane review of 249 trials found exercise probably reduces pain compared with no treatment or usual care, and the American College of Physicians recommends non-drug options first, including exercise, yoga, tai chi, acupuncture, mindfulness and spinal manipulation. Most of these have small to moderate effects with evidence of varying certainty. Topical comfrey root ointment has a few supportive but mostly industry-funded trials. Back pain with numbness or weakness in the buttocks, pelvis or legs, loss of bladder or bowel control, unexplained fever, or after a serious fall needs prompt medical care."
+    },
+    "hi": {
+      "title": "कमर दर्द",
+      "tagline": "काम के दिनों के नुकसान का एक सबसे आम कारण, और राहत पाने के अनेक तरीके।",
+      "summary_short": "अधिकांश कमर दर्द 'अविशिष्ट' होता है, यानी कोई एक संरचनात्मक कारण नहीं मिलता, और कई बार यह कुछ ही हफ़्तों में ठीक होने लगता है। पुराने कमर दर्द के लिए व्यायाम के पक्ष में सबसे अच्छा साक्ष्य है, और योग, एक्यूपंक्चर तथा स्पाइनल मैनिपुलेशन दिशानिर्देशों में अनुशंसित विकल्पों में हैं, जिनके प्रभाव छोटे या कम निश्चित हैं। कुछ चेतावनी संकेतों में तुरंत चिकित्सा आवश्यक है।",
+      "summary_full": "जीवन में कभी न कभी अधिकांश लोगों को कमर दर्द होता है। आयुर्वेद कमर और कूल्हे के दर्द को कटिशूल और गृध्रसी (पैर में नीचे तक जाने वाला साइटिका जैसा दर्द) जैसे वात-विकारों में बताता है, चीनी चिकित्सा इसे ठंड, नमी, रुकावट या गुर्दे की कमी से जोड़ती है, और योग परंपराएँ आसन और श्वास-अभ्यास सुझाती हैं।\n\nपुराने अविशिष्ट कमर दर्द में, 249 परीक्षणों की एक कोक्रेन समीक्षा ने पाया कि व्यायाम बिना उपचार या सामान्य देखभाल की तुलना में संभवतः दर्द घटाता है, और अमेरिकन कॉलेज ऑफ़ फ़िज़िशियंस पहले बिना दवा वाले विकल्पों की अनुशंसा करता है, जिनमें व्यायाम, योग, ताई ची, एक्यूपंक्चर, माइंडफ़ुलनेस और स्पाइनल मैनिपुलेशन शामिल हैं। इनमें से अधिकांश के प्रभाव छोटे से मध्यम हैं और साक्ष्य की निश्चितता अलग-अलग है। त्वचा पर लगाए जाने वाले कॉम्फ्रे जड़ के मलहम के पक्ष में कुछ परीक्षण हैं, पर वे अधिकतर उद्योग द्वारा प्रायोजित हैं। यदि कमर दर्द के साथ नितंब, श्रोणि या पैरों में सुन्नपन या कमज़ोरी, मूत्र या मल पर नियंत्रण खोना, बिना कारण बुखार हो, या दर्द किसी गंभीर गिरावट के बाद शुरू हुआ हो, तो तुरंत चिकित्सा आवश्यक है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "ayurveda",
+      "translation": {
+        "en": "The Charaka Samhita describes gridhrasi as pain and stiffness that begins in the buttock and travels down the back of the thigh, knee and calf to the foot, with the leg sometimes twitching.",
+        "hi": "चरक संहिता गृध्रसी का वर्णन ऐसे दर्द और जकड़न के रूप में करती है जो नितंब से शुरू होकर जांघ, घुटने और पिंडली के पिछले भाग से होते हुए पैर तक जाती है, और कभी-कभी पैर में फड़कन भी होती है।"
+      },
+      "source": "classical-charaka-samhita",
+      "locator": "Chikitsasthana, chapter 28 (Vatavyadhi chikitsa), gridhrasi"
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Ayurvedic care for back pain traditionally uses external oil treatments such as kati basti (warm oil held over the lower back) along with diet and routine to calm vata. Chinese medicine may combine acupuncture, cupping and tuina massage. Yoga for back pain in trials usually means gentle, adapted classes rather than advanced postures. Staying active within comfort is generally preferred to prolonged bed rest.",
+        "hi": "कमर दर्द के लिए आयुर्वेदिक देखभाल परंपरागत रूप से वात को शांत करने हेतु कटि बस्ति (कमर के निचले भाग पर गर्म तेल रोककर रखना) जैसी बाहरी तेल-चिकित्सा के साथ आहार और दिनचर्या का उपयोग करती है। चीनी चिकित्सा एक्यूपंक्चर, कपिंग और तुईना मालिश को साथ ला सकती है। परीक्षणों में कमर दर्द के लिए योग का अर्थ आमतौर पर कठिन आसनों के बजाय सौम्य, अनुकूलित कक्षाएँ होता है। लंबे समय तक बिस्तर पर आराम की तुलना में सहजता की सीमा में सक्रिय रहना सामान्यतः बेहतर माना जाता है।"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "low-back-pain-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": "Exercise",
+      "statement": {
+        "en": "Exercise therapy reduces pain in chronic low back pain compared with no treatment or usual care and is a first-line recommendation.",
+        "hi": "पुराने कमर दर्द में व्यायाम चिकित्सा बिना उपचार या सामान्य देखभाल की तुलना में दर्द घटाती है और प्रथम-पंक्ति की अनुशंसा है।"
+      },
+      "badge": "strong",
+      "rationale": "A 2021 Cochrane review of 249 trials found moderate-certainty evidence of a clinically important pain reduction, and the 2017 ACP guideline strongly recommends exercise as initial treatment.",
+      "sources": [
+        {
+          "id": "pmid-34580864",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-28192789",
+          "locator": "Recommendation 2",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "low-back-pain-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "yoga",
+      "condition": "low-back-pain",
+      "approach": "Yoga",
+      "approach_topic": "yoga-for-low-back-pain",
+      "statement": {
+        "en": "Yoga gives small improvements in chronic low back pain and function, similar to other forms of exercise.",
+        "hi": "योग पुराने कमर दर्द और कार्यक्षमता में छोटे सुधार देता है, जो व्यायाम के अन्य रूपों के समान हैं।"
+      },
+      "badge": "limited",
+      "rationale": "A 2022 Cochrane review found low- to moderate-certainty evidence of small, possibly unimportant gains over no exercise and little difference from other exercise; the ACP guideline lists yoga among recommended options.",
+      "sources": [
+        {
+          "id": "pmid-36398843",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-28192789",
+          "locator": "Recommendation 2",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "low-back-pain-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "tcm",
+      "condition": "low-back-pain",
+      "approach": "Acupuncture",
+      "approach_topic": "acupuncture",
+      "statement": {
+        "en": "Acupuncture modestly reduces chronic low back pain and is among guideline-recommended non-drug options.",
+        "hi": "एक्यूपंक्चर पुराने कमर दर्द को कुछ हद तक घटाता है और दिशानिर्देशों में अनुशंसित बिना दवा वाले विकल्पों में शामिल है।"
+      },
+      "badge": "moderate",
+      "rationale": "The 2017 ACP guideline recommends acupuncture for chronic low back pain on moderate-quality evidence, and an individual patient data meta-analysis found benefit over sham and no acupuncture.",
+      "sources": [
+        {
+          "id": "pmid-28192789",
+          "locator": "Recommendation 2",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-29198932",
+          "locator": "Results",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "low-back-pain-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": "Spinal manipulation",
+      "statement": {
+        "en": "Spinal manipulation may give small to medium improvements in chronic low back pain, but the evidence is low certainty.",
+        "hi": "स्पाइनल मैनिपुलेशन पुराने कमर दर्द में छोटे से मध्यम सुधार दे सकता है, पर साक्ष्य की निश्चितता कम है।"
+      },
+      "badge": "limited",
+      "rationale": "A 2026 Cochrane review found small benefits over sham and little difference from other conservative treatments, with low to very low certainty evidence.",
+      "sources": [
+        {
+          "id": "pmid-41494147",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-28192789",
+          "locator": "Recommendation 2",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "low-back-pain-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "western_herbal",
+      "condition": "low-back-pain",
+      "approach": "Topical comfrey",
+      "approach_topic": "comfrey",
+      "statement": {
+        "en": "A comfrey root ointment applied to the skin eased acute back pain in a placebo-controlled trial, but evidence is limited and mostly industry-funded.",
+        "hi": "प्लेसीबो-नियंत्रित एक परीक्षण में त्वचा पर लगाए गए कॉम्फ्रे जड़ के मलहम से तीव्र कमर दर्द में राहत मिली, पर साक्ष्य सीमित है और अधिकांशतः उद्योग द्वारा प्रायोजित है।"
+      },
+      "badge": "limited",
+      "rationale": "A 2014 Cochrane review of herbal medicines for low back pain rated the comfrey evidence moderate quality at best; the key 2010 RCT was manufacturer-sponsored. Comfrey must never be taken by mouth.",
+      "sources": [
+        {
+          "id": "pmid-25536022",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-19460762",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "low-back-pain-c6",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": "Red-flag symptoms",
+      "statement": {
+        "en": "Back pain with weakness or numbness in the buttocks, pelvis or legs, loss of bladder or bowel control, unexplained fever, a history of cancer or a serious fall needs urgent care.",
+        "hi": "यदि कमर दर्द के साथ नितंब, श्रोणि या पैरों में कमज़ोरी या सुन्नपन, मूत्र या मल पर नियंत्रण खोना, बिना कारण बुखार, कैंसर का इतिहास या कोई गंभीर गिरावट हो, तो तुरंत चिकित्सा आवश्यक है।"
+      },
+      "badge": "safety_alert",
+      "rationale": "MedlinePlus (US National Library of Medicine) lists these warning signs as reasons to contact a medical professional right away.",
+      "sources": [
+        {
+          "id": "medlineplus-low-back-pain-acute",
+          "locator": "When to Contact a Medical Professional",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "comfrey",
+      "relation": "related_concept",
+      "claim": "low-back-pain-c5"
+    },
+    {
+      "to": "acupuncture",
+      "relation": "related_concept",
+      "claim": "low-back-pain-c3"
+    }
+  ],
+  "related": [
+    "comfrey",
+    "acupuncture",
+    "yoga-for-low-back-pain",
+    "knee-osteoarthritis-pain"
+  ]
+}

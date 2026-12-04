@@ -1,0 +1,134 @@
+{
+  "slug": "tradition-western-herbal",
+  "kind": "tradition",
+  "canonical_name": "Western herbal medicine",
+  "scientific_name": null,
+  "traditions": [
+    "western_herbal"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "flower",
+  "names": [
+    {
+      "name": "Western herbal medicine",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Phytotherapy",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Herbalism",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "पाश्चात्य जड़ी-बूटी चिकित्सा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Western herbal medicine",
+      "tagline": "European and North American plant medicine, from monastery gardens to modern monographs.",
+      "summary_short": "Western herbal medicine, or phytotherapy, is the use of plants for health in Europe and North America. It draws on Greek and Roman writers, medieval monastic medicine, printed herbals and folk practice, and today ranges from traditional herbalism to standardised extracts assessed by regulators.",
+      "summary_full": "Key early sources include Dioscorides' De Materia Medica (first century CE), which described about 600 plants and was copied for some 1,500 years, the writings of Hildegard of Bingen (twelfth century), and printed herbals such as John Gerard's Herball (1597) and Nicholas Culpeper's The English Physitian (1652). In North America, European traditions mixed with knowledge learned from Indigenous peoples and with the nineteenth-century Eclectic and Physiomedical movements. German phytotherapy, including the Commission E monographs (1978–1994), helped bring herbal products into regulated pharmacy practice.\n\nHerbalists generally see health as the body's capacity to keep its balance and support its own recovery, and use whole-plant preparations such as infusions, decoctions and tinctures, often alongside diet and lifestyle advice. Regulation differs by country. In the European Union, the Committee on Herbal Medicinal Products (HMPC) of the European Medicines Agency writes EU herbal monographs, and products can be registered on the basis of long-standing traditional use; the UK MHRA runs a similar Traditional Herbal Registration scheme. These registrations rest on long use and safety data rather than proof of efficacy from trials. In the United States, most herbal products are sold as dietary supplements, which do not need FDA approval before sale. ESCOP and the British Herbal Pharmacopoeia also publish monographs."
+    },
+    "hi": {
+      "title": "पाश्चात्य जड़ी-बूटी चिकित्सा",
+      "tagline": "यूरोप और उत्तरी अमेरिका की वनस्पति चिकित्सा — मठों के बगीचों से आधुनिक मोनोग्राफ़ तक।",
+      "summary_short": "पाश्चात्य जड़ी-बूटी चिकित्सा या फ़ाइटोथेरेपी यूरोप और उत्तरी अमेरिका में स्वास्थ्य के लिए पौधों का उपयोग है। यह यूनानी और रोमन लेखकों, मध्यकालीन मठ-चिकित्सा, छपी हुई \"हर्बल\" पुस्तकों और लोक-परंपरा पर आधारित है, और आज इसमें पारंपरिक जड़ी-बूटी चिकित्सा से लेकर नियामकों द्वारा आँके गए मानकीकृत अर्क तक शामिल हैं।",
+      "summary_full": "इसके प्रमुख प्रारंभिक स्रोतों में डायोस्कोराइडीज़ की डी मटेरिया मेडिका (पहली सदी ईसवी) शामिल है, जिसमें लगभग 600 पौधों का वर्णन था और जिसकी लगभग 1,500 वर्षों तक प्रतिलिपियाँ बनती रहीं; साथ ही बारहवीं सदी की हिल्डेगार्ड ऑफ़ बिंगेन की रचनाएँ, और जॉन जेरार्ड की हर्बल (1597) तथा निकोलस कल्पेपर की द इंग्लिश फ़िज़िशियन (1652) जैसी छपी पुस्तकें। उत्तरी अमेरिका में यूरोपीय परंपराएँ वहाँ के देशज लोगों से सीखे गए ज्ञान और उन्नीसवीं सदी के \"एक्लेक्टिक\" तथा \"फ़िज़ियोमेडिकल\" आंदोलनों से मिलीं। जर्मन फ़ाइटोथेरेपी, विशेषकर कमीशन E मोनोग्राफ़ (1978–1994), ने हर्बल उत्पादों को नियंत्रित फ़ार्मेसी व्यवहार में लाने में मदद की।\n\nहर्बलिस्ट आमतौर पर स्वास्थ्य को शरीर की संतुलन बनाए रखने और स्वयं ठीक होने की क्षमता के रूप में देखते हैं, और काढ़ा, अर्क (इन्फ़्यूज़न) और टिंचर जैसी पूरे पौधे की तैयारियों का उपयोग करते हैं, अक्सर आहार और जीवनशैली की सलाह के साथ। नियमन देश के अनुसार अलग है। यूरोपीय संघ में यूरोपीय मेडिसिन्स एजेंसी की हर्बल औषधि उत्पाद समिति (HMPC) EU हर्बल मोनोग्राफ़ लिखती है और लंबे पारंपरिक उपयोग के आधार पर उत्पादों का पंजीकरण हो सकता है; ब्रिटेन की MHRA भी ऐसी ही \"ट्रेडिशनल हर्बल रजिस्ट्रेशन\" योजना चलाती है। ये पंजीकरण परीक्षणों से सिद्ध प्रभावशीलता के बजाय लंबे उपयोग और सुरक्षा आँकड़ों पर आधारित होते हैं। अमेरिका में अधिकांश हर्बल उत्पाद आहार पूरक के रूप में बिकते हैं, जिन्हें बिक्री से पहले FDA की स्वीकृति की ज़रूरत नहीं होती। ESCOP और ब्रिटिश हर्बल फ़ार्माकोपिया भी मोनोग्राफ़ प्रकाशित करते हैं।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Key texts: De Materia Medica of Dioscorides; Physica of Hildegard of Bingen; Gerard's Herball (1597); Culpeper's The English Physitian / Complete Herbal (1652–53); King's American Dispensatory (Eclectic tradition); German Commission E monographs; ESCOP monographs; the British Herbal Pharmacopoeia; EU herbal monographs of the HMPC.\n\nRegulators and research councils: European Medicines Agency's Committee on Herbal Medicinal Products (HMPC); UK Medicines and Healthcare products Regulatory Agency (Traditional Herbal Registration scheme); US Food and Drug Administration (dietary supplement rules) and NIH Office of Dietary Supplements; Health Canada Natural and Non-prescription Health Products Directorate; Australia's Therapeutic Goods Administration."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "tradition-western-herbal-c1",
+      "claim_type": "identity",
+      "tradition": "western_herbal",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Printed European herbals such as Culpeper's describe many common plants for everyday complaints, based on long use rather than clinical trials.",
+        "hi": "कल्पेपर जैसी छपी यूरोपीय हर्बल पुस्तकें रोज़मर्रा की तकलीफ़ों के लिए कई आम पौधों का वर्णन करती हैं, जो नैदानिक परीक्षणों के बजाय लंबे उपयोग पर आधारित है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from a classical printed herbal (tier B), with NCCIH's herb fact sheets (tier C) as context on how such plants are studied today.",
+      "sources": [
+        {
+          "id": "classical-culpeper-herbal",
+          "locator": "Plant entries",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-herbs-at-a-glance",
+          "locator": "Herbs at a Glance",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "tradition-western-herbal-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Herbal and other supplements can increase or decrease the effects of prescription and over-the-counter medicines.",
+        "hi": "हर्बल और अन्य पूरक, डॉक्टर द्वारा लिखी गई और बिना पर्चे की दवाओं के असर को बढ़ा या घटा सकते हैं।"
+      },
+      "badge": "safety_alert",
+      "rationale": "Stated in an NCCIH fact sheet on medication–supplement interactions (tier C).",
+      "sources": [
+        {
+          "id": "nccih-medication-supplement-interactions",
+          "locator": "Introduction",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "st-johns-wort",
+      "relation": "related_concept",
+      "claim": "tradition-western-herbal-c2"
+    },
+    {
+      "to": "echinacea",
+      "relation": "related_concept",
+      "claim": "tradition-western-herbal-c1"
+    },
+    {
+      "to": "valerian",
+      "relation": "related_concept",
+      "claim": "tradition-western-herbal-c1"
+    }
+  ],
+  "related": [
+    "st-johns-wort",
+    "echinacea",
+    "valerian",
+    "comfrey",
+    "arnica",
+    "garlic",
+    "ginger"
+  ]
+}

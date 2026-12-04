@@ -1,0 +1,218 @@
+{
+  "slug": "triphala",
+  "kind": "formula",
+  "canonical_name": "Triphala",
+  "scientific_name": "Terminalia chebula Retz., Terminalia bellirica (Gaertn.) Roxb. and Phyllanthus emblica L. (three-fruit formula)",
+  "traditions": [
+    "ayurveda",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "seed",
+  "names": [
+    {
+      "name": "Triphala",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "त्रिफला",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "त्रिफला",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "triphalā",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "திரிபலா",
+      "lang": "ta",
+      "script": "Taml",
+      "tradition": "siddha",
+      "type": "common"
+    },
+    {
+      "name": "TriphaCleanse Ultra",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Triphala",
+      "tagline": "The classical Ayurvedic \"three fruits\" formula of haritaki, bibhitaki and amalaki.",
+      "summary_short": "Triphala is a classical Ayurvedic blend of three dried fruits: haritaki, bibhitaki and amalaki. Ayurveda uses it as a gentle digestive and bowel formula and as a rasayana (rejuvenative); modern research is small and mostly early-stage.",
+      "summary_full": "Classical Ayurvedic texts define triphala as the combination of haritaki (Terminalia chebula), bibhitaki (Terminalia bellirica) and amalaki (Phyllanthus emblica). The Bhavaprakasha describes it as mildly laxative, appetising and good for the eyes, and it is widely used as a daily rasayana in Ayurvedic practice. Some practitioners also use triphala decoction as a mouth rinse.\n\nResearch is limited. A meta-analysis of small randomised trials found that triphala mouthwash reduced gum inflammation in plaque-related gingivitis about as much as chlorhexidine, while a placebo-controlled trial of guggulu with triphala found no effect on cholesterol. Because the formula is laxative, people with ongoing bowel symptoms, people who are pregnant and people taking regular medicines should seek advice before using it."
+    },
+    "hi": {
+      "title": "त्रिफला",
+      "tagline": "हरीतकी, बिभीतकी और आमलकी से बना आयुर्वेद का शास्त्रीय \"तीन फलों\" वाला योग।",
+      "summary_short": "त्रिफला तीन सूखे फलों — हरीतकी, बिभीतकी और आमलकी — का शास्त्रीय आयुर्वेदिक मिश्रण है। आयुर्वेद इसे हल्के पाचन और मल-त्याग सहायक योग तथा रसायन के रूप में उपयोग करता है; आधुनिक शोध अभी छोटा और प्रारंभिक है।",
+      "summary_full": "भावप्रकाश जैसे शास्त्रीय ग्रंथ त्रिफला को हरीतकी, बिभीतकी और आमलकी का मेल बताते हैं और इसे हल्का रेचक, रुचिकर और नेत्रों के लिए हितकर कहते हैं। कुछ वैद्य इसके काढ़े से कुल्ला भी करवाते हैं।\n\nशोध सीमित है। छोटे यादृच्छिक परीक्षणों के मेटा-विश्लेषण में त्रिफला माउथवॉश से मसूड़ों की सूजन में कमी दिखी, जबकि गुग्गुलु और त्रिफला के एक प्लेसीबो-नियंत्रित परीक्षण में कोलेस्ट्रॉल पर कोई असर नहीं मिला। गर्भावस्था, लगातार पेट की समस्या या नियमित दवाओं की स्थिति में पहले सलाह लें।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "ayurveda",
+      "translation": {
+        "en": "Triphala is the three fruits haritaki, bibhitaki and amalaki taken together; it is described as reducing kapha and pitta, mildly laxative, appetising and good for the eyes."
+      },
+      "source": "classical-bhavaprakasha",
+      "locator": "Haritakyadi varga, entry on Triphala (verse numbering varies by edition)"
+    },
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "Each of the three fruits (Haritaki, Bibhitaka and Amalaki) has its own monograph in the Ayurvedic Pharmacopoeia of India."
+          },
+          "source": "ayush-api-part1",
+          "locator": "Haritaki; Bibhitaka; Amalaki"
+        },
+        {
+          "text": {
+            "en": "WHO monograph on haritaki fruit, one of the three ingredients: describes the dried fruit and lists traditional uses, including as a laxative."
+          },
+          "source": "who-monographs-vol4",
+          "locator": "Fructus Chebulae"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "tradition": "ayurveda",
+      "body": {
+        "en": "Triphala is usually prepared as a fine powder of the three dried fruits, taken in warm water or made into a decoction, and is often used in the evening as a gentle bowel tonic. Practitioners adjust the formula and its vehicle to the person, so the same name can describe different preparations."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "triphala-c1",
+      "claim_type": "identity",
+      "tradition": "ayurveda",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Classical Ayurvedic texts define triphala as the three fruits haritaki, bibhitaki and amalaki used together as one formula."
+      },
+      "badge": "traditional_use",
+      "rationale": "Definition given in a classical Ayurvedic materia medica and reflected in official pharmacopoeia monographs for each fruit.",
+      "sources": [
+        {
+          "id": "classical-bhavaprakasha",
+          "locator": "Haritakyadi varga, entry on Triphala",
+          "supports": "supports"
+        },
+        {
+          "id": "ayush-api-part1",
+          "locator": "Haritaki; Bibhitaka; Amalaki",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "triphala-c2",
+      "claim_type": "traditional_indication",
+      "tradition": "ayurveda",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The Bhavaprakasha describes triphala as mildly laxative, appetising, good for the eyes and reducing kapha and pitta."
+      },
+      "badge": "traditional_use",
+      "rationale": "Classical Ayurvedic description, supported by the WHO monograph listing laxative use of haritaki; records tradition, not tested effect.",
+      "sources": [
+        {
+          "id": "classical-bhavaprakasha",
+          "locator": "Haritakyadi varga, entry on Triphala",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol4",
+          "locator": "Fructus Chebulae: Uses described in traditional medicine",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "triphala-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "gingivitis",
+      "approach": null,
+      "statement": {
+        "en": "In small randomised trials, triphala mouthwash reduced plaque-related gum inflammation about as well as chlorhexidine mouthwash."
+      },
+      "badge": "limited",
+      "rationale": "A meta-analysis of small randomised trials supports this, but trial size and quality were limited, so we rate it cautiously.",
+      "sources": [
+        {
+          "id": "pmid-32383334",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "triphala-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "high-cholesterol",
+      "approach": null,
+      "statement": {
+        "en": "A placebo-controlled trial found that guggulu combined with triphala did not lower cholesterol more than placebo over three months."
+      },
+      "badge": "limited",
+      "rationale": "One randomised controlled trial with a negative result; a single trial is not enough to rule out an effect.",
+      "sources": [
+        {
+          "id": "pmid-33242870",
+          "locator": "Results",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "gingivitis",
+      "relation": "studied_for",
+      "claim": "triphala-c3"
+    },
+    {
+      "to": "high-cholesterol",
+      "relation": "studied_for",
+      "claim": "triphala-c4"
+    },
+    {
+      "to": "doshas",
+      "relation": "related_concept",
+      "claim": "triphala-c2"
+    }
+  ],
+  "related": [
+    "tradition-ayurveda",
+    "doshas",
+    "panchakarma",
+    "turmeric",
+    "holy-basil"
+  ]
+}

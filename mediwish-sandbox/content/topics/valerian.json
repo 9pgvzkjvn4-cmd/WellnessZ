@@ -1,0 +1,226 @@
+{
+  "slug": "valerian",
+  "kind": "herb",
+  "canonical_name": "Valerian",
+  "scientific_name": "Valeriana officinalis L.",
+  "traditions": [
+    "western_herbal",
+    "modern"
+  ],
+  "flagship": true,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "moon",
+  "names": [
+    {
+      "name": "Valerian",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Valeriana officinalis",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "all-heal",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "garden heliotrope",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "वेलेरियन",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Valerian",
+      "tagline": "A strong-smelling European root used for centuries as a sleep aid.",
+      "summary_short": "Valerian is the root of Valeriana officinalis, a European plant used since Greek and Roman times for sleeplessness and nervous tension. Trials on sleep are inconsistent, and a major sleep-medicine guideline advises against using it for chronic insomnia. It is generally well tolerated in short-term use.",
+      "summary_full": "Valerian has a long history in European herbal medicine, where it was used for sleeplessness, nervous unrest, headache and stomach cramps. Its roots and rhizomes have a strong, distinctive smell. Today it is one of the most popular herbal sleep products, alone or mixed with hops, lemon balm or passionflower.\n\nThe research is mixed. Some reviews of small trials report that people feel they sleep better, but objective sleep measures rarely change, studies are of low quality, and a 2024 umbrella review concluded there is no reliable evidence that valerian works for insomnia. The American Academy of Sleep Medicine suggests not using it for chronic insomnia. Valerian appears safe for most adults in the short term, but it should not be combined with alcohol or sedative medicines, and its long-term safety is unknown."
+    },
+    "hi": {
+      "title": "वेलेरियन",
+      "tagline": "तेज़ गंध वाली यूरोपीय जड़, जिसका सदियों से नींद के लिए उपयोग होता रहा है।",
+      "summary_short": "वेलेरियन वेलेरियाना ऑफ़िसिनेलिस की जड़ है, एक यूरोपीय पौधा जिसका यूनानी और रोमन काल से अनिद्रा और घबराहट में उपयोग होता रहा है। नींद पर हुए परीक्षणों के नतीजे असंगत हैं, और नींद-चिकित्सा का एक प्रमुख दिशानिर्देश पुरानी अनिद्रा के लिए इसके उपयोग के विरुद्ध सलाह देता है। कम अवधि के उपयोग में यह सामान्यतः सहन हो जाती है।",
+      "summary_full": "यूरोपीय जड़ी-बूटी चिकित्सा में वेलेरियन का लंबा इतिहास है, जहाँ इसका उपयोग अनिद्रा, बेचैनी, सिरदर्द और पेट की ऐंठन में होता था। इसकी जड़ों और प्रकंदों की गंध तेज़ और विशिष्ट होती है। आज यह नींद के सबसे लोकप्रिय हर्बल उत्पादों में से है, अकेले या हॉप्स, लेमन बाम या पैशनफ़्लावर के साथ।\n\nशोध के नतीजे मिश्रित हैं। छोटे परीक्षणों की कुछ समीक्षाएँ बताती हैं कि लोगों को अपनी नींद बेहतर लगती है, पर वस्तुनिष्ठ नींद-मापों में शायद ही बदलाव होता है, अध्ययनों की गुणवत्ता कम है, और 2024 की एक अम्ब्रेला समीक्षा ने निष्कर्ष निकाला कि वेलेरियन के अनिद्रा में कारगर होने का विश्वसनीय साक्ष्य नहीं है। अमेरिकन एकेडमी ऑफ़ स्लीप मेडिसिन पुरानी अनिद्रा में इसका उपयोग न करने का सुझाव देती है। कम अवधि में अधिकांश वयस्कों के लिए वेलेरियन सुरक्षित लगती है, पर इसे शराब या नींद लाने वाली दवाओं के साथ नहीं लेना चाहिए, और इसकी दीर्घकालिक सुरक्षा अज्ञात है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO describes the official drug as the dried underground parts (rhizome, roots and stolons) of Valeriana officinalis.",
+            "hi": "WHO के अनुसार आधिकारिक औषधि वेलेरियाना ऑफ़िसिनेलिस के सूखे भूमिगत भाग (प्रकंद, जड़ें और भूस्तारी) हैं।"
+          },
+          "source": "who-monographs-vol1",
+          "locator": "Radix Valerianae"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Western herbalists traditionally give valerian as a tea, tincture or dried extract in the evening, often combined with other calming herbs. Indian valerian (tagara, Valeriana jatamansi) is a related but different species used in Ayurveda; research on European valerian should not be assumed to apply to it.",
+        "hi": "पश्चिमी हर्बल चिकित्सक परंपरागत रूप से वेलेरियन को शाम के समय चाय, टिंचर या सूखे अर्क के रूप में, अक्सर अन्य शांत करने वाली जड़ी-बूटियों के साथ, देते हैं। भारतीय वेलेरियन (तगर, Valeriana jatamansi) एक संबंधित पर अलग प्रजाति है, जिसका उपयोग आयुर्वेद में होता है; यूरोपीय वेलेरियन पर हुए शोध को उस पर लागू नहीं मानना चाहिए।"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "valerian-c1",
+      "claim_type": "traditional_indication",
+      "tradition": "western_herbal",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "European herbal tradition has used valerian root since Greek and Roman times for sleeplessness, nervous tension and stomach cramps.",
+        "hi": "यूरोपीय हर्बल परंपरा में यूनानी और रोमन काल से वेलेरियन की जड़ का उपयोग अनिद्रा, घबराहट और पेट की ऐंठन में होता रहा है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Based on the NCCIH fact sheet's account of historical use; this records tradition, not tested effect.",
+      "sources": [
+        {
+          "id": "nccih-valerian",
+          "locator": "Background",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "valerian-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "insomnia",
+      "approach": null,
+      "statement": {
+        "en": "Some people report sleeping better with valerian, but trials are inconsistent and do not show reliable benefit for insomnia.",
+        "hi": "कुछ लोग वेलेरियन से बेहतर नींद बताते हैं, पर परीक्षण असंगत हैं और अनिद्रा में भरोसेमंद लाभ नहीं दिखाते।"
+      },
+      "badge": "limited",
+      "rationale": "A 2006 meta-analysis found a possible subjective benefit with signs of publication bias; a 2024 umbrella review of 8 systematic reviews found no evidence of efficacy for insomnia, and the 2017 AASM guideline suggests not using it.",
+      "sources": [
+        {
+          "id": "pmid-17145239",
+          "locator": "Results",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-38359657",
+          "locator": "Abstract",
+          "supports": "contradicts"
+        },
+        {
+          "id": "pmid-27998379",
+          "locator": "Recommendations on valerian",
+          "supports": "contradicts"
+        },
+        {
+          "id": "nccih-valerian",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "valerian-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "anxiety",
+      "approach": null,
+      "statement": {
+        "en": "There is too little research to say whether valerian helps anxiety disorders.",
+        "hi": "यह कहने के लिए बहुत कम शोध है कि वेलेरियन चिंता विकारों में मदद करती है या नहीं।"
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane review found only one small trial and could draw no conclusions; NCCIH also reports insufficient evidence for anxiety.",
+      "sources": [
+        {
+          "id": "pmid-17054208",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-valerian",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "valerian-c4",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "sedative-medicines",
+      "approach": null,
+      "statement": {
+        "en": "Valerian should not be combined with alcohol, sleeping pills or other sedatives.",
+        "hi": "वेलेरियन को शराब, नींद की गोलियों या अन्य शामक दवाओं के साथ नहीं लेना चाहिए।"
+      },
+      "badge": "safety_alert",
+      "rationale": "NCCIH fact sheet advises against combining valerian with alcohol or sedatives because of a possible added sleep-inducing effect.",
+      "sources": [
+        {
+          "id": "nccih-valerian",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "valerian-c5",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Valerian is usually well tolerated short term, but headache, vivid dreams and very rare liver injury have been reported, and long-term safety is unknown.",
+        "hi": "कम अवधि में वेलेरियन सामान्यतः सहन हो जाती है, पर सिरदर्द, तीव्र सपने और बहुत दुर्लभ मामलों में लीवर की क्षति दर्ज हुई है, और इसकी दीर्घकालिक सुरक्षा अज्ञात है।"
+      },
+      "badge": "safety_alert",
+      "rationale": "NCCIH fact sheet summarises side effects, possible withdrawal symptoms after long use, rare liver injury (often with other herbs) and unknown safety in pregnancy.",
+      "sources": [
+        {
+          "id": "nccih-valerian",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "insomnia",
+      "relation": "studied_for",
+      "claim": "valerian-c2"
+    },
+    {
+      "to": "anxiety",
+      "relation": "studied_for",
+      "claim": "valerian-c3"
+    },
+    {
+      "to": "sedative-medicines",
+      "relation": "interacts_with",
+      "claim": "valerian-c4"
+    }
+  ],
+  "related": [
+    "insomnia",
+    "ashwagandha",
+    "tradition-western-herbal"
+  ]
+}

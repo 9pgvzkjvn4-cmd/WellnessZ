@@ -1,0 +1,216 @@
+{
+  "slug": "four-humours",
+  "kind": "concept",
+  "canonical_name": "Four humours and temperament (akhlat and mizaj)",
+  "scientific_name": null,
+  "traditions": [
+    "unani"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "draft",
+  "icon": "drop",
+  "names": [
+    {
+      "name": "Four humours",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Temperament",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "अख़लात और मिज़ाज",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "أخلاط",
+      "lang": "ar",
+      "script": "Arab",
+      "type": "classical",
+      "tradition": "unani"
+    },
+    {
+      "name": "akhlāṭ",
+      "lang": "ar",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "unani"
+    },
+    {
+      "name": "مزاج",
+      "lang": "ar",
+      "script": "Arab",
+      "type": "classical",
+      "tradition": "unani"
+    },
+    {
+      "name": "mizāj",
+      "lang": "ar",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "unani"
+    },
+    {
+      "name": "دم",
+      "lang": "ar",
+      "script": "Arab",
+      "type": "classical",
+      "tradition": "unani"
+    },
+    {
+      "name": "dam",
+      "lang": "ar",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "unani"
+    },
+    {
+      "name": "بلغم",
+      "lang": "ar",
+      "script": "Arab",
+      "type": "classical",
+      "tradition": "unani"
+    },
+    {
+      "name": "balgham",
+      "lang": "ar",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "unani"
+    },
+    {
+      "name": "صفراء",
+      "lang": "ar",
+      "script": "Arab",
+      "type": "classical",
+      "tradition": "unani"
+    },
+    {
+      "name": "ṣafrāʼ",
+      "lang": "ar",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "unani"
+    },
+    {
+      "name": "سوداء",
+      "lang": "ar",
+      "script": "Arab",
+      "type": "classical",
+      "tradition": "unani"
+    },
+    {
+      "name": "sawdāʼ",
+      "lang": "ar",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "unani"
+    },
+    {
+      "name": "χυμοί",
+      "lang": "grc",
+      "script": "Grek",
+      "type": "classical"
+    },
+    {
+      "name": "chymoi",
+      "lang": "grc",
+      "script": "Latn",
+      "type": "transliteration"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Four humours and temperament (akhlat and mizaj)",
+      "tagline": "Unani's theory of four body humours and individual temperament.",
+      "summary_short": "Unani medicine describes four humours (akhlat) — blood, phlegm, yellow bile and black bile — and each person's temperament (mizaj), defined by heat, cold, moisture and dryness. Health is understood as the right balance of humours for that person, and illness as a change in their amount or quality.",
+      "summary_full": "Humoral theory began in the Hippocratic writings, especially On the Nature of Man (around 400 BCE), was systematised by Galen, and was developed by physicians of the Islamic world, notably Ibn Sina in the Canon of Medicine. Each humour is linked to a pair of qualities: blood (dam) is hot and moist, phlegm (balgham) cold and moist, yellow bile (safra) hot and dry, and black bile (sauda) cold and dry. Mizaj, or temperament, is the overall balance of qualities in a person, an organ, a food or a medicine. Unani practitioners describe people as, for example, sanguine (damvi), phlegmatic (balghami), choleric (safravi) or melancholic (saudavi), and choose diet, regimen and medicines with complementary qualities.\n\nEuropean medicine gave up humoral theory in the nineteenth century as cell biology, pathology and microbiology developed, but it remains the working framework of Unani practice in South Asia. MediWish presents the humours as a tradition's explanatory model, not as measurable body fluids in the modern sense."
+    },
+    "hi": {
+      "title": "चार अख़लात और मिज़ाज",
+      "tagline": "यूनानी चिकित्सा का चार शारीरिक द्रवों और व्यक्तिगत मिज़ाज का सिद्धांत।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "four-humours-c1",
+      "claim_type": "identity",
+      "tradition": "unani",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Unani medicine, following Ibn Sina's Canon, describes four humours — blood, phlegm, yellow bile and black bile — each linked to a pair of qualities such as hot and moist."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Arabic medical canon (tier B), with the Hippocratic origin of the theory as context.",
+      "sources": [
+        {
+          "id": "classical-canon-of-medicine",
+          "locator": "Book 1, Fen 1 (teaching on the humours)",
+          "supports": "supports"
+        },
+        {
+          "id": "classical-hippocratic-nature-of-man",
+          "locator": "On the Nature of Man, on the four humours",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "four-humours-c2",
+      "claim_type": "identity",
+      "tradition": "unani",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Unani describes each person's temperament (mizaj) as a balance of hot, cold, moist and dry qualities and uses it to guide diet and regimen."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Arabic medical canon (tier B); the Unani research council site (tier C) is context.",
+      "sources": [
+        {
+          "id": "classical-canon-of-medicine",
+          "locator": "Book 1, Fen 1 (teaching on temperaments)",
+          "supports": "supports"
+        },
+        {
+          "id": "ayush-ccrum",
+          "locator": "Official website",
+          "supports": "context"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "tradition-unani",
+      "relation": "related_concept",
+      "claim": "four-humours-c1"
+    },
+    {
+      "to": "doshas",
+      "relation": "related_concept",
+      "claim": "four-humours-c1"
+    },
+    {
+      "to": "hijama",
+      "relation": "related_concept",
+      "claim": "four-humours-c1"
+    }
+  ],
+  "related": [
+    "tradition-unani",
+    "hijama",
+    "doshas",
+    "three-nyes-pa",
+    "black-seed"
+  ]
+}

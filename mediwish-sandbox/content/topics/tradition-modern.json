@@ -1,0 +1,142 @@
+{
+  "slug": "tradition-modern",
+  "kind": "tradition",
+  "canonical_name": "Modern evidence-based medicine",
+  "scientific_name": null,
+  "traditions": [
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "flask",
+  "names": [
+    {
+      "name": "Evidence-based medicine",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Modern medicine",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Biomedicine",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "आधुनिक चिकित्सा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "साक्ष्य-आधारित चिकित्सा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Modern evidence-based medicine",
+      "tagline": "Medicine that tests ideas in fair trials and grades how sure we can be.",
+      "summary_short": "Modern medicine builds on anatomy, physiology, chemistry, genetics and microbiology, and tests treatments in controlled studies. Evidence-based medicine combines the best available research with clinical skill and each patient's own values and circumstances.",
+      "summary_full": "Modern biomedicine grew out of the scientific revolution, with landmarks such as Vesalius's anatomy (1543), Harvey's account of the circulation of the blood (1628), germ theory in the nineteenth century and the Medical Research Council's randomised trial of streptomycin for tuberculosis (1948). The term \"evidence-based medicine\" was popularised in the early 1990s by clinical epidemiologists at McMaster University in Canada to describe the careful use of current best evidence together with clinical expertise and patient preferences.\n\nHealth and disease are explained through body structures, biochemical processes, genes, infections, environment and behaviour. Treatments are judged by fair tests: randomised controlled trials, systematic reviews that combine many trials, and systems such as GRADE that rate how certain the evidence is. Key reference works include pharmacopoeias, clinical practice guidelines and the Cochrane Library. Medicines are licensed by national regulators such as the US Food and Drug Administration, the European Medicines Agency, India's Central Drugs Standard Control Organisation and China's National Medical Products Administration, while WHO issues international guidance and the Model List of Essential Medicines. In MediWish, \"modern\" is also the label used for research claims about every other tradition."
+    },
+    "hi": {
+      "title": "आधुनिक साक्ष्य-आधारित चिकित्सा",
+      "tagline": "ऐसी चिकित्सा जो विचारों को निष्पक्ष परीक्षणों में जाँचती है और बताती है कि हम कितने आश्वस्त हो सकते हैं।",
+      "summary_short": "आधुनिक चिकित्सा शरीर-रचना, शरीर-क्रिया विज्ञान, रसायन, आनुवंशिकी और सूक्ष्मजीव विज्ञान पर आधारित है और उपचारों को नियंत्रित अध्ययनों में परखती है। साक्ष्य-आधारित चिकित्सा सबसे अच्छे उपलब्ध शोध को चिकित्सक के अनुभव और हर रोगी के अपने मूल्यों व परिस्थितियों के साथ जोड़ती है।",
+      "summary_full": "आधुनिक जैव-चिकित्सा वैज्ञानिक क्रांति से विकसित हुई। इसके प्रमुख पड़ाव हैं वेसेलियस का शरीर-रचना ग्रंथ (1543), हार्वे द्वारा रक्त-संचार का वर्णन (1628), उन्नीसवीं सदी में रोगाणु सिद्धांत, और 1948 में तपेदिक के लिए स्ट्रेप्टोमाइसिन का ब्रिटिश मेडिकल रिसर्च काउंसिल वाला यादृच्छिक परीक्षण। \"साक्ष्य-आधारित चिकित्सा\" शब्द 1990 के दशक की शुरुआत में कनाडा के मैकमास्टर विश्वविद्यालय के नैदानिक महामारी-विज्ञानियों ने लोकप्रिय किया, जिसका अर्थ है सबसे अच्छे वर्तमान साक्ष्य का चिकित्सकीय अनुभव और रोगी की पसंद के साथ सोच-समझकर उपयोग।\n\nस्वास्थ्य और रोग को शरीर की संरचना, जैव-रासायनिक प्रक्रियाओं, जीन, संक्रमण, पर्यावरण और व्यवहार के माध्यम से समझा जाता है। उपचारों को निष्पक्ष परीक्षणों से आँका जाता है: यादृच्छिक नियंत्रित परीक्षण, कई परीक्षणों को जोड़ने वाली व्यवस्थित समीक्षाएँ, और GRADE जैसी प्रणालियाँ जो साक्ष्य की निश्चितता को रेट करती हैं। प्रमुख संदर्भ स्रोतों में फ़ार्माकोपिया, नैदानिक दिशानिर्देश और कोक्रेन लाइब्रेरी शामिल हैं। दवाओं को राष्ट्रीय नियामक लाइसेंस देते हैं, जैसे अमेरिका का FDA, यूरोपीय मेडिसिन्स एजेंसी, भारत का केंद्रीय औषधि मानक नियंत्रण संगठन (CDSCO) और चीन का राष्ट्रीय चिकित्सा उत्पाद प्रशासन; विश्व स्वास्थ्य संगठन अंतरराष्ट्रीय मार्गदर्शन और आवश्यक दवाओं की आदर्श सूची जारी करता है। MediWish में \"आधुनिक\" लेबल बाकी सभी परंपराओं से जुड़े शोध-दावों के लिए भी इस्तेमाल होता है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Key texts: Pharmacopoeias (for example the Indian, US, European and Chinese pharmacopoeias); clinical practice guidelines; the Cochrane Library of systematic reviews; the CONSORT and PRISMA reporting statements; the GRADE handbook; the WHO Model List of Essential Medicines.\n\nRegulators and research councils: US Food and Drug Administration (FDA); European Medicines Agency (EMA); UK Medicines and Healthcare products Regulatory Agency (MHRA); India's Central Drugs Standard Control Organisation (CDSCO) and Indian Council of Medical Research (ICMR); China's National Medical Products Administration (NMPA); Japan's Ministry of Health, Labour and Welfare (MHLW) and Pharmaceuticals and Medical Devices Agency (PMDA); the World Health Organization."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "tradition-modern-c1",
+      "claim_type": "identity",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Evidence-based medicine rates the certainty of a body of evidence as high, moderate, low or very low, starting randomised trials higher than observational studies.",
+        "hi": "साक्ष्य-आधारित चिकित्सा किसी विषय के कुल साक्ष्य की निश्चितता को उच्च, मध्यम, निम्न या बहुत निम्न आँकती है, और यादृच्छिक परीक्षणों को अवलोकन-आधारित अध्ययनों से ऊँचे स्तर पर शुरू करती है।"
+      },
+      "badge": "strong",
+      "rationale": "Describes the GRADE method as set out in its tier A methodology papers; this is a statement about method, not a health effect.",
+      "sources": [
+        {
+          "id": "pmid-21208779",
+          "locator": "Abstract",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-18436948",
+          "locator": "Full text",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "tradition-modern-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Treatments are compared with placebo because, across many trials, placebos had little effect on objective outcomes but could influence reported symptoms such as pain and nausea.",
+        "hi": "उपचारों की तुलना प्लेसीबो से इसलिए की जाती है क्योंकि कई परीक्षणों में प्लेसीबो का वस्तुनिष्ठ परिणामों पर बहुत कम असर दिखा, पर दर्द और मतली जैसे बताए गए लक्षणों पर असर हो सकता था।"
+      },
+      "badge": "moderate",
+      "rationale": "Based on a tier A Cochrane systematic review of placebo-versus-no-treatment trials.",
+      "sources": [
+        {
+          "id": "pmid-20091554",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "grade",
+      "relation": "related_concept",
+      "claim": "tradition-modern-c1"
+    },
+    {
+      "to": "systematic-review",
+      "relation": "related_concept",
+      "claim": "tradition-modern-c1"
+    },
+    {
+      "to": "clinical-trial-basics",
+      "relation": "related_concept",
+      "claim": "tradition-modern-c2"
+    },
+    {
+      "to": "placebo",
+      "relation": "related_concept",
+      "claim": "tradition-modern-c2"
+    }
+  ],
+  "related": [
+    "clinical-trial-basics",
+    "placebo",
+    "systematic-review",
+    "grade"
+  ]
+}

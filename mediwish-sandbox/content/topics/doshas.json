@@ -1,0 +1,217 @@
+{
+  "slug": "doshas",
+  "kind": "concept",
+  "canonical_name": "Doshas (vata, pitta, kapha)",
+  "scientific_name": null,
+  "traditions": [
+    "ayurveda"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "draft",
+  "icon": "wind",
+  "names": [
+    {
+      "name": "Dosha",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "दोष",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "दोषः",
+      "lang": "sa",
+      "script": "Deva",
+      "type": "classical",
+      "tradition": "ayurveda"
+    },
+    {
+      "name": "doṣa",
+      "lang": "sa",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "ayurveda"
+    },
+    {
+      "name": "त्रिदोष",
+      "lang": "sa",
+      "script": "Deva",
+      "type": "classical",
+      "tradition": "ayurveda"
+    },
+    {
+      "name": "tridoṣa",
+      "lang": "sa",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "ayurveda"
+    },
+    {
+      "name": "वात",
+      "lang": "sa",
+      "script": "Deva",
+      "type": "classical",
+      "tradition": "ayurveda"
+    },
+    {
+      "name": "vāta",
+      "lang": "sa",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "ayurveda"
+    },
+    {
+      "name": "पित्त",
+      "lang": "sa",
+      "script": "Deva",
+      "type": "classical",
+      "tradition": "ayurveda"
+    },
+    {
+      "name": "pitta",
+      "lang": "sa",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "ayurveda"
+    },
+    {
+      "name": "कफ",
+      "lang": "sa",
+      "script": "Deva",
+      "type": "classical",
+      "tradition": "ayurveda"
+    },
+    {
+      "name": "kapha",
+      "lang": "sa",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "ayurveda"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Doshas (vata, pitta, kapha)",
+      "tagline": "Ayurveda's three functional principles of movement, transformation and structure.",
+      "summary_short": "In Ayurveda, the three doshas — vata, pitta and kapha — are functional principles that govern movement, transformation and structure in body and mind. Each person is born with a characteristic mix (prakriti), and illness is described as a disturbance of that balance.",
+      "summary_full": "Classical texts such as the Charaka Samhita and the Ashtanga Hridaya describe vata (from air and space) as the principle of movement, including breathing, circulation, nerve impulses and excretion; pitta (fire and water) as transformation, including digestion, metabolism, body heat and vision; and kapha (water and earth) as structure, lubrication and stability. Each dosha has characteristic qualities — vata, for example, is dry, light, cold and mobile — and diet, season, age, time of day and behaviour are said to increase or calm them. A person's birth constitution (prakriti) reflects their dosha mix, while their present state (vikriti) reflects any imbalance.\n\nThe doshas are explanatory concepts from Ayurvedic theory, not anatomical structures or laboratory values. Researchers working on \"Ayurgenomics\" have looked for biological differences between people classified by prakriti, with some early findings, but dosha assessment is not a validated diagnostic test in modern medicine, and online dosha quizzes are not a basis for diagnosis or choosing treatment."
+    },
+    "hi": {
+      "title": "दोष (वात, पित्त, कफ)",
+      "tagline": "आयुर्वेद के गति, रूपांतरण और संरचना के तीन क्रियात्मक सिद्धांत।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "ayurveda",
+      "original_script_text": "वायुः पित्तं कफश्चेति त्रयो दोषाः समासतः। विकृताविकृता देहं घ्नन्ति ते वर्तयन्ति च॥",
+      "transliteration": "vāyuḥ pittaṃ kaphaś ceti trayo doṣāḥ samāsataḥ | vikṛtāvikṛtā dehaṃ ghnanti te vartayanti ca ||",
+      "translation": {
+        "en": "In brief, the doshas are three: vata, pitta and kapha. When disturbed they harm the body; when in balance they sustain it.",
+        "hi": "संक्षेप में दोष तीन हैं — वात, पित्त और कफ। विकृत होने पर ये शरीर को हानि पहुँचाते हैं और सम अवस्था में इसे धारण करते हैं।"
+      },
+      "source": "classical-ashtanga-hridaya",
+      "locator": "Sutrasthana 1.6 (verse numbering varies by edition)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "doshas-c1",
+      "claim_type": "identity",
+      "tradition": "ayurveda",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Classical Ayurvedic texts describe three doshas — vata, pitta and kapha — that sustain the body when balanced and harm it when disturbed."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken directly from classical Sanskrit texts (tier B); describes the tradition's theory, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-ashtanga-hridaya",
+          "locator": "Sutrasthana 1.6",
+          "supports": "supports"
+        },
+        {
+          "id": "classical-charaka-samhita",
+          "locator": "Sutrasthana, chapter 1",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "doshas-c2",
+      "claim_type": "identity",
+      "tradition": "ayurveda",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Ayurveda describes each person as having a birth constitution (prakriti) shaped by their particular mix of the three doshas."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the Charaka Samhita (tier B classical text).",
+      "sources": [
+        {
+          "id": "classical-charaka-samhita",
+          "locator": "Vimanasthana, chapter 8 (on constitution; verse numbering varies)",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "doshas-c3",
+      "claim_type": "mechanism",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "A small 2008 study reported differences in some blood measures and gene activity between healthy people classified into contrasting prakriti types, but these early findings need confirmation."
+      },
+      "badge": "limited",
+      "rationale": "One small observational study (tier B); it has not been confirmed as a diagnostic method.",
+      "sources": [
+        {
+          "id": "pmid-18782426",
+          "locator": "Results and conclusion",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "tradition-ayurveda",
+      "relation": "related_concept",
+      "claim": "doshas-c1"
+    },
+    {
+      "to": "panchakarma",
+      "relation": "related_concept",
+      "claim": "doshas-c1"
+    },
+    {
+      "to": "three-nyes-pa",
+      "relation": "related_concept",
+      "claim": "doshas-c1"
+    },
+    {
+      "to": "four-humours",
+      "relation": "related_concept",
+      "claim": "doshas-c1"
+    }
+  ],
+  "related": [
+    "tradition-ayurveda",
+    "panchakarma",
+    "three-nyes-pa",
+    "four-humours",
+    "triphala",
+    "ashwagandha"
+  ]
+}

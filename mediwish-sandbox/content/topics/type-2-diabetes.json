@@ -1,0 +1,197 @@
+{
+  "slug": "type-2-diabetes",
+  "kind": "condition",
+  "canonical_name": "Type 2 diabetes",
+  "scientific_name": null,
+  "traditions": [
+    "modern",
+    "yoga",
+    "ayurveda"
+  ],
+  "flagship": false,
+  "serious_condition": true,
+  "status": "published",
+  "icon": "drop",
+  "names": [
+    {
+      "name": "Type 2 diabetes",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Type 2 diabetes mellitus",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Diabetes",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "मधुमेह",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "डायबिटीज़",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "प्रमेह",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "prameha",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Type 2 diabetes",
+      "tagline": "A long-term condition of high blood sugar: what lifestyle, medicines, yoga and herbs can and cannot do.",
+      "summary_short": "Type 2 diabetes is a long-term condition in which blood sugar runs too high. Lifestyle change and prescribed medicines have strong evidence; yoga shows promising effects, while herbs such as cinnamon, bitter melon and black seed lack reliable evidence.",
+      "summary_full": "In type 2 diabetes the body does not make or use insulin well, so blood sugar rises and, over years, can damage the heart, kidneys, eyes and nerves. Diagnosis and monitoring need blood tests and a clinician.\n\nGuidelines place healthy eating, physical activity, weight management and support for self-care at the centre of care, with glucose-lowering medicines added as needed. Yoga programmes have improved blood sugar measures in trials of modest quality. Many herbs and supplements are promoted for diabetes, including cinnamon, bitter melon, black seed and astragalus, but the evidence is weak or inconsistent. Products that promise to replace diabetes medicine are marketed illegally and can be harmful; tell your clinician about any supplement you take."
+    },
+    "hi": {
+      "title": "टाइप 2 मधुमेह",
+      "tagline": "उच्च रक्त शर्करा की दीर्घकालिक स्थिति: जीवनशैली, दवाएँ, योग और जड़ी-बूटियाँ क्या कर सकती हैं और क्या नहीं।",
+      "summary_short": "टाइप 2 मधुमेह में रक्त शर्करा लंबे समय तक बढ़ी रहती है। जीवनशैली में बदलाव और डॉक्टर द्वारा दी गई दवाओं के प्रमाण मज़बूत हैं; योग के परिणाम आशाजनक हैं, जबकि दालचीनी, करेला और कलौंजी जैसी जड़ी-बूटियों के विश्वसनीय प्रमाण नहीं हैं।",
+      "summary_full": "टाइप 2 मधुमेह में शरीर इंसुलिन ठीक से नहीं बनाता या उपयोग नहीं करता, जिससे वर्षों में हृदय, गुर्दे, आँखों और नसों को नुकसान हो सकता है।\n\nदिशानिर्देश स्वस्थ भोजन, शारीरिक गतिविधि और वज़न प्रबंधन को देखभाल का केंद्र मानते हैं, और ज़रूरत पड़ने पर दवाएँ जोड़ी जाती हैं। योग से परीक्षणों में रक्त शर्करा के माप सुधरे। कई जड़ी-बूटियों के प्रमाण कमज़ोर हैं। दवा की जगह लेने का दावा करने वाले उत्पाद हानिकारक हो सकते हैं; कोई भी सप्लीमेंट लें तो डॉक्टर को बताएँ।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "type-2-diabetes-c5",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "type-2-diabetes",
+      "approach": "Supplements sold for diabetes",
+      "statement": {
+        "en": "Products promising to replace diabetes medicine are marketed illegally, and swapping prescribed treatment for unproven products can be harmful."
+      },
+      "badge": "safety_alert",
+      "rationale": "Safety information from an NCCIH fact sheet, citing FDA warnings.",
+      "sources": [
+        {
+          "id": "nccih-diabetes-and-dietary-supplements-what-you-need-to-know",
+          "locator": "What do we know about the safety of dietary supplements for diabetes?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "type-2-diabetes-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "type-2-diabetes",
+      "approach": "Healthy eating, activity and weight management",
+      "statement": {
+        "en": "Guidelines place healthy eating, regular physical activity, weight management and self-management education at the core of type 2 diabetes care."
+      },
+      "badge": "strong",
+      "rationale": "American Diabetes Association Standards of Care, an annually updated evidence-graded guideline.",
+      "sources": [
+        {
+          "id": "pmid-41358898",
+          "locator": "Section 5: Facilitating Positive Health Behaviors",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "type-2-diabetes-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "type-2-diabetes",
+      "approach": "Prescribed glucose-lowering medicines",
+      "statement": {
+        "en": "Guidelines recommend glucose-lowering medicines, chosen with a clinician, to reach blood sugar goals and reduce the risk of complications."
+      },
+      "badge": "strong",
+      "rationale": "American Diabetes Association Standards of Care, an evidence-graded clinical guideline.",
+      "sources": [
+        {
+          "id": "pmid-41358900",
+          "locator": "Section 9: Pharmacologic Approaches to Glycemic Treatment",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "type-2-diabetes-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "yoga",
+      "condition": "type-2-diabetes",
+      "approach": "Yoga",
+      "statement": {
+        "en": "Yoga programmes improved HbA1c and fasting blood sugar compared with control groups, though many of the studies were of modest quality."
+      },
+      "badge": "limited",
+      "rationale": "A systematic review and meta-analysis of 23 studies; average methodological quality was low, so we rate it cautiously.",
+      "sources": [
+        {
+          "id": "pmid-28882745",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "type-2-diabetes-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "ayurveda",
+      "condition": "type-2-diabetes",
+      "approach": "Bitter melon (karela)",
+      "statement": {
+        "en": "There is not enough good evidence to show whether bitter melon (karela) helps control type 2 diabetes."
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane systematic review found too few good-quality trials to draw conclusions.",
+      "sources": [
+        {
+          "id": "pmid-22895968",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "cinnamon",
+      "relation": "related_concept"
+    },
+    {
+      "to": "black-seed",
+      "relation": "related_concept"
+    },
+    {
+      "to": "diabetes-medicines",
+      "relation": "related_concept",
+      "claim": "type-2-diabetes-c2"
+    }
+  ],
+  "related": [
+    "cinnamon",
+    "black-seed",
+    "holy-basil",
+    "astragalus",
+    "neem",
+    "hypertension",
+    "tradition-modern"
+  ]
+}

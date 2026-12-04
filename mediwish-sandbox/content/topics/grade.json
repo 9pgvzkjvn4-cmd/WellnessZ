@@ -1,0 +1,113 @@
+{
+  "slug": "grade",
+  "kind": "concept",
+  "canonical_name": "GRADE (certainty of evidence)",
+  "scientific_name": null,
+  "traditions": [
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "draft",
+  "icon": "scale",
+  "names": [
+    {
+      "name": "GRADE",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Grading of Recommendations Assessment, Development and Evaluation",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "ग्रेड (साक्ष्य की निश्चितता)",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "GRADE (certainty of evidence)",
+      "tagline": "A widely used system for rating how confident we can be in research findings.",
+      "summary_short": "GRADE (Grading of Recommendations Assessment, Development and Evaluation) rates the certainty of a body of evidence as high, moderate, low or very low. WHO, Cochrane and many guideline groups use it to make the strength of evidence transparent.",
+      "summary_full": "In GRADE, evidence from randomised trials starts as high certainty and evidence from observational studies starts as low. Certainty can be rated down for risk of bias, imprecision (wide confidence intervals or few events), inconsistency between studies, indirectness (for example, different people, treatments or outcomes from the question asked) and publication bias. It can be rated up, mainly for observational evidence, when an effect is very large, when greater exposure gives a greater effect, or when likely biases would have made the effect look smaller. GRADE rates the body of evidence for each outcome, not single studies.\n\nGRADE separates certainty of evidence from the strength of a recommendation, which also depends on the balance of benefits and harms, values, costs and feasibility. MediWish's badges are simpler than GRADE but follow the same spirit, and where a Cochrane review reports GRADE certainty, our summaries repeat it (for example, \"low-certainty evidence\")."
+    },
+    "hi": {
+      "title": "ग्रेड (साक्ष्य की निश्चितता)",
+      "tagline": "यह आँकने की व्यापक रूप से इस्तेमाल होने वाली प्रणाली कि हम शोध-निष्कर्षों पर कितना भरोसा कर सकते हैं।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "grade-c1",
+      "claim_type": "identity",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "GRADE rates certainty of evidence at four levels — high, moderate, low and very low — and starts randomised trials as high and observational studies as low."
+      },
+      "badge": "strong",
+      "rationale": "Describes the GRADE method as set out in its tier A methodology papers; a statement about method, not a health effect.",
+      "sources": [
+        {
+          "id": "pmid-21208779",
+          "locator": "Abstract",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-18436948",
+          "locator": "Full text",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "grade-c2",
+      "claim_type": "identity",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Under GRADE, certainty can be lowered for risk of bias, imprecision, inconsistency, indirectness and publication bias."
+      },
+      "badge": "strong",
+      "rationale": "Describes the GRADE method as set out in a tier A methodology paper.",
+      "sources": [
+        {
+          "id": "pmid-21208779",
+          "locator": "Abstract",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "systematic-review",
+      "relation": "related_concept",
+      "claim": "grade-c1"
+    },
+    {
+      "to": "tradition-modern",
+      "relation": "related_concept",
+      "claim": "grade-c1"
+    },
+    {
+      "to": "clinical-trial-basics",
+      "relation": "related_concept",
+      "claim": "grade-c1"
+    }
+  ],
+  "related": [
+    "systematic-review",
+    "clinical-trial-basics",
+    "tradition-modern"
+  ]
+}

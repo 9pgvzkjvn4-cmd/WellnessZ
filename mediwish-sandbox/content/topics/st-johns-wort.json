@@ -1,0 +1,285 @@
+{
+  "slug": "st-johns-wort",
+  "kind": "herb",
+  "canonical_name": "St John's wort",
+  "scientific_name": "Hypericum perforatum L.",
+  "traditions": [
+    "western_herbal",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "flower",
+  "names": [
+    {
+      "name": "St John's wort",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "St. John's wort",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Hypericum",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Klamath weed",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "सेंट जॉन्स वॉर्ट",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "transliteration"
+    },
+    {
+      "name": "贯叶连翘",
+      "lang": "zh",
+      "script": "Hans",
+      "type": "common"
+    },
+    {
+      "name": "guàn yè lián qiào",
+      "lang": "zh",
+      "script": "Latn",
+      "type": "pinyin"
+    },
+    {
+      "name": "Hypericum perforatum",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "HyperiJoy Mood",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "St John's wort",
+      "tagline": "A yellow-flowered herb with real evidence for mild to moderate depression and serious drug interactions.",
+      "summary_short": "St John's wort is one of the best-studied herbs: trials suggest standardised extracts help mild to moderate depression about as much as standard antidepressants. It also weakens many vital medicines, including birth control pills, warfarin and transplant and HIV drugs.",
+      "summary_full": "Hypericum perforatum flowers around midsummer, and its name refers to the feast of St John the Baptist. Greek, Islamic and later European herbal traditions used it for low mood and wound healing, and the oil is still applied to minor burns and cuts.\n\nA Cochrane review found that tested extracts worked better than placebo and about as well as standard antidepressants for depression, with fewer side effects; NCCIH describes the benefit as applying to mild or moderate depression over up to twelve weeks. The major concern is interactions: St John's wort speeds the breakdown of many medicines, which can make birth control, ciclosporin, warfarin, some HIV, heart and cancer drugs much less effective, and combining it with antidepressants can cause serious serotonin-related effects. Depression can be serious, so anyone affected should talk with a health professional."
+    },
+    "hi": {
+      "title": "सेंट जॉन्स वॉर्ट",
+      "tagline": "पीले फूलों वाली जड़ी-बूटी, जिसके हल्के से मध्यम अवसाद में वास्तविक प्रमाण हैं और जो कई दवाओं से गंभीर पारस्परिक क्रिया करती है।",
+      "summary_short": "सेंट जॉन्स वॉर्ट सबसे अधिक अध्ययन की गई जड़ी-बूटियों में से है: परीक्षण बताते हैं कि मानकीकृत अर्क हल्के से मध्यम अवसाद में सामान्य अवसादरोधी दवाओं जितना असर कर सकते हैं। साथ ही यह गर्भनिरोधक गोलियों, वारफेरिन, प्रत्यारोपण और HIV की दवाओं जैसी कई ज़रूरी दवाओं का असर घटा देती है।",
+      "summary_full": "यूनानी, इस्लामी और यूरोपीय जड़ी-बूटी परंपराओं में इसका उपयोग उदासी और घाव भरने के लिए होता रहा है।\n\nकोक्रेन समीक्षा के अनुसार परीक्षित अर्क प्लेसीबो से बेहतर और सामान्य अवसादरोधी दवाओं के लगभग बराबर रहे, कम दुष्प्रभावों के साथ। सबसे बड़ी चिंता दवाओं से पारस्परिक क्रिया है: यह गर्भनिरोधक, साइक्लोस्पोरिन, वारफेरिन और कुछ HIV व कैंसर दवाओं को कम प्रभावी बना सकती है, और अवसादरोधी दवाओं के साथ गंभीर सेरोटोनिन संबंधी प्रभाव पैदा कर सकती है। अवसाद गंभीर हो सकता है, इसलिए स्वास्थ्य विशेषज्ञ से बात करें।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO monograph on the dried flowering tops: supports use for mild and moderate depressive episodes and lists external use for minor cuts and burns, with cautions about sunlight sensitivity."
+          },
+          "source": "who-monographs-vol2",
+          "locator": "Herba Hyperici"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "tradition": "western_herbal",
+      "body": {
+        "en": "Western herbalists use the flowering tops as tinctures, teas or standardised extracts, and infuse the flowers in oil, which turns red, for external use. Because of interactions, many practitioners now ask about every medicine a person takes before suggesting it."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "st-johns-wort-c1",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "warfarin",
+      "approach": null,
+      "statement": {
+        "en": "St John's wort weakens many vital medicines, including birth control pills, warfarin, ciclosporin, some HIV drugs and some cancer and heart drugs."
+      },
+      "badge": "safety_alert",
+      "rationale": "An NCCIH fact sheet and a pharmacology review of its enzyme-inducing effects.",
+      "sources": [
+        {
+          "id": "nccih-st-johns-wort",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-31742659",
+          "locator": "Abstract",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "st-johns-wort-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "oral-contraceptives",
+      "approach": null,
+      "statement": {
+        "en": "Taking St John's wort with combined hormonal contraceptives may cause breakthrough bleeding and ovulation, raising concern about reduced protection against pregnancy."
+      },
+      "badge": "safety_alert",
+      "rationale": "A systematic review of pharmacokinetic and clinical studies.",
+      "sources": [
+        {
+          "id": "pmid-27444983",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-st-johns-wort",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "st-johns-wort-c3",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "antidepressants",
+      "approach": null,
+      "statement": {
+        "en": "Combining St John's wort with antidepressants or other drugs that affect serotonin may cause serious serotonin-related side effects."
+      },
+      "badge": "safety_alert",
+      "rationale": "Safety information from an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "nccih-st-johns-wort",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "st-johns-wort-c4",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "St John's wort may be unsafe in pregnancy, and breastfed infants of mothers taking it have shown colic, drowsiness and lethargy."
+      },
+      "badge": "safety_alert",
+      "rationale": "Safety information from an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "nccih-st-johns-wort",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "st-johns-wort-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "depression",
+      "approach": null,
+      "statement": {
+        "en": "Trials suggest standardised St John's wort extracts work better than placebo and about as well as standard antidepressants for mild to moderate depression."
+      },
+      "badge": "moderate",
+      "rationale": "A Cochrane systematic review of randomised trials, with an NCCIH fact sheet limiting the conclusion to mild or moderate depression over short periods.",
+      "sources": [
+        {
+          "id": "pmid-18843608",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-st-johns-wort",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol2",
+          "locator": "Herba Hyperici: Uses supported by clinical data",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "st-johns-wort-c6",
+      "claim_type": "traditional_indication",
+      "tradition": "western_herbal",
+      "condition": "depression",
+      "approach": null,
+      "statement": {
+        "en": "Greek, Islamic and later European herbal traditions used St John's wort for low mood and wound healing, and its oil for minor cuts and burns."
+      },
+      "badge": "traditional_use",
+      "rationale": "Historical uses summarised in an NCCIH fact sheet and the WHO monograph; records tradition, not a tested effect.",
+      "sources": [
+        {
+          "id": "nccih-st-johns-wort",
+          "locator": "Background",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol2",
+          "locator": "Herba Hyperici: Uses reported in pharmacopoeias and traditional systems",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "warfarin",
+      "relation": "interacts_with",
+      "claim": "st-johns-wort-c1"
+    },
+    {
+      "to": "ciclosporin",
+      "relation": "interacts_with",
+      "claim": "st-johns-wort-c1"
+    },
+    {
+      "to": "hiv-medicines",
+      "relation": "interacts_with",
+      "claim": "st-johns-wort-c1"
+    },
+    {
+      "to": "oral-contraceptives",
+      "relation": "interacts_with",
+      "claim": "st-johns-wort-c2"
+    },
+    {
+      "to": "antidepressants",
+      "relation": "interacts_with",
+      "claim": "st-johns-wort-c3"
+    },
+    {
+      "to": "depression",
+      "relation": "studied_for",
+      "claim": "st-johns-wort-c5"
+    }
+  ],
+  "related": [
+    "tradition-western-herbal",
+    "anxiety",
+    "valerian",
+    "insomnia",
+    "placebo"
+  ]
+}

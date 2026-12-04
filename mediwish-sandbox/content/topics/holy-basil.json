@@ -1,0 +1,232 @@
+{
+  "slug": "holy-basil",
+  "kind": "herb",
+  "canonical_name": "Holy basil (Tulsi)",
+  "scientific_name": "Ocimum tenuiflorum L. (syn. Ocimum sanctum L.)",
+  "traditions": [
+    "ayurveda",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "leaf",
+  "names": [
+    {
+      "name": "Holy basil",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Tulsi",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "तुलसी",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "तुलसी",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "tulasī",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "துளசி",
+      "lang": "ta",
+      "script": "Taml",
+      "tradition": "siddha",
+      "type": "common"
+    },
+    {
+      "name": "Ocimum tenuiflorum",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "Ocimum sanctum",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "TulsiPower Max",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Holy basil (Tulsi)",
+      "tagline": "A sacred household plant of India, valued in Ayurveda and in daily worship.",
+      "summary_short": "Tulsi grows in many Indian homes and is valued in Ayurveda as a warming, aromatic herb for coughs, colds and general resilience. Some human studies exist, but they are small and short, so its effects remain uncertain.",
+      "summary_full": "In Ayurveda, tulsi (Ocimum tenuiflorum) is described as pungent and bitter, and it is traditionally linked with the respiratory system and with balancing kapha and vata. It also holds deep religious meaning in Hindu households, where the plant is tended and honoured every day. The WHO monograph on the leaf lists traditional uses such as colds, fever and asthma, while noting that clinical data are only preliminary.\n\nA 2017 systematic review gathered 24 human studies that reported favourable effects on blood sugar, stress and other outcomes, but the studies were small, varied in design and often lacked strong controls. The WHO monograph advises against medicinal use during pregnancy and breastfeeding because animal data conflict. Anyone taking medicines should check with a clinician or pharmacist before using tulsi supplements."
+    },
+    "hi": {
+      "title": "तुलसी",
+      "tagline": "भारत के घरों का पवित्र पौधा, जिसे आयुर्वेद और रोज़ की पूजा दोनों में महत्व मिला है।",
+      "summary_short": "तुलसी कई भारतीय घरों में उगाई जाती है। आयुर्वेद इसे खाँसी, ज़ुकाम और शरीर की सहनशक्ति से जुड़ी, गर्म तासीर वाली सुगंधित जड़ी-बूटी मानता है। इस पर कुछ मानव अध्ययन हुए हैं, पर वे छोटे और कम अवधि के हैं, इसलिए इसके असर अभी अनिश्चित हैं।",
+      "summary_full": "आयुर्वेद में तुलसी को कटु और तिक्त बताया गया है और इसे पारंपरिक रूप से श्वसन तंत्र तथा कफ और वात के संतुलन से जोड़ा जाता है। हिंदू घरों में इसका गहरा धार्मिक महत्व भी है। WHO मोनोग्राफ इसके पारंपरिक उपयोग (जैसे ज़ुकाम, बुखार, दमा) बताता है, पर कहता है कि नैदानिक प्रमाण अभी प्रारंभिक हैं।\n\n2017 की एक व्यवस्थित समीक्षा में 24 छोटे मानव अध्ययनों के अनुकूल परिणाम मिले, लेकिन अध्ययनों की गुणवत्ता सीमित थी। WHO मोनोग्राफ गर्भावस्था और स्तनपान में इसके औषधीय उपयोग से बचने की सलाह देता है। कोई दवा ले रहे हों तो पहले डॉक्टर या फ़ार्मासिस्ट से पूछें।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO monograph on the fresh or dried leaf: lists traditional uses (colds, fever, asthma and others) and states that clinical support is preliminary."
+          },
+          "source": "who-monographs-vol2",
+          "locator": "Folium Ocimi Sancti"
+        },
+        {
+          "text": {
+            "en": "Tulasi has an official monograph in the Ayurvedic Pharmacopoeia of India that sets identity and quality standards."
+          },
+          "source": "ayush-api-part1",
+          "locator": "Tulasi"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "tradition": "ayurveda",
+      "body": {
+        "en": "In Ayurvedic households tulsi is often taken as a fresh leaf or a warm infusion, sometimes with ginger, black pepper or honey, during seasons of coughs and colds. Many families keep a tulsi plant for worship, so its use is as much cultural and devotional as medical."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "holy-basil-c4",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The WHO monograph advises against medicinal tulsi leaf preparations during pregnancy and breastfeeding because animal studies give conflicting results."
+      },
+      "badge": "safety_alert",
+      "rationale": "Contraindication stated in an official WHO monograph.",
+      "sources": [
+        {
+          "id": "who-monographs-vol2",
+          "locator": "Folium Ocimi Sancti: Contraindications",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "holy-basil-c1",
+      "claim_type": "traditional_indication",
+      "tradition": "ayurveda",
+      "condition": "common-cold",
+      "approach": null,
+      "statement": {
+        "en": "Classical Ayurvedic texts describe tulsi as pungent and warming, and associate it with easing cough and breathing complaints."
+      },
+      "badge": "traditional_use",
+      "rationale": "Based on a classical Ayurvedic materia medica and the uses listed in the WHO monograph; this records tradition, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-bhavaprakasha",
+          "locator": "Entry on Tulasi (verse numbering varies by edition)",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol2",
+          "locator": "Folium Ocimi Sancti: Medicinal uses",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "holy-basil-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "type-2-diabetes",
+      "approach": null,
+      "statement": {
+        "en": "Small human studies report better blood sugar measures with tulsi, but the trials are few, short and of mixed quality."
+      },
+      "badge": "limited",
+      "rationale": "A systematic review of small human studies found favourable results, but study quality was low; the WHO monograph calls clinical data preliminary.",
+      "sources": [
+        {
+          "id": "pmid-28400848",
+          "locator": "Results: metabolic outcomes",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol2",
+          "locator": "Folium Ocimi Sancti: Uses supported by clinical data",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "holy-basil-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "anxiety",
+      "approach": null,
+      "statement": {
+        "en": "A few small trials suggest tulsi may ease everyday stress and anxiety symptoms, but no large, well-controlled trials have confirmed this."
+      },
+      "badge": "limited",
+      "rationale": "Evidence comes from a systematic review of small, mostly short human studies with methodological weaknesses.",
+      "sources": [
+        {
+          "id": "pmid-28400848",
+          "locator": "Results: neurocognitive and stress outcomes",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "common-cold",
+      "relation": "treats_traditionally",
+      "claim": "holy-basil-c1"
+    },
+    {
+      "to": "type-2-diabetes",
+      "relation": "studied_for",
+      "claim": "holy-basil-c2"
+    },
+    {
+      "to": "anxiety",
+      "relation": "studied_for",
+      "claim": "holy-basil-c3"
+    },
+    {
+      "to": "tradition-ayurveda",
+      "relation": "related_concept"
+    }
+  ],
+  "related": [
+    "tradition-ayurveda",
+    "ashwagandha",
+    "ginger",
+    "turmeric",
+    "doshas",
+    "common-cold"
+  ]
+}

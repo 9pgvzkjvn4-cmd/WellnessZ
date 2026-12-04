@@ -1,0 +1,194 @@
+{
+  "slug": "cupping",
+  "kind": "practice",
+  "canonical_name": "Cupping therapy",
+  "scientific_name": null,
+  "traditions": [
+    "tcm",
+    "unani",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "cup",
+  "names": [
+    {
+      "name": "Cupping",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "कपिंग",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "拔罐",
+      "lang": "zh",
+      "script": "Hans",
+      "type": "classical",
+      "tradition": "tcm"
+    },
+    {
+      "name": "báguàn",
+      "lang": "zh",
+      "script": "Latn",
+      "type": "pinyin",
+      "tradition": "tcm"
+    },
+    {
+      "name": "حجامة",
+      "lang": "ar",
+      "script": "Arab",
+      "type": "classical",
+      "tradition": "unani"
+    },
+    {
+      "name": "ḥijāma",
+      "lang": "ar",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "unani"
+    },
+    {
+      "name": "부항",
+      "lang": "ko",
+      "script": "Kore",
+      "type": "common"
+    },
+    {
+      "name": "buhang",
+      "lang": "ko",
+      "script": "Latn",
+      "type": "transliteration"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Cupping therapy",
+      "tagline": "Suction cups on the skin — used in Chinese, Middle Eastern and other traditions.",
+      "summary_short": "Cupping creates suction on the skin with glass, bamboo, ceramic or plastic cups, using heat or a pump. In dry cupping the skin is not broken; in wet cupping (hijama) small cuts let blood flow into the cup. Research suggests it may help some kinds of pain, but most studies are small and low quality.",
+      "summary_full": "Cupping has a long history in Chinese medicine (ba guan), in Greco-Arabic and Islamic medicine (hijama) and in folk medicine in Europe and elsewhere. In TCM it is described as moving qi and blood and dispelling \"cold\" or \"damp\" from the channels; in Unani, wet cupping is a regimental therapy said to draw out excess humours. Variations include fire cupping, moving (sliding) cupping and flash cupping. Cupping leaves round marks that look like bruises; NCCIH advises telling health care providers about them so they are not mistaken for signs of abuse.\n\nSystematic reviews of cupping for neck pain and chronic back pain report less pain compared with no treatment or usual care, but the trials are mostly small, unblinded and at high risk of bias, so firm conclusions cannot be drawn. Side effects can include persistent skin discolouration, scars, burns and infections, and cupping can worsen eczema or psoriasis; rare serious events have been reported. Equipment that touches blood must be single-use or properly sterilised."
+    },
+    "hi": {
+      "title": "कपिंग चिकित्सा",
+      "tagline": "त्वचा पर सक्शन कप — चीनी, मध्य-पूर्वी और अन्य परंपराओं में प्रयुक्त।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "cupping-c1",
+      "claim_type": "identity",
+      "tradition": "tcm",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Cupping is a traditional practice in several parts of the world, including China and the Middle East."
+      },
+      "badge": "traditional_use",
+      "rationale": "Described in an NCCIH fact sheet (tier C).",
+      "sources": [
+        {
+          "id": "nccih-cupping",
+          "locator": "Overview",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "cupping-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Reviews of small trials suggest cupping may reduce neck pain, but the low quality of the studies means the effect is uncertain."
+      },
+      "badge": "limited",
+      "rationale": "A tier A systematic review of 18 trials found benefits but judged the evidence low quality; NCCIH (tier C) agrees the research is mostly low quality.",
+      "sources": [
+        {
+          "id": "pmid-30397006",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-cupping",
+          "locator": "Bottom Line",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "cupping-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": null,
+      "statement": {
+        "en": "A review of trials in chronic back pain reported lower pain scores with cupping, but treatment methods varied and the evidence is preliminary."
+      },
+      "badge": "limited",
+      "rationale": "One tier A systematic review of 16 studies with unstandardised protocols.",
+      "sources": [
+        {
+          "id": "pmid-30462793",
+          "locator": "Results and conclusion",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "cupping-c4",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Cupping can cause persistent skin discolouration, scars, burns and infections, and may worsen eczema or psoriasis."
+      },
+      "badge": "safety_alert",
+      "rationale": "Listed in an NCCIH fact sheet (tier C) on cupping safety.",
+      "sources": [
+        {
+          "id": "nccih-cupping",
+          "locator": "Safety",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "low-back-pain",
+      "relation": "studied_for",
+      "claim": "cupping-c3"
+    },
+    {
+      "to": "hijama",
+      "relation": "related_concept",
+      "claim": "cupping-c1"
+    },
+    {
+      "to": "acupuncture",
+      "relation": "related_concept",
+      "claim": "cupping-c1"
+    },
+    {
+      "to": "qi-and-yin-yang",
+      "relation": "related_concept",
+      "claim": "cupping-c1"
+    }
+  ],
+  "related": [
+    "hijama",
+    "acupuncture",
+    "low-back-pain",
+    "tradition-tcm",
+    "tradition-unani"
+  ]
+}

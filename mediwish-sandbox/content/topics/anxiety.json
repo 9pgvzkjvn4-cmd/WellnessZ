@@ -1,0 +1,237 @@
+{
+  "slug": "anxiety",
+  "kind": "condition",
+  "canonical_name": "Anxiety",
+  "scientific_name": null,
+  "traditions": [
+    "modern",
+    "yoga",
+    "ayurveda",
+    "indigenous"
+  ],
+  "flagship": false,
+  "serious_condition": true,
+  "status": "published",
+  "icon": "brain",
+  "names": [
+    {
+      "name": "Anxiety",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Anxiety disorders",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Generalised anxiety disorder",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Generalized anxiety disorder",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "चिंता",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "चिंता विकार",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Anxiety",
+      "tagline": "Common, distressing and treatable: how talking therapy, medicines, mind-body practices and herbs compare.",
+      "summary_short": "Anxiety disorders are common and treatable. Cognitive behavioural therapy and several medicines have the strongest evidence; meditation, yoga and some herbs have been studied with smaller or less certain results.",
+      "summary_full": "Everyone feels anxious at times, but anxiety disorders involve worry, fear or panic that is persistent, hard to control and gets in the way of daily life. A health professional can assess symptoms, look for other causes and discuss options.\n\nCognitive behavioural therapy (CBT) and several classes of medicines have the most robust evidence from randomised trials. Meditation programmes show small to moderate benefits, and yoga helps mainly people with raised anxiety rather than diagnosed disorders. Among herbs, kava and ashwagandha have shown effects in small trials, but kava has been linked to rare, serious liver injury. If anxiety is severe, or comes with thoughts of self-harm, seek urgent help."
+    },
+    "hi": {
+      "title": "चिंता (एंग्ज़ायटी)",
+      "tagline": "आम, कष्टदायक पर उपचार-योग्य: बातचीत चिकित्सा, दवाएँ, मन-शरीर अभ्यास और जड़ी-बूटियाँ कैसे तुलना में आती हैं।",
+      "summary_short": "चिंता विकार आम हैं और इनका उपचार संभव है। संज्ञानात्मक व्यवहार चिकित्सा (CBT) और कई दवाओं के प्रमाण सबसे मज़बूत हैं; ध्यान, योग और कुछ जड़ी-बूटियों पर हुए अध्ययनों के परिणाम छोटे या कम निश्चित हैं।",
+      "summary_full": "कभी-कभी चिंता होना सामान्य है, पर चिंता विकार में डर या बेचैनी लगातार बनी रहती है और रोज़मर्रा के जीवन में बाधा डालती है। स्वास्थ्य विशेषज्ञ लक्षणों का आकलन कर विकल्पों पर बात कर सकते हैं।\n\nCBT और कई दवाओं के पक्ष में यादृच्छिक परीक्षणों के ठोस प्रमाण हैं। ध्यान कार्यक्रम छोटे से मध्यम लाभ दिखाते हैं, और योग मुख्यतः बढ़ी हुई चिंता वाले लोगों में मदद करता है। कावा को दुर्लभ पर गंभीर लीवर क्षति से जोड़ा गया है। चिंता बहुत गंभीर हो या आत्म-हानि के विचार आएँ तो तुरंत सहायता लें।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "anxiety-c7",
+      "claim_type": "safety",
+      "tradition": "indigenous",
+      "condition": "liver-injury",
+      "approach": "Kava",
+      "statement": {
+        "en": "Kava products have been linked to rare but serious, sometimes fatal, liver injury and should not be combined with alcohol or sedatives."
+      },
+      "badge": "safety_alert",
+      "rationale": "Safety information from an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "nccih-kava",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "anxiety-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "anxiety",
+      "approach": "Cognitive behavioural therapy (CBT)",
+      "statement": {
+        "en": "Cognitive behavioural therapy (CBT) helps adults with anxiety disorders, according to meta-analyses of placebo-controlled randomised trials."
+      },
+      "badge": "strong",
+      "rationale": "Meta-analysis of randomised placebo-controlled trials (tier A systematic review).",
+      "sources": [
+        {
+          "id": "pmid-18363421",
+          "locator": "Conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "anxiety-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "anxiety",
+      "approach": "Prescribed medicines (e.g. SSRIs, SNRIs)",
+      "statement": {
+        "en": "Several prescribed medicines, including some SSRI and SNRI antidepressants, work better than placebo for generalised anxiety disorder."
+      },
+      "badge": "strong",
+      "rationale": "A large systematic review and network meta-analysis of randomised trials.",
+      "sources": [
+        {
+          "id": "pmid-30712879",
+          "locator": "Interpretation",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "anxiety-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "yoga",
+      "condition": "anxiety",
+      "approach": "Meditation",
+      "approach_topic": "meditation",
+      "statement": {
+        "en": "Meditation programmes lead to small to moderate reductions in anxiety in adults, according to a systematic review of randomised trials."
+      },
+      "badge": "moderate",
+      "rationale": "Systematic review and meta-analysis of randomised trials with active controls.",
+      "sources": [
+        {
+          "id": "pmid-24395196",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "anxiety-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "yoga",
+      "condition": "anxiety",
+      "approach": "Yoga",
+      "statement": {
+        "en": "Yoga may reduce anxiety in people with raised anxiety levels, but results for diagnosed anxiety disorders are inconclusive."
+      },
+      "badge": "limited",
+      "rationale": "A systematic review of randomised trials found benefits only outside diagnosed disorders, so we rate it cautiously.",
+      "sources": [
+        {
+          "id": "pmid-29697885",
+          "locator": "Conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "anxiety-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "ayurveda",
+      "condition": "anxiety",
+      "approach": "Ashwagandha",
+      "approach_topic": "ashwagandha",
+      "statement": {
+        "en": "Small placebo-controlled trials suggest ashwagandha may reduce anxiety and stress, but the certainty of this evidence is low."
+      },
+      "badge": "limited",
+      "rationale": "A meta-analysis of randomised trials rated certainty of evidence as low with high heterogeneity.",
+      "sources": [
+        {
+          "id": "pmid-36017529",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "anxiety-c6",
+      "claim_type": "clinical_effect",
+      "tradition": "indigenous",
+      "condition": "anxiety",
+      "approach": "Kava",
+      "statement": {
+        "en": "Kava extract, from a Pacific Island ceremonial plant, reduced anxiety symptoms more than placebo in short-term trials."
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane systematic review of short trials; long-term safety is uncertain, so we rate it cautiously.",
+      "sources": [
+        {
+          "id": "pmid-12535473",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-anxiety-and-complementary-health-approaches",
+          "locator": "Kava",
+          "supports": "context"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "meditation",
+      "relation": "related_concept",
+      "claim": "anxiety-c3"
+    },
+    {
+      "to": "ashwagandha",
+      "relation": "related_concept",
+      "claim": "anxiety-c5"
+    },
+    {
+      "to": "liver-injury",
+      "relation": "related_concept",
+      "claim": "anxiety-c7"
+    }
+  ],
+  "related": [
+    "meditation",
+    "ashwagandha",
+    "insomnia",
+    "valerian",
+    "holy-basil",
+    "st-johns-wort",
+    "placebo"
+  ]
+}

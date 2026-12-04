@@ -1,0 +1,226 @@
+{
+  "slug": "echinacea",
+  "kind": "herb",
+  "canonical_name": "Echinacea",
+  "scientific_name": "Echinacea purpurea (L.) Moench; Echinacea angustifolia DC.; Echinacea pallida (Nutt.) Nutt.",
+  "traditions": [
+    "indigenous",
+    "western_herbal",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "flower",
+  "names": [
+    {
+      "name": "Echinacea",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Purple coneflower",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Coneflower",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "इकिनेशिया",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "transliteration"
+    },
+    {
+      "name": "Echinacea purpurea",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "Echinacea angustifolia",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "Echinacea pallida",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "EchinaGuard Cold Defense",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Echinacea",
+      "tagline": "A North American coneflower, first used by Native American peoples and now a popular cold remedy.",
+      "summary_short": "Echinacea was used medicinally by Native American peoples and later taken up by Western herbal practice for colds and infections. Research suggests it may slightly lower the chance of catching a cold, but it has not been shown to shorten colds.",
+      "summary_full": "Several echinacea species grow wild east of the Rocky Mountains. Native American peoples used the plants for respiratory infections, tooth pain and snakebite, and nineteenth-century North American and European herbal practitioners adopted them. Today echinacea is mainly sold for the common cold.\n\nA Cochrane review of many trials found that echinacea products did not clearly help people who already had a cold, while prevention trials showed small, mostly non-significant trends towards fewer colds. Products vary greatly in species, plant part and preparation, which makes results hard to compare. Allergic reactions can occur and may be severe, and some children in a trial developed rashes."
+    },
+    "hi": {
+      "title": "इकिनेशिया",
+      "tagline": "उत्तरी अमेरिका का फूल, जिसका उपयोग सबसे पहले मूल अमेरिकी समुदायों ने किया और जो अब ज़ुकाम के लिए लोकप्रिय है।",
+      "summary_short": "मूल अमेरिकी समुदाय इकिनेशिया का औषधीय उपयोग करते थे, और बाद में पश्चिमी जड़ी-बूटी परंपरा ने इसे ज़ुकाम और संक्रमण के लिए अपनाया। शोध के अनुसार यह ज़ुकाम होने की संभावना थोड़ी घटा सकता है, पर ज़ुकाम की अवधि कम करना सिद्ध नहीं हुआ है।",
+      "summary_full": "मूल अमेरिकी लोग इसे साँस के संक्रमण, दाँत दर्द और साँप के काटने में प्रयोग करते थे, और बाद में उत्तर अमेरिकी व यूरोपीय जड़ी-बूटी चिकित्सकों ने इसे अपनाया।\n\nकोक्रेन समीक्षा में ज़ुकाम हो जाने के बाद इसका स्पष्ट लाभ नहीं मिला, जबकि रोकथाम के परीक्षणों में हल्का सकारात्मक रुझान दिखा। एलर्जी की प्रतिक्रिया हो सकती है और वह गंभीर भी हो सकती है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO monograph on the aerial parts of Echinacea purpurea: lists oral use as supportive care in colds and respiratory infections and external use for wounds."
+          },
+          "source": "who-monographs-vol1",
+          "locator": "Herba Echinaceae Purpureae"
+        },
+        {
+          "text": {
+            "en": "WHO monograph on the roots of Echinacea angustifolia and E. pallida."
+          },
+          "source": "who-monographs-vol1",
+          "locator": "Radix Echinaceae"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "echinacea-c4",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Allergic reactions to echinacea can occur and may be severe; it belongs to the same plant family as daisies and ragweed."
+      },
+      "badge": "safety_alert",
+      "rationale": "Safety information from an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "nccih-echinacea",
+          "locator": "Background; What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "echinacea-c5",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Some children in an echinacea trial developed rashes, so a child's health care provider should be consulted before giving it."
+      },
+      "badge": "safety_alert",
+      "rationale": "Safety information from an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "nccih-echinacea",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "echinacea-c1",
+      "claim_type": "traditional_indication",
+      "tradition": "indigenous",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Native American peoples used echinacea plants medicinally for respiratory infections, tooth pain and snakebite."
+      },
+      "badge": "traditional_use",
+      "rationale": "Historical use summarised in an NCCIH fact sheet; records tradition, not a tested effect.",
+      "sources": [
+        {
+          "id": "nccih-echinacea",
+          "locator": "Background",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "echinacea-c2",
+      "claim_type": "traditional_indication",
+      "tradition": "western_herbal",
+      "condition": "common-cold",
+      "approach": null,
+      "statement": {
+        "en": "Western herbal practice adopted echinacea as supportive care for colds and respiratory infections and applied it to minor wounds."
+      },
+      "badge": "traditional_use",
+      "rationale": "Uses described in the WHO monograph and an NCCIH fact sheet; records use, not a tested effect.",
+      "sources": [
+        {
+          "id": "who-monographs-vol1",
+          "locator": "Herba Echinaceae Purpureae: Medicinal uses",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-echinacea",
+          "locator": "Background",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "echinacea-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "common-cold",
+      "approach": null,
+      "statement": {
+        "en": "Echinacea may slightly lower the chance of catching a cold, but trials have not shown that it shortens or eases colds once they start."
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane systematic review found no clear treatment benefit and only weak prevention trends; NCCIH agrees.",
+      "sources": [
+        {
+          "id": "pmid-24554461",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-echinacea",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "common-cold",
+      "relation": "studied_for",
+      "claim": "echinacea-c3"
+    },
+    {
+      "to": "common-cold",
+      "relation": "treats_traditionally",
+      "claim": "echinacea-c2"
+    }
+  ],
+  "related": [
+    "common-cold",
+    "garlic",
+    "ginger",
+    "tradition-western-herbal",
+    "placebo"
+  ]
+}

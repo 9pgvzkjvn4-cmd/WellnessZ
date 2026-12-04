@@ -1,0 +1,16 @@
+# docker compose up -d   then open http://localhost:8080/
+services:
+  mediwish:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - mediwish-data:/data
+    restart: unless-stopped
+volumes:
+  mediwish-data:

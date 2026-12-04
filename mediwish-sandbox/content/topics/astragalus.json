@@ -1,0 +1,231 @@
+{
+  "slug": "astragalus",
+  "kind": "herb",
+  "canonical_name": "Astragalus (Huang qi)",
+  "scientific_name": "Astragalus membranaceus (Fisch.) Bunge; Astragalus mongholicus Bunge",
+  "traditions": [
+    "tcm",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "root",
+  "names": [
+    {
+      "name": "Astragalus",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Milk vetch",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Huang qi",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "एस्ट्रागैलस",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "transliteration"
+    },
+    {
+      "name": "黄芪",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "黃耆",
+      "lang": "zh",
+      "script": "Hant",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "huáng qí",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    },
+    {
+      "name": "Astragalus membranaceus",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "Astragalus mongholicus",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "AstraVital Qi Plus",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Astragalus (Huang qi)",
+      "tagline": "A yellow root that Chinese medicine has used for centuries as a qi tonic.",
+      "summary_short": "Astragalus root, huang qi, is a classic tonic herb of Chinese medicine, usually given within multi-herb formulas. Modern studies cover many conditions, but they are mostly small and of low quality, so its benefits are uncertain.",
+      "summary_full": "In Chinese medicine, huang qi is regarded as a tonic that strengthens qi and the body's defences, and it appears in the early materia medica Shennong Bencao Jing. It is rarely used alone; formulas combine it with other herbs according to the practitioner's pattern diagnosis.\n\nReviews have looked at astragalus added to diabetes medicine, in kidney disease and for immune measures, and some report favourable results, but most included studies were small, of low quality and at risk of bias. Astragalus might worsen autoimmune disease and could interact with medicines that suppress the immune system. Little is known about safety in pregnancy, and some animal studies raise concerns."
+    },
+    "hi": {
+      "title": "एस्ट्रागैलस (हुआंग ची)",
+      "tagline": "पीली जड़, जिसे चीनी चिकित्सा सदियों से ची-बलवर्धक के रूप में प्रयोग करती है।",
+      "summary_short": "एस्ट्रागैलस की जड़, हुआंग ची, चीनी चिकित्सा की एक प्रमुख बलवर्धक जड़ी-बूटी है, जो प्रायः कई जड़ी-बूटियों के योग में दी जाती है। आधुनिक अध्ययन कई स्थितियों पर हुए हैं, पर वे अधिकतर छोटे और कम गुणवत्ता के हैं, इसलिए लाभ अनिश्चित हैं।",
+      "summary_full": "चीनी चिकित्सा हुआंग ची को ची और शरीर की रक्षा-शक्ति बढ़ाने वाला मानती है, और यह प्राचीन ग्रंथ शेननोंग बेनचाओ जिंग में दर्ज है।\n\nमधुमेह की दवा के साथ, गुर्दा रोग और प्रतिरक्षा पर इसके अध्ययन हुए हैं, पर अधिकांश छोटे और पक्षपात के जोखिम वाले थे। यह ऑटोइम्यून रोग को बढ़ा सकता है और प्रतिरक्षा दबाने वाली दवाओं से पारस्परिक क्रिया कर सकता है। गर्भावस्था में सुरक्षा के बारे में बहुत कम जानकारी है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO monograph on the dried root of Astragalus membranaceus and A. mongholicus: describes identity, quality and traditional uses."
+          },
+          "source": "who-monographs-vol1",
+          "locator": "Radix Astragali"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "tradition": "tcm",
+      "body": {
+        "en": "Huang qi is usually decocted with other herbs, for example in formulas that pair it with dang gui or with herbs for the lungs and spleen. Practitioners may use it raw or honey-fried, and choose it for patterns they describe as qi deficiency rather than for a named disease."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "astragalus-c3",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "immunosuppressants",
+      "approach": null,
+      "statement": {
+        "en": "Astragalus might worsen autoimmune diseases and may interact with medicines that suppress the immune system."
+      },
+      "badge": "safety_alert",
+      "rationale": "Safety information from an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "nccih-astragalus",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "astragalus-c4",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Little is known about astragalus in pregnancy or breastfeeding, and some animal research suggests possible harm to the fetus."
+      },
+      "badge": "safety_alert",
+      "rationale": "Safety information from an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "nccih-astragalus",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "astragalus-c1",
+      "claim_type": "traditional_indication",
+      "tradition": "tcm",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Chinese medicine has used huang qi root for centuries, usually in multi-herb formulas, as a tonic to strengthen qi and resistance to illness."
+      },
+      "badge": "traditional_use",
+      "rationale": "Classical Chinese materia medica and an NCCIH fact sheet; records tradition, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-shennong-bencao-jing",
+          "locator": "Entry on huang qi",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-astragalus",
+          "locator": "Background",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "astragalus-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "type-2-diabetes",
+      "approach": null,
+      "statement": {
+        "en": "Reviews of mostly low-quality trials suggest astragalus added to standard diabetes medicine may improve blood sugar, but the evidence is not reliable yet."
+      },
+      "badge": "limited",
+      "rationale": "A systematic review and meta-analysis judged the certainty of evidence low with high risk of bias; NCCIH agrees.",
+      "sources": [
+        {
+          "id": "pmid-37433206",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-astragalus",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "type-2-diabetes",
+      "relation": "studied_for",
+      "claim": "astragalus-c2"
+    },
+    {
+      "to": "immunosuppressants",
+      "relation": "interacts_with",
+      "claim": "astragalus-c3"
+    },
+    {
+      "to": "tradition-tcm",
+      "relation": "same_as_in_tradition",
+      "claim": "astragalus-c1"
+    },
+    {
+      "to": "qi-and-yin-yang",
+      "relation": "related_concept",
+      "claim": "astragalus-c1"
+    }
+  ],
+  "related": [
+    "tradition-tcm",
+    "qi-and-yin-yang",
+    "ginseng",
+    "licorice",
+    "ephedra"
+  ]
+}

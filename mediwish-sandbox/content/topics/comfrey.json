@@ -1,0 +1,230 @@
+{
+  "slug": "comfrey",
+  "kind": "herb",
+  "canonical_name": "Comfrey",
+  "scientific_name": "Symphytum officinale L.",
+  "traditions": [
+    "western_herbal",
+    "modern"
+  ],
+  "flagship": true,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "leaf",
+  "names": [
+    {
+      "name": "Comfrey",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Symphytum officinale",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "knitbone",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "common comfrey",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "कॉम्फ्रे",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Comfrey",
+      "tagline": "The old 'knitbone' herb: possibly useful on the skin, dangerous to swallow.",
+      "summary_short": "Comfrey is a European plant whose root and leaves were traditionally applied to sprains, bruises and broken bones. Taken by mouth it can cause serious liver damage, and in 2001 the US FDA advised removing oral comfrey supplements from sale. Creams made from the root have shown benefit for back pain and sprains in a few industry-funded trials.",
+      "summary_full": "Comfrey's folk name 'knitbone' reflects its long use in European herbal medicine as a poultice or ointment over sprains, bruises and fractures. The plant also contains pyrrolizidine alkaloids, which can block small veins in the liver and cause severe, sometimes fatal, liver disease when taken by mouth. For this reason the US FDA asked supplement makers in 2001 to stop selling comfrey products for internal use.\n\nOn the skin the picture is different. A few randomised trials, mostly run by one manufacturer, found that a comfrey root ointment reduced pain from acute back pain and ankle sprains, and a Cochrane review of herbal medicines for low back pain included comfrey with evidence of moderate quality at best. The European Medicines Agency accepts short-term use of comfrey root ointments on intact skin for minor sprains and bruises on the basis of traditional use."
+    },
+    "hi": {
+      "title": "कॉम्फ्रे",
+      "tagline": "पुरानी 'नाइटबोन' जड़ी-बूटी: त्वचा पर शायद उपयोगी, निगलने पर खतरनाक।",
+      "summary_short": "कॉम्फ्रे एक यूरोपीय पौधा है, जिसकी जड़ और पत्तियाँ परंपरागत रूप से मोच, चोट के नीले निशान और टूटी हड्डियों पर लगाई जाती थीं। मुँह से लेने पर यह लीवर को गंभीर क्षति पहुँचा सकता है, और 2001 में अमेरिकी FDA ने मुँह से लिए जाने वाले कॉम्फ्रे सप्लीमेंट्स को बाज़ार से हटाने की सलाह दी। जड़ से बनी क्रीम ने कुछ, उद्योग द्वारा प्रायोजित, परीक्षणों में कमर दर्द और मोच में लाभ दिखाया है।",
+      "summary_full": "कॉम्फ्रे का लोक-नाम 'नाइटबोन' (हड्डी जोड़ने वाली) यूरोपीय हर्बल चिकित्सा में इसके लंबे उपयोग को दर्शाता है, जहाँ इसे मोच, चोट और अस्थि-भंग पर लेप या मलहम के रूप में लगाया जाता था। इस पौधे में पाइरोलिज़िडीन एल्कलॉइड भी होते हैं, जो मुँह से लेने पर लीवर की छोटी शिराओं को अवरुद्ध कर गंभीर, कभी-कभी घातक, लीवर रोग पैदा कर सकते हैं। इसी कारण अमेरिकी FDA ने 2001 में सप्लीमेंट निर्माताओं से आंतरिक उपयोग वाले कॉम्फ्रे उत्पाद बेचना बंद करने को कहा।\n\nत्वचा पर लगाने की स्थिति अलग है। कुछ यादृच्छिक परीक्षणों में, जिनमें से अधिकांश एक ही निर्माता ने करवाए, कॉम्फ्रे जड़ के मलहम से तीव्र कमर दर्द और टखने की मोच के दर्द में कमी पाई गई, और कमर दर्द की हर्बल औषधियों पर एक कोक्रेन समीक्षा में कॉम्फ्रे के लिए साक्ष्य अधिक से अधिक मध्यम गुणवत्ता का माना गया। यूरोपियन मेडिसिन्स एजेंसी पारंपरिक उपयोग के आधार पर मामूली मोच और चोट के लिए अक्षत (बिना कटी-फटी) त्वचा पर कम अवधि के लिए कॉम्फ्रे जड़ के मलहम को स्वीकार करती है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "The EU herbal monograph covers comfrey root preparations in creams or ointments for the skin only, accepted on the basis of traditional use for minor sprains and bruises in adults.",
+            "hi": "यूरोपीय संघ का हर्बल मोनोग्राफ़ केवल त्वचा पर लगाने वाली क्रीम या मलहम में कॉम्फ्रे जड़ की तैयारियों को शामिल करता है, जिन्हें वयस्कों में मामूली मोच और चोट के लिए पारंपरिक उपयोग के आधार पर स्वीकार किया गया है।"
+          },
+          "source": "other-ema-symphyti-radix",
+          "locator": "Summary for the public: medicinal uses"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Historically, herbalists applied mashed comfrey root or leaves as a poultice and some also prescribed it as a tea. Modern herbal practice in many countries restricts comfrey to external use on unbroken skin for short periods, and some products are processed to reduce pyrrolizidine alkaloid content.",
+        "hi": "ऐतिहासिक रूप से हर्बल चिकित्सक कॉम्फ्रे की कुचली हुई जड़ या पत्तियों का लेप लगाते थे और कुछ इसे चाय के रूप में भी देते थे। आज कई देशों में आधुनिक हर्बल प्रथा कॉम्फ्रे को कम अवधि के लिए बिना कटी-फटी त्वचा पर बाहरी उपयोग तक सीमित रखती है, और कुछ उत्पादों को पाइरोलिज़िडीन एल्कलॉइड की मात्रा घटाने के लिए संसाधित किया जाता है।"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "comfrey-c1",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Comfrey taken by mouth can cause serious, sometimes fatal liver damage because of its pyrrolizidine alkaloids; in 2001 the FDA advised removing oral comfrey products.",
+        "hi": "पाइरोलिज़िडीन एल्कलॉइड के कारण मुँह से लिया गया कॉम्फ्रे लीवर को गंभीर, कभी-कभी घातक, क्षति पहुँचा सकता है; 2001 में FDA ने मुँह से लिए जाने वाले कॉम्फ्रे उत्पादों को हटाने की सलाह दी।"
+      },
+      "badge": "safety_alert",
+      "rationale": "Based on a 2001 FDA advisory letter to supplement manufacturers and the NIH LiverTox entry describing sinusoidal obstruction syndrome; a 2020 review of case reports adds context on case quality.",
+      "sources": [
+        {
+          "id": "fda-comfrey-2001",
+          "locator": "Letter of 6 July 2001",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-31643691",
+          "locator": "Introduction",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-32105669",
+          "locator": "Abstract",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "comfrey-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": null,
+      "statement": {
+        "en": "A comfrey root ointment reduced acute back pain more than placebo in a trial, but the evidence base is small and mostly industry-funded.",
+        "hi": "एक परीक्षण में कॉम्फ्रे जड़ के मलहम से तीव्र कमर दर्द प्लेसीबो की तुलना में अधिक कम हुआ, पर साक्ष्य सीमित है और अधिकांशतः उद्योग द्वारा प्रायोजित है।"
+      },
+      "badge": "limited",
+      "rationale": "A 2014 Cochrane review of herbal medicines for low back pain rated the comfrey evidence moderate quality at best; the main placebo-controlled RCT (2010) was sponsored by the manufacturer.",
+      "sources": [
+        {
+          "id": "pmid-25536022",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-19460762",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "comfrey-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "ankle-sprain",
+      "approach": null,
+      "statement": {
+        "en": "Comfrey root ointment eased pain and swelling of ankle sprains compared with placebo in a manufacturer-run trial.",
+        "hi": "निर्माता द्वारा करवाए गए एक परीक्षण में कॉम्फ्रे जड़ के मलहम ने प्लेसीबो की तुलना में टखने की मोच का दर्द और सूजन कम की।"
+      },
+      "badge": "limited",
+      "rationale": "One 2004 placebo-controlled RCT (142 people) run by the manufacturer reported benefit; a 2013 scoping review found most external-use trials had unclear risk of bias.",
+      "sources": [
+        {
+          "id": "pmid-15500257",
+          "locator": "Abstract",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-24280482",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "comfrey-c4",
+      "claim_type": "traditional_indication",
+      "tradition": "western_herbal",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Western herbal tradition applied comfrey, nicknamed 'knitbone', to the skin over sprains, bruises and broken bones.",
+        "hi": "पश्चिमी हर्बल परंपरा में 'नाइटबोन' कहे जाने वाले कॉम्फ्रे को मोच, चोट और टूटी हड्डियों के ऊपर त्वचा पर लगाया जाता था।"
+      },
+      "badge": "traditional_use",
+      "rationale": "The NIH LiverTox entry describes traditional use for wounds, sprains, arthritis and fractures; the EMA monograph recognises long-standing external use for sprains and bruises.",
+      "sources": [
+        {
+          "id": "pmid-31643691",
+          "locator": "Introduction",
+          "supports": "supports"
+        },
+        {
+          "id": "other-ema-symphyti-radix",
+          "locator": "What evidence supports the use",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "comfrey-c5",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Even on the skin, comfrey products are meant only for short-term use on unbroken skin by adults.",
+        "hi": "त्वचा पर लगाने के लिए भी कॉम्फ्रे उत्पाद केवल वयस्कों द्वारा, बिना कटी-फटी त्वचा पर, कम अवधि के लिए हैं।"
+      },
+      "badge": "safety_alert",
+      "rationale": "The EMA summary limits comfrey root ointments to adults and short-term use; the FDA letter notes a parallel FTC action barring comfrey products for use on open wounds.",
+      "sources": [
+        {
+          "id": "other-ema-symphyti-radix",
+          "locator": "Summary for the public",
+          "supports": "supports"
+        },
+        {
+          "id": "fda-comfrey-2001",
+          "locator": "Letter of 6 July 2001",
+          "supports": "context"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "low-back-pain",
+      "relation": "studied_for",
+      "claim": "comfrey-c2"
+    },
+    {
+      "to": "ankle-sprain",
+      "relation": "studied_for",
+      "claim": "comfrey-c3"
+    }
+  ],
+  "related": [
+    "low-back-pain",
+    "tradition-western-herbal"
+  ]
+}

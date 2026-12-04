@@ -1,0 +1,129 @@
+{
+  "slug": "tradition-siddha",
+  "kind": "tradition",
+  "canonical_name": "Siddha medicine",
+  "scientific_name": null,
+  "traditions": [
+    "siddha"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "sun",
+  "names": [
+    {
+      "name": "Siddha medicine",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "सिद्ध चिकित्सा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "சித்த மருத்துவம்",
+      "lang": "ta",
+      "script": "Taml",
+      "type": "classical",
+      "tradition": "siddha"
+    },
+    {
+      "name": "siddha maruttuvam",
+      "lang": "ta",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "siddha"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Siddha medicine",
+      "tagline": "The Tamil medical tradition of the Siddhars.",
+      "summary_short": "Siddha is a classical medical tradition of Tamil-speaking South India and Sri Lanka, attributed to the Siddhars, a lineage of eighteen adept sages. It explains health through five elements and three humours — vatham, pitham and kabam — and uses herbal, mineral and metal-based preparations, diet, yogic practice and therapies such as varmam.",
+      "summary_full": "Siddha literature is written in Tamil verse and is traditionally credited to the eighteen Siddhars, with Agathiyar regarded as the founder; Thirumoolar's Thirumanthiram is an important philosophical work. Many texts are hard to date and were handed down on palm-leaf manuscripts and through teacher–student lineages. Siddha is known for its elaborate mineral and metal preparations and for external therapies such as varmam (vital-point therapy), thokkanam (massage) and medicated oils.\n\nSiddha describes the body through five elements (aimpootham), three humours or \"faults\" (mukkuttram: vatham, pitham and kabam) and seven body tissues, and assesses them with an eightfold examination (envagai thervu) of pulse, tongue, complexion, speech, eyes, touch, stool and urine. Health is a balanced state of the humours, shaped by food, season, habits and the mind. In India, Siddha is a recognised system under the Ministry of Ayush; research is led by the Central Council for Research in Siddha (CCRS) in Chennai, the National Institute of Siddha trains practitioners, and the Siddha Pharmacopoeia of India sets standards. Sri Lanka also recognises Siddha within its indigenous medicine services."
+    },
+    "hi": {
+      "title": "सिद्ध चिकित्सा",
+      "tagline": "सिद्धरों की तमिल चिकित्सा परंपरा।",
+      "summary_short": "सिद्ध दक्षिण भारत के तमिल-भाषी क्षेत्रों और श्रीलंका की शास्त्रीय चिकित्सा परंपरा है, जिसे अठारह सिद्धरों (सिद्ध ऋषियों) की परंपरा से जोड़ा जाता है। यह स्वास्थ्य को पंचभूतों और तीन दोषों — वातम, पित्तम और कबम — के माध्यम से समझाती है और वनस्पति, खनिज व धातु-आधारित औषधियों, आहार, योगाभ्यास और वर्मम जैसी चिकित्साओं का उपयोग करती है।",
+      "summary_full": "सिद्ध साहित्य तमिल पद्य में लिखा गया है और परंपरा से अठारह सिद्धरों को इसका श्रेय दिया जाता है, जिनमें अगत्तियर (अगस्त्य) को संस्थापक माना जाता है; तिरुमूलर का तिरुमंदिरम एक महत्वपूर्ण दार्शनिक ग्रंथ है। कई ग्रंथों की तिथि तय करना कठिन है और ये ताड़पत्र पांडुलिपियों तथा गुरु-शिष्य परंपरा से आगे बढ़े। सिद्ध अपनी विस्तृत खनिज और धातु औषधियों तथा वर्मम (मर्म-बिंदु चिकित्सा), तोक्कणम (मालिश) और औषधीय तेलों जैसी बाहरी चिकित्साओं के लिए जानी जाती है।\n\nसिद्ध शरीर को पंचभूतों (ऐम्पूतम), तीन दोषों (मुक्कुट्रम: वातम, पित्तम, कबम) और सात धातुओं के माध्यम से समझती है, और इन्हें आठ प्रकार की परीक्षा (एण्वगै तेर्वु) — नाड़ी, जीभ, रंग, वाणी, आँखें, स्पर्श, मल और मूत्र — से आँकती है। स्वास्थ्य दोषों की संतुलित अवस्था है, जिस पर आहार, ऋतु, आदतें और मन असर डालते हैं। भारत में सिद्ध आयुष मंत्रालय के अंतर्गत मान्यता-प्राप्त पद्धति है; शोध का नेतृत्व चेन्नई स्थित केंद्रीय सिद्ध अनुसंधान परिषद (CCRS) करती है, राष्ट्रीय सिद्ध संस्थान चिकित्सकों को प्रशिक्षित करता है और सिद्ध फ़ार्माकोपिया ऑफ़ इंडिया मानक तय करता है। श्रीलंका भी अपनी देशज चिकित्सा सेवाओं में सिद्ध को मान्यता देता है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Key texts: Tamil verse works attributed to the eighteen Siddhars, including texts ascribed to Agathiyar and Theraiyar; Thirumanthiram of Thirumoolar; Siddha materia medica (Gunapadam) texts; varmam texts transmitted in lineages; the Siddha Formulary of India and Siddha Pharmacopoeia of India.\n\nRegulators and research councils: Ministry of Ayush, Government of India; Central Council for Research in Siddha (CCRS), Chennai; National Institute of Siddha, Chennai; National Commission for Indian System of Medicine (NCISM); Pharmacopoeia Commission for Indian Medicine & Homoeopathy; Sri Lanka's indigenous medicine authorities; WHO Traditional Medicine Strategy and WHO Global Traditional Medicine Centre."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "tradition-siddha-c1",
+      "claim_type": "identity",
+      "tradition": "siddha",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Siddha medicine describes health in terms of five elements and three humours (mukkuttram) and uses an eightfold examination, including pulse and tongue, to assess them.",
+        "hi": "सिद्ध चिकित्सा स्वास्थ्य को पंचभूतों और तीन दोषों (मुक्कुट्रम) के रूप में बताती है और इन्हें आँकने के लिए नाड़ी और जीभ सहित आठ प्रकार की परीक्षा करती है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Supported by an expert overview of Siddha principles (tier C) and the research council's site (tier C); describes the tradition's theory, not a tested effect.",
+      "sources": [
+        {
+          "id": "pmid-18280906",
+          "locator": "Abstract",
+          "supports": "supports"
+        },
+        {
+          "id": "ayush-ccrs",
+          "locator": "Official website",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "tradition-siddha-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "A 2024 systematic review found that only about one in eight studies of Ayush therapies, including Siddha, for neck and back spondylosis reported on side effects, so harms may be under-reported.",
+        "hi": "2024 की एक व्यवस्थित समीक्षा में पाया गया कि गर्दन और पीठ की स्पॉन्डिलोसिस पर सिद्ध सहित आयुष उपचारों के लगभग आठ में से केवल एक अध्ययन ने दुष्प्रभावों की जानकारी दी, इसलिए नुकसान कम दर्ज हो रहे हो सकते हैं।"
+      },
+      "badge": "safety_alert",
+      "rationale": "From a tier A systematic review of 113 studies, a quarter of them on Siddha, that examined how often adverse events were reported.",
+      "sources": [
+        {
+          "id": "pmid-39085970",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "varmam",
+      "relation": "related_concept",
+      "claim": "tradition-siddha-c1"
+    },
+    {
+      "to": "doshas",
+      "relation": "related_concept",
+      "claim": "tradition-siddha-c1"
+    }
+  ],
+  "related": [
+    "varmam",
+    "doshas",
+    "tradition-ayurveda",
+    "neem",
+    "turmeric"
+  ]
+}

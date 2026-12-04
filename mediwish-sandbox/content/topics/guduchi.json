@@ -1,0 +1,267 @@
+{
+  "slug": "guduchi",
+  "kind": "herb",
+  "canonical_name": "Guduchi (Giloy)",
+  "scientific_name": "Tinospora cordifolia (Willd.) Miers",
+  "traditions": [
+    "ayurveda",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "leaf",
+  "names": [
+    {
+      "name": "Guduchi",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Giloy",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Heart-leaved moonseed",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "गिलोय",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "गुडूची",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "guḍūcī",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "अमृता",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "amṛtā",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "சீந்தில்",
+      "lang": "ta",
+      "script": "Taml",
+      "tradition": "siddha",
+      "type": "common"
+    },
+    {
+      "name": "Tinospora cordifolia",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "GiloyImmuno Shield",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Guduchi (Giloy)",
+      "tagline": "A climbing vine called amrita in Ayurveda, now also the subject of liver-safety reports.",
+      "summary_short": "Guduchi is a revered Ayurvedic rasayana, traditionally used for fevers and as a tonic. Its use rose sharply during the COVID-19 pandemic, and doctors in India then reported cases of liver injury in people taking guduchi products.",
+      "summary_full": "Ayurveda calls guduchi amrita, and the Charaka Samhita names its juice among four medhya rasayanas, rejuvenating tonics said to support the mind and long life. It is also traditionally used for recurrent fevers. During the COVID-19 pandemic it was widely promoted as an immune booster in India.\n\nIn the same period, hospital teams in India described patients who developed acute liver injury, often with autoimmune-like features, after taking guduchi products; most recovered after stopping. Some Ayurveda researchers argue that look-alike Tinospora species or adulterated products may explain some cases, and the question is still debated. Either way, people with liver disease or autoimmune conditions, and anyone with jaundice, dark urine or unexplained tiredness after starting an herbal product, should seek medical advice."
+    },
+    "hi": {
+      "title": "गिलोय (गुडूची)",
+      "tagline": "आयुर्वेद में अमृता कही जाने वाली बेल, जिसके साथ अब लीवर सुरक्षा से जुड़ी रिपोर्टें भी जुड़ी हैं।",
+      "summary_short": "गुडूची आयुर्वेद का प्रतिष्ठित रसायन है, जिसका पारंपरिक उपयोग बुखार और बल्य के रूप में होता है। कोविड-19 महामारी में इसका उपयोग बहुत बढ़ा, और उसके बाद भारत में डॉक्टरों ने गिलोय उत्पाद लेने वाले लोगों में लीवर क्षति के मामले दर्ज किए।",
+      "summary_full": "आयुर्वेद गुडूची को अमृता कहता है, और चरक संहिता इसके स्वरस को चार मेध्य रसायनों में गिनाती है। बुखार में भी इसका पारंपरिक उपयोग है।\n\nकोविड-19 के दौरान भारत के अस्पतालों में कुछ रोगियों में गिलोय उत्पाद लेने के बाद तीव्र लीवर क्षति, अक्सर ऑटोइम्यून जैसे लक्षणों के साथ, देखी गई; अधिकांश ने सेवन बंद करने पर सुधार दिखाया। कुछ शोधकर्ता मानते हैं कि मिलती-जुलती प्रजातियाँ या मिलावट इसका कारण हो सकती हैं, और यह बहस जारी है। पीलिया, गहरे रंग का मूत्र या असामान्य थकान हो तो तुरंत डॉक्टर से मिलें।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "ayurveda",
+      "translation": {
+        "en": "Among four medhya rasayanas, the text names the juice of guduchi; these tonics are said to promote long life, strength, digestion, complexion and voice, and to support the intellect."
+      },
+      "source": "classical-charaka-samhita",
+      "locator": "Chikitsa sthana 1, part 3 (Rasayana chapter), verses on medhya rasayana; numbering varies by edition"
+    },
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "Guduchi stem has an official monograph in the Ayurvedic Pharmacopoeia of India, which helps distinguish it from look-alike species."
+          },
+          "source": "ayush-api-part1",
+          "locator": "Guduci"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "tradition": "ayurveda",
+      "body": {
+        "en": "Practitioners traditionally use the stem, as fresh juice, decoction, powder or a starch extract called guduchi satva. Correct identification of the plant matters, because other Tinospora species are sometimes sold under the same names."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "guduchi-c1",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "liver-injury",
+      "approach": null,
+      "statement": {
+        "en": "Cases of liver injury, often with autoimmune-like features, have been reported in India in people taking guduchi products, especially during the COVID-19 pandemic."
+      },
+      "badge": "safety_alert",
+      "rationale": "A multicentre case study and a case series from Indian liver units, with an NIH LiverTox entry for context.",
+      "sources": [
+        {
+          "id": "pmid-35037744",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-34230786",
+          "locator": "Case series",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-39441945",
+          "locator": "LiverTox entry: Tinospora",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "guduchi-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "liver-injury",
+      "approach": null,
+      "statement": {
+        "en": "Case reports suggest people with existing autoimmune or liver conditions may be at higher risk, so clinician advice before use is important."
+      },
+      "badge": "safety_alert",
+      "rationale": "Caution recommended by the authors of a published case series.",
+      "sources": [
+        {
+          "id": "pmid-34230786",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-35037744",
+          "locator": "Conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "guduchi-c3",
+      "claim_type": "identity",
+      "tradition": "modern",
+      "condition": "liver-injury",
+      "approach": null,
+      "statement": {
+        "en": "Experts still debate whether look-alike Tinospora species or adulterated products explain some liver cases, so correct plant identification matters."
+      },
+      "badge": "safety_alert",
+      "rationale": "Expert reviews from Ayurveda researchers and hepatologists present differing views on causation and identification.",
+      "sources": [
+        {
+          "id": "pmid-36400639",
+          "locator": "Discussion",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-36950495",
+          "locator": "Discussion",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "guduchi-c4",
+      "claim_type": "traditional_indication",
+      "tradition": "ayurveda",
+      "condition": "cognition",
+      "approach": null,
+      "statement": {
+        "en": "The Charaka Samhita names guduchi juice among four medhya rasayanas, rejuvenating tonics described as supporting the mind and long life."
+      },
+      "badge": "traditional_use",
+      "rationale": "Classical Ayurvedic text; records tradition, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-charaka-samhita",
+          "locator": "Chikitsa sthana 1, part 3, verses on medhya rasayana",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "guduchi-c5",
+      "claim_type": "traditional_indication",
+      "tradition": "ayurveda",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Ayurvedic materia medica describe guduchi, also called amrita, as bitter and as useful in recurrent fevers."
+      },
+      "badge": "traditional_use",
+      "rationale": "Classical Ayurvedic materia medica; records tradition, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-bhavaprakasha",
+          "locator": "Entry on Guduchi (verse numbering varies by edition)",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "liver-injury",
+      "relation": "interacts_with",
+      "claim": "guduchi-c1"
+    },
+    {
+      "to": "cognition",
+      "relation": "treats_traditionally",
+      "claim": "guduchi-c4"
+    }
+  ],
+  "related": [
+    "tradition-ayurveda",
+    "ashwagandha",
+    "brahmi",
+    "holy-basil",
+    "turmeric"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "slug": "tradition-yoga",
+  "kind": "tradition",
+  "canonical_name": "Yoga as a health practice",
+  "scientific_name": null,
+  "traditions": [
+    "yoga"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "lotus",
+  "names": [
+    {
+      "name": "Yoga",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "योग",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "योगः",
+      "lang": "sa",
+      "script": "Deva",
+      "type": "classical",
+      "tradition": "yoga"
+    },
+    {
+      "name": "yoga",
+      "lang": "sa",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "yoga"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Yoga as a health practice",
+      "tagline": "An ancient Indian discipline of body, breath and mind, now studied as exercise and mind–body therapy.",
+      "summary_short": "Yoga is an Indian tradition of practices for disciplining body, breath and mind, described in Patanjali's Yoga Sutra and later hatha yoga texts. As a health practice it combines postures (asana), breathing (pranayama), relaxation and meditation, and it is one of the most studied mind–body approaches.",
+      "summary_full": "Yogic ideas appear in the Upanishads and the Bhagavad Gita. Patanjali's Yoga Sutra (compiled in roughly the early centuries CE) sets out an eight-limbed path (ashtanga), from ethical restraints to meditative absorption. Medieval hatha yoga texts such as the Hatha Yoga Pradipika (fifteenth century) gave more attention to postures, breath and internal cleansing practices. In the twentieth century, teachers such as T. Krishnamacharya and his students B.K.S. Iyengar and K. Pattabhi Jois, and institutes such as Kaivalyadhama (founded 1924), adapted yoga for health and therapy, and it spread worldwide. In 2014 the United Nations declared 21 June the International Day of Yoga.\n\nIn the classical view, yoga is above all a path to calming and freeing the mind, with health as part of that discipline. Modern yoga therapy uses postures, breathing and relaxation to support flexibility, strength, balance and stress management. In India, yoga is promoted by the Ministry of Ayush, with research by the Central Council for Research in Yoga & Naturopathy (CCRYN) and training by the Morarji Desai National Institute of Yoga. Worldwide, yoga has been tested in many randomised trials, although participants cannot be blinded and many trials are small."
+    },
+    "hi": {
+      "title": "स्वास्थ्य अभ्यास के रूप में योग",
+      "tagline": "शरीर, श्वास और मन का प्राचीन भारतीय अनुशासन, जिसे अब व्यायाम और मन-शरीर चिकित्सा के रूप में परखा जाता है।",
+      "summary_short": "योग शरीर, श्वास और मन को साधने की भारतीय परंपरा है, जिसका वर्णन पतंजलि के योगसूत्र और बाद के हठयोग ग्रंथों में है। स्वास्थ्य अभ्यास के रूप में इसमें आसन, प्राणायाम, विश्राम और ध्यान शामिल हैं, और यह सबसे अधिक अध्ययन किए गए मन-शरीर उपायों में से एक है।",
+      "summary_full": "योग के विचार उपनिषदों और भगवद्गीता में मिलते हैं। पतंजलि का योगसूत्र (लगभग ईसवी सन् की शुरुआती सदियों में संकलित) अष्टांग मार्ग बताता है, जो नैतिक संयम (यम) से लेकर समाधि तक जाता है। पंद्रहवीं सदी की हठयोग प्रदीपिका जैसे मध्यकालीन हठयोग ग्रंथों ने आसन, प्राणायाम और शुद्धि-क्रियाओं पर अधिक ध्यान दिया। बीसवीं सदी में टी. कृष्णमाचार्य और उनके शिष्य बी.के.एस. अयंगर व के. पट्टाभि जोइस जैसे गुरुओं, तथा कैवल्यधाम (स्थापना 1924) जैसे संस्थानों ने योग को स्वास्थ्य और चिकित्सा के लिए ढाला, और यह पूरी दुनिया में फैल गया। 2014 में संयुक्त राष्ट्र ने 21 जून को अंतरराष्ट्रीय योग दिवस घोषित किया।\n\nशास्त्रीय दृष्टि में योग मुख्यतः मन को शांत और मुक्त करने का मार्ग है, और स्वास्थ्य इसी अनुशासन का एक हिस्सा है। आधुनिक योग-चिकित्सा लचीलापन, शक्ति, संतुलन और तनाव-प्रबंधन के लिए आसन, श्वास और विश्राम का उपयोग करती है। भारत में आयुष मंत्रालय योग को बढ़ावा देता है; शोध केंद्रीय योग एवं प्राकृतिक चिकित्सा अनुसंधान परिषद (CCRYN) करती है और प्रशिक्षण मोरारजी देसाई राष्ट्रीय योग संस्थान देता है। दुनिया भर में योग को कई यादृच्छिक परीक्षणों में परखा गया है, हालाँकि प्रतिभागियों को \"ब्लाइंड\" नहीं किया जा सकता और कई परीक्षण छोटे हैं।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "yoga",
+      "original_script_text": "योगश्चित्तवृत्तिनिरोधः",
+      "transliteration": "yogaś citta-vṛtti-nirodhaḥ",
+      "translation": {
+        "en": "Yoga is the stilling of the movements of the mind.",
+        "hi": "योग चित्त की वृत्तियों का निरोध (शांत होना) है।"
+      },
+      "source": "classical-yoga-sutra",
+      "locator": "Samadhi Pada 1.2"
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Key texts: Yoga Sutra of Patanjali; Bhagavad Gita; Hatha Yoga Pradipika of Svatmarama; Gheranda Samhita; Shiva Samhita; modern works such as B.K.S. Iyengar's Light on Yoga; the Ministry of Ayush Common Yoga Protocol.\n\nRegulators and research councils: Ministry of Ayush, Government of India; Central Council for Research in Yoga & Naturopathy (CCRYN); Morarji Desai National Institute of Yoga, New Delhi; Yoga Certification Board; NIH National Center for Complementary and Integrative Health (research); WHO (mHealth and physical activity guidance that includes yoga)."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "tradition-yoga-c1",
+      "claim_type": "identity",
+      "tradition": "yoga",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Patanjali's Yoga Sutra defines yoga as the stilling of the movements of the mind.",
+        "hi": "पतंजलि का योगसूत्र योग को चित्त की वृत्तियों के निरोध (शांत होने) के रूप में परिभाषित करता है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Sanskrit text (tier B), with an NCCIH fact sheet (tier C) as context on modern yoga practice.",
+      "sources": [
+        {
+          "id": "classical-yoga-sutra",
+          "locator": "Samadhi Pada 1.2",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-yoga",
+          "locator": "Overview",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "tradition-yoga-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": null,
+      "statement": {
+        "en": "For chronic low back pain, yoga gives small improvements in pain and function compared with no exercise, which may be too small to matter to many people.",
+        "hi": "पुराने कमर दर्द में, व्यायाम न करने की तुलना में योग से दर्द और कामकाज में थोड़ा सुधार होता है, जो कई लोगों के लिए महसूस करने लायक न हो।"
+      },
+      "badge": "moderate",
+      "rationale": "Based on a 2022 Cochrane systematic review (tier A) of 21 trials, rated low to moderate certainty.",
+      "sources": [
+        {
+          "id": "pmid-36398843",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-yoga",
+          "locator": "Can yoga help with pain management?",
+          "supports": "context"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "yoga-for-low-back-pain",
+      "relation": "related_concept",
+      "claim": "tradition-yoga-c2"
+    },
+    {
+      "to": "meditation",
+      "relation": "related_concept",
+      "claim": "tradition-yoga-c1"
+    },
+    {
+      "to": "low-back-pain",
+      "relation": "studied_for",
+      "claim": "tradition-yoga-c2"
+    }
+  ],
+  "related": [
+    "yoga-for-low-back-pain",
+    "meditation",
+    "low-back-pain",
+    "anxiety",
+    "tradition-ayurveda",
+    "tradition-naturopathy"
+  ]
+}

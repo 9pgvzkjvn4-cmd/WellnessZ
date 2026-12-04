@@ -1,0 +1,143 @@
+{
+  "slug": "tradition-unani",
+  "kind": "tradition",
+  "canonical_name": "Unani medicine",
+  "scientific_name": null,
+  "traditions": [
+    "unani"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "scale",
+  "names": [
+    {
+      "name": "Unani medicine",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Unani Tibb",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "यूनानी चिकित्सा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "یونانی طب",
+      "lang": "ur",
+      "script": "Arab",
+      "type": "classical",
+      "tradition": "unani"
+    },
+    {
+      "name": "الطب اليوناني",
+      "lang": "ar",
+      "script": "Arab",
+      "type": "classical",
+      "tradition": "unani"
+    },
+    {
+      "name": "al-ṭibb al-yūnānī",
+      "lang": "ar",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "unani"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Unani medicine",
+      "tagline": "Greco-Arabic medicine of humours and temperaments, practised widely in South Asia.",
+      "summary_short": "Unani (from the Arabic and Persian word for \"Greek\") grew from Hippocratic and Galenic medicine and was developed by physicians of the Islamic world. It explains health as a balance of four humours and of each person's temperament (mizaj), and it is widely practised in India, Pakistan and Bangladesh today.",
+      "summary_full": "Unani medicine traces its theory to Hippocrates and Galen, whose works were translated into Arabic in Baghdad in the eighth and ninth centuries. Physicians such as al-Razi (Rhazes) and Ibn Sina (Avicenna) developed it further; Ibn Sina's al-Qanun fi al-Tibb (The Canon of Medicine, completed around 1025) became a standard textbook in both the Islamic world and medieval Europe. The tradition reached India with Persian and Central Asian scholars, flourished at the courts of the Delhi Sultanate and the Mughals, and was championed in the early twentieth century by Hakim Ajmal Khan.\n\nUnani describes four humours (akhlat) — blood (dam), phlegm (balgham), yellow bile (safra) and black bile (sauda) — and each person's temperament (mizaj), defined by the qualities hot, cold, moist and dry. It also stresses six essentials of life (asbab-e-sitta zarooriya): air; food and drink; movement and rest; mental activity and rest; sleep and wakefulness; and excretion and retention. Care uses regimen and diet, single and compound medicines, and regimental therapies (ilaj bil tadbeer) such as cupping (hijama), massage and steam. In India, Unani is a recognised system under the Ministry of Ayush; research is led by the Central Council for Research in Unani Medicine (CCRUM) and quality standards are set by the Unani Pharmacopoeia of India."
+    },
+    "hi": {
+      "title": "यूनानी चिकित्सा",
+      "tagline": "अख़लात और मिज़ाज पर आधारित यूनानी-अरबी चिकित्सा, जो दक्षिण एशिया में व्यापक रूप से प्रचलित है।",
+      "summary_short": "यूनानी (अरबी-फ़ारसी में \"यूनान\" अर्थात ग्रीस से) चिकित्सा हिप्पोक्रेटीज़ और गैलेन की चिकित्सा से निकली और इस्लामी दुनिया के हकीमों ने इसे विकसित किया। यह स्वास्थ्य को चार अख़लात (द्रवों) और हर व्यक्ति के मिज़ाज के संतुलन के रूप में समझाती है, और आज भारत, पाकिस्तान और बांग्लादेश में व्यापक रूप से प्रचलित है।",
+      "summary_full": "यूनानी चिकित्सा का सिद्धांत हिप्पोक्रेटीज़ और गैलेन से जुड़ता है, जिनकी रचनाओं का आठवीं-नौवीं सदी में बग़दाद में अरबी में अनुवाद हुआ। अल-राज़ी (रेज़ीज़) और इब्न सीना (अविसेना) जैसे हकीमों ने इसे आगे बढ़ाया; इब्न सीना की अल-क़ानून फ़ि-त-तिब्ब (लगभग 1025 में पूर्ण) इस्लामी दुनिया और मध्यकालीन यूरोप दोनों में मानक पाठ्यपुस्तक बनी। यह परंपरा फ़ारसी और मध्य एशियाई विद्वानों के साथ भारत पहुँची, दिल्ली सल्तनत और मुग़ल दरबारों में फली-फूली, और बीसवीं सदी की शुरुआत में हकीम अजमल ख़ान ने इसे नई ऊर्जा दी।\n\nयूनानी चिकित्सा चार अख़लात — दम (रक्त), बलग़म (कफ), सफ़रा (पीला पित्त) और सौदा (काला पित्त) — और हर व्यक्ति के मिज़ाज का वर्णन करती है, जो गर्म, ठंडा, तर और ख़ुश्क गुणों से तय होता है। यह जीवन के छह आवश्यक कारकों (असबाब-ए-सित्ता ज़रूरिया) पर भी ज़ोर देती है: हवा; खान-पान; शारीरिक गति और विश्राम; मानसिक गति और विश्राम; नींद और जागना; तथा उत्सर्जन और धारण। उपचार में परहेज़ और आहार, एकल व मिश्रित दवाएँ, तथा इलाज बित-तदबीर (रेजिमेंटल थेरेपी) जैसे हिजामा, मालिश और भाप शामिल हैं। भारत में यूनानी आयुष मंत्रालय के अंतर्गत मान्यता-प्राप्त पद्धति है; शोध का नेतृत्व केंद्रीय यूनानी चिकित्सा अनुसंधान परिषद (CCRUM) करती है और यूनानी फ़ार्माकोपिया ऑफ़ इंडिया गुणवत्ता मानक तय करता है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Key texts: Hippocratic writings (including On the Nature of Man); Galen's works in Arabic translation; al-Hawi of al-Razi; Kamil al-Sina'a of al-Majusi; al-Qanun fi al-Tibb (Canon of Medicine) of Ibn Sina; Kitab al-Mukhtarat fi al-Tibb of Ibn Hubal; later Indo-Persian works such as Ikseer-e-Azam; the National Formulary of Unani Medicine and the Unani Pharmacopoeia of India.\n\nRegulators and research councils: Ministry of Ayush, Government of India; Central Council for Research in Unani Medicine (CCRUM); National Commission for Indian System of Medicine (NCISM); National Institute of Unani Medicine, Bengaluru; Pharmacopoeia Commission for Indian Medicine & Homoeopathy; regulators of Unani (Tibb) practice in Pakistan and Bangladesh; WHO Traditional Medicine Strategy and WHO Global Traditional Medicine Centre."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "tradition-unani-c1",
+      "claim_type": "identity",
+      "tradition": "unani",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Unani medicine, following Ibn Sina's Canon, describes four humours — blood, phlegm, yellow bile and black bile — whose balance is linked to health.",
+        "hi": "इब्न सीना की अल-क़ानून के अनुसार यूनानी चिकित्सा चार अख़लात — दम, बलग़म, सफ़रा और सौदा — का वर्णन करती है, जिनके संतुलन को स्वास्थ्य से जोड़ा जाता है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Arabic medical canon (tier B); describes the tradition's theory, not a tested health effect.",
+      "sources": [
+        {
+          "id": "classical-canon-of-medicine",
+          "locator": "Book 1, Fen 1 (teaching on the humours)",
+          "supports": "supports"
+        },
+        {
+          "id": "ayush-ccrum",
+          "locator": "Official website",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "tradition-unani-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "A 2024 systematic review found that only about one in eight studies of Ayush therapies, including Unani, for neck and back spondylosis reported on side effects, so harms may be under-reported.",
+        "hi": "2024 की एक व्यवस्थित समीक्षा में पाया गया कि गर्दन और पीठ की स्पॉन्डिलोसिस पर यूनानी सहित आयुष उपचारों के लगभग आठ में से केवल एक अध्ययन ने दुष्प्रभावों की जानकारी दी, इसलिए नुकसान कम दर्ज हो रहे हो सकते हैं।"
+      },
+      "badge": "safety_alert",
+      "rationale": "From a tier A systematic review of 113 studies that examined how often adverse events were reported.",
+      "sources": [
+        {
+          "id": "pmid-39085970",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "four-humours",
+      "relation": "related_concept",
+      "claim": "tradition-unani-c1"
+    },
+    {
+      "to": "hijama",
+      "relation": "related_concept",
+      "claim": "tradition-unani-c1"
+    }
+  ],
+  "related": [
+    "four-humours",
+    "hijama",
+    "cupping",
+    "black-seed",
+    "garlic",
+    "cinnamon"
+  ]
+}

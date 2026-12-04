@@ -1,0 +1,617 @@
+[
+  {
+    "en": "evidence badge",
+    "hi": "प्रमाण बैज",
+    "note": "One of: strong, moderate, limited, traditional use, not supported, safety alert."
+  },
+  {
+    "en": "authenticity tier",
+    "hi": "प्रामाणिकता स्तर",
+    "note": "Tiers A to D describe the source, not the claim."
+  },
+  {
+    "en": "strong evidence",
+    "hi": "मज़बूत प्रमाण"
+  },
+  {
+    "en": "moderate evidence",
+    "hi": "मध्यम प्रमाण"
+  },
+  {
+    "en": "limited evidence",
+    "hi": "सीमित प्रमाण"
+  },
+  {
+    "en": "traditional use",
+    "hi": "पारंपरिक उपयोग",
+    "note": "Not the same as proven. Avoid इलाज in this label."
+  },
+  {
+    "en": "not supported",
+    "hi": "समर्थित नहीं",
+    "note": "Badge label: good studies did not find a benefit."
+  },
+  {
+    "en": "safety alert",
+    "hi": "सुरक्षा चेतावनी"
+  },
+  {
+    "en": "evidence",
+    "hi": "प्रमाण",
+    "note": "Prefer प्रमाण over सबूत in product text."
+  },
+  {
+    "en": "research",
+    "hi": "शोध"
+  },
+  {
+    "en": "study",
+    "hi": "अध्ययन"
+  },
+  {
+    "en": "claim",
+    "hi": "दावा"
+  },
+  {
+    "en": "source",
+    "hi": "स्रोत"
+  },
+  {
+    "en": "citation",
+    "hi": "संदर्भ"
+  },
+  {
+    "en": "reviewer",
+    "hi": "समीक्षक"
+  },
+  {
+    "en": "draft",
+    "hi": "मसौदा"
+  },
+  {
+    "en": "published",
+    "hi": "प्रकाशित"
+  },
+  {
+    "en": "learning path",
+    "hi": "अध्ययन पथ"
+  },
+  {
+    "en": "lesson",
+    "hi": "पाठ"
+  },
+  {
+    "en": "quiz",
+    "hi": "प्रश्नोत्तरी"
+  },
+  {
+    "en": "flashcard",
+    "hi": "फ़्लैशकार्ड"
+  },
+  {
+    "en": "concept map",
+    "hi": "अवधारणा मानचित्र"
+  },
+  {
+    "en": "compare view",
+    "hi": "तुलना दृश्य"
+  },
+  {
+    "en": "education only",
+    "hi": "केवल शिक्षा के लिए"
+  },
+  {
+    "en": "tradition",
+    "hi": "परंपरा"
+  },
+  {
+    "en": "classical text",
+    "hi": "शास्त्रीय ग्रंथ",
+    "note": "For Unani and TCM texts too; do not use धर्मग्रंथ."
+  },
+  {
+    "en": "pharmacopoeia",
+    "hi": "भेषजसंहिता",
+    "note": "फ़ार्माकोपिया is acceptable in brackets on first use."
+  },
+  {
+    "en": "monograph",
+    "hi": "मोनोग्राफ़"
+  },
+  {
+    "en": "fact sheet",
+    "hi": "तथ्य पत्रक"
+  },
+  {
+    "en": "guideline",
+    "hi": "दिशानिर्देश"
+  },
+  {
+    "en": "regulator",
+    "hi": "नियामक"
+  },
+  {
+    "en": "clinical trial",
+    "hi": "क्लिनिकल परीक्षण"
+  },
+  {
+    "en": "randomised controlled trial",
+    "hi": "यादृच्छिक नियंत्रित परीक्षण"
+  },
+  {
+    "en": "systematic review",
+    "hi": "व्यवस्थित समीक्षा"
+  },
+  {
+    "en": "meta-analysis",
+    "hi": "मेटा-विश्लेषण"
+  },
+  {
+    "en": "observational study",
+    "hi": "अवलोकन अध्ययन"
+  },
+  {
+    "en": "laboratory study",
+    "hi": "प्रयोगशाला अध्ययन"
+  },
+  {
+    "en": "animal study",
+    "hi": "पशु अध्ययन"
+  },
+  {
+    "en": "control group",
+    "hi": "नियंत्रण समूह"
+  },
+  {
+    "en": "randomisation",
+    "hi": "यादृच्छिकीकरण"
+  },
+  {
+    "en": "blinding",
+    "hi": "ब्लाइंडिंग"
+  },
+  {
+    "en": "double blind",
+    "hi": "डबल ब्लाइंड"
+  },
+  {
+    "en": "placebo",
+    "hi": "प्लेसीबो"
+  },
+  {
+    "en": "sham treatment",
+    "hi": "दिखावटी उपचार",
+    "note": "Used for sham acupuncture: दिखावटी एक्यूपंक्चर."
+  },
+  {
+    "en": "participant",
+    "hi": "प्रतिभागी"
+  },
+  {
+    "en": "outcome",
+    "hi": "परिणाम"
+  },
+  {
+    "en": "effect size",
+    "hi": "प्रभाव का आकार"
+  },
+  {
+    "en": "confidence interval",
+    "hi": "विश्वास अंतराल"
+  },
+  {
+    "en": "statistically significant",
+    "hi": "सांख्यिकीय रूप से महत्वपूर्ण",
+    "note": "Does not mean large or important."
+  },
+  {
+    "en": "certainty of evidence",
+    "hi": "प्रमाण की निश्चितता",
+    "note": "GRADE levels: उच्च, मध्यम, निम्न, बहुत निम्न."
+  },
+  {
+    "en": "risk of bias",
+    "hi": "पूर्वाग्रह का जोखिम"
+  },
+  {
+    "en": "GRADE",
+    "hi": "GRADE",
+    "note": "Keep the acronym in Latin script."
+  },
+  {
+    "en": "diagnosis",
+    "hi": "निदान"
+  },
+  {
+    "en": "treatment",
+    "hi": "उपचार",
+    "note": "Prefer उपचार over इलाज in learner-facing text."
+  },
+  {
+    "en": "prescribed treatment",
+    "hi": "निर्धारित उपचार"
+  },
+  {
+    "en": "prescription medicine",
+    "hi": "डॉक्टर द्वारा लिखी दवा"
+  },
+  {
+    "en": "symptom",
+    "hi": "लक्षण"
+  },
+  {
+    "en": "clinician",
+    "hi": "चिकित्सक",
+    "note": "Any qualified health professional."
+  },
+  {
+    "en": "doctor",
+    "hi": "डॉक्टर"
+  },
+  {
+    "en": "pharmacist",
+    "hi": "फ़ार्मासिस्ट"
+  },
+  {
+    "en": "dose",
+    "hi": "खुराक",
+    "note": "MediWish never gives personal doses."
+  },
+  {
+    "en": "side effect",
+    "hi": "दुष्प्रभाव"
+  },
+  {
+    "en": "adverse event",
+    "hi": "प्रतिकूल घटना"
+  },
+  {
+    "en": "interaction",
+    "hi": "पारस्परिक क्रिया",
+    "note": "As in drug-herb interaction: दवा और जड़ी-बूटी की पारस्परिक क्रिया."
+  },
+  {
+    "en": "blood thinner",
+    "hi": "खून पतला करने वाली दवा"
+  },
+  {
+    "en": "liver injury",
+    "hi": "लिवर क्षति"
+  },
+  {
+    "en": "kidney damage",
+    "hi": "गुर्दे की क्षति"
+  },
+  {
+    "en": "kidney failure",
+    "hi": "गुर्दे की विफलता"
+  },
+  {
+    "en": "heavy metals",
+    "hi": "भारी धातुएँ"
+  },
+  {
+    "en": "lead poisoning",
+    "hi": "सीसा विषाक्तता"
+  },
+  {
+    "en": "contamination",
+    "hi": "संदूषण"
+  },
+  {
+    "en": "allergic reaction",
+    "hi": "एलर्जी प्रतिक्रिया"
+  },
+  {
+    "en": "pregnancy",
+    "hi": "गर्भावस्था"
+  },
+  {
+    "en": "breastfeeding",
+    "hi": "स्तनपान"
+  },
+  {
+    "en": "older adults",
+    "hi": "बुज़ुर्ग"
+  },
+  {
+    "en": "children",
+    "hi": "बच्चे"
+  },
+  {
+    "en": "supplement",
+    "hi": "सप्लीमेंट",
+    "note": "Formal alternative: आहार पूरक."
+  },
+  {
+    "en": "herbal product",
+    "hi": "हर्बल उत्पाद"
+  },
+  {
+    "en": "extract",
+    "hi": "अर्क"
+  },
+  {
+    "en": "serious condition",
+    "hi": "गंभीर रोग"
+  },
+  {
+    "en": "chronic pain",
+    "hi": "दीर्घकालिक दर्द"
+  },
+  {
+    "en": "low back pain",
+    "hi": "कमर के निचले हिस्से का दर्द"
+  },
+  {
+    "en": "osteoarthritis",
+    "hi": "ऑस्टियोआर्थराइटिस"
+  },
+  {
+    "en": "knee osteoarthritis",
+    "hi": "घुटने का ऑस्टियोआर्थराइटिस"
+  },
+  {
+    "en": "insomnia",
+    "hi": "अनिद्रा"
+  },
+  {
+    "en": "anxiety",
+    "hi": "चिंता",
+    "note": "For the clinical disorder use चिंता विकार."
+  },
+  {
+    "en": "depression",
+    "hi": "अवसाद"
+  },
+  {
+    "en": "stress",
+    "hi": "तनाव"
+  },
+  {
+    "en": "hypertension",
+    "hi": "उच्च रक्तचाप"
+  },
+  {
+    "en": "blood pressure",
+    "hi": "रक्तचाप"
+  },
+  {
+    "en": "type 2 diabetes",
+    "hi": "टाइप 2 मधुमेह"
+  },
+  {
+    "en": "blood sugar",
+    "hi": "रक्त शर्करा"
+  },
+  {
+    "en": "nausea",
+    "hi": "मतली"
+  },
+  {
+    "en": "indigestion",
+    "hi": "अपच"
+  },
+  {
+    "en": "constipation",
+    "hi": "कब्ज़"
+  },
+  {
+    "en": "inflammation",
+    "hi": "सूजन"
+  },
+  {
+    "en": "digestion",
+    "hi": "पाचन"
+  },
+  {
+    "en": "metabolism",
+    "hi": "चयापचय"
+  },
+  {
+    "en": "thyroid",
+    "hi": "थायरॉइड"
+  },
+  {
+    "en": "immune system",
+    "hi": "प्रतिरक्षा प्रणाली"
+  },
+  {
+    "en": "heart attack",
+    "hi": "दिल का दौरा"
+  },
+  {
+    "en": "stroke",
+    "hi": "स्ट्रोक"
+  },
+  {
+    "en": "cancer",
+    "hi": "कैंसर"
+  },
+  {
+    "en": "Ayurveda",
+    "hi": "आयुर्वेद"
+  },
+  {
+    "en": "dosha",
+    "hi": "दोष",
+    "note": "Ayurvedic sense only; not a fault or blame."
+  },
+  {
+    "en": "vata",
+    "hi": "वात"
+  },
+  {
+    "en": "pitta",
+    "hi": "पित्त"
+  },
+  {
+    "en": "kapha",
+    "hi": "कफ"
+  },
+  {
+    "en": "prakriti",
+    "hi": "प्रकृति",
+    "note": "Constitution in the Ayurvedic sense, not nature in general."
+  },
+  {
+    "en": "agni",
+    "hi": "अग्नि"
+  },
+  {
+    "en": "ama",
+    "hi": "आम",
+    "note": "Undigested residue; not the mango (also आम)."
+  },
+  {
+    "en": "ojas",
+    "hi": "ओज"
+  },
+  {
+    "en": "rasayana",
+    "hi": "रसायन",
+    "note": "Ayurvedic rejuvenative class; not chemistry (रसायन विज्ञान)."
+  },
+  {
+    "en": "panchakarma",
+    "hi": "पंचकर्म"
+  },
+  {
+    "en": "dinacharya",
+    "hi": "दिनचर्या"
+  },
+  {
+    "en": "five great elements",
+    "hi": "पंच महाभूत",
+    "note": "Ayurveda. For TCM wu xing use पाँच अवस्थाएँ."
+  },
+  {
+    "en": "rasa shastra",
+    "hi": "रस शास्त्र"
+  },
+  {
+    "en": "herbal formula",
+    "hi": "औषधीय योग",
+    "note": "Ayurvedic sense of योग as formulation; not the practice of yoga."
+  },
+  {
+    "en": "decoction",
+    "hi": "काढ़ा",
+    "note": "Classical Ayurvedic term: क्वाथ."
+  },
+  {
+    "en": "vaidya",
+    "hi": "वैद्य"
+  },
+  {
+    "en": "Traditional Chinese Medicine",
+    "hi": "पारंपरिक चीनी चिकित्सा"
+  },
+  {
+    "en": "qi",
+    "hi": "ची"
+  },
+  {
+    "en": "yin and yang",
+    "hi": "यिन और यांग"
+  },
+  {
+    "en": "meridian",
+    "hi": "मेरिडियन",
+    "note": "Channel in TCM; explain as ची के मार्ग on first use."
+  },
+  {
+    "en": "five phases",
+    "hi": "पाँच अवस्थाएँ",
+    "note": "TCM wu xing. Do not translate as पंच महाभूत."
+  },
+  {
+    "en": "pattern",
+    "hi": "पैटर्न",
+    "note": "TCM pattern or syndrome; not a medical diagnosis."
+  },
+  {
+    "en": "acupuncture",
+    "hi": "एक्यूपंक्चर"
+  },
+  {
+    "en": "cupping",
+    "hi": "कपिंग",
+    "note": "In Unani context use हिजामा."
+  },
+  {
+    "en": "tai chi",
+    "hi": "ताई ची"
+  },
+  {
+    "en": "Unani",
+    "hi": "यूनानी"
+  },
+  {
+    "en": "temperament (mizaj)",
+    "hi": "मिज़ाज"
+  },
+  {
+    "en": "humour (khilt, plural akhlat)",
+    "hi": "ख़िल्त",
+    "note": "Plural अख़लात. Do not translate as दोष."
+  },
+  {
+    "en": "hakim",
+    "hi": "हकीम"
+  },
+  {
+    "en": "Siddha",
+    "hi": "सिद्ध"
+  },
+  {
+    "en": "varmam",
+    "hi": "वर्मम्"
+  },
+  {
+    "en": "Sowa Rigpa",
+    "hi": "सोवा रिग्पा"
+  },
+  {
+    "en": "Kampo",
+    "hi": "काम्पो"
+  },
+  {
+    "en": "homeopathy",
+    "hi": "होम्योपैथी"
+  },
+  {
+    "en": "potentisation",
+    "hi": "शक्तिकरण"
+  },
+  {
+    "en": "naturopathy",
+    "hi": "प्राकृतिक चिकित्सा"
+  },
+  {
+    "en": "Western herbal medicine",
+    "hi": "पाश्चात्य हर्बल चिकित्सा"
+  },
+  {
+    "en": "yoga",
+    "hi": "योग"
+  },
+  {
+    "en": "meditation",
+    "hi": "ध्यान"
+  },
+  {
+    "en": "breathing practice",
+    "hi": "श्वास अभ्यास",
+    "note": "Yogic pranayama: प्राणायाम."
+  },
+  {
+    "en": "Indigenous medicine",
+    "hi": "मूलनिवासी चिकित्सा",
+    "note": "Medicine of Indigenous peoples worldwide; not देसी नुस्ख़े."
+  },
+  {
+    "en": "traditional healer",
+    "hi": "पारंपरिक उपचारक"
+  }
+]

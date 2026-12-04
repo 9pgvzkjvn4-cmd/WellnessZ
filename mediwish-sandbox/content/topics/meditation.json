@@ -1,0 +1,197 @@
+{
+  "slug": "meditation",
+  "kind": "practice",
+  "canonical_name": "Meditation",
+  "scientific_name": null,
+  "traditions": [
+    "yoga",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "brain",
+  "names": [
+    {
+      "name": "Meditation",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Mindfulness",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "ध्यान",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "ध्यानम्",
+      "lang": "sa",
+      "script": "Deva",
+      "type": "classical",
+      "tradition": "yoga"
+    },
+    {
+      "name": "dhyāna",
+      "lang": "sa",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "yoga"
+    },
+    {
+      "name": "冥想",
+      "lang": "zh",
+      "script": "Hans",
+      "type": "common"
+    },
+    {
+      "name": "míngxiǎng",
+      "lang": "zh",
+      "script": "Latn",
+      "type": "pinyin"
+    },
+    {
+      "name": "瞑想",
+      "lang": "ja",
+      "script": "Jpan",
+      "type": "common"
+    },
+    {
+      "name": "meisō",
+      "lang": "ja",
+      "script": "Latn",
+      "type": "transliteration"
+    },
+    {
+      "name": "སྒོམ་",
+      "lang": "bo",
+      "script": "Tibt",
+      "type": "classical",
+      "tradition": "sowa_rigpa"
+    },
+    {
+      "name": "sgom",
+      "lang": "bo",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "sowa_rigpa"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Meditation",
+      "tagline": "Training attention and awareness — studied for stress, anxiety and pain.",
+      "summary_short": "Meditation covers many practices that train attention and awareness, from yogic dhyana and Buddhist mindfulness to mantra-based methods. Reviews suggest mindfulness programmes can modestly reduce anxiety, depression and pain; meditation is usually safe, though unpleasant experiences can occur.",
+      "summary_full": "Meditative practice appears in many traditions: dhyana is the seventh limb of Patanjali's yoga, Buddhist traditions teach mindfulness and insight meditation, Chinese and Tibetan traditions include meditative breathing and visualisation, and contemplative prayer is found in Christian, Sufi and other traditions. Modern programmes such as mindfulness-based stress reduction (MBSR) and mindfulness-based cognitive therapy (MBCT) adapt these practices into structured courses, usually about eight weeks long.\n\nA 2014 systematic review of 47 trials with 3,515 participants found moderate evidence that mindfulness programmes bring small to moderate improvements in anxiety, depression and pain, and low evidence for reduced stress; meditation programmes were not better than active treatments such as medicines or exercise. Meditation is generally safe, but a 2020 review found that some people experience unwanted effects such as anxiety or low mood, occasionally without any previous history. People living with serious mental health conditions may find it helpful to learn with an experienced teacher and to keep their health professional informed."
+    },
+    "hi": {
+      "title": "ध्यान",
+      "tagline": "एकाग्रता और जागरूकता का अभ्यास — तनाव, चिंता और दर्द के लिए अध्ययन किया गया।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "meditation-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "anxiety",
+      "approach": null,
+      "statement": {
+        "en": "Mindfulness meditation programmes can bring small to moderate reductions in anxiety, depression and pain, but did not work better than other active treatments."
+      },
+      "badge": "moderate",
+      "rationale": "Based on a tier A systematic review and meta-analysis of 47 randomised trials with active controls.",
+      "sources": [
+        {
+          "id": "pmid-24395196",
+          "locator": "Findings and conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-meditation-and-mindfulness",
+          "locator": "Overview",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "meditation-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Meditation occasionally brings on or worsens anxiety, low mood or other distressing experiences, including in people with no history of mental health problems."
+      },
+      "badge": "safety_alert",
+      "rationale": "From a tier A systematic review of adverse events and an NCCIH fact sheet (tier C).",
+      "sources": [
+        {
+          "id": "pmid-32820538",
+          "locator": "Results and conclusion",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-meditation-and-mindfulness",
+          "locator": "Safety",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "meditation-c3",
+      "claim_type": "identity",
+      "tradition": "yoga",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Patanjali's Yoga Sutra lists meditation (dhyana) as the seventh of the eight limbs of yoga."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Sanskrit text (tier B).",
+      "sources": [
+        {
+          "id": "classical-yoga-sutra",
+          "locator": "Sadhana Pada 2.29 and Vibhuti Pada 3.2",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "anxiety",
+      "relation": "studied_for",
+      "claim": "meditation-c1"
+    },
+    {
+      "to": "tradition-yoga",
+      "relation": "related_concept",
+      "claim": "meditation-c3"
+    },
+    {
+      "to": "yoga-for-low-back-pain",
+      "relation": "related_concept",
+      "claim": "meditation-c1"
+    },
+    {
+      "to": "placebo",
+      "relation": "related_concept",
+      "claim": "meditation-c1"
+    }
+  ],
+  "related": [
+    "anxiety",
+    "insomnia",
+    "tradition-yoga",
+    "yoga-for-low-back-pain",
+    "tai-chi"
+  ]
+}

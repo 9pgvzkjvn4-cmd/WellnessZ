@@ -1,0 +1,134 @@
+{
+  "slug": "tradition-sowa-rigpa",
+  "kind": "tradition",
+  "canonical_name": "Sowa Rigpa (Tibetan medicine)",
+  "scientific_name": null,
+  "traditions": [
+    "sowa_rigpa"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "scroll",
+  "names": [
+    {
+      "name": "Sowa Rigpa",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Tibetan medicine",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "सोवा-रिग्पा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "གསོ་བ་རིག་པ་",
+      "lang": "bo",
+      "script": "Tibt",
+      "type": "classical",
+      "tradition": "sowa_rigpa"
+    },
+    {
+      "name": "gso ba rig pa",
+      "lang": "bo",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "sowa_rigpa"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Sowa Rigpa (Tibetan medicine)",
+      "tagline": "The \"knowledge of healing\" of Tibet and the Himalaya.",
+      "summary_short": "Sowa Rigpa, \"the knowledge of healing\", is the classical medical tradition of Tibet, also practised in the Indian Himalaya, Nepal, Bhutan, Mongolia and parts of Russia. It explains health as a balance of three nyes pa — rlung, mkhris pa and bad kan — and links them to the mind, diet, behaviour and season.",
+      "summary_full": "Sowa Rigpa took its classical form in the rGyud bzhi (Four Tantras), whose written version is associated with the physician Yuthog Yonten Gonpo the Younger in the twelfth century. It drew on Indian Ayurvedic, Chinese, Persian and Greek medical ideas as well as Buddhist philosophy and local Tibetan practice. In the seventeenth century the regent Desi Sangye Gyatso wrote the Blue Beryl commentary, commissioned a famous series of medical paintings illustrating the Four Tantras, and founded the Chakpori medical college in Lhasa (1696). In exile, the Men-Tsee-Khang institute was re-established in Dharamsala, India, in 1961.\n\nSowa Rigpa describes three nyes pa (often translated \"faults\" or \"dynamics\"): rlung (wind, movement), mkhris pa (bile, heat) and bad kan (phlegm, cohesion and coolness). Their imbalance is traced to the three mental poisons — attachment, aversion and confusion — and to diet, behaviour, season and other conditions. Diagnosis relies on pulse reading, urine examination and questioning; care uses diet, behaviour, multi-ingredient medicines (often pills) and external therapies. India recognised Sowa-Rigpa as an official system of medicine in 2010; it now sits under the Ministry of Ayush, with the National Institute of Sowa Rigpa in Leh. In China, Tibetan medicine is supported through national and regional traditional medicine administration, and Bhutan offers it within its public health service."
+    },
+    "hi": {
+      "title": "सोवा-रिग्पा (तिब्बती चिकित्सा)",
+      "tagline": "तिब्बत और हिमालय का \"उपचार का ज्ञान\"।",
+      "summary_short": "सोवा-रिग्पा, यानी \"उपचार का ज्ञान\", तिब्बत की शास्त्रीय चिकित्सा परंपरा है, जो भारतीय हिमालय, नेपाल, भूटान, मंगोलिया और रूस के कुछ हिस्सों में भी प्रचलित है। यह स्वास्थ्य को तीन न्येस-पा — लुंग, त्रिपा और बेकन — के संतुलन के रूप में समझाती है और इन्हें मन, आहार, व्यवहार और ऋतु से जोड़ती है।",
+      "summary_full": "सोवा-रिग्पा ने अपना शास्त्रीय रूप ग्युद-शी (चार तंत्र) में लिया, जिसके लिखित स्वरूप को बारहवीं सदी के वैद्य युथोग योंतेन गोनपो (कनिष्ठ) से जोड़ा जाता है। इसमें भारतीय आयुर्वेद, चीनी, फ़ारसी और यूनानी चिकित्सा के विचारों के साथ बौद्ध दर्शन और स्थानीय तिब्बती परंपरा का मेल है। सत्रहवीं सदी में शासक देसी सांग्ये ग्यात्सो ने \"नीलम\" (ब्लू बेरिल) टीका लिखी, चार तंत्रों को दर्शाने वाले प्रसिद्ध चिकित्सा चित्रों की शृंखला बनवाई और ल्हासा में चाकपोरी चिकित्सा महाविद्यालय (1696) स्थापित किया। निर्वासन में मेन-त्सी-खांग संस्थान को 1961 में भारत के धर्मशाला में फिर से स्थापित किया गया।\n\nसोवा-रिग्पा तीन न्येस-पा (जिन्हें अक्सर \"दोष\" या \"गतिशील तत्व\" कहा जाता है) का वर्णन करती है: लुंग (वायु, गति), त्रिपा (पित्त, ऊष्मा) और बेकन (कफ, जुड़ाव और शीतलता)। इनके असंतुलन को तीन मानसिक विषों — आसक्ति, द्वेष और मोह — तथा आहार, व्यवहार, ऋतु और अन्य परिस्थितियों से जोड़ा जाता है। निदान नाड़ी, मूत्र-परीक्षा और प्रश्नों पर आधारित है; उपचार में आहार, व्यवहार, कई घटकों वाली औषधियाँ (अक्सर गोलियाँ) और बाहरी चिकित्साएँ शामिल हैं। भारत ने 2010 में सोवा-रिग्पा को आधिकारिक चिकित्सा पद्धति के रूप में मान्यता दी; अब यह आयुष मंत्रालय के अंतर्गत है और लेह में राष्ट्रीय सोवा-रिग्पा संस्थान है। चीन में तिब्बती चिकित्सा को राष्ट्रीय और क्षेत्रीय पारंपरिक चिकित्सा प्रशासन के माध्यम से सहयोग मिलता है, और भूटान इसे अपनी सार्वजनिक स्वास्थ्य सेवा में उपलब्ध कराता है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Key texts: rGyud bzhi (Four Tantras: Root, Explanatory, Oral Instruction and Final Tantras); Vaidurya Ngonpo (Blue Beryl) commentary of Desi Sangye Gyatso and its medical paintings; Shel gong shel phreng (materia medica) of Deumar Geshe Tenzin Phuntsok.\n\nRegulators and research councils: Ministry of Ayush, Government of India, and the National Institute of Sowa Rigpa, Leh; Central Council for Research in Ayurvedic Sciences (which earlier hosted Sowa Rigpa research in Leh); Men-Tsee-Khang (Tibetan Medical and Astro-Science Institute), Dharamsala; traditional medicine administrations in China's Tibet Autonomous Region and Qinghai; Bhutan's Ministry of Health traditional medicine services; WHO Traditional Medicine Strategy."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "tradition-sowa-rigpa-c1",
+      "claim_type": "identity",
+      "tradition": "sowa_rigpa",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The rGyud bzhi describes three nyes pa — rlung, mkhris pa and bad kan — whose balance underlies health in Sowa Rigpa.",
+        "hi": "ग्युद-शी तीन न्येस-पा — लुंग, त्रिपा और बेकन — का वर्णन करता है, जिनका संतुलन सोवा-रिग्पा में स्वास्थ्य का आधार है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Tibetan medical text (tier B), with a scholarly dataset of its disease categories (tier C) as context.",
+      "sources": [
+        {
+          "id": "classical-rgyud-bzhi",
+          "locator": "Root Tantra and Explanatory Tantra",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-32181292",
+          "locator": "Abstract",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "tradition-sowa-rigpa-c2",
+      "claim_type": "identity",
+      "tradition": "sowa_rigpa",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Sowa Rigpa is practised across Tibetan regions of China, the Indian Himalaya, Nepal, Bhutan and Mongolia, and more recently in Europe and North America.",
+        "hi": "सोवा-रिग्पा चीन के तिब्बती क्षेत्रों, भारतीय हिमालय, नेपाल, भूटान और मंगोलिया में, और हाल के वर्षों में यूरोप और उत्तरी अमेरिका में भी प्रचलित है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Stated in a peer-reviewed scholarly description of Sowa Rigpa (tier C).",
+      "sources": [
+        {
+          "id": "pmid-32181292",
+          "locator": "Abstract",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "three-nyes-pa",
+      "relation": "related_concept",
+      "claim": "tradition-sowa-rigpa-c1"
+    },
+    {
+      "to": "doshas",
+      "relation": "related_concept",
+      "claim": "tradition-sowa-rigpa-c1"
+    }
+  ],
+  "related": [
+    "three-nyes-pa",
+    "doshas",
+    "tradition-ayurveda",
+    "tradition-tcm"
+  ]
+}

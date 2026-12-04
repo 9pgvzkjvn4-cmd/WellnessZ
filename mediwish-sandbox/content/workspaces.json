@@ -1,0 +1,158 @@
+[
+  {
+    "slug": "mediwish",
+    "name": "MediWish Showcase",
+    "archetype": "showcase",
+    "primary_color": "#0F766E",
+    "accent_color": "#F5B54A",
+    "traditions": "all",
+    "languages": ["en", "hi"],
+    "default_language": "en",
+    "region": "IN",
+    "expires_in_days": 365,
+    "draft_preview": true,
+    "admin_code": "mediwish-admin",
+    "welcome_message": "Every healing tradition. One honest library."
+  },
+  {
+    "slug": "acme",
+    "name": "Acme Health",
+    "archetype": "hospital",
+    "primary_color": "#1D4ED8",
+    "accent_color": "#F59E0B",
+    "traditions": "all",
+    "languages": ["en", "hi"],
+    "default_language": "en",
+    "region": "IN",
+    "expires_in_days": 90,
+    "draft_preview": true,
+    "admin_code": "acme-admin",
+    "welcome_message": "Staff learning library: herbs, traditions and the evidence behind them.",
+    "private_paths": [
+      {
+        "slug": "acme-herb-drug-interactions",
+        "tradition": "modern",
+        "level": "staff",
+        "i18n": {
+          "en": { "title": "Staff education: herb-drug interactions", "description": "Private to Acme Health. Three short lessons on the interactions our pharmacists ask about most." },
+          "hi": { "title": "स्टाफ़ शिक्षा: जड़ी-बूटी और दवा की पारस्परिक क्रिया", "description": "केवल Acme Health के लिए। तीन छोटे पाठ।" }
+        },
+        "lessons": [
+          {
+            "slug": "why-ask-about-herbs",
+            "minutes": 4,
+            "topic": "turmeric",
+            "i18n": { "en": { "title": "Why we always ask about herbs and supplements", "body": [
+              "Many patients use herbs, teas and supplements alongside prescribed medicines, and they often do not mention them unless asked. Some of these products change how medicines work.",
+              "A calm, non-judgemental question such as \"Do you take any herbal remedies, Ayurvedic or Chinese medicines, or supplements?\" opens the conversation. Record the product name and, where possible, show the label to a pharmacist.",
+              "This lesson is part of the Acme Health private learning path. It is visible only inside the Acme Health workspace."
+            ] } },
+            "quiz": [ { "q": { "en": "Why do we ask every patient about herbal products?" }, "options": [ { "en": "Because some can change how prescribed medicines work" }, { "en": "To recommend a better herb" }, { "en": "Because herbs are always unsafe" } ], "answer": 0, "explain": { "en": "Some herbs interact with medicines; asking lets a pharmacist check." } } ]
+          },
+          {
+            "slug": "blood-thinners",
+            "minutes": 5,
+            "topic": "turmeric",
+            "i18n": { "en": { "title": "Blood thinners: turmeric, ginseng and others", "body": [
+              "People taking warfarin or other blood thinners need extra care with some herbs. Turmeric and curcumin supplements, ginseng and several others have safety alerts about bleeding risk or changes in how warfarin works.",
+              "Open the Turmeric and Ginseng topic pages in MediWish: the safety alert is always the first thing on the page, with its source and the reviewer who approved it.",
+              "Refer any question about a specific patient to the pharmacist or the prescribing clinician."
+            ] } },
+            "quiz": [ { "q": { "en": "Where does MediWish show a safety alert on a topic page?" }, "options": [ { "en": "First, before everything else" }, { "en": "At the very end" }, { "en": "Only in the sources list" } ], "answer": 0, "explain": { "en": "Safety alerts are always rendered first on topic pages and in search results." } } ]
+          },
+          {
+            "slug": "st-johns-wort",
+            "minutes": 4,
+            "topic": "st-johns-wort",
+            "i18n": { "en": { "title": "St John's wort: the interaction champion", "body": [
+              "St John's wort speeds up the breakdown of many medicines in the liver and gut, which can make them less effective. Examples include some contraceptives, blood thinners, transplant medicines and HIV medicines.",
+              "It can also add to the effect of some antidepressants. That is why its safety alert sits at the top of its page.",
+              "When in doubt, ask the pharmacist."
+            ] } },
+            "quiz": [ { "q": { "en": "What can St John's wort do to some medicines?" }, "options": [ { "en": "Make them less effective" }, { "en": "Nothing at all" }, { "en": "Turn them into vitamins" } ], "answer": 0, "explain": { "en": "It can speed up their breakdown, lowering their effect." } } ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ayushcollege",
+    "name": "Demo AYUSH College",
+    "archetype": "university",
+    "primary_color": "#9A3412",
+    "accent_color": "#CA8A04",
+    "traditions": ["ayurveda", "siddha", "unani", "yoga", "modern", "sowa_rigpa", "homeopathy", "naturopathy"],
+    "languages": ["en", "hi"],
+    "default_language": "hi",
+    "region": "IN",
+    "expires_in_days": 90,
+    "draft_preview": true,
+    "admin_code": "ayush-admin",
+    "welcome_message": "Classical sources, modern evidence and learning paths for students.",
+    "private_paths": [
+      {
+        "slug": "ayush-dravyaguna-module-1",
+        "tradition": "ayurveda",
+        "level": "student",
+        "i18n": {
+          "en": { "title": "Dravyaguna module 1: reading a herb page", "description": "Private to Demo AYUSH College. How to read classical sources and modern evidence side by side." },
+          "hi": { "title": "द्रव्यगुण मॉड्यूल 1: जड़ी-बूटी का पृष्ठ पढ़ना", "description": "केवल Demo AYUSH College के लिए। शास्त्रीय स्रोत और आधुनिक साक्ष्य साथ-साथ पढ़ना।" }
+        },
+        "lessons": [
+          {
+            "slug": "classical-block",
+            "minutes": 5,
+            "topic": "turmeric",
+            "i18n": {
+              "en": { "title": "The classical source block", "body": [
+                "Every herb page in MediWish has a classical source block: the original text in its own script, a transliteration, our translation, and the exact locator in the work.",
+                "Open Turmeric. The verse on haridra comes from the Bhavaprakasha Nighantu. Notice the tier chip B: a primary, canonical source. It tells you where the idea comes from, not whether it works in a clinical trial.",
+                "Compare that with the research claims below it, which carry evidence badges. Two different questions, two different scales."
+              ] },
+              "hi": { "title": "शास्त्रीय स्रोत खंड", "body": [
+                "MediWish में हर जड़ी-बूटी के पृष्ठ पर एक शास्त्रीय स्रोत खंड होता है: मूल लिपि में पाठ, लिप्यंतरण, हमारा अनुवाद, और ग्रंथ में सटीक स्थान।",
+                "हल्दी का पृष्ठ खोलें। हरिद्रा का श्लोक भावप्रकाश निघण्टु से है। टियर चिप B देखें: यह प्राथमिक, प्रामाणिक स्रोत है। यह बताता है कि विचार कहाँ से आया, यह नहीं कि क्लिनिकल ट्रायल में यह काम करता है या नहीं।",
+                "इसकी तुलना नीचे दिए शोध दावों से करें, जिन पर साक्ष्य बैज हैं। दो अलग प्रश्न, दो अलग पैमाने।"
+              ] }
+            },
+            "quiz": [ { "q": { "en": "What does tier B on a classical quote tell you?", "hi": "शास्त्रीय उद्धरण पर टियर B क्या बताता है?" }, "options": [ { "en": "It comes from a primary, canonical source", "hi": "यह प्राथमिक, प्रामाणिक स्रोत से है" }, { "en": "It is proven in clinical trials", "hi": "यह क्लिनिकल ट्रायल में सिद्ध है" }, { "en": "It is marketing material", "hi": "यह विज्ञापन सामग्री है" } ], "answer": 0, "explain": { "en": "The tier rates the source's authenticity; the badge rates clinical evidence.", "hi": "टियर स्रोत की प्रामाणिकता बताता है; बैज क्लिनिकल साक्ष्य।" } } ]
+          },
+          {
+            "slug": "two-scales",
+            "minutes": 4,
+            "topic": null,
+            "i18n": {
+              "en": { "title": "Two scales, two questions", "body": [
+                "The authenticity tier answers: how trustworthy is the source as a record of the tradition or of the research? The evidence badge answers: what do studies in people show?",
+                "A herb can have a tier B classical source and a Traditional use badge at the same time. That is not a contradiction. It is an honest description.",
+                "Open How we rate from the menu for the full explanation."
+              ] },
+              "hi": { "title": "दो पैमाने, दो प्रश्न", "body": [
+                "प्रामाणिकता टियर बताता है: परंपरा या शोध के रिकॉर्ड के रूप में स्रोत कितना विश्वसनीय है? साक्ष्य बैज बताता है: लोगों पर हुए अध्ययन क्या दिखाते हैं?",
+                "एक जड़ी-बूटी का स्रोत टियर B और बैज 'पारंपरिक उपयोग' एक साथ हो सकता है। यह विरोधाभास नहीं, ईमानदार विवरण है।",
+                "पूरी व्याख्या के लिए मेनू से 'हम कैसे रेट करते हैं' खोलें।"
+              ] }
+            },
+            "quiz": [ { "q": { "en": "Can a herb have a tier B source and a Traditional use badge?", "hi": "क्या किसी जड़ी-बूटी का स्रोत टियर B और बैज 'पारंपरिक उपयोग' हो सकता है?" }, "options": [ { "en": "Yes, the scales answer different questions", "hi": "हाँ, दोनों पैमाने अलग प्रश्नों का उत्तर देते हैं" }, { "en": "No, that is a contradiction", "hi": "नहीं, यह विरोधाभास है" }, { "en": "Only for Chinese herbs", "hi": "केवल चीनी जड़ी-बूटियों के लिए" } ], "answer": 0, "explain": { "en": "Tier and badge are separate ratings.", "hi": "टियर और बैज अलग-अलग रेटिंग हैं।" } } ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "harbor",
+    "name": "Harbor Wellness",
+    "archetype": "insurer",
+    "primary_color": "#6D28D9",
+    "accent_color": "#10B981",
+    "traditions": "all",
+    "languages": ["en", "hi"],
+    "default_language": "en",
+    "region": "GB",
+    "expires_in_days": 60,
+    "draft_preview": false,
+    "admin_code": "harbor-admin",
+    "welcome_message": "Honest, evidence-labelled answers about natural remedies for our members.",
+    "private_paths": []
+  }
+]

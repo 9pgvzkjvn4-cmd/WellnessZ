@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "depression",
+    "kind": "condition",
+    "canonical_name": "Depression",
+    "i18n": {
+      "hi": {
+        "title": "अवसाद"
+      }
+    }
+  },
+  {
+    "slug": "high-cholesterol",
+    "kind": "condition",
+    "canonical_name": "High cholesterol",
+    "i18n": {
+      "hi": {
+        "title": "उच्च कोलेस्ट्रॉल"
+      }
+    }
+  },
+  {
+    "slug": "cognition",
+    "kind": "condition",
+    "canonical_name": "Memory and cognition",
+    "i18n": {
+      "hi": {
+        "title": "स्मृति और संज्ञान"
+      }
+    }
+  },
+  {
+    "slug": "skin-conditions",
+    "kind": "condition",
+    "canonical_name": "Skin conditions",
+    "i18n": {
+      "hi": {
+        "title": "त्वचा रोग"
+      }
+    }
+  },
+  {
+    "slug": "bruising",
+    "kind": "condition",
+    "canonical_name": "Bruising",
+    "i18n": {
+      "hi": {
+        "title": "चोट के नीले निशान"
+      }
+    }
+  },
+  {
+    "slug": "liver-injury",
+    "kind": "condition",
+    "canonical_name": "Liver injury",
+    "i18n": {
+      "hi": {
+        "title": "लीवर क्षति"
+      }
+    }
+  },
+  {
+    "slug": "gingivitis",
+    "kind": "condition",
+    "canonical_name": "Gingivitis (gum inflammation)",
+    "i18n": {
+      "hi": {
+        "title": "मसूड़ों की सूजन"
+      }
+    }
+  },
+  {
+    "slug": "mouth-ulcers",
+    "kind": "condition",
+    "canonical_name": "Mouth ulcers (canker sores)",
+    "i18n": {
+      "hi": {
+        "title": "मुँह के छाले"
+      }
+    }
+  },
+  {
+    "slug": "weight-loss",
+    "kind": "condition",
+    "canonical_name": "Weight loss",
+    "i18n": {
+      "hi": {
+        "title": "वज़न घटाना"
+      }
+    }
+  },
+  {
+    "slug": "oral-contraceptives",
+    "kind": "drug",
+    "canonical_name": "Hormonal contraceptives (birth control pills)",
+    "i18n": {
+      "hi": {
+        "title": "गर्भनिरोधक गोलियाँ"
+      }
+    }
+  },
+  {
+    "slug": "ciclosporin",
+    "kind": "drug",
+    "canonical_name": "Ciclosporin (cyclosporine)",
+    "i18n": {
+      "hi": {
+        "title": "साइक्लोस्पोरिन"
+      }
+    }
+  },
+  {
+    "slug": "hiv-medicines",
+    "kind": "drug",
+    "canonical_name": "HIV medicines",
+    "i18n": {
+      "hi": {
+        "title": "HIV की दवाएँ"
+      }
+    }
+  },
+  {
+    "slug": "antidepressants",
+    "kind": "drug",
+    "canonical_name": "Antidepressants",
+    "i18n": {
+      "hi": {
+        "title": "अवसादरोधी दवाएँ"
+      }
+    }
+  },
+  {
+    "slug": "corticosteroids",
+    "kind": "drug",
+    "canonical_name": "Corticosteroids",
+    "i18n": {
+      "hi": {
+        "title": "कॉर्टिकोस्टेरॉइड दवाएँ"
+      }
+    }
+  },
+  {
+    "slug": "immunosuppressants",
+    "kind": "drug",
+    "canonical_name": "Immunosuppressant medicines",
+    "i18n": {
+      "hi": {
+        "title": "प्रतिरक्षा दबाने वाली दवाएँ"
+      }
+    }
+  },
+  {
+    "slug": "diabetes-medicines",
+    "kind": "drug",
+    "canonical_name": "Diabetes medicines",
+    "i18n": {
+      "hi": {
+        "title": "मधुमेह की दवाएँ"
+      }
+    }
+  }
+]

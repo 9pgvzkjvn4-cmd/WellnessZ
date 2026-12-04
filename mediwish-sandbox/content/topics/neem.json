@@ -1,0 +1,247 @@
+{
+  "slug": "neem",
+  "kind": "herb",
+  "canonical_name": "Neem",
+  "scientific_name": "Azadirachta indica A.Juss.",
+  "traditions": [
+    "ayurveda",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "leaf",
+  "names": [
+    {
+      "name": "Neem",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Margosa",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "नीम",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "निम्ब",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "nimba",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "வேம்பு",
+      "lang": "ta",
+      "script": "Taml",
+      "tradition": "siddha",
+      "type": "common"
+    },
+    {
+      "name": "Azadirachta indica",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "NeemGlow Detox",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Neem",
+      "tagline": "The bitter \"village pharmacy\" tree of South Asia, used for skin and mouth care.",
+      "summary_short": "Neem leaves, twigs, bark and seed oil are used across South Asia, and Ayurveda describes nimba as bitter and cooling. Research on neem mouth rinses looks promising but weak, and swallowing neem oil has seriously poisoned young children.",
+      "summary_full": "Neem is so widely used in India that it is sometimes called the village pharmacy. Ayurveda describes nimba as bitter and cooling, and the WHO monographs list traditional uses of the leaf and oil for skin disorders, wounds, gum problems and many other complaints. In Siddha medicine the tree is known as vembu.\n\nSmall randomised trials of neem mouth rinses for plaque and gum inflammation are encouraging, but reviewers judged the evidence too weak for firm conclusions. Neem oil taken by mouth has caused serious poisoning in young children, and WHO monographs advise against oral leaf or oil preparations in pregnancy, breastfeeding and children under twelve. Neem may also lower blood sugar, which matters for people on diabetes medicines."
+    },
+    "hi": {
+      "title": "नीम",
+      "tagline": "दक्षिण एशिया का कड़वा \"गाँव का दवाख़ाना\" कहा जाने वाला पेड़, जो त्वचा और मुँह की देखभाल में प्रयुक्त होता है।",
+      "summary_short": "नीम की पत्तियाँ, दातुन, छाल और बीज का तेल पूरे दक्षिण एशिया में उपयोग होते हैं, और आयुर्वेद निम्ब को तिक्त और शीतल बताता है। नीम माउथवॉश पर शोध आशाजनक पर कमज़ोर है, और नीम का तेल निगलने से छोटे बच्चों में गंभीर विषाक्तता हुई है।",
+      "summary_full": "भारत में नीम इतना आम है कि इसे गाँव का दवाख़ाना कहा जाता है। आयुर्वेद निम्ब को तिक्त और शीतल मानता है, और WHO मोनोग्राफ त्वचा रोग, घाव और मसूड़ों की समस्याओं में इसके पारंपरिक उपयोग बताते हैं। सिद्ध चिकित्सा में इसे वेम्बु कहते हैं।\n\nनीम माउथवॉश के छोटे परीक्षण उत्साहजनक हैं, पर प्रमाण कमज़ोर है। मुँह से लिया गया नीम का तेल बच्चों में गंभीर विषाक्तता पैदा कर चुका है; WHO गर्भावस्था, स्तनपान और बारह वर्ष से छोटे बच्चों में इसके मौखिक उपयोग से मना करता है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO monograph on neem leaf: lists traditional uses for skin disorders, wounds and gingivitis, and advises against use in pregnancy, breastfeeding and young children."
+          },
+          "source": "who-monographs-vol3",
+          "locator": "Folium Azadirachti"
+        },
+        {
+          "text": {
+            "en": "WHO monograph on neem seed oil: reports cases of serious poisoning after swallowing the oil and lists the same groups who should avoid oral use."
+          },
+          "source": "who-monographs-vol3",
+          "locator": "Oleum Azadirachti"
+        },
+        {
+          "text": {
+            "en": "Nimba has an official monograph in the Ayurvedic Pharmacopoeia of India."
+          },
+          "source": "ayush-api-part1",
+          "locator": "Nimba"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "tradition": "ayurveda",
+      "body": {
+        "en": "Neem twigs are chewed as traditional toothbrushes (datun), leaves are added to bathing water and pastes, and the oil is applied to skin and hair. In Ayurveda its strongly bitter taste is linked with cooling and cleansing qualities."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "neem-c3",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Swallowing neem oil has caused serious poisoning, including brain toxicity, in young children; WHO advises against oral use under age twelve."
+      },
+      "badge": "safety_alert",
+      "rationale": "Official WHO monograph warnings and a published paediatric case report.",
+      "sources": [
+        {
+          "id": "who-monographs-vol3",
+          "locator": "Oleum Azadirachti: Contraindications; Warnings",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-18250509",
+          "locator": "Case report",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "neem-c4",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "WHO monographs advise against oral neem leaf or oil during pregnancy and breastfeeding, partly because of antifertility effects seen in studies."
+      },
+      "badge": "safety_alert",
+      "rationale": "Contraindications stated in official WHO monographs.",
+      "sources": [
+        {
+          "id": "who-monographs-vol3",
+          "locator": "Folium Azadirachti and Oleum Azadirachti: Contraindications; Precautions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "neem-c5",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "diabetes-medicines",
+      "approach": null,
+      "statement": {
+        "en": "Neem may lower blood sugar, so it could add to the effect of diabetes medicines."
+      },
+      "badge": "safety_alert",
+      "rationale": "Drug-interaction precaution stated in the WHO monographs.",
+      "sources": [
+        {
+          "id": "who-monographs-vol3",
+          "locator": "Folium Azadirachti: Precautions, drug interactions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "neem-c1",
+      "claim_type": "traditional_indication",
+      "tradition": "ayurveda",
+      "condition": "skin-conditions",
+      "approach": null,
+      "statement": {
+        "en": "Ayurveda describes nimba as bitter and cooling, and neem leaf is traditionally used for skin complaints, wounds and gum problems."
+      },
+      "badge": "traditional_use",
+      "rationale": "Classical Ayurvedic materia medica plus traditional uses listed in the WHO monograph; records tradition, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-bhavaprakasha",
+          "locator": "Entry on Nimba (verse numbering varies by edition)",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol3",
+          "locator": "Folium Azadirachti: Medicinal uses",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "neem-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "gingivitis",
+      "approach": null,
+      "statement": {
+        "en": "Small trials of neem mouthrinse for plaque and gum inflammation look promising, but reviewers judged the evidence too weak for firm conclusions."
+      },
+      "badge": "limited",
+      "rationale": "A systematic review of small randomised trials concluded more high-quality trials are needed.",
+      "sources": [
+        {
+          "id": "pmid-26876277",
+          "locator": "Conclusions",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "gingivitis",
+      "relation": "studied_for",
+      "claim": "neem-c2"
+    },
+    {
+      "to": "skin-conditions",
+      "relation": "treats_traditionally",
+      "claim": "neem-c1"
+    },
+    {
+      "to": "diabetes-medicines",
+      "relation": "interacts_with",
+      "claim": "neem-c5"
+    }
+  ],
+  "related": [
+    "tradition-ayurveda",
+    "tradition-siddha",
+    "turmeric",
+    "holy-basil",
+    "triphala"
+  ]
+}

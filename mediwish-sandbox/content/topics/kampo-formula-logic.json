@@ -1,0 +1,279 @@
+{
+  "slug": "kampo-formula-logic",
+  "kind": "concept",
+  "canonical_name": "Kampo formula logic (sho and standardised formulas)",
+  "scientific_name": null,
+  "traditions": [
+    "kampo",
+    "tcm"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "draft",
+  "icon": "cup",
+  "names": [
+    {
+      "name": "Kampo formula logic",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Sho (pattern)",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "काम्पो योग-तर्क (शो)",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "証",
+      "lang": "ja",
+      "script": "Jpan",
+      "type": "classical",
+      "tradition": "kampo"
+    },
+    {
+      "name": "shō",
+      "lang": "ja",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "kampo"
+    },
+    {
+      "name": "方証相対",
+      "lang": "ja",
+      "script": "Jpan",
+      "type": "classical",
+      "tradition": "kampo"
+    },
+    {
+      "name": "hōshō sōtai",
+      "lang": "ja",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "kampo"
+    },
+    {
+      "name": "葛根湯",
+      "lang": "ja",
+      "script": "Jpan",
+      "type": "classical",
+      "tradition": "kampo"
+    },
+    {
+      "name": "kakkontō",
+      "lang": "ja",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "kampo"
+    },
+    {
+      "name": "葛根汤",
+      "lang": "zh",
+      "script": "Hans",
+      "type": "classical",
+      "tradition": "tcm"
+    },
+    {
+      "name": "gé gēn tāng",
+      "lang": "zh",
+      "script": "Latn",
+      "type": "pinyin",
+      "tradition": "tcm"
+    },
+    {
+      "name": "傷寒論",
+      "lang": "ja",
+      "script": "Jpan",
+      "type": "classical",
+      "tradition": "kampo"
+    },
+    {
+      "name": "Shōkanron",
+      "lang": "ja",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "kampo"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Kampo formula logic (sho and standardised formulas)",
+      "tagline": "How Kampo matches a fixed formula to a patient's pattern, or sho.",
+      "summary_short": "Kampo chooses a fixed, named formula — such as kakkonto — by matching it to the patient's sho, the pattern of signs and constitution seen in that person. Diagnosis and formula are named together, so a person may be said to show a \"kakkonto sho\".",
+      "summary_full": "Kampo's formula logic comes from the Shanghan Lun (Japanese Shōkanron), a Chinese classic from around 200 CE whose clauses link a cluster of signs directly to a formula. Japanese physicians of the Edo-period ancient-formula school stressed this direct correspondence between formula and pattern (hōshō sōtai). The sho is described with paired concepts — excess or deficiency (jitsu and kyo), heat or cold, exterior or interior — plus the state of ki, blood and fluids, and is assessed by looking, listening, questioning, taking the pulse and, especially in Japan, abdominal palpation (fukushin). For example, the Shanghan Lun pairs kakkonto (kudzu decoction) with an early, exterior pattern: stiff neck and upper back, no sweating and dislike of wind.\n\nIn modern Japan, Kampo formulas are mostly prescribed as standardised extract granules made to fixed recipes, which makes them easier to regulate and study. However, most clinical trials of Kampo products have not used sho to select patients, which makes it hard to test whether pattern-matching improves results. A Japanese randomised trial found that kakkonto was no better than a conventional multi-ingredient cold medicine at stopping colds from getting worse. Several common formulas contain licorice or ephedra, which have known side effects."
+    },
+    "hi": {
+      "title": "काम्पो योग-तर्क (शो और मानकीकृत योग)",
+      "tagline": "काम्पो किसी निश्चित योग को रोगी के पैटर्न, यानी \"शो\", से कैसे मिलाता है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "kampo",
+      "original_script_text": "太陽病，項背強几几，無汗，惡風，葛根湯主之。",
+      "transliteration": "Tài yáng bìng, xiàng bèi qiáng shū shū, wú hàn, wù fēng, gé gēn tāng zhǔ zhī.",
+      "translation": {
+        "en": "In a taiyang (exterior) disorder with stiffness of the neck and upper back, no sweating and aversion to wind, Kudzu Decoction (kakkonto) is the governing formula.",
+        "hi": "ताइयांग (बाहरी) विकार में, जब गर्दन और ऊपरी पीठ में अकड़न हो, पसीना न आए और हवा से अरुचि हो, तब कुडज़ू काढ़ा (काक्कोन्तो) मुख्य योग है।"
+      },
+      "source": "classical-shanghan-lun",
+      "locator": "Taiyang disease chapter, clause 31 (Song edition numbering; varies by edition)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "kampo-formula-logic-c1",
+      "claim_type": "identity",
+      "tradition": "kampo",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The Shanghan Lun pairs kakkonto with an early exterior pattern of stiff neck and upper back, no sweating and dislike of wind."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken directly from the classical text (tier B); it records the tradition's pattern-formula pairing, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-shanghan-lun",
+          "locator": "Taiyang chapter, clause 31",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "kampo-formula-logic-c2",
+      "claim_type": "identity",
+      "tradition": "kampo",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Kakkonto is a seven-herb formula made of kudzu root, ephedra, cinnamon twig, peony root, licorice, jujube and ginger."
+      },
+      "badge": "traditional_use",
+      "rationale": "The formula's composition is given in the classical text (tier B); quantities are deliberately not shown.",
+      "sources": [
+        {
+          "id": "classical-shanghan-lun",
+          "locator": "Taiyang chapter, clause 31 (formula composition)",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "kampo-formula-logic-c3",
+      "claim_type": "identity",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Only about 15% of randomised trials of Kampo products in Japan used Kampo pattern diagnosis (sho) to select participants."
+      },
+      "badge": "moderate",
+      "rationale": "Reported directly by a tier A systematic review of Kampo trials published in Japan.",
+      "sources": [
+        {
+          "id": "pmid-25119187",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "kampo-formula-logic-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "common-cold",
+      "approach": null,
+      "statement": {
+        "en": "In a Japanese randomised trial analysing 340 people with early cold symptoms, kakkonto was no better than a conventional multi-ingredient cold medicine at stopping colds from getting worse."
+      },
+      "badge": "limited",
+      "rationale": "A single randomised trial (tier B) against an active comparator; one trial is not enough for a firmer badge.",
+      "sources": [
+        {
+          "id": "pmid-24785885",
+          "locator": "Results and conclusion",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "kampo-formula-logic-c5",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Kampo formulas containing licorice can cause pseudoaldosteronism, with low potassium and high blood pressure, and Japanese reports mostly involve people aged 70 or older."
+      },
+      "badge": "safety_alert",
+      "rationale": "Based on an analysis of Japan's national adverse drug event reports (tier B observational).",
+      "sources": [
+        {
+          "id": "pmid-38165850",
+          "locator": "Abstract",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "licorice",
+      "relation": "contains",
+      "claim": "kampo-formula-logic-c2"
+    },
+    {
+      "to": "ephedra",
+      "relation": "contains",
+      "claim": "kampo-formula-logic-c2"
+    },
+    {
+      "to": "ginger",
+      "relation": "contains",
+      "claim": "kampo-formula-logic-c2"
+    },
+    {
+      "to": "cinnamon",
+      "relation": "contains",
+      "claim": "kampo-formula-logic-c2"
+    },
+    {
+      "to": "common-cold",
+      "relation": "studied_for",
+      "claim": "kampo-formula-logic-c4"
+    },
+    {
+      "to": "licorice",
+      "relation": "interacts_with",
+      "claim": "kampo-formula-logic-c5"
+    },
+    {
+      "to": "tradition-kampo",
+      "relation": "related_concept",
+      "claim": "kampo-formula-logic-c1"
+    },
+    {
+      "to": "qi-and-yin-yang",
+      "relation": "related_concept",
+      "claim": "kampo-formula-logic-c1"
+    }
+  ],
+  "related": [
+    "tradition-kampo",
+    "qi-and-yin-yang",
+    "tradition-tcm",
+    "licorice",
+    "ephedra",
+    "ginger",
+    "cinnamon",
+    "common-cold"
+  ]
+}

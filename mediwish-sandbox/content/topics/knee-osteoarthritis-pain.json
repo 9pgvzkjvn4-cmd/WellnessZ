@@ -1,0 +1,255 @@
+{
+  "slug": "knee-osteoarthritis-pain",
+  "kind": "condition",
+  "canonical_name": "Knee osteoarthritis pain",
+  "scientific_name": null,
+  "traditions": [
+    "modern",
+    "ayurveda",
+    "tcm"
+  ],
+  "flagship": true,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "bone",
+  "names": [
+    {
+      "name": "Knee osteoarthritis pain",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Knee osteoarthritis",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "घुटने का ऑस्टियोआर्थराइटिस",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "घुटनों का दर्द",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "सन्धिगत वात",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "sandhigata vāta",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "膝痹",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "xī bì",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Knee osteoarthritis pain",
+      "tagline": "Wear-and-repair changes in the knee joint, and how different approaches compare.",
+      "summary_short": "Knee osteoarthritis is a common joint condition that causes pain, stiffness and reduced movement, especially in older adults. Exercise is the best-supported approach, and tai chi is recommended in guidelines. Acupuncture and turmeric show small or uncertain effects, and glucosamine and chondroitin do not outperform placebo.",
+      "summary_full": "In osteoarthritis the cartilage, bone and lining of the knee joint change over time, causing pain on movement, stiffness after rest and sometimes swelling. Ayurveda describes a similar picture as sandhigata vata, vata lodged in the joints, and Chinese medicine groups joint pain under bi (obstruction) patterns.\n\nGuidelines place exercise, weight management and self-management at the centre of care; a large Cochrane review found exercise improves pain and function in the short term, though the size of benefit varies. Tai chi performed about as well as physical therapy in a major trial and is strongly recommended by the American College of Rheumatology. Acupuncture beats sham only slightly, turmeric extracts show at most a small effect in short trials, and glucosamine and chondroitin have not reduced pain compared with placebo in pooled analyses."
+    },
+    "hi": {
+      "title": "घुटने के ऑस्टियोआर्थराइटिस का दर्द",
+      "tagline": "घुटने के जोड़ में घिसाव और मरम्मत के बदलाव, और विभिन्न उपाय एक-दूसरे से कैसे तुलना करते हैं।",
+      "summary_short": "घुटने का ऑस्टियोआर्थराइटिस जोड़ों की एक आम स्थिति है, जिससे दर्द, जकड़न और चलने-फिरने में कमी होती है, खासकर बड़ी उम्र के लोगों में। व्यायाम के पक्ष में सबसे अच्छा साक्ष्य है, और दिशानिर्देशों में ताई ची की अनुशंसा की गई है। एक्यूपंक्चर और हल्दी के प्रभाव छोटे या अनिश्चित हैं, और ग्लूकोसामाइन व कॉन्ड्रॉइटिन प्लेसीबो से बेहतर नहीं पाए गए।",
+      "summary_full": "ऑस्टियोआर्थराइटिस में घुटने के जोड़ की उपास्थि (कार्टिलेज), हड्डी और भीतरी झिल्ली समय के साथ बदलती है, जिससे हिलने पर दर्द, आराम के बाद जकड़न और कभी-कभी सूजन होती है। आयुर्वेद इसी तरह की स्थिति को सन्धिगत वात, यानी जोड़ों में स्थित वात, के रूप में वर्णित करता है, और चीनी चिकित्सा जोड़ों के दर्द को बी (अवरोध) लक्षण-समूहों में रखती है।\n\nदिशानिर्देश व्यायाम, वज़न प्रबंधन और स्व-प्रबंधन को देखभाल के केंद्र में रखते हैं; एक बड़ी कोक्रेन समीक्षा में पाया गया कि व्यायाम कम अवधि में दर्द और कार्यक्षमता में सुधार करता है, हालाँकि लाभ का आकार अलग-अलग होता है। एक बड़े परीक्षण में ताई ची फ़िज़ियोथेरेपी जितनी ही उपयोगी रही और अमेरिकन कॉलेज ऑफ़ रूमेटोलॉजी इसकी दृढ़ अनुशंसा करता है। एक्यूपंक्चर नकली प्रक्रिया से केवल थोड़ा बेहतर है, हल्दी के अर्क कम अवधि के परीक्षणों में अधिक से अधिक छोटा प्रभाव दिखाते हैं, और संयुक्त विश्लेषणों में ग्लूकोसामाइन और कॉन्ड्रॉइटिन ने प्लेसीबो की तुलना में दर्द कम नहीं किया।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "ayurveda",
+      "translation": {
+        "en": "The Charaka Samhita describes vata lodged in the joints (sandhigata vata) as swelling that feels like a bag filled with air, with pain on bending and stretching the joint.",
+        "hi": "चरक संहिता जोड़ों में स्थित वात (सन्धिगत वात) का वर्णन ऐसी सूजन के रूप में करती है जो हवा भरी थैली जैसी लगे, और जोड़ को मोड़ने व फैलाने पर दर्द हो।"
+      },
+      "source": "classical-charaka-samhita",
+      "locator": "Chikitsasthana, chapter 28 (Vatavyadhi chikitsa), sandhigata vata"
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Ayurvedic care for sandhigata vata traditionally combines external oil therapies, warm fomentation and diet to pacify vata. Chinese medicine may combine acupuncture, moxibustion and herbal formulas for bi patterns, and tai chi comes from the same cultural background. In modern care, exercise plans are tailored by physiotherapists, and pain medicines are chosen with a clinician.",
+        "hi": "सन्धिगत वात के लिए आयुर्वेदिक देखभाल परंपरागत रूप से वात को शांत करने हेतु बाहरी तेल-चिकित्सा, गर्म सेंक और आहार को जोड़ती है। चीनी चिकित्सा बी लक्षण-समूहों के लिए एक्यूपंक्चर, मोक्सीबस्शन और हर्बल योगों को साथ ला सकती है, और ताई ची भी उसी सांस्कृतिक पृष्ठभूमि से आती है। आधुनिक देखभाल में व्यायाम योजनाएँ फ़िज़ियोथेरेपिस्ट द्वारा व्यक्ति के अनुसार बनाई जाती हैं, और दर्द की दवाएँ चिकित्सक के साथ मिलकर चुनी जाती हैं।"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "knee-osteoarthritis-pain-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "knee-osteoarthritis-pain",
+      "approach": "Exercise",
+      "statement": {
+        "en": "Therapeutic exercise improves knee osteoarthritis pain and function and is a core recommendation in clinical guidelines.",
+        "hi": "चिकित्सीय व्यायाम घुटने के ऑस्टियोआर्थराइटिस के दर्द और कार्यक्षमता में सुधार करता है और क्लिनिकल दिशानिर्देशों की मूल अनुशंसा है।"
+      },
+      "badge": "strong",
+      "rationale": "A 2024 Cochrane review of many RCTs found exercise probably improves pain, function and quality of life short term (low to moderate certainty; size of benefit uncertain), and the 2019 ACR/Arthritis Foundation guideline strongly recommends it.",
+      "sources": [
+        {
+          "id": "pmid-39625083",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-31908149",
+          "locator": "Results",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "knee-osteoarthritis-pain-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "tcm",
+      "condition": "knee-osteoarthritis-pain",
+      "approach": "Tai chi",
+      "statement": {
+        "en": "Tai chi improved knee osteoarthritis pain and function about as much as physical therapy and is strongly recommended in a major guideline.",
+        "hi": "ताई ची ने घुटने के ऑस्टियोआर्थराइटिस के दर्द और कार्यक्षमता में लगभग फ़िज़ियोथेरेपी जितना सुधार किया और एक प्रमुख दिशानिर्देश में इसकी दृढ़ अनुशंसा है।"
+      },
+      "badge": "moderate",
+      "rationale": "A 2016 RCT (204 people) found tai chi comparable to physical therapy with benefits lasting a year; the 2019 ACR/Arthritis Foundation guideline gives tai chi a strong recommendation.",
+      "sources": [
+        {
+          "id": "pmid-27183035",
+          "locator": "Results and conclusion",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-31908149",
+          "locator": "Results",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-traditional-chinese-medicine",
+          "locator": "Tai Chi",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "knee-osteoarthritis-pain-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "tcm",
+      "condition": "knee-osteoarthritis-pain",
+      "approach": "Acupuncture",
+      "approach_topic": "acupuncture",
+      "statement": {
+        "en": "Acupuncture beats sham only slightly for knee osteoarthritis, and much of its benefit may come from expectation or placebo effects.",
+        "hi": "घुटने के ऑस्टियोआर्थराइटिस में एक्यूपंक्चर नकली प्रक्रिया से केवल थोड़ा बेहतर है, और इसका अधिकांश लाभ अपेक्षा या प्लेसीबो प्रभाव से आ सकता है।"
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane review found sham-controlled benefits were small and below clinical relevance thresholds; the ACR/Arthritis Foundation guideline recommends acupuncture only conditionally.",
+      "sources": [
+        {
+          "id": "pmid-20091527",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-31908149",
+          "locator": "Results",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-29198932",
+          "locator": "Results",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "knee-osteoarthritis-pain-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "ayurveda",
+      "condition": "knee-osteoarthritis-pain",
+      "approach": "Turmeric",
+      "approach_topic": "turmeric",
+      "statement": {
+        "en": "Turmeric or curcumin gave at most a small, possibly unimportant, reduction in knee pain in short trials.",
+        "hi": "कम अवधि के परीक्षणों में हल्दी या करक्यूमिन से घुटने के दर्द में अधिक से अधिक छोटी, शायद महत्वहीन, कमी आई।"
+      },
+      "badge": "limited",
+      "rationale": "A 2026 Cochrane review of 9 short RCTs found low-certainty evidence of little to no meaningful difference from placebo; an earlier 2016 meta-analysis of small trials was more positive.",
+      "sources": [
+        {
+          "id": "pmid-43051256",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-27533649",
+          "locator": "Results",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "knee-osteoarthritis-pain-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "knee-osteoarthritis-pain",
+      "approach": "Glucosamine and chondroitin",
+      "statement": {
+        "en": "Glucosamine and chondroitin supplements did not reduce knee or hip osteoarthritis pain compared with placebo.",
+        "hi": "ग्लूकोसामाइन और कॉन्ड्रॉइटिन सप्लीमेंट्स ने प्लेसीबो की तुलना में घुटने या कूल्हे के ऑस्टियोआर्थराइटिस का दर्द कम नहीं किया।"
+      },
+      "badge": "not_supported",
+      "rationale": "A 2010 network meta-analysis of 10 large trials (3,803 people) found no clinically relevant effect of glucosamine, chondroitin or their combination on joint pain or joint-space narrowing.",
+      "sources": [
+        {
+          "id": "pmid-20847017",
+          "locator": "Conclusions",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "turmeric",
+      "relation": "related_concept",
+      "claim": "knee-osteoarthritis-pain-c4"
+    },
+    {
+      "to": "acupuncture",
+      "relation": "related_concept",
+      "claim": "knee-osteoarthritis-pain-c3"
+    }
+  ],
+  "related": [
+    "turmeric",
+    "acupuncture",
+    "ginger",
+    "low-back-pain",
+    "tai-chi"
+  ]
+}

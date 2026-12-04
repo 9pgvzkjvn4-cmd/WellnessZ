@@ -1,0 +1,114 @@
+{
+  "slug": "clinical-trial-basics",
+  "kind": "concept",
+  "canonical_name": "Clinical trial basics",
+  "scientific_name": null,
+  "traditions": [
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "draft",
+  "icon": "flask",
+  "names": [
+    {
+      "name": "Clinical trial",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Randomised controlled trial",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "नैदानिक परीक्षण",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Clinical trial basics",
+      "tagline": "How fair tests of treatments work: randomisation, comparison groups, blinding and pre-set outcomes.",
+      "summary_short": "A clinical trial tests a treatment in people under planned conditions. The fairest design, the randomised controlled trial, assigns participants by chance to the treatment or to a comparison, so that differences in results are more likely to come from the treatment than from who received it.",
+      "summary_full": "Features of a good trial include a clear question; random allocation, with the sequence hidden from the people enrolling participants so they cannot influence who gets what; a suitable comparison group (placebo, usual care or another treatment); blinding of participants, practitioners and outcome assessors where possible; outcomes and analysis plans set in advance and registered publicly; and enough participants to detect a meaningful difference. Reports should account for everyone randomised, describe harms as well as benefits, and give the size and precision of effects (for example with confidence intervals), not only whether a result was \"statistically significant\". The CONSORT statement lists what trial reports should include.\n\nTrials of traditional practices raise extra challenges. Practices such as yoga, cupping or acupuncture are hard to blind; individualised treatments are hard to standardise; and credible sham procedures can be difficult to design. Small and lower-quality trials tend to report larger benefits than large, well-run ones, which is why single trials are weighed together in systematic reviews and rated with tools such as GRADE."
+    },
+    "hi": {
+      "title": "नैदानिक परीक्षण की मूल बातें",
+      "tagline": "उपचारों की निष्पक्ष जाँच कैसे होती है: यादृच्छिकीकरण, तुलना समूह, ब्लाइंडिंग और पहले से तय परिणाम।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "clinical-trial-basics-c1",
+      "claim_type": "identity",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Reporting standards for randomised trials ask authors to state how participants were randomly allocated, how the allocation was concealed and who was blinded."
+      },
+      "badge": "strong",
+      "rationale": "Describes the tier A CONSORT reporting guideline; a statement about method, not a health effect.",
+      "sources": [
+        {
+          "id": "pmid-20332509",
+          "locator": "CONSORT checklist, items 8–11",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "clinical-trial-basics-c2",
+      "claim_type": "identity",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Across more than 200 placebo-controlled trials, smaller and lower-quality trials showed larger benefits than larger, higher-quality ones, in both homeopathy and conventional medicine."
+      },
+      "badge": "moderate",
+      "rationale": "From a tier A comparative analysis of 110 homeopathy and 110 matched conventional trials.",
+      "sources": [
+        {
+          "id": "pmid-16125589",
+          "locator": "Findings",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "placebo",
+      "relation": "related_concept",
+      "claim": "clinical-trial-basics-c1"
+    },
+    {
+      "to": "systematic-review",
+      "relation": "related_concept",
+      "claim": "clinical-trial-basics-c2"
+    },
+    {
+      "to": "grade",
+      "relation": "related_concept",
+      "claim": "clinical-trial-basics-c2"
+    },
+    {
+      "to": "tradition-modern",
+      "relation": "related_concept",
+      "claim": "clinical-trial-basics-c1"
+    }
+  ],
+  "related": [
+    "placebo",
+    "systematic-review",
+    "grade",
+    "tradition-modern"
+  ]
+}

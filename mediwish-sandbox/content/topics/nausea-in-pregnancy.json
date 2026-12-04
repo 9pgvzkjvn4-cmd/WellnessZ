@@ -1,0 +1,223 @@
+{
+  "slug": "nausea-in-pregnancy",
+  "kind": "condition",
+  "canonical_name": "Nausea and vomiting in pregnancy",
+  "scientific_name": null,
+  "traditions": [
+    "modern",
+    "ayurveda",
+    "tcm"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "stomach",
+  "names": [
+    {
+      "name": "Nausea and vomiting in pregnancy",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Morning sickness",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Pregnancy sickness",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "गर्भावस्था में मतली",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "मॉर्निंग सिकनेस",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Nausea and vomiting in pregnancy",
+      "tagline": "Common in early pregnancy and usually mild: what helps, what is uncertain and when to get care.",
+      "summary_short": "Most pregnant people have some nausea or vomiting in the first months. Vitamin B6, alone or with doxylamine, has the best support; ginger and wrist acupressure may help mild symptoms but the evidence is weak. Severe vomiting needs prompt medical care.",
+      "summary_full": "Nausea and vomiting usually start between about four and eight weeks of pregnancy and settle by mid-pregnancy, though some people are affected for longer. Small, frequent snacks and avoiding trigger smells or foods are common first steps. Hyperemesis gravidarum is a severe form with persistent vomiting, dehydration and weight loss, and it needs medical treatment.\n\nReviews find a general lack of high-quality evidence, but vitamin B6 and the combination of B6 with doxylamine are supported by trials and obstetric guidelines. Ginger, used in Ayurveda and Chinese medicine, and P6 wrist acupressure may help mild symptoms. Many herbs have not been tested for safety in pregnancy, so any herb or supplement should be checked with a clinician or midwife first."
+    },
+    "hi": {
+      "title": "गर्भावस्था में मतली और उल्टी",
+      "tagline": "गर्भावस्था के शुरुआती महीनों में आम और प्रायः हल्की: क्या मदद करता है, क्या अनिश्चित है और कब डॉक्टर के पास जाएँ।",
+      "summary_short": "अधिकांश गर्भवती लोगों को शुरुआती महीनों में कुछ मतली या उल्टी होती है। विटामिन B6, अकेले या डॉक्सिलामिन के साथ, के प्रमाण सबसे अच्छे हैं; अदरक और कलाई पर एक्यूप्रेशर हल्के लक्षणों में मदद कर सकते हैं, पर प्रमाण कमज़ोर हैं। तेज़ और लगातार उल्टी हो तो तुरंत चिकित्सा सहायता लें।",
+      "summary_full": "मतली प्रायः गर्भावस्था के चौथे से आठवें सप्ताह के बीच शुरू होकर बीच के महीनों तक कम हो जाती है। थोड़ा-थोड़ा बार-बार खाना और तेज़ गंध से बचना पहले कदम हैं। हाइपरएमेसिस ग्रेविडेरम गंभीर रूप है, जिसमें लगातार उल्टी, पानी की कमी और वज़न घटता है; इसमें चिकित्सा उपचार ज़रूरी है।\n\nविटामिन B6 और B6 के साथ डॉक्सिलामिन को परीक्षण और दिशानिर्देश समर्थन देते हैं। अदरक और P6 एक्यूप्रेशर हल्के लक्षणों में सहायक हो सकते हैं। कई जड़ी-बूटियों की गर्भावस्था में सुरक्षा जाँची नहीं गई है, इसलिए कोई भी जड़ी-बूटी लेने से पहले डॉक्टर या दाई से पूछें।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "nausea-in-pregnancy-c1",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "nausea-in-pregnancy",
+      "approach": "When to seek medical care",
+      "statement": {
+        "en": "Severe or persistent vomiting, being unable to keep fluids down, or signs of dehydration in pregnancy can mean hyperemesis gravidarum and need prompt medical care."
+      },
+      "badge": "safety_alert",
+      "rationale": "MedlinePlus medical encyclopedia and the ACOG practice bulletin.",
+      "sources": [
+        {
+          "id": "medlineplus-hyperemesis-gravidarum",
+          "locator": "When to Contact a Medical Professional",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-29266076",
+          "locator": "Background",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "nausea-in-pregnancy-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": "Herbs and supplements in pregnancy",
+      "statement": {
+        "en": "Several herbs are considered unsafe in pregnancy and many are untested, so check any herb or supplement with a clinician or midwife first."
+      },
+      "badge": "safety_alert",
+      "rationale": "Pregnancy warnings in NCCIH and MedlinePlus fact sheets for several herbs.",
+      "sources": [
+        {
+          "id": "nccih-st-johns-wort",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        },
+        {
+          "id": "medlineplus-arnica",
+          "locator": "Special precautions and warnings",
+          "supports": "supports"
+        },
+        {
+          "id": "medlineplus-black-seed",
+          "locator": "Special precautions and warnings",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "nausea-in-pregnancy-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "nausea-in-pregnancy",
+      "approach": "Vitamin B6 with or without doxylamine",
+      "statement": {
+        "en": "Vitamin B6, alone or combined with doxylamine, eased pregnancy nausea more than placebo in trials, and obstetric guidelines support both options."
+      },
+      "badge": "moderate",
+      "rationale": "A systematic review of randomised trials and the ACOG practice bulletin; overall evidence quality was low to moderate.",
+      "sources": [
+        {
+          "id": "pmid-27701665",
+          "locator": "Conclusions and relevance",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-29266076",
+          "locator": "Recommendations",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "nausea-in-pregnancy-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "ayurveda",
+      "condition": "nausea-in-pregnancy",
+      "approach": "Ginger",
+      "approach_topic": "ginger",
+      "statement": {
+        "en": "Ginger may ease mild pregnancy nausea more than placebo, but the overall quality of evidence is low."
+      },
+      "badge": "limited",
+      "rationale": "Two systematic reviews of randomised trials both judged the evidence low quality.",
+      "sources": [
+        {
+          "id": "pmid-27701665",
+          "locator": "Conclusions and relevance",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-26348534",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "nausea-in-pregnancy-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "tcm",
+      "condition": "nausea-in-pregnancy",
+      "approach": "P6 acupressure",
+      "statement": {
+        "en": "Wrist acupressure at the P6 point has been tested for pregnancy nausea, but reviews find the evidence inconsistent and of low quality."
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane systematic review found no high-quality evidence for any single intervention, including acupressure.",
+      "sources": [
+        {
+          "id": "pmid-26348534",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "nausea-in-pregnancy-c6",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "nausea-in-pregnancy",
+      "approach": "Diet and lifestyle changes",
+      "statement": {
+        "en": "Small, frequent snacks and avoiding trigger foods and smells are common first steps for mild nausea, though they have been little studied."
+      },
+      "badge": "limited",
+      "rationale": "Recommended in the ACOG practice bulletin and MedlinePlus, but based mainly on clinical experience rather than trials.",
+      "sources": [
+        {
+          "id": "pmid-29266076",
+          "locator": "Nonpharmacologic treatment",
+          "supports": "supports"
+        },
+        {
+          "id": "medlineplus-morning-sickness",
+          "locator": "Treatment",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "ginger",
+      "relation": "related_concept",
+      "claim": "nausea-in-pregnancy-c4"
+    }
+  ],
+  "related": [
+    "ginger",
+    "acupuncture",
+    "tradition-ayurveda",
+    "tradition-tcm",
+    "migraine"
+  ]
+}

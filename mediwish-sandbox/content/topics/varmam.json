@@ -1,0 +1,133 @@
+{
+  "slug": "varmam",
+  "kind": "practice",
+  "canonical_name": "Varmam (Siddha vital-point therapy)",
+  "scientific_name": null,
+  "traditions": [
+    "siddha",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "draft",
+  "icon": "hand",
+  "names": [
+    {
+      "name": "Varmam",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Varma therapy",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "वर्मम्",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "வர்மம்",
+      "lang": "ta",
+      "script": "Taml",
+      "type": "classical",
+      "tradition": "siddha"
+    },
+    {
+      "name": "varmam",
+      "lang": "ta",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "siddha"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Varmam (Siddha vital-point therapy)",
+      "tagline": "Siddha's therapy of pressure on vital points, linked to Tamil martial arts.",
+      "summary_short": "Varmam is a Siddha practice built on a map of vital points on the body where life energy is said to concentrate. Trained practitioners press or manipulate these points to relieve pain and stiffness, and the same knowledge is part of Tamil martial-arts traditions.",
+      "summary_full": "Varmam knowledge is traditionally attributed to the Siddhar Agathiyar, recorded in Tamil verse texts and handed down through teacher–student lineages, especially in the southern districts of Tamil Nadu; the related marma tradition of Kerala is linked to kalaripayattu. The texts describe more than a hundred points: injury to some is said to be dangerous, while gentle, specific pressure is used to relieve symptoms. Varmam is often combined with thokkanam (Siddha massage), medicated oils and internal medicines, and is taught in Siddha colleges such as the National Institute of Siddha in Chennai.\n\nResearch is at an early stage. Published studies are mainly single case reports and small case series without comparison groups, for example in neck or lower-back spondylosis, which cannot show whether improvement came from the therapy, natural recovery or expectation. Controlled trials with careful safety reporting are needed. Because force is applied to the body, people with fractures, osteoporosis, bleeding problems or recent injuries should talk to a medical professional first."
+    },
+    "hi": {
+      "title": "वर्मम् (सिद्ध मर्म-बिंदु चिकित्सा)",
+      "tagline": "सिद्ध परंपरा की मर्म-बिंदुओं पर दबाव वाली चिकित्सा, जो तमिल युद्ध-कलाओं से भी जुड़ी है।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "varmam-c1",
+      "claim_type": "identity",
+      "tradition": "siddha",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Siddha medicine describes varmam as a traditional therapy in which trained practitioners press or manipulate selected vital points to relieve pain and stiffness."
+      },
+      "badge": "traditional_use",
+      "rationale": "Described in published Siddha case series and case reports (tier B observational); the research council website (tier C) is cited only as context, and no classical varmam text was cited.",
+      "sources": [
+        {
+          "id": "pmid-40322684",
+          "locator": "Abstract",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-40638965",
+          "locator": "Abstract",
+          "supports": "context"
+        },
+        {
+          "id": "ayush-ccrs",
+          "locator": "Official website",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "varmam-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": null,
+      "statement": {
+        "en": "Evidence on varmam comes mainly from single case reports and small case series without control groups, so its effects are not established."
+      },
+      "badge": "limited",
+      "rationale": "Only uncontrolled observational reports (tier B) were found; they cannot separate the therapy's effect from natural recovery or expectation.",
+      "sources": [
+        {
+          "id": "pmid-40322684",
+          "locator": "Abstract",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-40638965",
+          "locator": "Abstract",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "tradition-siddha",
+      "relation": "related_concept",
+      "claim": "varmam-c1"
+    },
+    {
+      "to": "low-back-pain",
+      "relation": "studied_for",
+      "claim": "varmam-c2"
+    }
+  ],
+  "related": [
+    "tradition-siddha",
+    "low-back-pain",
+    "acupuncture"
+  ]
+}

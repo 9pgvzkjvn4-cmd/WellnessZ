@@ -1,0 +1,178 @@
+{
+  "slug": "yoga-for-low-back-pain",
+  "kind": "practice",
+  "canonical_name": "Yoga for chronic low back pain",
+  "scientific_name": null,
+  "traditions": [
+    "yoga",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "bone",
+  "names": [
+    {
+      "name": "Yoga for low back pain",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "कमर दर्द के लिए योग",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "योग",
+      "lang": "sa",
+      "script": "Deva",
+      "type": "classical",
+      "tradition": "yoga"
+    },
+    {
+      "name": "yoga",
+      "lang": "sa",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "yoga"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Yoga for chronic low back pain",
+      "tagline": "One of the most studied mind–body approaches for long-lasting back pain.",
+      "summary_short": "Yoga classes adapted for back pain combine gentle postures, breathing and relaxation. Trials show small improvements in pain and back function compared with no exercise, and about the same benefit as other back exercises.",
+      "summary_full": "Programmes tested in trials usually run for several weeks to a few months, often in Iyengar, hatha or viniyoga styles taught by trained instructors, with postures modified for people with back pain. A 2022 Cochrane review of 21 trials with 2,223 participants found low- to moderate-certainty evidence that yoga gives small improvements in pain and function compared with no exercise — smaller than the change many people would notice as important — and probably little or no difference from other back-focused exercise for function. None of the trials could blind participants, and yoga was linked to more minor adverse events than no exercise, mostly temporary increases in back pain.\n\nThe American College of Physicians' 2017 guideline lists yoga among non-drug options to consider for chronic low back pain. Yoga's roots lie in an Indian spiritual discipline, but back-pain yoga is a modern therapeutic adaptation rather than a classical prescription. Back pain that is severe or getting worse, or that comes with numbness, weakness, fever, or bladder or bowel changes, needs prompt medical assessment."
+    },
+    "hi": {
+      "title": "पुराने कमर दर्द के लिए योग",
+      "tagline": "लंबे समय तक रहने वाले कमर दर्द के लिए सबसे अधिक अध्ययन किए गए मन-शरीर उपायों में से एक।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "yoga-for-low-back-pain-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": null,
+      "statement": {
+        "en": "Compared with no exercise, yoga gives small improvements in chronic low back pain and function that may be too small to matter to many people."
+      },
+      "badge": "moderate",
+      "rationale": "Based on a 2022 Cochrane systematic review (tier A) of 21 trials, with low- to moderate-certainty evidence.",
+      "sources": [
+        {
+          "id": "pmid-36398843",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-yoga",
+          "locator": "Can yoga help with pain management?",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "yoga-for-low-back-pain-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": null,
+      "statement": {
+        "en": "For back-related function, yoga probably works about as well as other back-focused exercise."
+      },
+      "badge": "moderate",
+      "rationale": "Based on the same tier A Cochrane review's comparison of yoga with other exercise.",
+      "sources": [
+        {
+          "id": "pmid-36398843",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "yoga-for-low-back-pain-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": null,
+      "statement": {
+        "en": "A 2017 American College of Physicians guideline includes yoga among non-drug options for chronic low back pain, based on low-quality evidence."
+      },
+      "badge": "limited",
+      "rationale": "A tier A clinical guideline; kept at limited because the guideline itself rated the yoga evidence as low quality.",
+      "sources": [
+        {
+          "id": "pmid-28192789",
+          "locator": "Recommendation 2",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-36398843",
+          "locator": "Authors' conclusions",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "yoga-for-low-back-pain-c4",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": null,
+      "statement": {
+        "en": "Yoga is linked to more minor side effects than no exercise, mostly temporary increases in back pain, but appears no riskier than other exercise."
+      },
+      "badge": "safety_alert",
+      "rationale": "From a tier A Cochrane review and an NCCIH fact sheet (tier C) on yoga safety.",
+      "sources": [
+        {
+          "id": "pmid-36398843",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-yoga",
+          "locator": "Safety",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "low-back-pain",
+      "relation": "studied_for",
+      "claim": "yoga-for-low-back-pain-c1"
+    },
+    {
+      "to": "tradition-yoga",
+      "relation": "related_concept",
+      "claim": "yoga-for-low-back-pain-c1"
+    },
+    {
+      "to": "meditation",
+      "relation": "related_concept",
+      "claim": "yoga-for-low-back-pain-c1"
+    },
+    {
+      "to": "tai-chi",
+      "relation": "related_concept",
+      "claim": "yoga-for-low-back-pain-c1"
+    }
+  ],
+  "related": [
+    "low-back-pain",
+    "tradition-yoga",
+    "meditation",
+    "tai-chi",
+    "cupping",
+    "acupuncture"
+  ]
+}

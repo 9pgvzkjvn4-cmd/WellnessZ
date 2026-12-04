@@ -1,0 +1,186 @@
+{
+  "slug": "tai-chi",
+  "kind": "practice",
+  "canonical_name": "Tai chi",
+  "scientific_name": null,
+  "traditions": [
+    "tcm",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "yin",
+  "names": [
+    {
+      "name": "Tai chi",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Taijiquan",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "ताई ची",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "太极拳",
+      "lang": "zh",
+      "script": "Hans",
+      "type": "classical",
+      "tradition": "tcm"
+    },
+    {
+      "name": "太極拳",
+      "lang": "zh",
+      "script": "Hant",
+      "type": "classical",
+      "tradition": "tcm"
+    },
+    {
+      "name": "tàijíquán",
+      "lang": "zh",
+      "script": "Latn",
+      "type": "pinyin",
+      "tradition": "tcm"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Tai chi",
+      "tagline": "Slow, flowing movement with breathing and focus — well studied for balance and falls.",
+      "summary_short": "Tai chi (taijiquan) is a Chinese practice of slow, flowing movements combined with breathing and a calm, focused mind. It began as a martial art and is now widely practised for health; trials suggest it can improve balance and reduce falls in older adults.",
+      "summary_full": "Tai chi developed in China, with the Chen family style usually traced to the seventeenth century and later Yang, Wu and Sun styles. Its name refers to the \"supreme ultimate\" interplay of yin and yang. In Chinese medicine it is described as cultivating and moving qi, and it shares principles with qigong. Simplified routines, such as the 24-movement Beijing form, are common in research and community classes.\n\nA Cochrane review of exercise for preventing falls in older people living in the community found that tai chi may reduce the rate of falls and probably reduces the number of people who fall. An evidence map of 107 systematic reviews found promising results in areas such as balance, blood pressure, osteoarthritis, depression and chronic lung disease, but noted that many studies had methodological limitations. Tai chi appears to be safe; minor aches and pains are the most common problems."
+    },
+    "hi": {
+      "title": "ताई ची",
+      "tagline": "श्वास और एकाग्रता के साथ धीमी, लयबद्ध गतियाँ — संतुलन और गिरने से बचाव के लिए खूब अध्ययन किया गया।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "tai-chi-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "In older people living at home, tai chi probably reduces the number of people who fall and may reduce how often falls happen."
+      },
+      "badge": "moderate",
+      "rationale": "Based on a tier A Cochrane review (moderate- and low-certainty evidence) and a tier A meta-analysis of tai chi trials.",
+      "sources": [
+        {
+          "id": "pmid-30703272",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-28736853",
+          "locator": "Results and conclusion",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-tai-chi",
+          "locator": "Does tai chi help prevent falls?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "tai-chi-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "An evidence map of 107 systematic reviews found promising but uncertain results for tai chi in balance, blood pressure, osteoarthritis, depression and other areas."
+      },
+      "badge": "limited",
+      "rationale": "A tier A evidence map whose included reviews cautioned that methodological limits prevent firm conclusions.",
+      "sources": [
+        {
+          "id": "pmid-27460789",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "tai-chi-c3",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Tai chi appears to be a safe practice, though it can cause minor aches and pains."
+      },
+      "badge": "safety_alert",
+      "rationale": "From an NCCIH fact sheet (tier C).",
+      "sources": [
+        {
+          "id": "nccih-traditional-chinese-medicine",
+          "locator": "Tai chi and qigong safety",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "tai-chi-c4",
+      "claim_type": "identity",
+      "tradition": "tcm",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Tai chi originated as a martial art in China and over time became more focused on health and rehabilitation."
+      },
+      "badge": "traditional_use",
+      "rationale": "Described in an NCCIH fact sheet (tier C).",
+      "sources": [
+        {
+          "id": "nccih-tai-chi",
+          "locator": "Overview",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "qi-and-yin-yang",
+      "relation": "related_concept",
+      "claim": "tai-chi-c4"
+    },
+    {
+      "to": "hypertension",
+      "relation": "studied_for",
+      "claim": "tai-chi-c2"
+    },
+    {
+      "to": "knee-osteoarthritis-pain",
+      "relation": "studied_for",
+      "claim": "tai-chi-c2"
+    },
+    {
+      "to": "tradition-tcm",
+      "relation": "related_concept",
+      "claim": "tai-chi-c4"
+    }
+  ],
+  "related": [
+    "qi-and-yin-yang",
+    "tradition-tcm",
+    "meditation",
+    "yoga-for-low-back-pain",
+    "hypertension",
+    "knee-osteoarthritis-pain"
+  ]
+}

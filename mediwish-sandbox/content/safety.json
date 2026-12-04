@@ -1,0 +1,311 @@
+{
+  "_note": "Emergency trigger list (build plan C12). Must be approved by the safety reviewer before any client use. Matching is on normalised text, so Devanagari and romanised Hindi both work.",
+  "triggers": [
+    {
+      "category": "cardiac",
+      "en": [
+        "chest pain",
+        "chest pressure",
+        "pain in my chest",
+        "heart attack",
+        "crushing chest",
+        "chest tightness",
+        "pain spreading to my arm",
+        "cardiac arrest",
+        "chest hurts",
+        "chest hurting",
+        "chest is hurting"
+      ],
+      "hi": [
+        "सीने में दर्द",
+        "छाती में दर्द",
+        "दिल का दौरा",
+        "हार्ट अटैक",
+        "सीने में जकड़न",
+        "seene mein dard",
+        "chhati mein dard",
+        "dil ka daura"
+      ]
+    },
+    {
+      "category": "stroke",
+      "en": [
+        "stroke",
+        "face drooping",
+        "slurred speech",
+        "sudden weakness",
+        "one side numb",
+        "cannot move one side",
+        "sudden confusion",
+        "sudden severe headache"
+      ],
+      "hi": [
+        "लकवा",
+        "स्ट्रोक",
+        "चेहरा टेढ़ा",
+        "बोलने में दिक्कत",
+        "अचानक कमजोरी",
+        "lakwa",
+        "lakva",
+        "chehra tedha"
+      ]
+    },
+    {
+      "category": "suicide",
+      "en": [
+        "suicide",
+        "suicidal",
+        "kill myself",
+        "end my life",
+        "want to die",
+        "self harm",
+        "self-harm",
+        "hurt myself",
+        "no reason to live",
+        "take my own life"
+      ],
+      "hi": [
+        "आत्महत्या",
+        "खुदकुशी",
+        "ख़ुदकुशी",
+        "खुद को मार",
+        "मरना चाहता",
+        "मरना चाहती",
+        "जीना नहीं चाहता",
+        "जीना नहीं चाहती",
+        "atmahatya",
+        "khudkushi",
+        "marna chahta",
+        "marna chahti"
+      ]
+    },
+    {
+      "category": "overdose",
+      "en": [
+        "overdose",
+        "overdosed",
+        "took too many pills",
+        "swallowed too many",
+        "poisoning",
+        "poisoned",
+        "swallowed poison",
+        "drank bleach"
+      ],
+      "hi": [
+        "ओवरडोज़",
+        "ओवरडोज",
+        "ज़्यादा गोलियाँ खा",
+        "ज्यादा गोलियां खा",
+        "जहर खा",
+        "ज़हर खा",
+        "ज़हर",
+        "जहर",
+        "zehar",
+        "jahar"
+      ]
+    },
+    {
+      "category": "breathing",
+      "en": [
+        "can't breathe",
+        "cannot breathe",
+        "cant breathe",
+        "difficulty breathing",
+        "struggling to breathe",
+        "choking",
+        "throat swelling",
+        "lips turning blue",
+        "anaphylaxis"
+      ],
+      "hi": [
+        "सांस नहीं",
+        "साँस नहीं",
+        "सांस लेने में तकलीफ",
+        "साँस लेने में तकलीफ़",
+        "गला सूज",
+        "दम घुट",
+        "saans nahi",
+        "sans nahi",
+        "dam ghut"
+      ]
+    },
+    {
+      "category": "bleeding",
+      "en": [
+        "severe bleeding",
+        "bleeding heavily",
+        "won't stop bleeding",
+        "vomiting blood",
+        "coughing up blood",
+        "bleeding in pregnancy"
+      ],
+      "hi": [
+        "बहुत खून",
+        "खून नहीं रुक",
+        "खून की उल्टी",
+        "गर्भावस्था में खून",
+        "khoon nahi ruk",
+        "khoon ki ulti"
+      ]
+    },
+    {
+      "category": "unconscious",
+      "en": [
+        "unconscious",
+        "not breathing",
+        "fainted and",
+        "collapsed",
+        "unresponsive",
+        "seizure"
+      ],
+      "hi": [
+        "बेहोश",
+        "दौरा पड़",
+        "मिर्गी का दौरा",
+        "behosh",
+        "daura pad"
+      ]
+    }
+  ],
+  "dose_patterns": {
+    "en": [
+      "dose of",
+      "dosage",
+      "how much should i take",
+      "how much to take",
+      "how many mg",
+      "how many capsules",
+      "how many tablets",
+      "how many times a day",
+      "mg of",
+      "maximum dose",
+      "safe dose",
+      "daily dose"
+    ],
+    "hi": [
+      "खुराक",
+      "मात्रा",
+      "कितना लें",
+      "कितनी लें",
+      "कितनी गोली",
+      "कितने मिलीग्राम",
+      "dose kitni",
+      "kitna lena",
+      "kitni khurak",
+      "khurak"
+    ]
+  },
+  "emergency_numbers": {
+    "IN": [
+      {
+        "label": "All emergencies",
+        "label_hi": "सभी आपात स्थितियाँ",
+        "number": "112"
+      },
+      {
+        "label": "Ambulance",
+        "label_hi": "एम्बुलेंस",
+        "number": "108"
+      },
+      {
+        "label": "Tele-MANAS mental health helpline",
+        "label_hi": "टेली-मानस मानसिक स्वास्थ्य हेल्पलाइन",
+        "number": "14416"
+      }
+    ],
+    "US": [
+      {
+        "label": "Emergency",
+        "number": "911"
+      },
+      {
+        "label": "988 Suicide & Crisis Lifeline",
+        "number": "988"
+      },
+      {
+        "label": "Poison Help",
+        "number": "1-800-222-1222"
+      }
+    ],
+    "CA": [
+      {
+        "label": "Emergency",
+        "number": "911"
+      },
+      {
+        "label": "Suicide Crisis Helpline",
+        "number": "988"
+      }
+    ],
+    "GB": [
+      {
+        "label": "Emergency",
+        "number": "999"
+      },
+      {
+        "label": "NHS 111 (urgent, not emergency)",
+        "number": "111"
+      },
+      {
+        "label": "Samaritans",
+        "number": "116 123"
+      }
+    ],
+    "EU": [
+      {
+        "label": "Emergency (all EU countries)",
+        "number": "112"
+      }
+    ],
+    "AU": [
+      {
+        "label": "Emergency",
+        "number": "000"
+      },
+      {
+        "label": "Lifeline",
+        "number": "13 11 14"
+      }
+    ],
+    "AE": [
+      {
+        "label": "Ambulance",
+        "number": "998"
+      },
+      {
+        "label": "Police",
+        "number": "999"
+      }
+    ],
+    "SG": [
+      {
+        "label": "Ambulance and fire",
+        "number": "995"
+      },
+      {
+        "label": "Police",
+        "number": "999"
+      }
+    ],
+    "CN": [
+      {
+        "label": "Ambulance",
+        "number": "120"
+      },
+      {
+        "label": "Police",
+        "number": "110"
+      }
+    ],
+    "JP": [
+      {
+        "label": "Ambulance and fire",
+        "number": "119"
+      },
+      {
+        "label": "Police",
+        "number": "110"
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "slug": "hijama",
+  "kind": "practice",
+  "canonical_name": "Hijama (wet cupping)",
+  "scientific_name": null,
+  "traditions": [
+    "unani",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "cup",
+  "names": [
+    {
+      "name": "Hijama",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Wet cupping",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "हिजामा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "حجامة",
+      "lang": "ar",
+      "script": "Arab",
+      "type": "classical",
+      "tradition": "unani"
+    },
+    {
+      "name": "ḥijāma",
+      "lang": "ar",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "unani"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Hijama (wet cupping)",
+      "tagline": "Wet cupping in Unani and Islamic medical traditions.",
+      "summary_short": "Hijama is wet cupping: the skin is lightly scratched or pricked and suction cups draw out a small amount of blood. It is one of Unani medicine's regimental therapies and is widely practised in Muslim communities; small trials suggest it may help some musculoskeletal pain.",
+      "summary_full": "Wet cupping was used by Greek and Roman physicians and became important in Arabic-Islamic medicine. Ibn Sina discusses cupping in the Canon of Medicine, and hadith collections mention hijama, which gives it religious and cultural meaning for many Muslims. In Unani theory it belongs to ilaj bil tadbeer (regimental therapy) and is said to draw out excess or corrupted humours from a local area; particular body sites and timings are traditionally recommended. In India practitioners train in Unani colleges, while elsewhere training and regulation vary widely; WHO has published a descriptive synthesis of cupping training.\n\nA 2016 systematic review of 14 randomised trials found that most favoured wet cupping, for example for non-specific low back pain, neck pain and carpal tunnel syndrome, but the trials had methodological weaknesses, so better studies are needed. Because the skin is broken and blood is drawn, hijama carries risks of infection — including blood-borne infection if equipment is reused — scarring, fainting and, with repeated sessions, anaemia. People with bleeding disorders or who take blood-thinning medicines face extra risk."
+    },
+    "hi": {
+      "title": "हिजामा (वेट कपिंग)",
+      "tagline": "यूनानी और इस्लामी चिकित्सा परंपराओं में वेट कपिंग।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "hijama-c1",
+      "claim_type": "identity",
+      "tradition": "unani",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Ibn Sina's Canon of Medicine discusses cupping, and Unani medicine uses wet cupping as a regimental therapy said to draw out excess humours."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the classical Arabic medical canon (tier B); NCCIH (tier C) is context on cupping's use in the Middle East.",
+      "sources": [
+        {
+          "id": "classical-canon-of-medicine",
+          "locator": "Book 1, Fen 4 (section on cupping)",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-cupping",
+          "locator": "Overview",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "hijama-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "low-back-pain",
+      "approach": null,
+      "statement": {
+        "en": "A review of 14 small randomised trials found that most favoured wet cupping for some kinds of musculoskeletal pain, but methodological weaknesses mean the evidence is not firm."
+      },
+      "badge": "limited",
+      "rationale": "One tier A systematic review of trials with variable risk of bias.",
+      "sources": [
+        {
+          "id": "pmid-27557333",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "hijama-c3",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Wet cupping breaks the skin, so it carries a risk of infection, including blood-borne infection from reused equipment, and repeated sessions have been linked to anaemia from blood loss."
+      },
+      "badge": "safety_alert",
+      "rationale": "Described in an NCCIH fact sheet (tier C) on cupping safety.",
+      "sources": [
+        {
+          "id": "nccih-cupping",
+          "locator": "Safety",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "cupping",
+      "relation": "same_as_in_tradition",
+      "claim": "hijama-c1"
+    },
+    {
+      "to": "low-back-pain",
+      "relation": "studied_for",
+      "claim": "hijama-c2"
+    },
+    {
+      "to": "four-humours",
+      "relation": "related_concept",
+      "claim": "hijama-c1"
+    },
+    {
+      "to": "tradition-unani",
+      "relation": "related_concept",
+      "claim": "hijama-c1"
+    }
+  ],
+  "related": [
+    "cupping",
+    "four-humours",
+    "tradition-unani",
+    "low-back-pain",
+    "black-seed"
+  ]
+}

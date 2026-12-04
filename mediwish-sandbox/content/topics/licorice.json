@@ -1,0 +1,346 @@
+{
+  "slug": "licorice",
+  "kind": "herb",
+  "canonical_name": "Licorice",
+  "scientific_name": "Glycyrrhiza glabra L.; Glycyrrhiza uralensis Fisch.",
+  "traditions": [
+    "ayurveda",
+    "tcm",
+    "unani",
+    "western_herbal",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "root",
+  "names": [
+    {
+      "name": "Licorice",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Liquorice",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Licorice root",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "मुलेठी",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "यष्टिमधु",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "yaṣṭimadhu",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "甘草",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "gān cǎo",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    },
+    {
+      "name": "عرق السوس",
+      "lang": "ar",
+      "script": "Arab",
+      "tradition": "unani",
+      "type": "common"
+    },
+    {
+      "name": "ʿirq al-sūs",
+      "lang": "ar",
+      "script": "Latn",
+      "tradition": "unani",
+      "type": "transliteration"
+    },
+    {
+      "name": "அதிமதுரம்",
+      "lang": "ta",
+      "script": "Taml",
+      "tradition": "siddha",
+      "type": "common"
+    },
+    {
+      "name": "Glycyrrhiza glabra",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "Glycyrrhiza uralensis",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "LicoRelief Gold",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Licorice",
+      "tagline": "A sweet root shared by Ayurveda (yashtimadhu), Chinese medicine (gan cao) and Unani practice.",
+      "summary_short": "Licorice root is one of the most widely shared herbs across traditions, used for coughs, sore throats and digestion and as a sweetening, harmonising ingredient. Its glycyrrhizin can raise blood pressure and lower potassium, so it carries real safety concerns.",
+      "summary_full": "Licorice root has been used in Assyrian, Egyptian, Greek, Arab, Chinese, Tibetan and Indian medicine. In Ayurveda, yashtimadhu is named by the Charaka Samhita among the medhya rasayanas (mind-supporting tonics), and it is commonly used for the voice and throat. In Chinese medicine, gan cao appears in the earliest materia medica and is a frequent ingredient of multi-herb formulas. Unani practitioners know it as asl-us-soos.\n\nResearch support is thin: small studies suggest licorice rinses or patches may help canker sores heal, but there is no strong evidence for other uses. Glycyrrhizin, the sweet compound in the root, can cause high blood pressure, low potassium and heart rhythm problems, especially with regular use or in people with heart or kidney disease. Large amounts are considered unsafe in pregnancy. Deglycyrrhizinated (DGL) products remove most glycyrrhizin."
+    },
+    "hi": {
+      "title": "मुलेठी",
+      "tagline": "एक मीठी जड़, जो आयुर्वेद (यष्टिमधु), चीनी चिकित्सा (गान चाओ) और यूनानी पद्धति में साझा है।",
+      "summary_short": "मुलेठी की जड़ कई परंपराओं में खाँसी, गले की खराश और पाचन के लिए तथा मिठास और संतुलन देने वाले घटक के रूप में उपयोग होती है। इसमें मौजूद ग्लाइसिराइज़िन रक्तचाप बढ़ा सकता है और पोटैशियम घटा सकता है, इसलिए इसमें सुरक्षा संबंधी गंभीर सावधानियाँ हैं।",
+      "summary_full": "चरक संहिता यष्टिमधु को मेध्य रसायनों में गिनाती है, और आयुर्वेद में इसे स्वर और गले के लिए प्रयोग किया जाता है। चीनी चिकित्सा में गान चाओ प्राचीनतम द्रव्यगुण ग्रंथ में दर्ज है और अनेक योगों का हिस्सा है। यूनानी में इसे असल-उस-सूस कहा जाता है।\n\nशोध प्रमाण कम हैं; छोटे अध्ययनों से संकेत मिलता है कि मुलेठी के कुल्ले या पैच मुँह के छालों में मदद कर सकते हैं। ग्लाइसिराइज़िन से उच्च रक्तचाप, पोटैशियम की कमी और दिल की धड़कन में गड़बड़ी हो सकती है, विशेषकर हृदय या गुर्दा रोग में। गर्भावस्था में अधिक मात्रा असुरक्षित मानी जाती है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "ayurveda",
+      "translation": {
+        "en": "Among four medhya rasayanas, the text names powdered yashtimadhu taken with milk; these tonics are said to promote long life, strength, digestion, complexion and voice, and to support the intellect."
+      },
+      "source": "classical-charaka-samhita",
+      "locator": "Chikitsa sthana 1, part 3 (Rasayana chapter), verses on medhya rasayana; numbering varies by edition"
+    },
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO monograph on the dried root and rhizome: lists traditional uses for sore throat and cough, and contraindications including high blood pressure, low potassium, kidney disease and pregnancy."
+          },
+          "source": "who-monographs-vol1",
+          "locator": "Radix Glycyrrhizae"
+        },
+        {
+          "text": {
+            "en": "Yashtimadhu has an official monograph in the Ayurvedic Pharmacopoeia of India."
+          },
+          "source": "ayush-api-part1",
+          "locator": "Yastimadhu"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "tradition": "tcm",
+      "body": {
+        "en": "In Chinese medicine gan cao is often added to formulas in a supporting role, to moderate harsher herbs and to make decoctions more palatable. Practitioners also prepare it honey-fried (zhi gan cao), which is considered to change its properties."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "licorice-c1",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "hypertension",
+      "approach": null,
+      "statement": {
+        "en": "Licorice containing glycyrrhizin can raise blood pressure and lower potassium, especially with regular use or in people with heart or kidney disease."
+      },
+      "badge": "safety_alert",
+      "rationale": "Supported by an NCCIH fact sheet, the WHO monograph contraindications and a systematic review of blood pressure effects.",
+      "sources": [
+        {
+          "id": "nccih-licorice-root",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol1",
+          "locator": "Radix Glycyrrhizae: Contraindications; Warnings",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-39519602",
+          "locator": "Conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "licorice-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Large amounts of licorice during pregnancy are considered unsafe, and the WHO monograph lists pregnancy as a contraindication."
+      },
+      "badge": "safety_alert",
+      "rationale": "Stated in an NCCIH fact sheet and the WHO monograph.",
+      "sources": [
+        {
+          "id": "nccih-licorice-root",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol1",
+          "locator": "Radix Glycyrrhizae: Contraindications",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "licorice-c3",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "corticosteroids",
+      "approach": null,
+      "statement": {
+        "en": "Interactions between licorice and corticosteroid medicines have been reported, so medical advice is needed before combining them."
+      },
+      "badge": "safety_alert",
+      "rationale": "Reported in an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "nccih-licorice-root",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "licorice-c4",
+      "claim_type": "traditional_indication",
+      "tradition": "ayurveda",
+      "condition": "cognition",
+      "approach": null,
+      "statement": {
+        "en": "The Charaka Samhita names yashtimadhu powder taken with milk as one of four medhya rasayanas, tonics described as supporting the mind."
+      },
+      "badge": "traditional_use",
+      "rationale": "Classical Ayurvedic text; this records what the tradition teaches, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-charaka-samhita",
+          "locator": "Chikitsa sthana 1, part 3, verses on medhya rasayana",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "licorice-c5",
+      "claim_type": "traditional_indication",
+      "tradition": "tcm",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Gan cao is recorded in the early Chinese materia medica Shennong Bencao Jing, and traditional systems use the root for sore throat and cough."
+      },
+      "badge": "traditional_use",
+      "rationale": "Classical Chinese materia medica plus traditional uses listed in the WHO monograph and an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "classical-shennong-bencao-jing",
+          "locator": "Entry on gan cao",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol1",
+          "locator": "Radix Glycyrrhizae: Medicinal uses",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-licorice-root",
+          "locator": "Background",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "licorice-c6",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "mouth-ulcers",
+      "approach": null,
+      "statement": {
+        "en": "Small clinical trials suggest topical licorice pastes, patches or rinses may help canker sores heal, but larger, better trials are needed."
+      },
+      "badge": "limited",
+      "rationale": "A systematic review of small clinical trials and an NCCIH fact sheet; trial quality and size were limited.",
+      "sources": [
+        {
+          "id": "pmid-37786470",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-licorice-root",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "corticosteroids",
+      "relation": "interacts_with",
+      "claim": "licorice-c3"
+    },
+    {
+      "to": "hypertension",
+      "relation": "interacts_with",
+      "claim": "licorice-c1"
+    },
+    {
+      "to": "mouth-ulcers",
+      "relation": "studied_for",
+      "claim": "licorice-c6"
+    },
+    {
+      "to": "tradition-tcm",
+      "relation": "same_as_in_tradition",
+      "claim": "licorice-c5"
+    },
+    {
+      "to": "tradition-ayurveda",
+      "relation": "same_as_in_tradition",
+      "claim": "licorice-c4"
+    },
+    {
+      "to": "tradition-unani",
+      "relation": "same_as_in_tradition"
+    }
+  ],
+  "related": [
+    "tradition-ayurveda",
+    "tradition-tcm",
+    "tradition-unani",
+    "ginger",
+    "ginseng",
+    "hypertension"
+  ]
+}

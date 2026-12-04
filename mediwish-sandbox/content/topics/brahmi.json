@@ -1,0 +1,191 @@
+{
+  "slug": "brahmi",
+  "kind": "herb",
+  "canonical_name": "Brahmi (Bacopa)",
+  "scientific_name": "Bacopa monnieri (L.) Wettst.",
+  "traditions": [
+    "ayurveda",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "brain",
+  "names": [
+    {
+      "name": "Brahmi",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Bacopa",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Water hyssop",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "ब्राह्मी",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "ब्राह्मी",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "brāhmī",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "நீர்ப்பிரமி",
+      "lang": "ta",
+      "script": "Taml",
+      "tradition": "siddha",
+      "type": "common"
+    },
+    {
+      "name": "Bacopa monnieri",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "BrahmiBrain Boost",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Brahmi (Bacopa)",
+      "tagline": "A creeping wetland herb that Ayurveda prizes as a medhya, a support for memory and learning.",
+      "summary_short": "Brahmi (Bacopa monnieri) is one of Ayurveda's best-known herbs for the mind. Small trials in healthy adults hint at slight improvements in memory and attention, but there is no good evidence for dementia.",
+      "summary_full": "Ayurvedic texts describe brahmi as medhya, meaning it is thought to support intellect, memory and clear thinking, and it is used in preparations such as brahmi ghrita. Note that in some regions the name brahmi is also given to gotu kola (Centella asiatica), so labels and botanical names should be checked.\n\nMeta-analyses of small randomised trials in healthy adults suggest standardised Bacopa extracts may slightly improve memory recall and speed of attention over several weeks. The trials used different extracts and tests, and no large trial has shown benefit for people with dementia. Anyone taking regular medicines, or who is pregnant, should ask a clinician before use."
+    },
+    "hi": {
+      "title": "ब्राह्मी",
+      "tagline": "नम भूमि में फैलने वाली जड़ी-बूटी, जिसे आयुर्वेद स्मृति और बुद्धि के लिए मेध्य मानता है।",
+      "summary_short": "ब्राह्मी (बाकोपा मोनिएरी) मन और बुद्धि के लिए आयुर्वेद की सबसे प्रसिद्ध जड़ी-बूटियों में से है। स्वस्थ वयस्कों पर छोटे परीक्षण स्मृति और ध्यान में हल्के सुधार का संकेत देते हैं, पर डिमेंशिया में इसके लाभ के अच्छे प्रमाण नहीं हैं।",
+      "summary_full": "आयुर्वेदिक ग्रंथ ब्राह्मी को मेध्य बताते हैं, यानी बुद्धि, स्मृति और स्पष्ट सोच में सहायक। कुछ क्षेत्रों में मण्डूकपर्णी (सेंटेला एशियाटिका) को भी ब्राह्मी कहा जाता है, इसलिए वनस्पति नाम जाँचना ज़रूरी है।\n\nछोटे यादृच्छिक परीक्षणों के मेटा-विश्लेषण बताते हैं कि मानकीकृत अर्क स्मृति और ध्यान की गति में थोड़ा सुधार कर सकता है, पर डिमेंशिया पर कोई बड़ा परीक्षण लाभ नहीं दिखाता। दवाएँ ले रहे हों या गर्भवती हों तो पहले डॉक्टर से पूछें।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "Brahmi has an official monograph in the Ayurvedic Pharmacopoeia of India that sets identity and quality standards for the plant."
+          },
+          "source": "ayush-api-part1",
+          "locator": "Brahmi"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "tradition": "ayurveda",
+      "body": {
+        "en": "Brahmi is traditionally prepared as fresh juice, as a powder, or cooked into ghee (brahmi ghrita) or oils that are also applied to the scalp. It is often given to students and older people as part of a broader routine of diet, sleep and study."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "brahmi-c1",
+      "claim_type": "traditional_indication",
+      "tradition": "ayurveda",
+      "condition": "cognition",
+      "approach": null,
+      "statement": {
+        "en": "Ayurvedic texts describe brahmi as medhya, an herb thought to support memory, learning and clear thinking."
+      },
+      "badge": "traditional_use",
+      "rationale": "Classical Ayurvedic materia medica; records tradition, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-bhavaprakasha",
+          "locator": "Entry on Brahmi (verse numbering varies by edition)",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "brahmi-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "cognition",
+      "approach": null,
+      "statement": {
+        "en": "Meta-analyses of small trials in healthy adults suggest Bacopa extracts may slightly improve memory recall and speed of attention."
+      },
+      "badge": "limited",
+      "rationale": "Two systematic reviews of small randomised trials with differing extracts and outcome measures.",
+      "sources": [
+        {
+          "id": "pmid-24252493",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-22747190",
+          "locator": "Conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "brahmi-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "cognition",
+      "approach": null,
+      "statement": {
+        "en": "There is not enough evidence to say whether Bacopa helps people with dementia, because large, well-designed trials are lacking."
+      },
+      "badge": "limited",
+      "rationale": "Systematic review authors state that definitive trials in people with dementia have not been done.",
+      "sources": [
+        {
+          "id": "pmid-24252493",
+          "locator": "Conclusions",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "cognition",
+      "relation": "studied_for",
+      "claim": "brahmi-c2"
+    },
+    {
+      "to": "cognition",
+      "relation": "treats_traditionally",
+      "claim": "brahmi-c1"
+    }
+  ],
+  "related": [
+    "tradition-ayurveda",
+    "ashwagandha",
+    "guduchi",
+    "licorice",
+    "meditation"
+  ]
+}

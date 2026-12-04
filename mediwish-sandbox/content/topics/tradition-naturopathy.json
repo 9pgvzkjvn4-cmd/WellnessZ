@@ -1,0 +1,126 @@
+{
+  "slug": "tradition-naturopathy",
+  "kind": "tradition",
+  "canonical_name": "Naturopathy",
+  "scientific_name": null,
+  "traditions": [
+    "naturopathy"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "sun",
+  "names": [
+    {
+      "name": "Naturopathy",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Naturopathic medicine",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Nature cure",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "प्राकृतिक चिकित्सा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Naturopathy",
+      "tagline": "A system that aims to support the body's own healing through lifestyle and natural therapies.",
+      "summary_short": "Naturopathy grew from nineteenth-century European nature-cure movements and was named in the United States around 1900. It emphasises diet, water therapies, exercise, fresh air, rest and natural products, and in India it is practised together with yoga under the Ministry of Ayush.",
+      "summary_full": "Nature-cure pioneers such as Vincenz Priessnitz (water cure), Sebastian Kneipp (hydrotherapy and herbs) and Arnold Rikli (air and sun baths) influenced Benedict Lust, who founded the American School of Naturopathy in New York around 1901 and popularised the name. Louis Kuhne's The New Science of Healing (1891) and Henry Lindlahr's Nature Cure (1913) became key texts. In India, nature cure was championed by Mahatma Gandhi, who founded a nature-cure centre at Uruli Kanchan near Pune in 1946, and it developed alongside yoga therapy.\n\nNaturopathy holds that the body has an inherent capacity to heal (often expressed as vis medicatrix naturae), that practitioners should look for underlying causes, and that care should begin with the least invasive approaches, such as diet, fasting, hydrotherapy, mud therapy, massage and exercise. Today there are two broad strands: licensed naturopathic physicians in some US states and Canadian provinces, who complete four-year graduate programmes, and traditional naturopaths whose training varies widely. In India, the Central Council for Research in Yoga & Naturopathy (CCRYN) under the Ministry of Ayush leads research and the National Institute of Naturopathy in Pune trains practitioners; in the United States, licensing is set by individual states."
+    },
+    "hi": {
+      "title": "प्राकृतिक चिकित्सा",
+      "tagline": "जीवनशैली और प्राकृतिक उपायों से शरीर की अपनी उपचार-क्षमता को सहारा देने वाली पद्धति।",
+      "summary_short": "प्राकृतिक चिकित्सा (नेचुरोपैथी) उन्नीसवीं सदी के यूरोपीय \"नेचर क्योर\" आंदोलनों से विकसित हुई और लगभग 1900 में अमेरिका में इसे यह नाम मिला। यह आहार, जल-चिकित्सा, व्यायाम, खुली हवा, विश्राम और प्राकृतिक उत्पादों पर ज़ोर देती है, और भारत में आयुष मंत्रालय के अंतर्गत योग के साथ इसका अभ्यास होता है।",
+      "summary_full": "विन्सेंज़ प्रीसनिट्ज़ (जल-चिकित्सा), सेबेस्टियन नाइप (जल-चिकित्सा और जड़ी-बूटियाँ) और आर्नोल्ड रिकली (वायु और धूप-स्नान) जैसे अग्रणियों ने बेनेडिक्ट लस्ट को प्रभावित किया, जिन्होंने लगभग 1901 में न्यूयॉर्क में अमेरिकन स्कूल ऑफ़ नेचुरोपैथी की स्थापना की और यह नाम लोकप्रिय किया। लुई कूने की द न्यू साइंस ऑफ़ हीलिंग (1891) और हेनरी लिंडलार की नेचर क्योर (1913) प्रमुख ग्रंथ बने। भारत में महात्मा गांधी ने प्राकृतिक चिकित्सा को बढ़ावा दिया और 1946 में पुणे के पास उरुली कांचन में प्राकृतिक चिकित्सा केंद्र स्थापित किया; यहाँ यह योग-चिकित्सा के साथ विकसित हुई।\n\nप्राकृतिक चिकित्सा मानती है कि शरीर में स्वयं ठीक होने की अंतर्निहित क्षमता है (जिसे अक्सर \"विस मेडिकेट्रिक्स नेचुरी\" कहा जाता है), चिकित्सक को मूल कारण खोजना चाहिए, और उपचार सबसे कम हस्तक्षेप वाले उपायों — जैसे आहार, उपवास, जल-चिकित्सा, मिट्टी-चिकित्सा, मालिश और व्यायाम — से शुरू होना चाहिए। आज इसकी दो मुख्य धाराएँ हैं: अमेरिका के कुछ राज्यों और कनाडा के कुछ प्रांतों में लाइसेंस-प्राप्त नेचुरोपैथिक चिकित्सक, जो चार वर्ष का स्नातकोत्तर स्तर का कार्यक्रम पूरा करते हैं, और पारंपरिक नेचुरोपैथ, जिनका प्रशिक्षण बहुत अलग-अलग होता है। भारत में आयुष मंत्रालय के अंतर्गत केंद्रीय योग एवं प्राकृतिक चिकित्सा अनुसंधान परिषद (CCRYN) शोध का नेतृत्व करती है और पुणे का राष्ट्रीय प्राकृतिक चिकित्सा संस्थान प्रशिक्षण देता है; अमेरिका में लाइसेंस के नियम अलग-अलग राज्य तय करते हैं।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Key texts: Louis Kuhne, The New Science of Healing (1891); Henry Lindlahr, Nature Cure (1913); Sebastian Kneipp, My Water Cure; M.K. Gandhi, Key to Health; modern textbooks of naturopathic medicine.\n\nRegulators and research councils: Ministry of Ayush, Government of India; Central Council for Research in Yoga & Naturopathy (CCRYN); National Institute of Naturopathy, Pune; state naturopathic licensing boards in the United States and provincial regulators in Canada; NIH National Center for Complementary and Integrative Health (research funding and information)."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "tradition-naturopathy-c1",
+      "claim_type": "identity",
+      "tradition": "naturopathy",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Naturopathy developed from traditional practices and health approaches popular in nineteenth-century Europe and aims to address the root causes of illness through measures such as diet, physical activity and stress management.",
+        "hi": "प्राकृतिक चिकित्सा उन्नीसवीं सदी के यूरोप में लोकप्रिय पारंपरिक प्रथाओं और स्वास्थ्य उपायों से विकसित हुई और आहार, शारीरिक गतिविधि तथा तनाव-प्रबंधन जैसे उपायों से रोग के मूल कारणों पर काम करने का लक्ष्य रखती है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Described in an NCCIH fact sheet (tier C); this explains the tradition's approach, not a tested effect.",
+      "sources": [
+        {
+          "id": "nccih-naturopathy",
+          "locator": "What is naturopathy?",
+          "supports": "supports"
+        },
+        {
+          "id": "ayush-ccryn",
+          "locator": "Official website",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "tradition-naturopathy-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "A 2019 scoping review identified 33 studies of whole-system naturopathic care that mostly reported benefits for chronic conditions, but the studies varied widely in design and setting, so better trials are needed.",
+        "hi": "2019 की एक स्कोपिंग समीक्षा में संपूर्ण प्राकृतिक चिकित्सा देखभाल के 33 अध्ययन मिले, जिनमें ज़्यादातर पुरानी बीमारियों में लाभ बताया गया, लेकिन अध्ययनों की रूपरेखा और परिस्थितियाँ बहुत भिन्न थीं, इसलिए बेहतर परीक्षणों की ज़रूरत है।"
+      },
+      "badge": "limited",
+      "rationale": "A tier A systematic scoping review; the badge is kept at limited because the included studies were mixed in design and included case series.",
+      "sources": [
+        {
+          "id": "pmid-30785315",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "tradition-yoga",
+      "relation": "related_concept",
+      "claim": "tradition-naturopathy-c1"
+    },
+    {
+      "to": "tradition-western-herbal",
+      "relation": "related_concept",
+      "claim": "tradition-naturopathy-c1"
+    }
+  ],
+  "related": [
+    "tradition-yoga",
+    "tradition-western-herbal",
+    "type-2-diabetes",
+    "hypertension"
+  ]
+}

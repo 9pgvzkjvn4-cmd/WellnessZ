@@ -1,0 +1,199 @@
+{
+  "slug": "hypertension",
+  "kind": "condition",
+  "canonical_name": "High blood pressure (hypertension)",
+  "scientific_name": null,
+  "traditions": [
+    "modern",
+    "yoga",
+    "tcm"
+  ],
+  "flagship": false,
+  "serious_condition": true,
+  "status": "published",
+  "icon": "heart",
+  "names": [
+    {
+      "name": "High blood pressure",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Hypertension",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "उच्च रक्तचाप",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "हाई ब्लड प्रेशर",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "High blood pressure (hypertension)",
+      "tagline": "A silent risk factor for heart attack and stroke: how diet, exercise, medicines and complementary approaches compare.",
+      "summary_short": "High blood pressure usually causes no symptoms but raises the risk of heart attack, stroke and kidney disease. Diet changes such as the DASH pattern and less salt, regular exercise and prescribed medicines have strong evidence; most complementary approaches have weak or no support.",
+      "summary_full": "Blood pressure is high when it stays above healthy levels over repeated readings. It rarely causes symptoms, so measurement is the only way to know, and a clinician should confirm and manage it.\n\nTrials and guidelines strongly support a DASH-style diet, lower salt intake, regular aerobic exercise, weight management and limiting alcohol, with medicines when needed. An American Heart Association review rated meditation as possibly helpful but weakly supported, and did not recommend acupuncture for lowering blood pressure. Garlic and black seed may lower readings slightly in small trials, while licorice and ephedra can raise blood pressure."
+    },
+    "hi": {
+      "title": "उच्च रक्तचाप",
+      "tagline": "दिल के दौरे और स्ट्रोक का मौन जोखिम: आहार, व्यायाम, दवाएँ और पूरक उपाय कैसे तुलना में आते हैं।",
+      "summary_short": "उच्च रक्तचाप में आमतौर पर कोई लक्षण नहीं होते, पर इससे दिल का दौरा, स्ट्रोक और गुर्दा रोग का जोखिम बढ़ता है। DASH जैसा आहार, कम नमक, नियमित व्यायाम और डॉक्टर द्वारा दी गई दवाओं के मज़बूत प्रमाण हैं; अधिकांश पूरक उपायों का समर्थन कमज़ोर है।",
+      "summary_full": "रक्तचाप बार-बार मापने पर भी स्वस्थ स्तर से ऊपर रहे तो उसे उच्च माना जाता है। इसके लक्षण कम ही होते हैं, इसलिए मापना ही पहचान का तरीका है।\n\nDASH आहार, कम नमक, नियमित व्यायाम, वज़न प्रबंधन और ज़रूरत पड़ने पर दवाओं के पक्ष में मज़बूत प्रमाण हैं। अमेरिकन हार्ट एसोसिएशन ने ध्यान को संभवतः सहायक पर कमज़ोर प्रमाण वाला माना और रक्तचाप घटाने के लिए एक्यूपंक्चर की सिफ़ारिश नहीं की। मुलेठी और एफ़ेड्रा रक्तचाप बढ़ा सकते हैं।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "hypertension-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "hypertension",
+      "approach": "DASH diet and less salt",
+      "statement": {
+        "en": "Eating a DASH-style diet and cutting salt lowered blood pressure in a large randomised trial, and guidelines recommend both."
+      },
+      "badge": "strong",
+      "rationale": "A large randomised controlled trial plus the ACC/AHA clinical practice guideline.",
+      "sources": [
+        {
+          "id": "pmid-11136953",
+          "locator": "Results",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-29133356",
+          "locator": "Nonpharmacological interventions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "hypertension-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "hypertension",
+      "approach": "Regular aerobic exercise",
+      "statement": {
+        "en": "Regular aerobic exercise lowers blood pressure and is recommended by cardiology guidelines and scientific statements."
+      },
+      "badge": "strong",
+      "rationale": "ACC/AHA guideline and an American Heart Association scientific statement (Class I, Level A for aerobic exercise).",
+      "sources": [
+        {
+          "id": "pmid-29133356",
+          "locator": "Nonpharmacological interventions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-23608661",
+          "locator": "Exercise-based regimens",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "hypertension-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "hypertension",
+      "approach": "Prescribed blood pressure medicines",
+      "statement": {
+        "en": "Blood-pressure-lowering medicines, chosen with a clinician, reduce the risk of heart attack and stroke and are recommended by guidelines."
+      },
+      "badge": "strong",
+      "rationale": "ACC/AHA clinical practice guideline based on randomised outcome trials.",
+      "sources": [
+        {
+          "id": "pmid-29133356",
+          "locator": "Pharmacological treatment",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "hypertension-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "yoga",
+      "condition": "hypertension",
+      "approach": "Meditation",
+      "approach_topic": "meditation",
+      "statement": {
+        "en": "Meditation, especially Transcendental Meditation, may lower blood pressure slightly, but an American Heart Association review rated the evidence as weak."
+      },
+      "badge": "limited",
+      "rationale": "American Heart Association scientific statement (Class IIB, Level B for Transcendental Meditation).",
+      "sources": [
+        {
+          "id": "pmid-23608661",
+          "locator": "Behavioral therapies",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "hypertension-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "tcm",
+      "condition": "hypertension",
+      "approach": "Acupuncture",
+      "approach_topic": "acupuncture",
+      "statement": {
+        "en": "An American Heart Association review did not recommend acupuncture for lowering blood pressure because the evidence did not show a clear benefit."
+      },
+      "badge": "not_supported",
+      "rationale": "American Heart Association scientific statement (Class III: no benefit, Level B for acupuncture).",
+      "sources": [
+        {
+          "id": "pmid-23608661",
+          "locator": "Procedures and devices",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "garlic",
+      "relation": "related_concept"
+    },
+    {
+      "to": "black-seed",
+      "relation": "related_concept"
+    },
+    {
+      "to": "licorice",
+      "relation": "related_concept"
+    },
+    {
+      "to": "acupuncture",
+      "relation": "related_concept",
+      "claim": "hypertension-c5"
+    },
+    {
+      "to": "meditation",
+      "relation": "related_concept",
+      "claim": "hypertension-c4"
+    }
+  ],
+  "related": [
+    "garlic",
+    "black-seed",
+    "licorice",
+    "ephedra",
+    "meditation",
+    "acupuncture",
+    "tai-chi",
+    "type-2-diabetes"
+  ]
+}

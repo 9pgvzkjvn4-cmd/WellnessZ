@@ -1,0 +1,262 @@
+{
+  "slug": "black-seed",
+  "kind": "herb",
+  "canonical_name": "Black seed (Kalonji)",
+  "scientific_name": "Nigella sativa L.",
+  "traditions": [
+    "unani",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "seed",
+  "names": [
+    {
+      "name": "Black seed",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Black cumin",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Kalonji",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "कलौंजी",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "کلونجی",
+      "lang": "ur",
+      "script": "Arab",
+      "tradition": "unani",
+      "type": "common"
+    },
+    {
+      "name": "الحبة السوداء",
+      "lang": "ar",
+      "script": "Arab",
+      "tradition": "unani",
+      "type": "classical"
+    },
+    {
+      "name": "al-ḥabba al-sawdāʾ",
+      "lang": "ar",
+      "script": "Latn",
+      "tradition": "unani",
+      "type": "transliteration"
+    },
+    {
+      "name": "حبة البركة",
+      "lang": "ar",
+      "script": "Arab",
+      "tradition": "unani",
+      "type": "classical"
+    },
+    {
+      "name": "ḥabbat al-baraka",
+      "lang": "ar",
+      "script": "Latn",
+      "tradition": "unani",
+      "type": "transliteration"
+    },
+    {
+      "name": "கருஞ்சீரகம்",
+      "lang": "ta",
+      "script": "Taml",
+      "tradition": "siddha",
+      "type": "common"
+    },
+    {
+      "name": "Nigella sativa",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "Barakah Seed Elite Oil",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Black seed (Kalonji)",
+      "tagline": "The \"seed of blessing\" of Prophetic medicine, also a common spice from the Mediterranean to South Asia.",
+      "summary_short": "Black seed holds a special place in Islamic and Unani tradition, where it is known as habbat al-barakah, the seed of blessing. Small trials suggest modest effects on blood pressure and blood sugar, but the evidence is not yet strong.",
+      "summary_full": "Nigella sativa seeds are used as a spice in breads and pickles across the Middle East and South Asia, where they are called kalonji. In Islamic tradition, a well-known hadith collected by al-Bukhari praises black seed, and Prophetic medicine (Tibb al-Nabawi) and Unani practice use the seed and its oil for many complaints, including breathing problems, allergies and skin conditions.\n\nMeta-analyses of small randomised trials suggest black seed may lower blood pressure slightly over a few weeks and may modestly lower blood sugar, but the trials vary widely and longer, larger studies are needed. Black seed is common in food; amounts larger than food are considered likely unsafe in pregnancy, and it can cause allergic rashes or stomach upset in some people."
+    },
+    "hi": {
+      "title": "कलौंजी",
+      "tagline": "प्रोफ़ेटिक चिकित्सा का \"बरकत वाला दाना\", जो भूमध्य सागर से दक्षिण एशिया तक मसाले के रूप में भी आम है।",
+      "summary_short": "इस्लामी और यूनानी परंपरा में कलौंजी को हब्बतुल-बरका, यानी बरकत वाला दाना, कहा जाता है और इसका विशेष स्थान है। छोटे परीक्षण रक्तचाप और रक्त शर्करा पर हल्के असर का संकेत देते हैं, पर प्रमाण अभी मज़बूत नहीं हैं।",
+      "summary_full": "कलौंजी के दाने मध्य-पूर्व और दक्षिण एशिया में रोटियों और अचार में मसाले की तरह डाले जाते हैं। सहीह अल-बुख़ारी में संकलित एक प्रसिद्ध हदीस इसकी प्रशंसा करती है, और यूनानी व प्रोफ़ेटिक चिकित्सा में इसके दाने और तेल का उपयोग साँस, एलर्जी और त्वचा की शिकायतों में होता है।\n\nछोटे परीक्षणों के मेटा-विश्लेषण रक्तचाप और रक्त शर्करा में थोड़ी कमी का संकेत देते हैं, पर बड़े और लंबे अध्ययनों की ज़रूरत है। गर्भावस्था में भोजन से अधिक मात्रा असुरक्षित मानी जाती है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "unani",
+      "translation": {
+        "en": "A hadith in the Book of Medicine of Sahih al-Bukhari praises black seed as a source of healing for many ailments; Prophetic medicine draws on this report."
+      },
+      "source": "classical-sahih-al-bukhari",
+      "locator": "Kitab al-Tibb (Book of Medicine), chapter on black cumin; hadith numbering varies by edition"
+    },
+    {
+      "kind": "practice_notes",
+      "tradition": "unani",
+      "body": {
+        "en": "In Unani and Prophetic medicine the seed is used whole, ground or as a pressed oil, sometimes mixed with honey, and the oil is also applied to the skin. For many Muslim families black seed is part of a devotional as well as a household health tradition."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "black-seed-c5",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Taking black seed in amounts larger than food during pregnancy is considered likely unsafe because it may slow or stop uterine contractions."
+      },
+      "badge": "safety_alert",
+      "rationale": "Safety information from a MedlinePlus fact sheet.",
+      "sources": [
+        {
+          "id": "medlineplus-black-seed",
+          "locator": "Special precautions and warnings: Pregnancy",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "black-seed-c1",
+      "claim_type": "traditional_indication",
+      "tradition": "unani",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "A well-known hadith in Sahih al-Bukhari praises black seed as a remedy for many ailments, giving it a central place in Prophetic medicine."
+      },
+      "badge": "traditional_use",
+      "rationale": "Classical hadith collection, with a MedlinePlus fact sheet noting its long medicinal history; records tradition, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-sahih-al-bukhari",
+          "locator": "Kitab al-Tibb, chapter on black cumin",
+          "supports": "supports"
+        },
+        {
+          "id": "medlineplus-black-seed",
+          "locator": "What is it?",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "black-seed-c2",
+      "claim_type": "traditional_indication",
+      "tradition": "unani",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Black seed and its oil are widely used in Unani and household practice for asthma, allergies, digestive upsets and skin complaints."
+      },
+      "badge": "traditional_use",
+      "rationale": "Common uses summarised in a MedlinePlus fact sheet; records use, not a tested effect.",
+      "sources": [
+        {
+          "id": "medlineplus-black-seed",
+          "locator": "What is it?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "black-seed-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "hypertension",
+      "approach": null,
+      "statement": {
+        "en": "A meta-analysis of small trials found black seed lowered blood pressure slightly over about two months, but larger and longer studies are needed."
+      },
+      "badge": "limited",
+      "rationale": "Meta-analysis of small randomised trials with moderate heterogeneity; MedlinePlus notes the effect in people with high blood pressure is unclear.",
+      "sources": [
+        {
+          "id": "pmid-27512971",
+          "locator": "Results and conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "medlineplus-black-seed",
+          "locator": "How effective is it?",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "black-seed-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "type-2-diabetes",
+      "approach": null,
+      "statement": {
+        "en": "Meta-analyses suggest black seed may modestly lower blood sugar in adults, but trials differ widely and their quality is uncertain."
+      },
+      "badge": "limited",
+      "rationale": "Meta-analysis of randomised trials with very high heterogeneity, plus a MedlinePlus fact sheet.",
+      "sources": [
+        {
+          "id": "pmid-39181437",
+          "locator": "Results",
+          "supports": "supports"
+        },
+        {
+          "id": "medlineplus-black-seed",
+          "locator": "How effective is it?",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "hypertension",
+      "relation": "studied_for",
+      "claim": "black-seed-c3"
+    },
+    {
+      "to": "type-2-diabetes",
+      "relation": "studied_for",
+      "claim": "black-seed-c4"
+    },
+    {
+      "to": "tradition-unani",
+      "relation": "same_as_in_tradition",
+      "claim": "black-seed-c1"
+    }
+  ],
+  "related": [
+    "tradition-unani",
+    "hijama",
+    "four-humours",
+    "garlic",
+    "hypertension"
+  ]
+}

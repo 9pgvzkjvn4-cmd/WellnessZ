@@ -1,0 +1,340 @@
+{
+  "slug": "ginseng",
+  "kind": "herb",
+  "canonical_name": "Asian ginseng",
+  "scientific_name": "Panax ginseng C.A. Mey.",
+  "traditions": [
+    "tcm",
+    "modern"
+  ],
+  "flagship": true,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "root",
+  "names": [
+    {
+      "name": "Asian ginseng",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Ginseng",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Korean ginseng",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Panax ginseng",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "人参",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "人參",
+      "lang": "zh",
+      "script": "Hant",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "rén shēn",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    },
+    {
+      "name": "ren shen",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    },
+    {
+      "name": "인삼",
+      "lang": "ko",
+      "script": "Hang",
+      "type": "common"
+    },
+    {
+      "name": "जिनसेंग",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Asian ginseng",
+      "tagline": "The prized 'root of man' of Chinese medicine, widely studied with modest results.",
+      "summary_short": "Asian ginseng is the root of Panax ginseng, called ren shen in Chinese medicine, where it is a leading tonic for qi. Many small trials have tested it for thinking, blood sugar, fatigue and sexual function, with mostly modest or uncertain results. It can lower blood sugar and may affect warfarin.",
+      "summary_full": "Ren shen appears in the oldest Chinese materia medica, the Shennong Bencao Jing, as a superior herb said to nourish the organs and calm the spirit. Later Chinese medicine describes it as strongly tonifying the original qi and supporting the spleen and lungs. 'Red' and 'white' ginseng are the same species prepared in different ways. Asian ginseng is a different plant from American ginseng and from ashwagandha, which is sometimes called 'Indian ginseng'.\n\nResearch has grown, but most trials are small and short. A Cochrane review found no convincing evidence that ginseng improves thinking in healthy people. Meta-analyses suggest a modest lowering of fasting blood sugar and, at best, small effects on erectile function. Ginseng is generally well tolerated in short-term use, but it can cause sleeplessness, may lower blood sugar in people on diabetes medicines, and may reduce the effect of warfarin."
+    },
+    "hi": {
+      "title": "एशियाई जिनसेंग",
+      "tagline": "चीनी चिकित्सा की बहुमूल्य 'मानव-जड़', जिस पर व्यापक शोध हुआ पर नतीजे साधारण रहे।",
+      "summary_short": "एशियाई जिनसेंग पैनैक्स जिनसेंग की जड़ है, जिसे चीनी चिकित्सा में रेन शेन कहते हैं और ची (qi) के प्रमुख टॉनिक के रूप में देखा जाता है। सोचने की क्षमता, रक्त शर्करा, थकान और यौन क्रिया पर कई छोटे परीक्षण हुए हैं, जिनके नतीजे अधिकतर साधारण या अनिश्चित रहे। यह रक्त शर्करा घटा सकता है और वारफेरिन के असर को प्रभावित कर सकता है।",
+      "summary_full": "रेन शेन सबसे प्राचीन चीनी औषधि-ग्रंथ शेननोंग बेनकाओ जिंग में एक श्रेष्ठ औषधि के रूप में आता है, जिसे अंगों का पोषण करने और मन को शांत करने वाला बताया गया है। बाद की चीनी चिकित्सा इसे मूल ची को प्रबल रूप से पुष्ट करने वाला और प्लीहा तथा फेफड़ों को सहारा देने वाला बताती है। 'लाल' और 'सफ़ेद' जिनसेंग एक ही प्रजाति हैं, जिन्हें अलग-अलग तरीकों से तैयार किया जाता है। एशियाई जिनसेंग अमेरिकी जिनसेंग से, और अश्वगंधा से (जिसे कभी-कभी 'इंडियन जिनसेंग' कहा जाता है), अलग पौधा है।\n\nशोध बढ़ा है, पर अधिकांश परीक्षण छोटे और कम अवधि के हैं। एक कोक्रेन समीक्षा को इस बात का ठोस साक्ष्य नहीं मिला कि जिनसेंग स्वस्थ लोगों की सोचने की क्षमता बढ़ाता है। मेटा-विश्लेषण उपवास रक्त शर्करा में हल्की कमी और यौन क्रिया पर अधिक से अधिक छोटे प्रभाव का संकेत देते हैं। कम अवधि के उपयोग में जिनसेंग सामान्यतः सहन हो जाता है, पर इससे नींद न आने की समस्या हो सकती है, डायबिटीज़ की दवाएँ लेने वालों में रक्त शर्करा अधिक घट सकती है, और यह वारफेरिन का असर कम कर सकता है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "tcm",
+      "original_script_text": "人參，味甘，微寒。主補五臟，安精神，定魂魄，止驚悸，除邪氣，明目，開心益智。久服，輕身延年。",
+      "transliteration": "Rén shēn, wèi gān, wēi hán. Zhǔ bǔ wǔ zàng, ān jīng shén, dìng hún pò, zhǐ jīng jì, chú xié qì, míng mù, kāi xīn yì zhì. Jiǔ fú, qīng shēn yán nián.",
+      "translation": {
+        "en": "Ginseng is sweet and slightly cold. It is used to supplement the five organs, settle the spirit, steady the ethereal and corporeal souls, stop fright and palpitations, expel pathogenic qi, brighten the eyes, open the heart and benefit the mind. Taken over a long time, it is said to lighten the body and lengthen life.",
+        "hi": "जिनसेंग स्वाद में मीठा और हल्का शीतल है। इसका उपयोग पाँचों अंगों (ज़ांग) को पुष्ट करने, मन को स्थिर करने, आत्मा के सूक्ष्म और स्थूल पक्षों को शांत करने, भय और धड़कन रोकने, रोगकारी ची को दूर करने, आँखों को उजला करने, हृदय खोलने और बुद्धि बढ़ाने में होता है। लंबे समय तक लेने पर यह शरीर को हल्का करने और आयु बढ़ाने वाला बताया गया है।"
+      },
+      "source": "classical-shennong-bencao-jing",
+      "locator": "Upper-class (shang pin) herbs, entry for ren shen"
+    },
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO describes the official drug as the dried root of Panax ginseng, prepared either as white or as steamed red ginseng.",
+            "hi": "WHO के अनुसार आधिकारिक औषधि पैनैक्स जिनसेंग की सूखी जड़ है, जो सफ़ेद जिनसेंग या भाप में पकाए गए लाल जिनसेंग के रूप में तैयार की जाती है।"
+          },
+          "source": "who-monographs-vol1",
+          "locator": "Radix Ginseng"
+        },
+        {
+          "text": {
+            "en": "The Chinese Pharmacopoeia lists ren shen as the dried root and rhizome.",
+            "hi": "चीनी भेषजसंहिता रेन शेन को सूखी जड़ और प्रकंद के रूप में सूचीबद्ध करती है।"
+          },
+          "source": "other-chinese-pharmacopoeia-2020",
+          "locator": "Ginseng Radix et Rhizoma (Renshen)"
+        }
+      ]
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "In Chinese medicine, ren shen is reserved for patterns of qi deficiency, such as exhaustion and weak breathing, and is usually combined with other herbs; classical texts warn against using it when there is excess heat. Because it is expensive, ginseng products are often adulterated or mislabelled, and different products contain very different amounts of ginsenosides.",
+        "hi": "चीनी चिकित्सा में रेन शेन ची की कमी वाले लक्षण-समूहों, जैसे गहरी थकान और कमज़ोर श्वास, के लिए रखा जाता है और प्रायः अन्य जड़ी-बूटियों के साथ दिया जाता है; शास्त्रीय ग्रंथ अधिक गर्मी (हीट) की स्थिति में इसके उपयोग के प्रति सावधान करते हैं। महँगा होने के कारण जिनसेंग उत्पादों में अक्सर मिलावट या गलत लेबलिंग होती है, और अलग-अलग उत्पादों में जिनसेनोसाइड्स की मात्रा बहुत भिन्न होती है।"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "ginseng-c1",
+      "claim_type": "traditional_indication",
+      "tradition": "tcm",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Chinese medicine describes ren shen (人参) as a major tonic, traditionally used for exhaustion and weakness attributed to deficient qi.",
+        "hi": "चीनी चिकित्सा रेन शेन (人参) को एक प्रमुख टॉनिक बताती है, जिसका परंपरागत उपयोग ची की कमी से जोड़ी जाने वाली गहरी थकान और कमज़ोरी में होता रहा है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Based on the Shennong Bencao Jing entry for ren shen, a standard Chinese materia medica textbook and an NCCIH fact sheet; this records traditional use, not tested effect.",
+      "sources": [
+        {
+          "id": "classical-shennong-bencao-jing",
+          "locator": "Upper-class herbs, ren shen",
+          "supports": "supports"
+        },
+        {
+          "id": "other-bensky-materia-medica",
+          "locator": "Herbs that tonify the qi: Ren shen",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-asian-ginseng",
+          "locator": "Background",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ginseng-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "There is no convincing evidence that ginseng improves memory or thinking in healthy people.",
+        "hi": "इस बात का कोई ठोस साक्ष्य नहीं है कि जिनसेंग स्वस्थ लोगों की याददाश्त या सोचने की क्षमता बढ़ाता है।"
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane review found some positive small trials but no convincing evidence overall and no high-quality evidence in dementia; NCCIH describes only a small amount of supportive research.",
+      "sources": [
+        {
+          "id": "pmid-21154383",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-asian-ginseng",
+          "locator": "What Have We Learned?",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "ginseng-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "type-2-diabetes",
+      "approach": null,
+      "statement": {
+        "en": "Ginseng modestly lowered fasting blood sugar in trials, but its role in managing diabetes remains uncertain.",
+        "hi": "परीक्षणों में जिनसेंग से उपवास रक्त शर्करा में हल्की कमी आई, पर डायबिटीज़ के प्रबंधन में इसकी भूमिका अनिश्चित बनी हुई है।"
+      },
+      "badge": "limited",
+      "rationale": "A 2014 meta-analysis of randomised trials found a modest drop in fasting glucose with wide uncertainty; NCCIH calls the overall diabetes evidence inconclusive.",
+      "sources": [
+        {
+          "id": "pmid-25265315",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-asian-ginseng",
+          "locator": "What Have We Learned?",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "ginseng-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Ginseng may have only trivial effects on erectile function compared with placebo.",
+        "hi": "प्लेसीबो की तुलना में जिनसेंग का इरेक्टाइल क्रिया पर प्रभाव नगण्य हो सकता है।"
+      },
+      "badge": "limited",
+      "rationale": "A 2021 Cochrane review rated the evidence mostly low certainty and found at most trivial effects on validated measures, with possible self-reported improvement.",
+      "sources": [
+        {
+          "id": "pmid-33871063",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ginseng-c5",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "warfarin",
+      "approach": null,
+      "statement": {
+        "en": "Asian ginseng might reduce the effect of warfarin, so people on warfarin should not start it without medical advice.",
+        "hi": "एशियाई जिनसेंग वारफेरिन का असर कम कर सकता है, इसलिए वारफेरिन लेने वाले लोगों को चिकित्सकीय सलाह के बिना इसे शुरू नहीं करना चाहिए।"
+      },
+      "badge": "safety_alert",
+      "rationale": "MedlinePlus lists a possible warfarin interaction and a systematic review collected case reports; a 2004 trial in healthy men found no effect, so the risk is uncertain rather than ruled out.",
+      "sources": [
+        {
+          "id": "medlineplus-panax-ginseng",
+          "locator": "Interactions: Warfarin",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-12020172",
+          "locator": "Abstract",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-15089812",
+          "locator": "Results and conclusions",
+          "supports": "contradicts"
+        }
+      ]
+    },
+    {
+      "id": "ginseng-c6",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "antidiabetic-medicines",
+      "approach": null,
+      "statement": {
+        "en": "Ginseng can lower blood sugar and may add to the effect of insulin or other diabetes medicines.",
+        "hi": "जिनसेंग रक्त शर्करा घटा सकता है और इंसुलिन या डायबिटीज़ की अन्य दवाओं के असर को बढ़ा सकता है।"
+      },
+      "badge": "safety_alert",
+      "rationale": "NCCIH and MedlinePlus both warn about lowered blood sugar and interactions with diabetes medicines.",
+      "sources": [
+        {
+          "id": "nccih-asian-ginseng",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        },
+        {
+          "id": "medlineplus-panax-ginseng",
+          "locator": "Interactions: Medications for diabetes",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ginseng-c7",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Sleeplessness is the most common side effect; ginseng may be unsafe in pregnancy and some experts advise against it for children.",
+        "hi": "नींद न आना इसका सबसे आम दुष्प्रभाव है; गर्भावस्था में जिनसेंग असुरक्षित हो सकता है और कुछ विशेषज्ञ बच्चों के लिए इसके विरुद्ध सलाह देते हैं।"
+      },
+      "badge": "safety_alert",
+      "rationale": "NCCIH fact sheet reports insomnia as the most common side effect, rare serious reactions, and concerns about pregnancy based partly on animal data.",
+      "sources": [
+        {
+          "id": "nccih-asian-ginseng",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "ren-shen",
+      "relation": "same_as_in_tradition",
+      "claim": "ginseng-c1"
+    },
+    {
+      "to": "type-2-diabetes",
+      "relation": "studied_for",
+      "claim": "ginseng-c3"
+    },
+    {
+      "to": "warfarin",
+      "relation": "interacts_with",
+      "claim": "ginseng-c5"
+    },
+    {
+      "to": "antidiabetic-medicines",
+      "relation": "interacts_with",
+      "claim": "ginseng-c6"
+    }
+  ],
+  "related": [
+    "ashwagandha",
+    "ginger",
+    "tradition-tcm"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "slug": "tradition-homeopathy",
+  "kind": "tradition",
+  "canonical_name": "Homeopathy",
+  "scientific_name": null,
+  "traditions": [
+    "homeopathy"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "drop",
+  "names": [
+    {
+      "name": "Homeopathy",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Homoeopathy",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "होम्योपैथी",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "Homöopathie",
+      "lang": "de",
+      "script": "Latn",
+      "type": "classical",
+      "tradition": "homeopathy"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Homeopathy",
+      "tagline": "A 200-year-old system based on the principle of similars and highly diluted remedies.",
+      "summary_short": "Homeopathy was founded by the German physician Samuel Hahnemann around 1796. It rests on two ideas: that a substance which causes symptoms in a healthy person can, in tiny amounts, help similar symptoms in a sick person, and that repeated dilution with shaking strengthens a remedy. Major evidence reviews, including Australia's NHMRC assessment in 2015, found no reliable evidence that homeopathy is effective for any health condition.",
+      "summary_full": "Hahnemann set out his system in the Organon (first edition 1810; sixth edition completed 1842 and published in 1921), as well as in Materia Medica Pura and The Chronic Diseases. He described the principle of similars (similia similibus curentur, \"let likes be treated by likes\"), tested substances on healthy volunteers (\"provings\"), and prepared remedies by repeated dilution and vigorous shaking, a process he called potentisation. He explained illness as a disturbance of an immaterial vital force. Homeopathy spread through Europe and the Americas in the nineteenth century and became especially popular in India, where it remains widely used.\n\nMany homeopathic remedies are diluted so far that no molecule of the starting substance is likely to remain, which conflicts with established chemistry and physics. In 2015 Australia's National Health and Medical Research Council concluded, after assessing systematic reviews, that there were no health conditions for which there was reliable evidence that homeopathy was effective; other analyses have found results consistent with placebo effects, while a few report small effects in trials of low or unclear quality. In India, homoeopathy is a recognised system under the Ministry of Ayush, with research led by the Central Council for Research in Homoeopathy (CCRH) and standards in the Homoeopathic Pharmacopoeia of India. In the United States, homeopathic products are regulated as drugs, but none has been approved by the FDA. MediWish respects people's experience of homeopathic consultations while being clear about what the evidence shows."
+    },
+    "hi": {
+      "title": "होम्योपैथी",
+      "tagline": "समरूपता के सिद्धांत और अत्यधिक तनुकृत दवाओं पर आधारित 200 वर्ष पुरानी पद्धति।",
+      "summary_short": "होम्योपैथी की स्थापना जर्मन चिकित्सक सैमुअल हैनिमैन ने लगभग 1796 में की। यह दो विचारों पर टिकी है: कि जो पदार्थ स्वस्थ व्यक्ति में लक्षण पैदा करता है, वह बहुत कम मात्रा में बीमार व्यक्ति के मिलते-जुलते लक्षणों में मदद कर सकता है, और कि बार-बार तनुकरण और झटके देने से दवा की शक्ति बढ़ती है। ऑस्ट्रेलिया की NHMRC (2015) सहित बड़ी साक्ष्य-समीक्षाओं को किसी भी स्वास्थ्य स्थिति में होम्योपैथी के प्रभावी होने का विश्वसनीय साक्ष्य नहीं मिला।",
+      "summary_full": "हैनिमैन ने अपनी पद्धति ऑर्गेनन (पहला संस्करण 1810; छठा संस्करण 1842 में पूर्ण और 1921 में प्रकाशित), मटेरिया मेडिका प्यूरा और द क्रॉनिक डिज़ीज़ेज़ में प्रस्तुत की। उन्होंने समरूपता का सिद्धांत (सिमिलिया सिमिलिबस क्यूरेंटुर, \"समान का उपचार समान से\") बताया, स्वस्थ स्वयंसेवकों पर पदार्थों का परीक्षण (\"प्रूविंग\") किया, और बार-बार तनुकरण तथा ज़ोरदार झटकों से दवाएँ बनाईं, जिसे उन्होंने पोटेंटाइज़ेशन कहा। उन्होंने रोग को एक अभौतिक जीवनी शक्ति की गड़बड़ी के रूप में समझाया। उन्नीसवीं सदी में होम्योपैथी यूरोप और अमेरिका में फैली और भारत में विशेष रूप से लोकप्रिय हुई, जहाँ यह आज भी व्यापक रूप से इस्तेमाल होती है।\n\nकई होम्योपैथिक दवाएँ इतनी तनुकृत होती हैं कि मूल पदार्थ का एक भी अणु बचे रहने की संभावना नहीं रहती, जो स्थापित रसायन और भौतिकी से मेल नहीं खाता। 2015 में ऑस्ट्रेलिया की राष्ट्रीय स्वास्थ्य और चिकित्सा अनुसंधान परिषद (NHMRC) ने व्यवस्थित समीक्षाओं का आकलन करके निष्कर्ष निकाला कि ऐसी कोई स्वास्थ्य स्थिति नहीं है जिसमें होम्योपैथी के प्रभावी होने का विश्वसनीय साक्ष्य हो; अन्य विश्लेषणों के परिणाम प्लेसीबो प्रभाव से मेल खाते हैं, जबकि कुछ समीक्षाएँ निम्न या अस्पष्ट गुणवत्ता वाले परीक्षणों में छोटे प्रभाव बताती हैं। भारत में होम्योपैथी आयुष मंत्रालय के अंतर्गत मान्यता-प्राप्त पद्धति है; शोध का नेतृत्व केंद्रीय होम्योपैथी अनुसंधान परिषद (CCRH) करती है और होम्योपैथिक फ़ार्माकोपिया ऑफ़ इंडिया मानक तय करता है। अमेरिका में होम्योपैथिक उत्पादों को दवा के रूप में नियंत्रित किया जाता है, पर FDA ने किसी को स्वीकृति नहीं दी है। MediWish होम्योपैथिक परामर्श के लोगों के अनुभव का सम्मान करता है, और साथ ही साक्ष्य क्या दिखाता है, इसके बारे में स्पष्ट रहता है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Key texts: Hahnemann's Organon (6th edition), Materia Medica Pura and The Chronic Diseases; Kent's Repertory and Lectures on Homoeopathic Philosophy; Boericke's Materia Medica; the Homoeopathic Pharmacopoeia of India, the German Homoeopathic Pharmacopoeia (HAB) and the Homeopathic Pharmacopoeia of the United States.\n\nRegulators and research councils: Ministry of Ayush, Government of India; Central Council for Research in Homoeopathy (CCRH); National Commission for Homoeopathy (education and practice); Pharmacopoeia Commission for Indian Medicine & Homoeopathy; US Food and Drug Administration (homeopathic products regulated as drugs); UK MHRA homeopathic registration scheme; Australia's National Health and Medical Research Council (2015 evidence assessment)."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "tradition-homeopathy-c1",
+      "claim_type": "identity",
+      "tradition": "homeopathy",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Homeopathy, as set out in Hahnemann's Organon, is based on the principle of similars and on remedies prepared by repeated dilution and shaking.",
+        "hi": "हैनिमैन के ऑर्गेनन के अनुसार होम्योपैथी समरूपता के सिद्धांत और बार-बार तनुकरण व झटके देकर बनाई गई दवाओं पर आधारित है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Described in the founding classical text (tier B) and an NCCIH fact sheet (tier C); this explains the tradition's own principles, not whether they work.",
+      "sources": [
+        {
+          "id": "classical-organon",
+          "locator": "Introduction and §§ 24–27, 269–270 (6th edition)",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-homeopathy",
+          "locator": "Overview",
+          "supports": "supports"
+        },
+        {
+          "id": "ayush-ccrh",
+          "locator": "Official website",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "tradition-homeopathy-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Australia's National Health and Medical Research Council found no health condition for which there is reliable evidence that homeopathy is effective.",
+        "hi": "ऑस्ट्रेलिया की राष्ट्रीय स्वास्थ्य और चिकित्सा अनुसंधान परिषद को ऐसी कोई स्वास्थ्य स्थिति नहीं मिली जिसमें होम्योपैथी के प्रभावी होने का विश्वसनीय साक्ष्य हो।"
+      },
+      "badge": "not_supported",
+      "rationale": "A tier A government assessment of systematic reviews found no reliable evidence of effect, consistent with a tier A comparative analysis of placebo-controlled trials.",
+      "sources": [
+        {
+          "id": "nhmrc-homeopathy",
+          "locator": "Information Paper, conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-16125589",
+          "locator": "Interpretation",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-homeopathy",
+          "locator": "What the Science Says",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "tradition-homeopathy-c3",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Relying on homeopathy instead of effective medical care, or delaying a visit to a health professional, can lead to serious harm.",
+        "hi": "प्रभावी चिकित्सा के बजाय होम्योपैथी पर निर्भर रहना, या स्वास्थ्य विशेषज्ञ के पास जाने में देरी करना, गंभीर नुकसान पहुँचा सकता है।"
+      },
+      "badge": "safety_alert",
+      "rationale": "NCCIH (tier C) advises against using homeopathy to replace effective conventional care or to postpone seeing a provider.",
+      "sources": [
+        {
+          "id": "nccih-homeopathy",
+          "locator": "More To Consider",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "vital-force",
+      "relation": "related_concept",
+      "claim": "tradition-homeopathy-c1"
+    },
+    {
+      "to": "homeopathic-dilution",
+      "relation": "related_concept",
+      "claim": "tradition-homeopathy-c1"
+    },
+    {
+      "to": "placebo",
+      "relation": "related_concept",
+      "claim": "tradition-homeopathy-c2"
+    }
+  ],
+  "related": [
+    "vital-force",
+    "homeopathic-dilution",
+    "placebo",
+    "arnica"
+  ]
+}

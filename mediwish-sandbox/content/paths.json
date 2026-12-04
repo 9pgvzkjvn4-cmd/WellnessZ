@@ -1,0 +1,1739 @@
+[
+  {
+    "slug": "foundations-of-ayurveda",
+    "tradition": "ayurveda",
+    "level": "beginner",
+    "i18n": {
+      "en": {
+        "title": "Foundations of Ayurveda",
+        "description": "A gentle introduction to Ayurveda in its own words: its classical texts, the five elements, the three doshas, agni and the daily routine, followed by an honest look at how its herbs are studied today and how to stay safe."
+      },
+      "hi": {
+        "title": "आयुर्वेद की नींव",
+        "description": "आयुर्वेद का उसकी अपनी भाषा में एक सरल परिचय: इसके शास्त्रीय ग्रंथ, पंच महाभूत, तीन दोष, अग्नि और दिनचर्या, और साथ में एक ईमानदार नज़र कि आज इसकी जड़ी-बूटियों पर शोध कैसे होता है और सुरक्षित कैसे रहें।"
+      }
+    },
+    "lessons": [
+      {
+        "slug": "what-is-ayurveda",
+        "minutes": 5,
+        "topic": "tradition-ayurveda",
+        "i18n": {
+          "en": {
+            "title": "What Ayurveda is and where it comes from",
+            "body": [
+              "Ayurveda is one of the oldest living systems of medicine in the world. Its name joins two Sanskrit words: ayus, meaning life, and veda, meaning knowledge. So Ayurveda can be read as the knowledge of life. It grew up in the Indian subcontinent over many centuries, and today it is practised in India, Nepal, Sri Lanka and far beyond. In India it is recognised by the government and taught in degree courses, alongside modern medicine.",
+              "Its ideas are gathered in classical texts written in Sanskrit. The best known are the Charaka Samhita, which focuses on internal medicine, and the Sushruta Samhita, which is famous for its descriptions of surgery. A later work, the Ashtanga Hridaya by Vagbhata, brought much of this knowledge together in a form that students could memorise. Dating these texts is difficult, because they were revised and expanded by many hands over hundreds of years, so scholars give ranges rather than exact dates.",
+              "Ayurveda looks at a person as a whole. It talks about body, mind and senses together, and it pays close attention to food, sleep, daily habits, the seasons and the environment. Its aim, as the texts put it, is to protect the health of the healthy and to relieve the suffering of the sick. Many of its ideas are about prevention and balance, and not only about remedies for illness once it has arrived.",
+              "In this path we will learn what Ayurveda says, in its own terms, and we will also look at what modern research has and has not shown. These are two different kinds of knowledge. Respecting a tradition does not mean treating every claim as tested, and testing a claim does not mean disrespecting the tradition. MediWish is for learning only, so nothing here is a diagnosis or a personal plan."
+            ]
+          },
+          "hi": {
+            "title": "आयुर्वेद क्या है और कहाँ से आया",
+            "body": [
+              "आयुर्वेद दुनिया की सबसे पुरानी जीवित चिकित्सा पद्धतियों में से एक है। इसका नाम संस्कृत के दो शब्दों से बना है: आयुस् यानी जीवन, और वेद यानी ज्ञान। इसलिए आयुर्वेद को जीवन का ज्ञान कहा जा सकता है। यह कई सदियों में भारतीय उपमहाद्वीप में विकसित हुआ, और आज भारत, नेपाल, श्रीलंका और उनसे बहुत आगे तक इसका अभ्यास होता है। भारत में इसे सरकारी मान्यता प्राप्त है, और आधुनिक चिकित्सा के साथ-साथ इसकी डिग्री की पढ़ाई भी होती है।",
+              "इसके विचार संस्कृत में लिखे शास्त्रीय ग्रंथों में संकलित हैं। सबसे प्रसिद्ध हैं चरक संहिता, जो मुख्य रूप से आंतरिक चिकित्सा पर केंद्रित है, और सुश्रुत संहिता, जो शल्य चिकित्सा यानी सर्जरी के वर्णन के लिए जानी जाती है। बाद में वाग्भट के ग्रंथ अष्टांग हृदय ने इस ज्ञान के बड़े हिस्से को ऐसे रूप में एक साथ रखा जिसे विद्यार्थी याद कर सकें। इन ग्रंथों की सही तिथि बताना कठिन है, क्योंकि सैकड़ों वर्षों में कई लोगों ने इन्हें संशोधित और विस्तृत किया, इसलिए विद्वान एक निश्चित वर्ष की जगह एक अवधि बताते हैं।",
+              "आयुर्वेद व्यक्ति को संपूर्ण रूप में देखता है। यह शरीर, मन और इंद्रियों की बात एक साथ करता है, और भोजन, नींद, रोज़ की आदतों, ऋतुओं और वातावरण पर बारीकी से ध्यान देता है। ग्रंथों के अनुसार इसका उद्देश्य है स्वस्थ व्यक्ति के स्वास्थ्य की रक्षा करना और रोगी के कष्ट को कम करना। इसके कई विचार केवल बीमारी आने के बाद के उपायों के बारे में नहीं, बल्कि रोकथाम और संतुलन के बारे में हैं।",
+              "इस अध्ययन पथ में हम जानेंगे कि आयुर्वेद अपनी भाषा में क्या कहता है, और यह भी देखेंगे कि आधुनिक शोध ने क्या दिखाया है और क्या नहीं। ये दो अलग प्रकार के ज्ञान हैं। किसी परंपरा का सम्मान करने का अर्थ यह नहीं कि उसके हर दावे को परखा हुआ मान लिया जाए, और किसी दावे को परखने का अर्थ परंपरा का अनादर नहीं है। मेडीविश केवल सीखने के लिए है, इसलिए यहाँ कुछ भी निदान या व्यक्तिगत योजना नहीं है।"
+            ]
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "What does the word Ayurveda roughly mean?",
+              "hi": "आयुर्वेद शब्द का मोटा अर्थ क्या है?"
+            },
+            "options": [
+              {
+                "en": "The knowledge of life",
+                "hi": "जीवन का ज्ञान"
+              },
+              {
+                "en": "The art of surgery",
+                "hi": "शल्य चिकित्सा की कला"
+              },
+              {
+                "en": "The study of herbs",
+                "hi": "जड़ी-बूटियों का अध्ययन"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Ayurveda joins ayus, meaning life, and veda, meaning knowledge.",
+              "hi": "आयुर्वेद आयुस् यानी जीवन और वेद यानी ज्ञान, इन दो शब्दों से मिलकर बना है।"
+            }
+          },
+          {
+            "q": {
+              "en": "Which classical text is especially known for its descriptions of surgery?",
+              "hi": "कौन-सा शास्त्रीय ग्रंथ विशेष रूप से शल्य चिकित्सा के वर्णन के लिए जाना जाता है?"
+            },
+            "options": [
+              {
+                "en": "Charaka Samhita",
+                "hi": "चरक संहिता"
+              },
+              {
+                "en": "Sushruta Samhita",
+                "hi": "सुश्रुत संहिता"
+              },
+              {
+                "en": "Ashtanga Hridaya",
+                "hi": "अष्टांग हृदय"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "The Sushruta Samhita is famous for surgery, while the Charaka Samhita focuses on internal medicine.",
+              "hi": "सुश्रुत संहिता शल्य चिकित्सा के लिए प्रसिद्ध है, जबकि चरक संहिता आंतरिक चिकित्सा पर केंद्रित है।"
+            }
+          },
+          {
+            "q": {
+              "en": "How does MediWish present Ayurvedic ideas?",
+              "hi": "मेडीविश आयुर्वेदिक विचारों को कैसे प्रस्तुत करता है?"
+            },
+            "options": [
+              {
+                "en": "As settled medical facts",
+                "hi": "तय चिकित्सीय तथ्यों के रूप में"
+              },
+              {
+                "en": "As education about the tradition, alongside what research shows",
+                "hi": "परंपरा के बारे में शिक्षा के रूप में, और साथ में यह बताते हुए कि शोध क्या दिखाता है"
+              },
+              {
+                "en": "As personal treatment plans",
+                "hi": "व्यक्तिगत उपचार योजनाओं के रूप में"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "MediWish is for learning only. It respects the tradition and is honest about the evidence for each claim.",
+              "hi": "मेडीविश केवल सीखने के लिए है। यह परंपरा का सम्मान करता है और हर दावे के प्रमाण के बारे में ईमानदारी से बताता है।"
+            }
+          }
+        ]
+      },
+      {
+        "slug": "the-five-elements",
+        "minutes": 5,
+        "topic": "doshas",
+        "i18n": {
+          "en": {
+            "title": "The five elements: pancha mahabhuta",
+            "body": [
+              "Ayurveda builds its picture of the body on an older Indian idea called pancha mahabhuta, the five great elements. They are space, called akasha; air, called vayu; fire, called agni or tejas; water, called jala or apas; and earth, called prithvi. These are not the chemical elements of a modern periodic table. They are better understood as qualities or principles that describe how things behave and change.",
+              "Each element brings a set of qualities. Earth is heavy, stable and solid. Water is cool, moist and binding. Fire is hot, sharp and transforming. Air is light, dry and moving. Space is open and subtle, the room in which everything else happens. In the Ayurvedic view, everything in nature, including food, plants, weather and the human body, is made from different mixtures of these five.",
+              "This is why Ayurveda describes foods and herbs by their qualities. A food may be called heavy or light, warming or cooling, oily or dry. Taste is also linked to the elements. Ayurveda names six tastes: sweet, sour, salty, pungent, bitter and astringent. Each taste is said to come from a particular pair of elements. For example, sweet is linked with earth and water, and pungent with fire and air.",
+              "It helps to hold this idea the way a student holds a map. It is a framework for observing and organising experience, built long before microscopes or chemistry. Modern science does not use the five elements to explain the body, and it is fine to say that plainly. Understanding the framework still helps us read the classical texts and see why practitioners make the choices they do."
+            ]
+          },
+          "hi": {
+            "title": "पंच महाभूत: पाँच महान तत्व",
+            "body": [
+              "आयुर्वेद शरीर की अपनी समझ एक पुराने भारतीय विचार पर बनाता है, जिसे पंच महाभूत यानी पाँच महान तत्व कहते हैं। ये हैं आकाश, वायु, अग्नि या तेज, जल या अप्, और पृथ्वी। ये आधुनिक आवर्त सारणी के रासायनिक तत्व नहीं हैं। इन्हें ऐसे गुण या सिद्धांत समझना बेहतर है जो बताते हैं कि चीज़ें कैसा व्यवहार करती हैं और कैसे बदलती हैं।",
+              "हर तत्व के अपने गुण हैं। पृथ्वी भारी, स्थिर और ठोस है। जल ठंडा, नम और जोड़ने वाला है। अग्नि गर्म, तीक्ष्ण और रूप बदलने वाली है। वायु हल्की, रूखी और गतिशील है। आकाश खुला और सूक्ष्म है, यानी वह स्थान जिसमें बाकी सब कुछ घटित होता है। आयुर्वेद के दृष्टिकोण में प्रकृति की हर चीज़, जिसमें भोजन, पौधे, मौसम और मानव शरीर भी शामिल हैं, इन पाँचों के अलग-अलग मिश्रण से बनी है।",
+              "इसीलिए आयुर्वेद भोजन और जड़ी-बूटियों का वर्णन उनके गुणों से करता है। किसी भोजन को भारी या हल्का, गर्म या ठंडी तासीर वाला, चिकना या रूखा कहा जा सकता है। स्वाद भी तत्वों से जुड़ा है। आयुर्वेद छह रस बताता है: मधुर, अम्ल, लवण, कटु, तिक्त और कषाय, यानी मीठा, खट्टा, नमकीन, तीखा, कड़वा और कसैला। हर रस को दो विशेष तत्वों से बना माना जाता है। उदाहरण के लिए, मधुर रस पृथ्वी और जल से, और कटु रस अग्नि और वायु से जुड़ा है।",
+              "इस विचार को वैसे ही समझना उपयोगी है जैसे कोई विद्यार्थी नक्शे को समझता है। यह अनुभवों को देखने और व्यवस्थित करने का एक ढाँचा है, जो सूक्ष्मदर्शी या रसायन विज्ञान से बहुत पहले बना। आधुनिक विज्ञान शरीर को समझाने के लिए पाँच तत्वों का उपयोग नहीं करता, और यह बात साफ़ कहने में कोई हर्ज नहीं। फिर भी इस ढाँचे को समझने से हम शास्त्रीय ग्रंथों को पढ़ पाते हैं और जान पाते हैं कि वैद्य अपने निर्णय क्यों लेते हैं।"
+            ]
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "What is pancha mahabhuta?",
+              "hi": "पंच महाभूत क्या है?"
+            },
+            "options": [
+              {
+                "en": "The five great elements",
+                "hi": "पाँच महान तत्व"
+              },
+              {
+                "en": "Five classical texts",
+                "hi": "पाँच शास्त्रीय ग्रंथ"
+              },
+              {
+                "en": "Five daily routines",
+                "hi": "पाँच दैनिक क्रम"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Pancha mahabhuta means the five great elements: space, air, fire, water and earth.",
+              "hi": "पंच महाभूत का अर्थ है पाँच महान तत्व: आकाश, वायु, अग्नि, जल और पृथ्वी।"
+            }
+          },
+          {
+            "q": {
+              "en": "Which qualities does Ayurveda link with fire?",
+              "hi": "आयुर्वेद अग्नि को किन गुणों से जोड़ता है?"
+            },
+            "options": [
+              {
+                "en": "Heavy and stable",
+                "hi": "भारी और स्थिर"
+              },
+              {
+                "en": "Hot, sharp and transforming",
+                "hi": "गर्म, तीक्ष्ण और रूप बदलने वाली"
+              },
+              {
+                "en": "Cool and moist",
+                "hi": "ठंडा और नम"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Fire is described as hot, sharp and transforming. Heavy and stable describes earth, and cool and moist describes water.",
+              "hi": "अग्नि को गर्म, तीक्ष्ण और रूप बदलने वाली बताया गया है। भारी और स्थिर पृथ्वी के गुण हैं, और ठंडा और नम जल के।"
+            }
+          },
+          {
+            "q": {
+              "en": "How does modern science relate to the five elements?",
+              "hi": "आधुनिक विज्ञान का पाँच तत्वों से क्या संबंध है?"
+            },
+            "options": [
+              {
+                "en": "It uses them to explain how cells work",
+                "hi": "वह इनसे समझाता है कि कोशिकाएँ कैसे काम करती हैं"
+              },
+              {
+                "en": "It does not use them to explain the body; they are a traditional framework",
+                "hi": "वह शरीर को समझाने के लिए इनका उपयोग नहीं करता; ये एक पारंपरिक ढाँचा हैं"
+              },
+              {
+                "en": "It has confirmed them in laboratory tests",
+                "hi": "उसने प्रयोगशाला जाँच में इनकी पुष्टि कर दी है"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "The five elements are a traditional way of organising observations, not a finding of modern science.",
+              "hi": "पाँच तत्व अवलोकनों को व्यवस्थित करने का एक पारंपरिक तरीका हैं, आधुनिक विज्ञान की कोई खोज नहीं।"
+            }
+          }
+        ]
+      },
+      {
+        "slug": "the-three-doshas",
+        "minutes": 6,
+        "topic": "doshas",
+        "i18n": {
+          "en": {
+            "title": "The three doshas: vata, pitta and kapha",
+            "body": [
+              "From the five elements, Ayurveda draws three functional forces called doshas: vata, pitta and kapha. Vata is formed mainly from air and space, and is linked with movement, such as breathing, circulation and nerve signals. Pitta is formed mainly from fire with some water, and is linked with transformation, such as digestion, body warmth and sharp thinking. Kapha is formed mainly from earth and water, and is linked with structure, stability and lubrication.",
+              "Ayurveda teaches that every person is born with a particular mix of the three, called prakriti, a kind of natural constitution. One person might be described as mostly vata, another as pitta and kapha together. Over time, diet, season, age, stress and habits are said to push the doshas out of their usual balance. This changed state is called vikriti. In the tradition, much of care is about noticing this drift and gently guiding it back.",
+              "The doshas are described through qualities. Vata is said to be dry, light, cold and mobile. Pitta is hot, sharp and slightly oily. Kapha is heavy, slow, cool and steady. Practitioners use these qualities to describe people, and to choose foods, routines and herbs that would, in their framework, bring the opposite quality. Cold is balanced by warmth, dryness by moisture, and heaviness by lightness.",
+              "What does research say? Some researchers have tried to link prakriti types with measurable traits, such as patterns in genes or metabolism. These are early studies, often small, and the findings have not been firmly confirmed. Online dosha quizzes are popular, but they are not validated medical tests, and a dosha label is not a diagnosis. It is best to treat the doshas as a rich traditional language for describing people, rather than as a proven biological fact."
+            ]
+          },
+          "hi": {
+            "title": "तीन दोष: वात, पित्त और कफ",
+            "body": [
+              "पाँच तत्वों से आयुर्वेद तीन क्रियात्मक शक्तियाँ निकालता है, जिन्हें दोष कहते हैं: वात, पित्त और कफ। वात मुख्य रूप से वायु और आकाश से बना है, और गति से जुड़ा है, जैसे साँस लेना, रक्त का संचार और तंत्रिकाओं के संकेत। पित्त मुख्य रूप से अग्नि और कुछ जल से बना है, और परिवर्तन से जुड़ा है, जैसे पाचन, शरीर की गर्मी और तेज़ सोच। कफ मुख्य रूप से पृथ्वी और जल से बना है, और संरचना, स्थिरता और चिकनाई से जुड़ा है।",
+              "आयुर्वेद सिखाता है कि हर व्यक्ति तीनों दोषों के एक विशेष मिश्रण के साथ जन्म लेता है, जिसे प्रकृति कहते हैं, यानी एक तरह की स्वाभाविक बनावट। किसी व्यक्ति को मुख्य रूप से वात प्रकृति वाला, और किसी को पित्त और कफ दोनों वाला बताया जा सकता है। माना जाता है कि समय के साथ भोजन, ऋतु, उम्र, तनाव और आदतें दोषों को उनके सामान्य संतुलन से हटा देती हैं। इस बदली हुई अवस्था को विकृति कहते हैं। परंपरा में देखभाल का बड़ा हिस्सा इसी बदलाव को पहचानने और धीरे-धीरे वापस संतुलन की ओर लाने के बारे में है।",
+              "दोषों का वर्णन गुणों के माध्यम से होता है। वात को रूखा, हल्का, ठंडा और चलायमान कहा जाता है। पित्त गर्म, तीक्ष्ण और थोड़ा चिकना है। कफ भारी, धीमा, ठंडा और स्थिर है। वैद्य इन गुणों से लोगों का वर्णन करते हैं, और ऐसा भोजन, दिनचर्या और जड़ी-बूटियाँ चुनते हैं जो उनके ढाँचे में विपरीत गुण लाएँ। ठंडक को गर्माहट से, रूखेपन को नमी से, और भारीपन को हल्केपन से संतुलित किया जाता है।",
+              "शोध क्या कहता है? कुछ शोधकर्ताओं ने प्रकृति के प्रकारों को मापे जा सकने वाले लक्षणों से जोड़ने की कोशिश की है, जैसे जीन या चयापचय के पैटर्न। ये शुरुआती और अक्सर छोटे अध्ययन हैं, और इनके परिणाम अभी पक्के तौर पर पुष्ट नहीं हुए हैं। ऑनलाइन दोष प्रश्नोत्तरी लोकप्रिय हैं, लेकिन ये प्रमाणित चिकित्सा जाँच नहीं हैं, और दोष का लेबल कोई निदान नहीं है। दोषों को एक सिद्ध जैविक तथ्य मानने के बजाय, लोगों का वर्णन करने की एक समृद्ध पारंपरिक भाषा के रूप में देखना सबसे अच्छा है।"
+            ]
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "Which dosha is linked mainly with movement?",
+              "hi": "कौन-सा दोष मुख्य रूप से गति से जुड़ा है?"
+            },
+            "options": [
+              {
+                "en": "Vata",
+                "hi": "वात"
+              },
+              {
+                "en": "Pitta",
+                "hi": "पित्त"
+              },
+              {
+                "en": "Kapha",
+                "hi": "कफ"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Vata, formed mainly from air and space, is linked with movement. Pitta is linked with transformation and kapha with structure.",
+              "hi": "वात, जो मुख्य रूप से वायु और आकाश से बना है, गति से जुड़ा है। पित्त परिवर्तन से और कफ संरचना से जुड़ा है।"
+            }
+          },
+          {
+            "q": {
+              "en": "What is prakriti?",
+              "hi": "प्रकृति क्या है?"
+            },
+            "options": [
+              {
+                "en": "A herbal formula",
+                "hi": "एक औषधीय योग"
+              },
+              {
+                "en": "A person's natural constitution, as Ayurveda describes it",
+                "hi": "आयुर्वेद के अनुसार किसी व्यक्ति की स्वाभाविक बनावट"
+              },
+              {
+                "en": "A cleansing procedure",
+                "hi": "शुद्धि की एक प्रक्रिया"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Prakriti is the mix of doshas a person is said to be born with. The changed state later in life is called vikriti.",
+              "hi": "प्रकृति दोषों का वह मिश्रण है जिसके साथ व्यक्ति का जन्म माना जाता है। बाद में बदली हुई अवस्था को विकृति कहते हैं।"
+            }
+          },
+          {
+            "q": {
+              "en": "Is an online dosha quiz a medical diagnosis?",
+              "hi": "क्या ऑनलाइन दोष प्रश्नोत्तरी एक चिकित्सीय निदान है?"
+            },
+            "options": [
+              {
+                "en": "Yes, if the answers are honest",
+                "hi": "हाँ, यदि उत्तर ईमानदारी से दिए जाएँ"
+              },
+              {
+                "en": "No, it is not a validated medical test",
+                "hi": "नहीं, यह कोई प्रमाणित चिकित्सा जाँच नहीं है"
+              },
+              {
+                "en": "Only if it is taken twice",
+                "hi": "केवल तब, जब इसे दो बार किया जाए"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Dosha quizzes can be interesting, but they are not validated tests, and a dosha label is not a diagnosis.",
+              "hi": "दोष प्रश्नोत्तरी रोचक हो सकती है, लेकिन यह प्रमाणित जाँच नहीं है, और दोष का लेबल कोई निदान नहीं है।"
+            }
+          }
+        ]
+      },
+      {
+        "slug": "agni-and-digestion",
+        "minutes": 6,
+        "topic": "triphala",
+        "i18n": {
+          "en": {
+            "title": "Agni and digestion as Ayurveda describes it",
+            "body": [
+              "In Ayurveda, agni means fire, and it is one of the most important ideas in the whole system. Agni is the transforming power that turns food into the body's own tissues and energy. The main digestive fire is called jatharagni, and the texts also describe smaller fires at work in each tissue. A classical teaching holds that when agni is strong and steady, a person is well nourished and resilient.",
+              "Ayurveda describes agni as having four states. Balanced agni digests well. Irregular agni comes and goes, and is linked with vata. Sharp agni burns too fiercely, and is linked with pitta. Dull or slow agni is sluggish, and is linked with kapha. When food is not fully digested, the texts say it leaves behind a sticky residue called ama. Ama is described as a root of many problems, which is why so much Ayurvedic advice focuses on digestion.",
+              "Traditional advice about agni is mostly about how and when to eat. It includes eating when truly hungry, favouring warm and freshly cooked food, eating the main meal around midday when agni is said to be strongest, and not overeating. Spices such as ginger, cumin and black pepper are traditionally described as kindling agni. The classical formula triphala, made from three dried fruits, is traditionally used to support digestion and regularity.",
+              "Modern physiology describes digestion through enzymes, acids, the muscles of the gut and the gut microbiome, not through fire. Agni and ama have not been defined as measurable substances, so they cannot be tested directly. Some habits the tradition values, such as regular meals and mindful eating, overlap with general advice from many health services. Research on triphala itself is small and early. Ongoing digestive symptoms deserve a proper check with a qualified clinician."
+            ]
+          },
+          "hi": {
+            "title": "अग्नि और पाचन: आयुर्वेद की दृष्टि",
+            "body": [
+              "आयुर्वेद में अग्नि का अर्थ है आग, और यह पूरी पद्धति के सबसे महत्वपूर्ण विचारों में से एक है। अग्नि वह परिवर्तनकारी शक्ति है जो भोजन को शरीर के अपने ऊतकों और ऊर्जा में बदलती है। मुख्य पाचक अग्नि को जठराग्नि कहते हैं, और ग्रंथ हर ऊतक में काम करने वाली छोटी अग्नियों का भी वर्णन करते हैं। एक शास्त्रीय शिक्षा के अनुसार जब अग्नि मज़बूत और स्थिर होती है, तब व्यक्ति अच्छी तरह पोषित और सशक्त रहता है।",
+              "आयुर्वेद अग्नि की चार अवस्थाएँ बताता है। सम अग्नि ठीक से पचाती है। विषम अग्नि कभी तेज़ कभी धीमी होती है, और वात से जुड़ी है। तीक्ष्ण अग्नि बहुत तेज़ जलती है, और पित्त से जुड़ी है। मंद अग्नि सुस्त होती है, और कफ से जुड़ी है। ग्रंथ कहते हैं कि जब भोजन पूरी तरह नहीं पचता, तो एक चिपचिपा अवशेष बचता है जिसे आम कहते हैं। आम को कई समस्याओं की जड़ बताया गया है, इसीलिए आयुर्वेद की बहुत-सी सलाह पाचन पर केंद्रित है।",
+              "अग्नि के बारे में पारंपरिक सलाह ज़्यादातर इस बारे में है कि कैसे और कब खाया जाए। इसमें शामिल है सच्ची भूख लगने पर खाना, गर्म और ताज़ा पका भोजन पसंद करना, दिन का मुख्य भोजन दोपहर के आसपास करना जब अग्नि सबसे प्रबल मानी जाती है, और ज़रूरत से ज़्यादा न खाना। अदरक, जीरा और काली मिर्च जैसे मसालों को पारंपरिक रूप से अग्नि को प्रज्वलित करने वाला बताया गया है। त्रिफला नाम का शास्त्रीय औषधीय योग, जो तीन सूखे फलों से बनता है, पारंपरिक रूप से पाचन और नियमितता के लिए उपयोग किया जाता है।",
+              "आधुनिक शरीर क्रिया विज्ञान पाचन को आग के रूप में नहीं, बल्कि एंज़ाइम, अम्ल, आँतों की मांसपेशियों और आँतों के सूक्ष्मजीवों के माध्यम से समझाता है। अग्नि और आम को मापे जा सकने वाले पदार्थों के रूप में परिभाषित नहीं किया गया है, इसलिए इन्हें सीधे परखा नहीं जा सकता। परंपरा जिन आदतों को महत्व देती है, जैसे नियमित भोजन और ध्यान से खाना, उनमें से कुछ कई स्वास्थ्य सेवाओं की सामान्य सलाह से मेल खाती हैं। त्रिफला पर स्वयं शोध छोटा और शुरुआती है। लगातार बनी रहने वाली पाचन संबंधी तकलीफ़ों की जाँच किसी योग्य चिकित्सक से करानी चाहिए।"
+            ]
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "What does agni mean in Ayurveda?",
+              "hi": "आयुर्वेद में अग्नि का क्या अर्थ है?"
+            },
+            "options": [
+              {
+                "en": "The digestive and transforming fire",
+                "hi": "पाचक और परिवर्तनकारी आग"
+              },
+              {
+                "en": "A type of massage",
+                "hi": "एक प्रकार की मालिश"
+              },
+              {
+                "en": "A bitter taste",
+                "hi": "कड़वा स्वाद"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Agni is the transforming fire that, in Ayurveda, turns food into the body's tissues and energy.",
+              "hi": "आयुर्वेद में अग्नि वह परिवर्तनकारी आग है जो भोजन को शरीर के ऊतकों और ऊर्जा में बदलती है।"
+            }
+          },
+          {
+            "q": {
+              "en": "What is ama, according to the tradition?",
+              "hi": "परंपरा के अनुसार आम क्या है?"
+            },
+            "options": [
+              {
+                "en": "A morning routine",
+                "hi": "सुबह का एक क्रम"
+              },
+              {
+                "en": "An undigested residue said to form when agni is weak",
+                "hi": "अग्नि कमज़ोर होने पर बनने वाला माना गया अपचा अवशेष"
+              },
+              {
+                "en": "A seasonal herb",
+                "hi": "एक मौसमी जड़ी-बूटी"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "The texts describe ama as a sticky residue of incompletely digested food. It is a traditional concept, not a measured substance.",
+              "hi": "ग्रंथ आम को अधपचे भोजन का चिपचिपा अवशेष बताते हैं। यह एक पारंपरिक अवधारणा है, कोई मापा गया पदार्थ नहीं।"
+            }
+          },
+          {
+            "q": {
+              "en": "Which statement is most accurate?",
+              "hi": "कौन-सा कथन सबसे सटीक है?"
+            },
+            "options": [
+              {
+                "en": "Agni has been measured in laboratories",
+                "hi": "अग्नि को प्रयोगशालाओं में मापा जा चुका है"
+              },
+              {
+                "en": "Agni is a traditional concept; modern science describes digestion in other terms",
+                "hi": "अग्नि एक पारंपरिक अवधारणा है; आधुनिक विज्ञान पाचन को दूसरे शब्दों में समझाता है"
+              },
+              {
+                "en": "Triphala has been shown to work for every digestive problem",
+                "hi": "यह दिखाया जा चुका है कि त्रिफला हर पाचन समस्या में काम करता है"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Modern physiology explains digestion through enzymes, acids, gut muscles and microbes. Research on triphala is still small and early.",
+              "hi": "आधुनिक शरीर क्रिया विज्ञान पाचन को एंज़ाइम, अम्ल, आँतों की मांसपेशियों और सूक्ष्मजीवों से समझाता है। त्रिफला पर शोध अभी छोटा और शुरुआती है।"
+            }
+          }
+        ]
+      },
+      {
+        "slug": "dinacharya-daily-routine",
+        "minutes": 5,
+        "topic": "meditation",
+        "i18n": {
+          "en": {
+            "title": "Dinacharya: the daily routine as a tradition",
+            "body": [
+              "Dinacharya means daily routine. Ayurveda puts great weight on the idea that health is shaped by what we do every day, and not only by what we do when we are ill. The classical texts describe an ideal day in detail, from the moment of waking to the moment of sleep. The rhythm of the day is linked to the doshas, with certain hours said to be ruled by kapha, pitta or vata.",
+              "A traditional dinacharya often begins early, before sunrise, in a period the texts call brahma muhurta, considered calm and good for the mind. It then describes cleaning the teeth, scraping the tongue, rinsing the mouth, a gentle self massage with oil called abhyanga, exercise suited to one's strength, bathing, and prayer or meditation. Meals are taken at regular times, and the evening is kept quiet, with an early bedtime.",
+              "Some of these practices sit close to things that modern research also looks at. Regular sleep and wake times, moving the body each day and setting aside quiet time for the mind are widely encouraged by health services. Studies on meditation and on yoga suggest benefits for stress and wellbeing in some groups, although results vary. Tongue scraping and oil pulling have only small studies behind them, and they do not replace brushing and normal dental care.",
+              "It is also worth being realistic. The classical routine was written for a very different world, and few people today can follow every step. Many teachers suggest picking one or two habits that feel natural and keeping them steady. Anyone with a health condition, or who is pregnant, should talk to a clinician before starting new practices such as fasting, intense breathing exercises or strong herbal routines."
+            ]
+          },
+          "hi": {
+            "title": "दिनचर्या: परंपरा में दैनिक जीवन",
+            "body": [
+              "दिनचर्या का अर्थ है रोज़ का क्रम। आयुर्वेद इस विचार को बहुत महत्व देता है कि स्वास्थ्य केवल बीमार होने पर किए गए उपायों से नहीं, बल्कि रोज़ के कामों से बनता है। शास्त्रीय ग्रंथ एक आदर्श दिन का विस्तार से वर्णन करते हैं, जागने के क्षण से लेकर सोने तक। दिन की लय को दोषों से जोड़ा गया है, और कुछ घंटों को कफ, पित्त या वात के प्रभाव वाला माना जाता है।",
+              "पारंपरिक दिनचर्या अक्सर सुबह जल्दी, सूर्योदय से पहले शुरू होती है, उस समय में जिसे ग्रंथ ब्रह्म मुहूर्त कहते हैं और जिसे शांत और मन के लिए अच्छा माना जाता है। इसके बाद दाँत साफ़ करना, जीभ खुरचना, कुल्ला करना, तेल से हल्की स्व-मालिश जिसे अभ्यंग कहते हैं, अपनी क्षमता के अनुसार व्यायाम, स्नान, और प्रार्थना या ध्यान का वर्णन आता है। भोजन नियमित समय पर किया जाता है, और शाम को शांत रखकर जल्दी सोया जाता है।",
+              "इनमें से कुछ अभ्यास उन बातों के करीब हैं जिन्हें आधुनिक शोध भी देखता है। सोने और जागने का नियमित समय, रोज़ शरीर को सक्रिय रखना, और मन के लिए शांत समय निकालना कई स्वास्थ्य सेवाओं द्वारा प्रोत्साहित किया जाता है। ध्यान और योग पर हुए अध्ययन कुछ समूहों में तनाव और भलाई के लिए लाभ का संकेत देते हैं, हालाँकि परिणाम अलग-अलग हैं। जीभ खुरचने और तेल से कुल्ला करने, यानी ऑयल पुलिंग, पर केवल छोटे अध्ययन हैं, और ये ब्रश करने तथा दाँतों की सामान्य देखभाल की जगह नहीं ले सकते।",
+              "व्यावहारिक होना भी ज़रूरी है। शास्त्रीय दिनचर्या एक बहुत अलग दुनिया के लिए लिखी गई थी, और आज बहुत कम लोग इसका हर चरण अपना पाते हैं। कई शिक्षक सुझाव देते हैं कि एक या दो ऐसी आदतें चुनें जो स्वाभाविक लगें, और उन्हें नियमित रखें। जिन्हें कोई स्वास्थ्य समस्या है, या जो गर्भावस्था में हैं, उन्हें उपवास, तीव्र श्वास अभ्यास या जड़ी-बूटियों के कड़े क्रम जैसे नए अभ्यास शुरू करने से पहले किसी चिकित्सक से बात करनी चाहिए।"
+            ]
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "What does dinacharya mean?",
+              "hi": "दिनचर्या का क्या अर्थ है?"
+            },
+            "options": [
+              {
+                "en": "Daily routine",
+                "hi": "रोज़ का क्रम"
+              },
+              {
+                "en": "Seasonal cleansing",
+                "hi": "मौसमी शुद्धि"
+              },
+              {
+                "en": "A herbal formula",
+                "hi": "एक औषधीय योग"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Dinacharya is the daily routine described in the classical texts, from waking to sleep.",
+              "hi": "दिनचर्या शास्त्रीय ग्रंथों में बताया गया रोज़ का क्रम है, जागने से लेकर सोने तक।"
+            }
+          },
+          {
+            "q": {
+              "en": "What is abhyanga?",
+              "hi": "अभ्यंग क्या है?"
+            },
+            "options": [
+              {
+                "en": "A tongue scraper",
+                "hi": "जीभ खुरचने का उपकरण"
+              },
+              {
+                "en": "A gentle self massage with oil",
+                "hi": "तेल से हल्की स्व-मालिश"
+              },
+              {
+                "en": "A type of fast",
+                "hi": "एक प्रकार का उपवास"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Abhyanga is the gentle oil massage that forms part of the traditional daily routine.",
+              "hi": "अभ्यंग तेल से की जाने वाली हल्की मालिश है, जो पारंपरिक दिनचर्या का हिस्सा है।"
+            }
+          },
+          {
+            "q": {
+              "en": "What does research say about oil pulling?",
+              "hi": "ऑयल पुलिंग के बारे में शोध क्या कहता है?"
+            },
+            "options": [
+              {
+                "en": "Dental guidelines recommend it instead of brushing",
+                "hi": "दंत दिशानिर्देश ब्रश करने के बजाय इसकी सलाह देते हैं"
+              },
+              {
+                "en": "Only small studies exist, and it does not replace normal dental care",
+                "hi": "केवल छोटे अध्ययन हैं, और यह दाँतों की सामान्य देखभाल की जगह नहीं ले सकता"
+              },
+              {
+                "en": "It has been shown to replace dental treatment for gum disease",
+                "hi": "यह दिखाया जा चुका है कि यह मसूड़ों के रोग में दंत उपचार की जगह ले सकता है"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "The evidence for oil pulling is limited to small studies. Brushing and regular dental check ups remain the basis of dental care.",
+              "hi": "ऑयल पुलिंग के प्रमाण केवल छोटे अध्ययनों तक सीमित हैं। दाँतों की देखभाल का आधार ब्रश करना और नियमित दंत जाँच ही है।"
+            }
+          }
+        ]
+      },
+      {
+        "slug": "ayurvedic-herbs-in-research",
+        "minutes": 7,
+        "topic": "ashwagandha",
+        "i18n": {
+          "en": {
+            "title": "How Ayurvedic herbs are studied today",
+            "body": [
+              "Ayurveda uses hundreds of plants. Two have become especially well known around the world: turmeric, called haridra in Sanskrit, and ashwagandha, whose botanical name is Withania somnifera. Both have long histories in the classical texts. Turmeric is a golden root used in cooking and in traditional preparations. Ashwagandha is valued as a rasayana, a class of herbs the tradition describes as supporting strength, vitality and healthy ageing.",
+              "Modern researchers study such herbs in stages. Laboratory studies look at chemicals in the plant, such as curcumin in turmeric and withanolides in ashwagandha, and at how they act on cells. Animal studies follow. The most important step is human trials, where people are randomly given the herb or a placebo. Results in a dish or in mice often do not carry over to people, so laboratory findings alone are never enough.",
+              "For turmeric, a number of small trials suggest that curcumin extracts may ease knee osteoarthritis pain for some people, but many studies are short and of mixed quality, and the body absorbs curcumin poorly. For ashwagandha, small trials suggest it may help with stress and sleep in some adults, yet the trials are brief and use different products. In MediWish, findings like these carry a limited or moderate evidence badge, never the promise of a settled answer.",
+              "Safety matters as much as benefit. Concentrated turmeric supplements have been linked to rare cases of liver injury, and turmeric may interact with blood thinners. Ashwagandha has also been linked to rare liver injury, may affect thyroid test results, and is generally avoided in pregnancy. Regulators in some countries have reviewed its safety. Natural does not mean harmless, so it is always worth telling a doctor or pharmacist about any herbal product you use."
+            ]
+          },
+          "hi": {
+            "title": "आज आयुर्वेदिक जड़ी-बूटियों पर शोध कैसे होता है",
+            "body": [
+              "आयुर्वेद सैकड़ों पौधों का उपयोग करता है। इनमें से दो दुनिया भर में खास तौर पर प्रसिद्ध हुए हैं: हल्दी, जिसे संस्कृत में हरिद्रा कहते हैं, और अश्वगंधा, जिसका वानस्पतिक नाम विथानिया सोम्निफेरा है। दोनों का शास्त्रीय ग्रंथों में लंबा इतिहास है। हल्दी एक सुनहरी जड़ है जो खाना पकाने और पारंपरिक तैयारियों में उपयोग होती है। अश्वगंधा को रसायन माना जाता है, यानी जड़ी-बूटियों का वह वर्ग जिसे परंपरा शक्ति, ओज और स्वस्थ वृद्धावस्था में सहायक बताती है।",
+              "आधुनिक शोधकर्ता ऐसी जड़ी-बूटियों का अध्ययन चरणों में करते हैं। प्रयोगशाला अध्ययन पौधे के रसायनों को देखते हैं, जैसे हल्दी में करक्यूमिन और अश्वगंधा में विथानोलाइड, और यह कि वे कोशिकाओं पर कैसे असर करते हैं। इसके बाद पशुओं पर अध्ययन होते हैं। सबसे महत्वपूर्ण चरण है मनुष्यों पर परीक्षण, जिनमें लोगों को संयोग के आधार पर जड़ी-बूटी या प्लेसीबो दिया जाता है। प्रयोगशाला की तश्तरी या चूहों में मिले परिणाम अक्सर मनुष्यों में वैसे नहीं दिखते, इसलिए केवल प्रयोगशाला के निष्कर्ष कभी पर्याप्त नहीं होते।",
+              "हल्दी के लिए, कई छोटे परीक्षण संकेत देते हैं कि करक्यूमिन के अर्क कुछ लोगों में घुटने के ऑस्टियोआर्थराइटिस के दर्द को कम कर सकते हैं, लेकिन कई अध्ययन कम अवधि के और मिली-जुली गुणवत्ता के हैं, और शरीर करक्यूमिन को ठीक से अवशोषित नहीं कर पाता। अश्वगंधा के लिए, छोटे परीक्षण संकेत देते हैं कि यह कुछ वयस्कों में तनाव और नींद में मदद कर सकता है, फिर भी ये परीक्षण कम समय के हैं और अलग-अलग उत्पादों का उपयोग करते हैं। मेडीविश में ऐसे निष्कर्षों के साथ सीमित प्रमाण या मध्यम प्रमाण का बैज होता है, किसी पक्के उत्तर का वादा कभी नहीं।",
+              "सुरक्षा उतनी ही ज़रूरी है जितना लाभ। हल्दी के गाढ़े सप्लीमेंट को लिवर क्षति के दुर्लभ मामलों से जोड़ा गया है, और हल्दी खून पतला करने वाली दवाओं के साथ पारस्परिक क्रिया कर सकती है। अश्वगंधा को भी लिवर क्षति के दुर्लभ मामलों से जोड़ा गया है, यह थायरॉइड जाँच के परिणामों पर असर डाल सकता है, और गर्भावस्था में आम तौर पर इससे बचा जाता है। कुछ देशों के नियामकों ने इसकी सुरक्षा की समीक्षा की है। प्राकृतिक का अर्थ हानिरहित नहीं है, इसलिए आप जो भी हर्बल उत्पाद लेते हैं, उसके बारे में डॉक्टर या फ़ार्मासिस्ट को बताना हमेशा उचित है।"
+            ]
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "Why are laboratory studies on cells not enough on their own?",
+              "hi": "कोशिकाओं पर प्रयोगशाला अध्ययन अपने आप में पर्याप्त क्यों नहीं हैं?"
+            },
+            "options": [
+              {
+                "en": "Results in a dish often do not carry over to people",
+                "hi": "तश्तरी में मिले परिणाम अक्सर मनुष्यों में वैसे नहीं दिखते"
+              },
+              {
+                "en": "Cells cannot be studied in a laboratory",
+                "hi": "कोशिकाओं का प्रयोगशाला में अध्ययन नहीं हो सकता"
+              },
+              {
+                "en": "Laboratory studies always overstate harm",
+                "hi": "प्रयोगशाला अध्ययन हमेशा नुकसान को बढ़ा-चढ़ाकर बताते हैं"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "A chemical can act on cells in a dish yet behave very differently in the human body, so human trials are needed.",
+              "hi": "कोई रसायन तश्तरी में कोशिकाओं पर असर कर सकता है, फिर भी मानव शरीर में बहुत अलग व्यवहार कर सकता है, इसलिए मनुष्यों पर परीक्षण ज़रूरी हैं।"
+            }
+          },
+          {
+            "q": {
+              "en": "What does current research say about ashwagandha and stress?",
+              "hi": "अश्वगंधा और तनाव के बारे में वर्तमान शोध क्या कहता है?"
+            },
+            "options": [
+              {
+                "en": "It is certain to work for everyone",
+                "hi": "यह हर किसी के लिए निश्चित रूप से काम करता है"
+              },
+              {
+                "en": "Small, short trials suggest a possible benefit for some adults",
+                "hi": "छोटे और कम अवधि के परीक्षण कुछ वयस्कों में संभावित लाभ का संकेत देते हैं"
+              },
+              {
+                "en": "It has never been studied in people",
+                "hi": "मनुष्यों पर इसका कभी अध्ययन नहीं हुआ"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "The trials are encouraging but small and brief, so the evidence is described as limited to moderate.",
+              "hi": "परीक्षण उत्साहजनक हैं, पर छोटे और कम अवधि के हैं, इसलिए प्रमाण को सीमित से मध्यम बताया जाता है।"
+            }
+          },
+          {
+            "q": {
+              "en": "Which safety concern has been linked to concentrated turmeric supplements?",
+              "hi": "हल्दी के गाढ़े सप्लीमेंट से कौन-सी सुरक्षा चिंता जुड़ी है?"
+            },
+            "options": [
+              {
+                "en": "Rare cases of liver injury",
+                "hi": "लिवर क्षति के दुर्लभ मामले"
+              },
+              {
+                "en": "Hair loss in all users",
+                "hi": "सभी उपयोगकर्ताओं में बाल झड़ना"
+              },
+              {
+                "en": "There are no known safety concerns",
+                "hi": "कोई ज्ञात सुरक्षा चिंता नहीं है"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Rare liver injury has been reported, and turmeric may also interact with blood thinners.",
+              "hi": "लिवर क्षति के दुर्लभ मामले दर्ज हुए हैं, और हल्दी खून पतला करने वाली दवाओं के साथ पारस्परिक क्रिया भी कर सकती है।"
+            }
+          }
+        ]
+      },
+      {
+        "slug": "safety-in-ayurveda",
+        "minutes": 6,
+        "topic": "panchakarma",
+        "i18n": {
+          "en": {
+            "title": "Safety: heavy metals, interactions and prescribed treatment",
+            "body": [
+              "Every system of medicine has risks, and an honest look at Ayurveda includes them. One area of concern is rasa shastra, a branch of Ayurvedic pharmacy that prepares medicines using metals and minerals, such as mercury, lead, arsenic and gold. The tradition describes long purification processes, called shodhana, that are meant to make these ingredients safe. Whether those processes work as intended in modern manufacturing is a serious open question.",
+              "Studies have tested Ayurvedic products bought in shops and online, and some contained lead, mercury or arsenic at levels that could be harmful. Health agencies in the United States and elsewhere have reported cases of lead poisoning in people who used such products. Not every Ayurvedic product contains metals, and many are simple plant preparations, but the label does not always show what is inside. This is one reason why quality and regulation matter so much.",
+              "A second concern is interactions. Herbs are active substances, and some may change how prescription medicines work. Turmeric may add to the effect of blood thinners. Some herbs may affect blood sugar or blood pressure, which matters for people taking medicines for diabetes or hypertension. Intensive procedures such as panchakarma, which can involve fasting, purging and enemas, may also be unsuitable for some people, especially older adults, pregnant women, or people with heart or kidney conditions.",
+              "The most important safety message is simple. Do not stop or change a prescribed treatment in favour of a traditional remedy without first speaking to the clinician who prescribed it. Tell your doctor and pharmacist about every herb and supplement you use, and prefer sources that test for heavy metals. Respect for Ayurveda and care for your own safety go together, and asking questions is part of both."
+            ]
+          },
+          "hi": {
+            "title": "सुरक्षा: भारी धातुएँ, पारस्परिक क्रियाएँ और निर्धारित उपचार",
+            "body": [
+              "हर चिकित्सा पद्धति में जोखिम होते हैं, और आयुर्वेद को ईमानदारी से देखने में इन्हें भी शामिल करना ज़रूरी है। चिंता का एक क्षेत्र है रस शास्त्र, आयुर्वेदिक औषध निर्माण की वह शाखा जो पारा, सीसा, आर्सेनिक और सोने जैसी धातुओं और खनिजों से औषधियाँ बनाती है। परंपरा लंबी शुद्धिकरण प्रक्रियाओं का वर्णन करती है, जिन्हें शोधन कहते हैं, और जिनका उद्देश्य इन पदार्थों को सुरक्षित बनाना है। आधुनिक निर्माण में ये प्रक्रियाएँ उद्देश्य के अनुसार काम करती हैं या नहीं, यह एक गंभीर और खुला प्रश्न है।",
+              "दुकानों और ऑनलाइन से खरीदे गए आयुर्वेदिक उत्पादों की जाँच करने वाले अध्ययनों में पाया गया कि कुछ में सीसा, पारा या आर्सेनिक ऐसे स्तर पर था जो हानिकारक हो सकता है। अमेरिका और अन्य जगहों की स्वास्थ्य एजेंसियों ने ऐसे उत्पादों का उपयोग करने वाले लोगों में सीसा विषाक्तता के मामले दर्ज किए हैं। हर आयुर्वेदिक उत्पाद में धातुएँ नहीं होतीं, और बहुत-से उत्पाद साधारण वनस्पति तैयारियाँ हैं, लेकिन लेबल हमेशा नहीं बताता कि अंदर क्या है। यही एक कारण है कि गुणवत्ता और नियमन इतने महत्वपूर्ण हैं।",
+              "दूसरी चिंता है पारस्परिक क्रिया। जड़ी-बूटियाँ सक्रिय पदार्थ हैं, और कुछ डॉक्टर द्वारा लिखी दवाओं के असर को बदल सकती हैं। हल्दी खून पतला करने वाली दवाओं का असर बढ़ा सकती है। कुछ जड़ी-बूटियाँ रक्त शर्करा या रक्तचाप पर असर डाल सकती हैं, जो मधुमेह या उच्च रक्तचाप की दवा लेने वालों के लिए मायने रखता है। पंचकर्म जैसी गहन प्रक्रियाएँ, जिनमें उपवास, विरेचन और बस्ति शामिल हो सकते हैं, कुछ लोगों के लिए उपयुक्त नहीं हो सकतीं, विशेषकर बुज़ुर्गों, गर्भवती महिलाओं, या हृदय या गुर्दे की समस्या वाले लोगों के लिए।",
+              "सुरक्षा का सबसे महत्वपूर्ण संदेश सरल है। किसी पारंपरिक उपाय के लिए अपने निर्धारित उपचार को न रोकें और न बदलें, जब तक कि आप उसे लिखने वाले चिकित्सक से बात न कर लें। अपने डॉक्टर और फ़ार्मासिस्ट को हर जड़ी-बूटी और सप्लीमेंट के बारे में बताएँ, और ऐसे स्रोतों को प्राथमिकता दें जो भारी धातुओं की जाँच करते हैं। आयुर्वेद का सम्मान और अपनी सुरक्षा की परवाह साथ-साथ चलते हैं, और प्रश्न पूछना दोनों का हिस्सा है।"
+            ]
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "What is rasa shastra?",
+              "hi": "रस शास्त्र क्या है?"
+            },
+            "options": [
+              {
+                "en": "A branch of Ayurvedic pharmacy that uses metals and minerals",
+                "hi": "आयुर्वेदिक औषध निर्माण की वह शाखा जो धातुओं और खनिजों का उपयोग करती है"
+              },
+              {
+                "en": "A breathing exercise",
+                "hi": "एक श्वास अभ्यास"
+              },
+              {
+                "en": "A daily routine",
+                "hi": "एक दैनिक क्रम"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Rasa shastra prepares medicines from metals and minerals, which is why heavy metal testing matters.",
+              "hi": "रस शास्त्र धातुओं और खनिजों से औषधियाँ बनाता है, इसीलिए भारी धातुओं की जाँच महत्वपूर्ण है।"
+            }
+          },
+          {
+            "q": {
+              "en": "What have tests of some Ayurvedic products found?",
+              "hi": "कुछ आयुर्वेदिक उत्पादों की जाँच में क्या पाया गया है?"
+            },
+            "options": [
+              {
+                "en": "All of them were free of metals",
+                "hi": "सभी धातुओं से मुक्त थे"
+              },
+              {
+                "en": "Some contained lead, mercury or arsenic at potentially harmful levels",
+                "hi": "कुछ में सीसा, पारा या आर्सेनिक संभावित रूप से हानिकारक स्तर पर था"
+              },
+              {
+                "en": "All of them contained gold",
+                "hi": "सभी में सोना था"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Not every product is affected, but some tested products contained heavy metals, and cases of lead poisoning have been reported.",
+              "hi": "हर उत्पाद ऐसा नहीं है, लेकिन जाँचे गए कुछ उत्पादों में भारी धातुएँ मिलीं, और सीसा विषाक्तता के मामले दर्ज हुए हैं।"
+            }
+          },
+          {
+            "q": {
+              "en": "What is the safest approach if you use a traditional remedy alongside prescribed medicine?",
+              "hi": "यदि आप निर्धारित दवा के साथ कोई पारंपरिक उपाय लेते हैं, तो सबसे सुरक्षित तरीका क्या है?"
+            },
+            "options": [
+              {
+                "en": "Quietly stop the prescription",
+                "hi": "चुपचाप डॉक्टर की लिखी दवा बंद कर दें"
+              },
+              {
+                "en": "Tell your doctor and pharmacist, and do not stop prescribed treatment without talking to the prescriber",
+                "hi": "अपने डॉक्टर और फ़ार्मासिस्ट को बताएँ, और लिखने वाले चिकित्सक से बात किए बिना निर्धारित उपचार न रोकें"
+              },
+              {
+                "en": "Assume herbs never interact with medicines",
+                "hi": "मान लें कि जड़ी-बूटियाँ कभी दवाओं के साथ पारस्परिक क्रिया नहीं करतीं"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Herbs can interact with medicines. Keeping your care team informed, and not stopping prescribed treatment on your own, keeps you safer.",
+              "hi": "जड़ी-बूटियाँ दवाओं के साथ पारस्परिक क्रिया कर सकती हैं। अपने चिकित्सकों को जानकारी देना, और अपने आप निर्धारित उपचार न रोकना, आपको अधिक सुरक्षित रखता है।"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "how-clinical-trials-work",
+    "tradition": "modern",
+    "level": "beginner",
+    "i18n": {
+      "en": {
+        "title": "How clinical trials work",
+        "description": "Why fair tests matter, how randomisation, control groups and blinding work, how to read results in plain words, how systematic reviews and GRADE weigh the evidence, and how the tiers and badges in MediWish fit together."
+      },
+      "hi": {
+        "title": "क्लिनिकल परीक्षण कैसे काम करते हैं",
+        "description": "निष्पक्ष परीक्षण क्यों ज़रूरी हैं, यादृच्छिकीकरण, नियंत्रण समूह और ब्लाइंडिंग कैसे काम करते हैं, परिणामों को सरल शब्दों में कैसे पढ़ें, व्यवस्थित समीक्षा और GRADE प्रमाण को कैसे तौलते हैं, और मेडीविश के प्रामाणिकता स्तर और प्रमाण बैज एक साथ कैसे काम करते हैं।"
+      }
+    },
+    "lessons": [
+      {
+        "slug": "why-we-test",
+        "minutes": 5,
+        "topic": "tradition-modern",
+        "i18n": {
+          "en": {
+            "title": "Why we test treatments",
+            "body": [
+              "Imagine someone tries a new remedy for a cold and feels better three days later. Did the remedy work? Most colds get better on their own in about a week, so the person might have improved anyway. This simple puzzle is the reason clinical trials exist. Our own experience is valuable, but on its own it cannot tell us whether a treatment caused the change we noticed.",
+              "Many things can fool us. Illnesses go up and down naturally. People often seek help when they feel at their worst, and then drift back toward their usual state, which researchers call regression to the mean. Expectations shape how we feel. And we tend to remember the times something seemed to work and forget the times it did not. None of this makes people foolish. It is simply how human minds and bodies behave.",
+              "History offers sobering examples. For centuries, bloodletting was widely used for many illnesses, and doctors sincerely believed it helped. Only careful comparisons showed that it often caused harm. In more recent times, some treatments that made perfect sense in theory turned out to be unhelpful or even harmful when they were properly tested. Fair tests protect patients from treatments that sound good but do not deliver.",
+              "A fair test compares groups of people who are as alike as possible, except for the treatment being studied. It measures results in ways agreed in advance, and it reports what happened even when the answer is disappointing. Both traditional remedies and new drugs can be studied in this way. In the next lessons we will look at the main tools that make a trial fair."
+            ]
+          },
+          "hi": {
+            "title": "हम उपचारों का परीक्षण क्यों करते हैं"
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "Why can one person's recovery not show that a remedy works?"
+            },
+            "options": [
+              {
+                "en": "They might have improved anyway"
+              },
+              {
+                "en": "Personal experience is always false"
+              },
+              {
+                "en": "Remedies cannot be tested"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Many illnesses improve on their own, so a fair comparison is needed to tell whether the remedy made the difference."
+            }
+          },
+          {
+            "q": {
+              "en": "What is regression to the mean?"
+            },
+            "options": [
+              {
+                "en": "A type of medicine"
+              },
+              {
+                "en": "A natural drift back toward one's usual state after feeling at an extreme"
+              },
+              {
+                "en": "A rule for choosing doses"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "People often seek help at their worst and then drift back toward normal, which can make any treatment look helpful."
+            }
+          },
+          {
+            "q": {
+              "en": "Can traditional remedies be studied in fair trials?"
+            },
+            "options": [
+              {
+                "en": "No, never"
+              },
+              {
+                "en": "Yes, the same methods can be used"
+              },
+              {
+                "en": "Only in animals"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "The tools of a fair test work for any treatment, whether it is a new drug, a herb or a practice such as yoga."
+            }
+          }
+        ]
+      },
+      {
+        "slug": "randomisation-and-control-groups",
+        "minutes": 6,
+        "topic": "clinical-trial-basics",
+        "i18n": {
+          "en": {
+            "title": "Randomisation and control groups",
+            "body": [
+              "A control group is a comparison group. In a trial, one group gets the treatment being tested, and another group gets something else, such as a placebo, the usual care, or a different treatment. By comparing the two groups, researchers can see how much of the change is due to the treatment and how much would have happened anyway, through time, natural recovery or simply taking part in a study.",
+              "But how should people be put into the groups? If doctors chose, they might, without meaning to, give the new treatment to people who seemed more likely to recover. Then the treatment would look better than it really is. Randomisation solves this by letting chance decide, much like tossing a coin. With enough people, chance tends to spread age, habits, severity and many unknown factors evenly across both groups.",
+              "This is why a randomised controlled trial is so highly valued. When groups start out alike and are treated alike except for one thing, a difference at the end is more likely to be caused by that one thing. Good trials also hide the next allocation from the people enrolling patients, a step called allocation concealment, so that no one can steer who goes where, even by accident.",
+              "Randomised trials are not the only useful kind of study. Observational studies, which follow people who made their own choices, can reveal long term effects and rare harms that trials are too small or too short to see. But observational studies are more easily fooled by hidden differences between groups. Knowing which kind of study you are reading helps you judge how much weight to give it."
+            ]
+          },
+          "hi": {
+            "title": "यादृच्छिकीकरण और नियंत्रण समूह"
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "What is the purpose of a control group?"
+            },
+            "options": [
+              {
+                "en": "To provide a fair comparison"
+              },
+              {
+                "en": "To receive twice as much treatment"
+              },
+              {
+                "en": "To avoid measuring results"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "The control group shows what would have happened without the treatment being tested."
+            }
+          },
+          {
+            "q": {
+              "en": "Why do trials randomise people into groups?"
+            },
+            "options": [
+              {
+                "en": "So researchers can pick the healthiest patients"
+              },
+              {
+                "en": "So chance spreads known and unknown factors evenly between groups"
+              },
+              {
+                "en": "To make the trial shorter"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Letting chance decide stops anyone, even unintentionally, from stacking one group with people likely to do well."
+            }
+          },
+          {
+            "q": {
+              "en": "What can observational studies do well?"
+            },
+            "options": [
+              {
+                "en": "Prove cause and effect beyond doubt"
+              },
+              {
+                "en": "Spot long term effects and rare harms"
+              },
+              {
+                "en": "Replace all randomised trials"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Observational studies can follow many people for a long time, which helps detect rare harms, but they are more open to hidden bias."
+            }
+          }
+        ]
+      },
+      {
+        "slug": "blinding-and-placebo",
+        "minutes": 6,
+        "topic": "placebo",
+        "i18n": {
+          "en": {
+            "title": "Blinding and placebo",
+            "body": [
+              "Blinding means keeping people unaware of which group they are in. If participants know they are getting the new treatment, their hopes may change how they feel and what they report. If researchers know, they may, without meaning to, judge results more kindly. When neither the participants nor the people measuring the results know who got what, the trial is called double blind.",
+              "A placebo is a dummy treatment that looks and feels like the real one but has no active ingredient, such as a sugar pill or a sham procedure. People given a placebo often report feeling better, especially for symptoms like pain, nausea and tiredness. This placebo response is real in the sense that people experience it, but it mixes many things, including natural recovery, expectation and the care of being looked after.",
+              "Blinding can be hard for some traditional practices. It is easy to make a placebo capsule, but much harder to make a fake massage or a fake yoga class. For acupuncture, researchers have designed sham needles that retract into the handle, or used needling at points that the tradition does not use. These designs are clever but imperfect, and they are one reason why acupuncture research is still debated.",
+              "When you read about a study, it helps to ask a few simple questions. Was there a placebo or other comparison? Did participants know which group they were in? Who measured the results? Trials that are not blinded tend to show larger effects, especially for outcomes that people rate themselves, such as pain or mood. That does not make them worthless, but it means their results deserve extra caution."
+            ]
+          },
+          "hi": {
+            "title": "ब्लाइंडिंग और प्लेसीबो"
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "What does double blind mean?"
+            },
+            "options": [
+              {
+                "en": "Neither participants nor the people measuring results know who got what"
+              },
+              {
+                "en": "The trial is run twice"
+              },
+              {
+                "en": "Participants wear blindfolds"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Double blinding protects against both participant expectations and assessor bias."
+            }
+          },
+          {
+            "q": {
+              "en": "Why can placebo responses be large for pain?"
+            },
+            "options": [
+              {
+                "en": "Because placebos contain painkillers"
+              },
+              {
+                "en": "Because pain is self rated and shaped by expectation and natural change"
+              },
+              {
+                "en": "Because pain cannot be studied"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Outcomes that people rate themselves are especially sensitive to expectation, attention and the natural course of symptoms."
+            }
+          },
+          {
+            "q": {
+              "en": "Why is blinding difficult in acupuncture research?"
+            },
+            "options": [
+              {
+                "en": "Needles are too expensive"
+              },
+              {
+                "en": "It is hard to create a convincing fake treatment"
+              },
+              {
+                "en": "Acupuncture has never been studied"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Sham needles and off point needling help, but they are imperfect, which keeps the debate going."
+            }
+          }
+        ]
+      },
+      {
+        "slug": "reading-results",
+        "minutes": 7,
+        "topic": "clinical-trial-basics",
+        "i18n": {
+          "en": {
+            "title": "Reading results: effect size and uncertainty",
+            "body": [
+              "When a trial ends, the key question is not only whether there was a difference, but how big it was. This is called the effect size. A study might find that a treatment lowered pain scores, but if the drop was tiny, people may not notice it in daily life. Researchers sometimes talk about the smallest change that matters to patients, and compare their results against that line.",
+              "Results are often given as a single best estimate with a range around it, called a confidence interval. In plain words, the range shows the values that fit reasonably well with the data. A narrow range means the estimate is fairly precise. A wide range, especially one that stretches from some benefit to no effect at all, means we are still quite unsure, often because the study was small.",
+              "You will also meet the phrase statistically significant. Roughly, it means the result would be surprising if the treatment truly had no effect. It does not mean the effect is large, important or certain. A huge study can find a statistically significant but tiny effect. A small study can miss a real effect. So it is wise to look at the size of the effect and its range, and not only at the word significant.",
+              "A few more questions help. How many people took part, and for how long? Were the outcomes things people care about, such as feeling better or living longer, or only laboratory markers? How many people dropped out? Who paid for the study? A single trial, however good, is one piece of a larger puzzle, which is why the next lesson is about putting trials together."
+            ]
+          },
+          "hi": {
+            "title": "परिणाम कैसे पढ़ें: प्रभाव का आकार और अनिश्चितता"
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "What does the effect size tell you?"
+            },
+            "options": [
+              {
+                "en": "How big the difference was"
+              },
+              {
+                "en": "How many authors wrote the paper"
+              },
+              {
+                "en": "Whether the study was funded"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Effect size describes the size of the difference, which matters more to patients than whether a difference exists at all."
+            }
+          },
+          {
+            "q": {
+              "en": "A confidence interval that is very wide and includes no effect suggests what?"
+            },
+            "options": [
+              {
+                "en": "The treatment certainly works"
+              },
+              {
+                "en": "We are still quite unsure about the true effect"
+              },
+              {
+                "en": "The treatment certainly does not work"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "A wide range that includes no effect means the data fit both a benefit and no benefit, so more research is needed."
+            }
+          },
+          {
+            "q": {
+              "en": "Does statistically significant mean the effect is large?"
+            },
+            "options": [
+              {
+                "en": "Yes, always"
+              },
+              {
+                "en": "No, it does not tell you the size of the effect"
+              },
+              {
+                "en": "Only in large studies"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Significance is about surprise under the assumption of no effect, not about how big or important an effect is."
+            }
+          }
+        ]
+      },
+      {
+        "slug": "systematic-reviews-and-grade",
+        "minutes": 6,
+        "topic": "systematic-review",
+        "i18n": {
+          "en": {
+            "title": "Systematic reviews and GRADE",
+            "body": [
+              "A systematic review gathers all the good quality studies on a clear question, using methods written down in advance. Reviewers search many databases, choose studies by fixed rules, check each one for weaknesses and summarise what they found. This is different from an ordinary review article, where an author may pick the studies they know or like. The systematic approach reduces the risk of cherry picking.",
+              "Many systematic reviews include a meta-analysis, which combines the numbers from several trials into one overall estimate. Pooling studies can give a clearer answer than any single small trial. But a meta-analysis is only as good as the studies inside it. If the trials are small, poorly blinded or very different from one another, combining them can produce a precise looking number that is still unreliable.",
+              "To judge how much trust to place in a body of evidence, many organisations use a system called GRADE. It rates the certainty of evidence as high, moderate, low or very low. Evidence from randomised trials starts high, but can be marked down for risk of bias, inconsistent results, indirectness, imprecision, and signs that negative studies were never published. Observational evidence starts lower, but can sometimes be marked up.",
+              "The strength of GRADE is that it makes the reasoning visible. Instead of simply saying that a treatment works, a review can say that low certainty evidence suggests a small benefit. That phrasing may feel less satisfying, but it is honest. For many traditional remedies, the current state of knowledge is exactly that: some promising signals, but not yet enough to be confident."
+            ]
+          },
+          "hi": {
+            "title": "व्यवस्थित समीक्षा और GRADE"
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "What makes a review systematic?"
+            },
+            "options": [
+              {
+                "en": "Methods planned in advance to find and assess all relevant studies"
+              },
+              {
+                "en": "It is written by a famous expert"
+              },
+              {
+                "en": "It includes only positive studies"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Pre-planned search and selection rules reduce the chance of cherry picking studies."
+            }
+          },
+          {
+            "q": {
+              "en": "What is a meta-analysis?"
+            },
+            "options": [
+              {
+                "en": "A single very large trial"
+              },
+              {
+                "en": "Combining the numbers from several studies into one estimate"
+              },
+              {
+                "en": "A survey of doctors' opinions"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "A meta-analysis pools results, but it is only as reliable as the studies it includes."
+            }
+          },
+          {
+            "q": {
+              "en": "In GRADE, what does low certainty mean?"
+            },
+            "options": [
+              {
+                "en": "The treatment is harmful"
+              },
+              {
+                "en": "The true effect may be quite different from the estimate"
+              },
+              {
+                "en": "The study was very large"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Low certainty means further research could well change the estimate."
+            }
+          }
+        ]
+      },
+      {
+        "slug": "tiers-and-badges",
+        "minutes": 5,
+        "topic": "grade",
+        "i18n": {
+          "en": {
+            "title": "How the two MediWish scales work: tier and badge",
+            "body": [
+              "MediWish uses two separate scales, and it helps to keep them apart. The first is the authenticity tier, which describes the source itself: where a piece of information comes from and what kind of authority it carries. The second is the evidence badge, which describes a specific claim: how well research supports it, whether it belongs to tradition, or whether it raises a safety concern.",
+              "Tiers run from A to D. Tier A covers the most authoritative sources, such as systematic reviews, clinical guidelines, official pharmacopoeias and regulator safety notices. Tier B covers primary and canonical sources, such as individual peer reviewed trials and the classical texts of each tradition. Tier C covers expert summaries, such as government fact sheets and university textbooks. Tier D is for living tradition, such as oral knowledge shared with consent. Marketing material is excluded entirely.",
+              "Badges describe the claim. Strong, moderate and limited reflect how much research supports an effect. Traditional use means a tradition describes the practice, but research has not confirmed it, which is not the same as being disproven. Not supported means good quality studies looked for a benefit and did not find one. Safety alert flags a known risk, such as an interaction with a medicine.",
+              "Here is why both are needed. A passage from the Charaka Samhita is a tier B source, authentic and important for understanding Ayurveda, yet a claim based only on it carries a traditional use badge, not a strong one. A high quality review is tier A, and it might give a claim a not supported badge. Authentic does not mean proven, and a negative trial does not make a tradition any less worthy of respect."
+            ]
+          },
+          "hi": {
+            "title": "मेडीविश के दो पैमाने: प्रामाणिकता स्तर और प्रमाण बैज"
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "What does the authenticity tier describe?"
+            },
+            "options": [
+              {
+                "en": "The source"
+              },
+              {
+                "en": "The claim"
+              },
+              {
+                "en": "The price of a product"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "The tier is about where information comes from. The badge is about how well a specific claim is supported."
+            }
+          },
+          {
+            "q": {
+              "en": "A claim supported only by a classical text would usually carry which badge?"
+            },
+            "options": [
+              {
+                "en": "Strong evidence"
+              },
+              {
+                "en": "Traditional use"
+              },
+              {
+                "en": "Not supported"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Classical texts are authentic sources for what a tradition teaches, but they are not tests of whether it works."
+            }
+          },
+          {
+            "q": {
+              "en": "What does the not supported badge mean?"
+            },
+            "options": [
+              {
+                "en": "No one has studied the claim yet"
+              },
+              {
+                "en": "Good quality studies looked for a benefit and did not find one"
+              },
+              {
+                "en": "The claim is dangerous"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Not supported needs good quality evidence showing no effect. A claim that has simply not been studied is shown as traditional use."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "yin-and-yang-in-tcm",
+    "tradition": "tcm",
+    "level": "beginner",
+    "i18n": {
+      "en": {
+        "title": "Yin and yang in Traditional Chinese Medicine",
+        "description": "The core ideas of Chinese medicine, yin and yang, qi, the five phases and the zang fu organ systems, how pattern diagnosis differs from biomedical diagnosis, and what research says about acupuncture and Chinese herbs, including safety."
+      },
+      "hi": {
+        "title": "पारंपरिक चीनी चिकित्सा में यिन और यांग",
+        "description": "चीनी चिकित्सा के मूल विचार, यानी यिन और यांग, ची, पाँच अवस्थाएँ और ज़ांग फ़ू अंग प्रणालियाँ; पैटर्न आधारित निदान जैव चिकित्सा निदान से कैसे अलग है; और एक्यूपंक्चर तथा चीनी जड़ी-बूटियों के बारे में शोध और सुरक्षा क्या कहते हैं।"
+      }
+    },
+    "lessons": [
+      {
+        "slug": "yin-and-yang",
+        "minutes": 5,
+        "topic": "qi-and-yin-yang",
+        "i18n": {
+          "en": {
+            "title": "Yin and yang",
+            "body": [
+              "Yin and yang are among the oldest ideas in Chinese thought, far older than Chinese medicine as we know it. The words originally described the shady and the sunny sides of a hill. From that simple image grew a way of seeing the world in pairs of opposites that depend on each other: night and day, cold and heat, rest and activity, inside and outside.",
+              "The key is that yin and yang are not fixed things but relationships. Each contains a seed of the other, each can turn into the other, and the balance between them is always shifting, like the seasons moving from winter to summer and back again. The familiar black and white symbol, with a small dot of each colour inside the other, captures this idea of change within balance.",
+              "Chinese medicine applies this lens to the body. Yin qualities include coolness, moisture, rest and substance. Yang qualities include warmth, movement, activity and function. Classical texts such as the Huangdi Neijing, the Inner Classic of the Yellow Emperor, describe health as a living harmony between the two, and illness as a state in which one side has become too strong or too weak.",
+              "Yin and yang are philosophical and descriptive ideas. They are not substances that can be measured in a blood test, and modern biology does not use them to explain disease. Many people still find them a helpful way to think about balance, rhythm and change. In this path we will treat them as the foundation of a tradition, and look separately at what research says."
+            ]
+          },
+          "hi": {
+            "title": "यिन और यांग"
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "What did yin and yang originally describe?"
+            },
+            "options": [
+              {
+                "en": "The shady and sunny sides of a hill"
+              },
+              {
+                "en": "Two famous physicians"
+              },
+              {
+                "en": "Two kinds of needle"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "The words began as a simple image of shade and sunlight on a hillside."
+            }
+          },
+          {
+            "q": {
+              "en": "Which of these is a yang quality?"
+            },
+            "options": [
+              {
+                "en": "Coolness"
+              },
+              {
+                "en": "Warmth and activity"
+              },
+              {
+                "en": "Rest"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Yang is linked with warmth, movement and activity. Coolness and rest are yin qualities."
+            }
+          },
+          {
+            "q": {
+              "en": "Can yin and yang be measured in a blood test?"
+            },
+            "options": [
+              {
+                "en": "Yes, with a special test"
+              },
+              {
+                "en": "No, they are descriptive and philosophical concepts"
+              },
+              {
+                "en": "Only yang can be measured"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Yin and yang are ways of describing relationships and balance, not measurable substances."
+            }
+          }
+        ]
+      },
+      {
+        "slug": "qi",
+        "minutes": 5,
+        "topic": "qi-and-yin-yang",
+        "i18n": {
+          "en": {
+            "title": "Qi: the idea of vital energy",
+            "body": [
+              "Qi, pronounced roughly like the word chee, is often translated as energy or vital breath, though no English word fits perfectly. In Chinese thought, qi is the basic stuff of the universe, present in air, in food and in every living thing. In Chinese medicine, qi is what animates the body: it warms, moves, protects, holds things in place and transforms food into nourishment.",
+              "The tradition describes different kinds of qi. Some is inherited from one's parents, some comes from food, and some comes from the air we breathe. Qi is said to flow through channels often called meridians, linking the surface of the body with the inner organs. Problems are described in terms of qi being deficient, stuck, rising when it should descend, or otherwise out of its normal pattern.",
+              "Practices such as acupuncture, tai chi and qigong are traditionally explained in terms of qi. Acupuncture points lie along the channels, and tai chi is described as cultivating the smooth flow of qi through slow movement and steady breathing. Chinese herbs are also described by how they affect qi, for example by strengthening it, which the tradition calls tonifying, or by helping it to move.",
+              "Researchers have looked for physical structures that match the meridians, and for a measurable form of qi, but no consistent evidence has been found. That does not stop practices built on the idea of qi from being studied in their own right. Tai chi, for instance, has been tested in trials for balance and falls in older adults, with encouraging results. The explanation and the effect are separate questions."
+            ]
+          },
+          "hi": {
+            "title": "ची: जीवन ऊर्जा की अवधारणा"
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "Which translation comes closest to qi?"
+            },
+            "options": [
+              {
+                "en": "Vital energy or breath"
+              },
+              {
+                "en": "Blood pressure"
+              },
+              {
+                "en": "Bone marrow"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Qi is often rendered as vital energy or breath, though no English word fits perfectly."
+            }
+          },
+          {
+            "q": {
+              "en": "What are meridians in Chinese medicine?"
+            },
+            "options": [
+              {
+                "en": "Blood vessels seen on scans"
+              },
+              {
+                "en": "Channels through which qi is said to flow"
+              },
+              {
+                "en": "Types of herbal tea"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Meridians are the channels described by the tradition. They do not correspond to a known anatomical structure."
+            }
+          },
+          {
+            "q": {
+              "en": "Has a physical structure matching the meridians been consistently found?"
+            },
+            "options": [
+              {
+                "en": "Yes, in every study"
+              },
+              {
+                "en": "No"
+              },
+              {
+                "en": "Yes, but only in children"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "No consistent physical evidence for meridians has been found, although practices such as tai chi can still be studied for their effects."
+            }
+          }
+        ]
+      },
+      {
+        "slug": "five-phases-wu-xing",
+        "minutes": 6,
+        "topic": "tradition-tcm",
+        "i18n": {
+          "en": {
+            "title": "The five phases: wu xing",
+            "body": [
+              "The five phases, called wu xing in Chinese, are wood, fire, earth, metal and water. They are sometimes called the five elements, but phases is a closer translation, because the idea is about stages of change rather than fixed materials. Wood suggests growth, like spring. Fire suggests peak activity, like summer. Earth suggests balance and transition. Metal suggests gathering inward, like autumn. Water suggests rest and storage, like winter.",
+              "The phases relate to one another in cycles. In the generating cycle, each phase nourishes the next: wood feeds fire, fire leaves ash that becomes earth, earth bears metal, metal gathers water, and water nourishes wood. In the controlling cycle, each phase keeps another in check, so that no single phase grows too strong. Together the two cycles describe a system that keeps itself in balance.",
+              "Chinese medicine links each phase with organs, emotions, colours, tastes, seasons and senses. Wood is associated with the liver and with anger, fire with the heart and joy, earth with the spleen and worry, metal with the lung and grief, and water with the kidney and fear. Practitioners use these links to map how a problem in one area might be described as affecting another.",
+              "It is worth noticing that the five elements of Ayurveda and the five phases of Chinese medicine are different ideas, even though both use the number five and share names such as fire, earth and water. Each arose in its own culture and follows its own logic. Like yin and yang, the five phases are a framework for organising observations, not a finding of modern science."
+            ]
+          },
+          "hi": {
+            "title": "पाँच अवस्थाएँ: वू शिंग"
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "Why is phases often preferred to elements when translating wu xing?"
+            },
+            "options": [
+              {
+                "en": "Because the idea is about stages of change"
+              },
+              {
+                "en": "Because there are only four of them"
+              },
+              {
+                "en": "Because they are chemical elements"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Wu xing describes movement and transformation, like the turning of the seasons."
+            }
+          },
+          {
+            "q": {
+              "en": "In the generating cycle, what does wood feed?"
+            },
+            "options": [
+              {
+                "en": "Water"
+              },
+              {
+                "en": "Fire"
+              },
+              {
+                "en": "Metal"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "In the generating cycle, wood feeds fire, fire makes earth, earth bears metal, metal gathers water, and water nourishes wood."
+            }
+          },
+          {
+            "q": {
+              "en": "Are the five elements of Ayurveda and the five phases of Chinese medicine the same system?"
+            },
+            "options": [
+              {
+                "en": "Yes, they are identical"
+              },
+              {
+                "en": "No, they are different ideas from different cultures"
+              },
+              {
+                "en": "Yes, but with different spellings"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Both use the number five and some shared names, but each has its own meaning and logic."
+            }
+          }
+        ]
+      },
+      {
+        "slug": "zang-fu-organ-systems",
+        "minutes": 6,
+        "topic": "tradition-tcm",
+        "i18n": {
+          "en": {
+            "title": "Zang fu: organ systems as concepts",
+            "body": [
+              "In Chinese medicine, the internal organs are grouped into zang and fu. The zang organs, such as the heart, lung, spleen, liver and kidney, are described as solid and as storing vital substances. The fu organs, such as the stomach, small intestine, large intestine, gallbladder and bladder, are described as hollow, receiving, moving and passing things on. Each zang organ is paired with a fu organ.",
+              "It is important to know that these names do not mean the same thing as in an anatomy textbook. When Chinese medicine speaks of the spleen, it means a whole network of functions, mostly to do with digestion, turning food into qi and blood, and holding things in place. When it speaks of the kidney, it includes growth, reproduction, ageing and the body's deep reserves. These are functional systems, not single physical organs.",
+              "This difference can cause real confusion. A person told by a practitioner that their kidney qi is weak may worry about kidney disease, when the practitioner meant something quite different. And a person with real kidney disease cannot rely on a traditional description to detect it. Blood and urine tests, scans and a medical examination are the tools for checking the physical organs.",
+              "Seen on its own terms, zang fu theory is an elaborate map that connects body functions, emotions, seasons and the five phases into one picture. Scholars of Chinese medicine find it rich and coherent. Researchers have not found that it corresponds to modern anatomy or physiology. Holding both of these views at once, with respect and with honesty, is part of learning about any tradition."
+            ]
+          },
+          "hi": {
+            "title": "ज़ांग फ़ू: अवधारणा के रूप में अंग प्रणालियाँ"
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "Which group of organs is described as hollow?"
+            },
+            "options": [
+              {
+                "en": "Zang"
+              },
+              {
+                "en": "Fu"
+              },
+              {
+                "en": "Both equally"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Fu organs, such as the stomach and bladder, are described as hollow. Zang organs are described as solid and storing."
+            }
+          },
+          {
+            "q": {
+              "en": "Does the spleen in Chinese medicine mean the same as the spleen in anatomy?"
+            },
+            "options": [
+              {
+                "en": "Yes, exactly the same"
+              },
+              {
+                "en": "No, it means a network of functions, mostly about digestion"
+              },
+              {
+                "en": "It refers to the heart"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Zang fu names describe functional systems, which is why they can be confusing when compared with anatomy."
+            }
+          },
+          {
+            "q": {
+              "en": "If someone is worried about their physical kidneys, what can check them?"
+            },
+            "options": [
+              {
+                "en": "Medical tests such as blood and urine tests and scans"
+              },
+              {
+                "en": "A five phases chart"
+              },
+              {
+                "en": "A description of kidney qi"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Traditional descriptions cannot detect kidney disease. Medical tests and examination can."
+            }
+          }
+        ]
+      },
+      {
+        "slug": "pattern-diagnosis",
+        "minutes": 6,
+        "topic": "tradition-tcm",
+        "i18n": {
+          "en": {
+            "title": "Pattern diagnosis and biomedical diagnosis",
+            "body": [
+              "A biomedical doctor usually aims to name a disease, such as type 2 diabetes or migraine, using a history, an examination and tests. A Chinese medicine practitioner, by contrast, aims to identify a pattern, sometimes called a syndrome, such as qi deficiency or damp heat. Two people with the same biomedical disease may be given different patterns, and two people with different diseases may share the same pattern.",
+              "Traditional pattern identification uses four methods: looking, listening and smelling, asking, and touching. Looking includes the colour and coating of the tongue. Touching includes the well known pulse reading at the wrist, where practitioners describe many qualities, such as slippery, wiry or thin. The findings are combined using the ideas we have met, yin and yang, qi, the five phases and zang fu, to arrive at a pattern.",
+              "Studies have asked whether different practitioners reach the same pattern when they see the same person. Agreement is often only moderate, and it varies between schools and countries. Researchers are working on standard definitions, and the international disease classification of the World Health Organization now includes a chapter on traditional medicine patterns, mainly to allow consistent recording and research, not to confirm that the patterns are valid.",
+              "The two approaches answer different questions, and one cannot stand in for the other. A pattern description is not a medical diagnosis, and it cannot rule out serious illness. Symptoms such as chest pain, sudden weakness, unexplained weight loss or blood in the stool need prompt medical assessment. MediWish describes how patterns work for learning only, and never offers to identify a pattern for you."
+            ]
+          },
+          "hi": {
+            "title": "पैटर्न आधारित निदान और जैव चिकित्सा निदान"
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "What does a Chinese medicine practitioner traditionally aim to identify?"
+            },
+            "options": [
+              {
+                "en": "A pattern"
+              },
+              {
+                "en": "A blood group"
+              },
+              {
+                "en": "A gene"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Chinese medicine organises its findings into patterns such as qi deficiency or damp heat."
+            }
+          },
+          {
+            "q": {
+              "en": "Which of these is one of the four traditional methods?"
+            },
+            "options": [
+              {
+                "en": "Blood tests"
+              },
+              {
+                "en": "Touching, such as reading the pulse"
+              },
+              {
+                "en": "X-ray imaging"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "The four methods are looking, listening and smelling, asking, and touching."
+            }
+          },
+          {
+            "q": {
+              "en": "Can a pattern description rule out serious illness?"
+            },
+            "options": [
+              {
+                "en": "Yes, always"
+              },
+              {
+                "en": "No"
+              },
+              {
+                "en": "Only if the pulse is normal"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Pattern identification is not a medical diagnosis. Warning symptoms need prompt medical assessment."
+            }
+          }
+        ]
+      },
+      {
+        "slug": "acupuncture-and-herbs-research-and-safety",
+        "minutes": 7,
+        "topic": "acupuncture",
+        "i18n": {
+          "en": {
+            "title": "What research says about acupuncture and Chinese herbs, and safety",
+            "body": [
+              "Acupuncture is the most studied part of Chinese medicine. Large trials and systematic reviews suggest it may help some people with chronic pain, such as low back pain, neck pain, knee osteoarthritis and tension type headaches, when compared with no acupuncture. When compared with sham acupuncture, however, the difference is usually smaller, and experts still debate how much of the benefit comes from the needling itself.",
+              "In the hands of a trained, licensed practitioner, acupuncture is generally considered low risk. Minor bruising or soreness is common. Serious problems, such as infections from unclean needles or a punctured lung, are rare but have been reported, which is why proper training and single use sterile needles matter. People who take blood thinners or have a bleeding disorder should mention this to the practitioner.",
+              "Chinese herbal medicine is harder to study, because formulas contain many ingredients and are often tailored to each person. Some formulas and single herbs, such as astragalus and ginseng, have been tested in small trials with mixed results, and overall the evidence is limited. Licorice, called gan cao, appears in many formulas, yet taken in large amounts over time it can raise blood pressure and lower potassium.",
+              "Some safety problems are serious. Herbs containing aristolochic acid, sometimes used through confusion between plants with similar names, have caused kidney failure and urinary tract cancers, and many countries have banned them. Ephedra, called ma huang, was banned from dietary supplements in the United States after reports of heart attacks and strokes. Some imported products have been found to contain heavy metals or hidden prescription drugs. Always tell your doctor about any herbal products you use."
+            ]
+          },
+          "hi": {
+            "title": "एक्यूपंक्चर और चीनी जड़ी-बूटियों पर शोध, और सुरक्षा"
+          }
+        },
+        "quiz": [
+          {
+            "q": {
+              "en": "How does acupuncture compare with sham acupuncture in trials?"
+            },
+            "options": [
+              {
+                "en": "The difference is usually smaller than against no acupuncture"
+              },
+              {
+                "en": "Sham acupuncture always works better"
+              },
+              {
+                "en": "There have been no sham controlled trials"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Acupuncture often beats no treatment for some pain conditions, but the gap against sham is smaller, which is why the debate continues."
+            }
+          },
+          {
+            "q": {
+              "en": "What harm has been linked to aristolochic acid?"
+            },
+            "options": [
+              {
+                "en": "Mild headaches only"
+              },
+              {
+                "en": "Kidney failure and urinary tract cancers"
+              },
+              {
+                "en": "No harm has been reported"
+              }
+            ],
+            "answer": 1,
+            "explain": {
+              "en": "Aristolochic acid is a well documented cause of kidney damage and cancer, and many countries have banned it."
+            }
+          },
+          {
+            "q": {
+              "en": "Why is Chinese herbal medicine hard to study in trials?"
+            },
+            "options": [
+              {
+                "en": "Formulas contain many ingredients and are often tailored to each person"
+              },
+              {
+                "en": "Herbs cannot be put into capsules"
+              },
+              {
+                "en": "No one has tried"
+              }
+            ],
+            "answer": 0,
+            "explain": {
+              "en": "Complex, individualised formulas make it hard to design standard trials and placebos."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

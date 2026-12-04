@@ -1,0 +1,114 @@
+{
+  "slug": "placebo",
+  "kind": "concept",
+  "canonical_name": "Placebo and the placebo effect",
+  "scientific_name": null,
+  "traditions": [
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "draft",
+  "icon": "brain",
+  "names": [
+    {
+      "name": "Placebo",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Placebo effect",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "प्लेसीबो",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Placebo and the placebo effect",
+      "tagline": "Why inactive treatments can seem to help, and why trials compare against them.",
+      "summary_short": "A placebo is an inactive treatment, such as a sugar pill or a sham procedure, used as a comparison in research. The placebo effect is an improvement that comes from a person's expectation, the care setting and other context rather than from the specific treatment.",
+      "summary_full": "People in the placebo group of a trial often improve because of the natural course of an illness, regression to the mean (symptoms tend to drift back towards average after a bad spell), expectation, attention from practitioners and biased reporting. Comparing a treatment with a placebo separates these general effects from the treatment's specific effect. A 2010 Cochrane review of trials comparing placebo with no treatment found that placebos generally had no important clinical effects, but could influence patient-reported outcomes such as pain and nausea; these effects varied widely and are hard to separate from reporting bias.\n\nPlacebo responses matter in every tradition: a warm, attentive consultation can make people feel better whatever is given. That is why MediWish asks whether a practice works better than a credible placebo or sham, not just better than doing nothing. A nocebo effect is the opposite: negative expectations can produce unpleasant symptoms."
+    },
+    "hi": {
+      "title": "प्लेसीबो और प्लेसीबो प्रभाव",
+      "tagline": "निष्क्रिय उपचार भी कभी-कभी क्यों मदद करते दिखते हैं, और परीक्षणों में उनसे तुलना क्यों की जाती है।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "placebo-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "A Cochrane review of placebo-versus-no-treatment trials found no important effects of placebo in general, though placebo could influence patient-reported outcomes such as pain and nausea."
+      },
+      "badge": "moderate",
+      "rationale": "Based on a tier A Cochrane systematic review; NCCIH (tier C) gives background.",
+      "sources": [
+        {
+          "id": "pmid-20091554",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-placebo-effect",
+          "locator": "Overview",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "placebo-c2",
+      "claim_type": "mechanism",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The size of placebo effects varies partly with how trials are run and how patients are informed."
+      },
+      "badge": "moderate",
+      "rationale": "Reported in the conclusions of a tier A Cochrane systematic review.",
+      "sources": [
+        {
+          "id": "pmid-20091554",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "clinical-trial-basics",
+      "relation": "related_concept",
+      "claim": "placebo-c1"
+    },
+    {
+      "to": "homeopathic-dilution",
+      "relation": "related_concept",
+      "claim": "placebo-c1"
+    },
+    {
+      "to": "tradition-modern",
+      "relation": "related_concept",
+      "claim": "placebo-c1"
+    }
+  ],
+  "related": [
+    "clinical-trial-basics",
+    "homeopathic-dilution",
+    "acupuncture",
+    "tradition-modern"
+  ]
+}

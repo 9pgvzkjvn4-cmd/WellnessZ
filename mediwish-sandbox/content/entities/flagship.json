@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "warfarin",
+    "kind": "drug",
+    "canonical_name": "Warfarin",
+    "i18n": {
+      "hi": {
+        "title": "वारफेरिन"
+      }
+    }
+  },
+  {
+    "slug": "antidiabetic-medicines",
+    "kind": "drug",
+    "canonical_name": "Diabetes medicines",
+    "i18n": {
+      "hi": {
+        "title": "डायबिटीज़ की दवाएँ"
+      }
+    }
+  },
+  {
+    "slug": "sedative-medicines",
+    "kind": "drug",
+    "canonical_name": "Sedative and sleeping medicines",
+    "i18n": {
+      "hi": {
+        "title": "शामक और नींद की दवाएँ"
+      }
+    }
+  },
+  {
+    "slug": "cancer",
+    "kind": "condition",
+    "canonical_name": "Cancer",
+    "i18n": {
+      "hi": {
+        "title": "कैंसर"
+      }
+    }
+  },
+  {
+    "slug": "chemotherapy-induced-nausea",
+    "kind": "condition",
+    "canonical_name": "Chemotherapy-induced nausea and vomiting",
+    "i18n": {
+      "hi": {
+        "title": "कीमोथेरेपी से होने वाली मतली और उल्टी"
+      }
+    }
+  },
+  {
+    "slug": "ankle-sprain",
+    "kind": "condition",
+    "canonical_name": "Ankle sprain",
+    "i18n": {
+      "hi": {
+        "title": "टखने की मोच"
+      }
+    }
+  },
+  {
+    "slug": "chronic-pain",
+    "kind": "condition",
+    "canonical_name": "Chronic pain",
+    "i18n": {
+      "hi": {
+        "title": "पुराना दर्द"
+      }
+    }
+  },
+  {
+    "slug": "sleep-apnoea",
+    "kind": "condition",
+    "canonical_name": "Sleep apnoea",
+    "i18n": {
+      "hi": {
+        "title": "स्लीप एपनिया"
+      }
+    }
+  },
+  {
+    "slug": "infant-botulism",
+    "kind": "condition",
+    "canonical_name": "Infant botulism",
+    "i18n": {
+      "hi": {
+        "title": "शिशु बोटुलिज़्म"
+      }
+    }
+  },
+  {
+    "slug": "haridra",
+    "kind": "herb",
+    "canonical_name": "Haridra (Ayurvedic name for turmeric)",
+    "i18n": {
+      "hi": {
+        "title": "हरिद्रा"
+      }
+    }
+  },
+  {
+    "slug": "jiang-huang",
+    "kind": "herb",
+    "canonical_name": "Jiang huang 姜黄 (Chinese materia medica name for turmeric rhizome)",
+    "i18n": {
+      "hi": {
+        "title": "जियांग हुआंग"
+      }
+    }
+  },
+  {
+    "slug": "shunthi",
+    "kind": "herb",
+    "canonical_name": "Shunthi (Ayurvedic name for dried ginger)",
+    "i18n": {
+      "hi": {
+        "title": "शुण्ठी (सोंठ)"
+      }
+    }
+  },
+  {
+    "slug": "sheng-jiang",
+    "kind": "herb",
+    "canonical_name": "Sheng jiang 生姜 (Chinese materia medica name for fresh ginger)",
+    "i18n": {
+      "hi": {
+        "title": "शेंग जियांग"
+      }
+    }
+  },
+  {
+    "slug": "ren-shen",
+    "kind": "herb",
+    "canonical_name": "Ren shen 人参 (Chinese materia medica name for Asian ginseng)",
+    "i18n": {
+      "hi": {
+        "title": "रेन शेन"
+      }
+    }
+  }
+]

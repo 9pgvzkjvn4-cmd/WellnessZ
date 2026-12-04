@@ -1,0 +1,127 @@
+{
+  "slug": "tradition-indigenous",
+  "kind": "tradition",
+  "canonical_name": "Indigenous medicine",
+  "scientific_name": null,
+  "traditions": [
+    "indigenous"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "globe",
+  "names": [
+    {
+      "name": "Indigenous medicine",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Indigenous knowledge systems of health",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "देशज चिकित्सा परंपराएँ",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Indigenous medicine",
+      "tagline": "Living knowledge systems of Indigenous peoples, shared only with their consent.",
+      "summary_short": "Indigenous medicine refers to the many health knowledge systems held by Indigenous peoples and local communities worldwide, which often link health to land, community, spirit and plants. These are living traditions owned by their communities, so MediWish publishes Indigenous knowledge only with free, prior and informed consent; this sandbox currently holds no Indigenous knowledge records.",
+      "summary_full": "There is no single \"Indigenous medicine\". There are thousands of distinct systems — among them First Nations, Métis and Inuit healing in Canada, Native American traditions, Aboriginal and Torres Strait Islander bush medicine and healers such as the ngangkari, Māori rongoā, Andean and Amazonian knowledge, African healing traditions and those of India's Adivasi communities. Much of this knowledge is passed on orally and through practice, and is tied to ceremony, language and particular lands. Some of it is sacred or restricted. Many plants and medicines now used worldwide were first learned from Indigenous knowledge holders, often without consent or fair benefit, which is why rights and consent are central.\n\nInternational instruments set the frame. The UN Declaration on the Rights of Indigenous Peoples (2007) affirms Indigenous peoples' right to their traditional medicines and health practices and to maintain and control their traditional knowledge. The Nagoya Protocol on Access and Benefit-sharing (in force since 2014) requires prior informed consent and fair benefit-sharing when traditional knowledge associated with genetic resources is used. WHO's Participatory Framework for Respectful Engagement with Indigenous Peoples supports self-determination, free, prior and informed consent and Indigenous data sovereignty. MediWish's consent policy: we record Indigenous knowledge only with documented free, prior and informed consent from the community's legitimate representatives; we credit the community by name in the way it chooses; we respect restrictions on sacred or secret knowledge; communities may withdraw their content at any time and we remove it; and we follow Nagoya Protocol principles of mutually agreed terms and fair benefit-sharing. Until consent is documented, this sandbox holds no Indigenous knowledge records and describes no specific Indigenous remedies."
+    },
+    "hi": {
+      "title": "देशज चिकित्सा परंपराएँ",
+      "tagline": "देशज समुदायों की जीवित ज्ञान-परंपराएँ, जिन्हें केवल उनकी सहमति से साझा किया जाता है।",
+      "summary_short": "देशज चिकित्सा से आशय दुनिया भर के देशज (मूल निवासी) लोगों और स्थानीय समुदायों के पास मौजूद अनेक स्वास्थ्य ज्ञान-पद्धतियों से है, जो अक्सर स्वास्थ्य को भूमि, समुदाय, आत्मा और पौधों से जोड़ती हैं। ये उनके समुदायों की अपनी जीवित परंपराएँ हैं, इसलिए MediWish देशज ज्ञान केवल स्वतंत्र, पूर्व और सूचित सहमति से प्रकाशित करता है; इस सैंडबॉक्स में अभी देशज ज्ञान का कोई रिकॉर्ड नहीं है।",
+      "summary_full": "कोई एक \"देशज चिकित्सा\" नहीं है। हज़ारों अलग-अलग पद्धतियाँ हैं — जैसे कनाडा में फ़र्स्ट नेशन्स, मेटिस और इनुइट उपचार-परंपराएँ, अमेरिकी मूल निवासियों की परंपराएँ, ऑस्ट्रेलिया के एबोरिजिनल और टोरेस स्ट्रेट द्वीपवासियों की \"बुश मेडिसिन\" और न्गांगकारी जैसे उपचारक, माओरी रोंगोआ, एंडीज़ और अमेज़न क्षेत्र का ज्ञान, अफ़्रीकी उपचार-परंपराएँ और भारत के आदिवासी समुदायों की परंपराएँ। इस ज्ञान का बड़ा हिस्सा मौखिक रूप से और अभ्यास के ज़रिए आगे बढ़ता है, और अनुष्ठान, भाषा तथा विशेष भू-क्षेत्रों से जुड़ा होता है। इसका कुछ भाग पवित्र या प्रतिबंधित होता है। आज दुनिया भर में इस्तेमाल होने वाले कई पौधे और दवाएँ पहले देशज ज्ञान-धारकों से सीखी गईं, अक्सर बिना सहमति या उचित लाभ के — इसीलिए अधिकार और सहमति केंद्रीय हैं।\n\nअंतरराष्ट्रीय दस्तावेज़ इसका ढाँचा तय करते हैं। देशज लोगों के अधिकारों पर संयुक्त राष्ट्र घोषणा-पत्र (2007) देशज लोगों के अपनी पारंपरिक दवाओं और स्वास्थ्य प्रथाओं तथा अपने पारंपरिक ज्ञान को बनाए रखने और नियंत्रित करने के अधिकार की पुष्टि करता है। पहुँच और लाभ-साझेदारी पर नागोया प्रोटोकॉल (2014 से लागू) आनुवंशिक संसाधनों से जुड़े पारंपरिक ज्ञान के उपयोग के लिए पूर्व सूचित सहमति और उचित लाभ-साझेदारी की माँग करता है। विश्व स्वास्थ्य संगठन का देशज लोगों के साथ सम्मानजनक जुड़ाव का सहभागी ढाँचा आत्मनिर्णय, स्वतंत्र, पूर्व और सूचित सहमति तथा देशज डेटा-संप्रभुता का समर्थन करता है। MediWish की सहमति नीति: हम देशज ज्ञान केवल समुदाय के वैध प्रतिनिधियों की दर्ज की गई स्वतंत्र, पूर्व और सूचित सहमति से ही रखते हैं; समुदाय को उसी तरह नाम से श्रेय देते हैं जैसा वह चाहे; पवित्र या गोपनीय ज्ञान पर लगी पाबंदियों का सम्मान करते हैं; समुदाय कभी भी अपनी सामग्री वापस ले सकते हैं और हम उसे हटा देते हैं; और हम परस्पर सहमत शर्तों तथा उचित लाभ-साझेदारी के नागोया प्रोटोकॉल सिद्धांतों का पालन करते हैं। जब तक सहमति दर्ज नहीं होती, इस सैंडबॉक्स में देशज ज्ञान का कोई रिकॉर्ड नहीं है और किसी विशेष देशज उपाय का वर्णन नहीं किया गया है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Key texts: There are no single canonical texts: knowledge is held by communities, often orally, and is not reproduced here. Reference frameworks: the UN Declaration on the Rights of Indigenous Peoples (2007), Articles 24 and 31; the Nagoya Protocol on Access and Benefit-sharing (2010, in force 2014); the CARE Principles for Indigenous Data Governance; WHO's Participatory Framework for Respectful Engagement with Indigenous Peoples on Biodiversity, Health and Traditional Knowledge Systems.\n\nRegulators and research councils: Indigenous communities and their own governance bodies hold authority over their knowledge. International: UN Permanent Forum on Indigenous Issues; Secretariat of the Convention on Biological Diversity (Nagoya Protocol); WIPO Intergovernmental Committee on Genetic Resources, Traditional Knowledge and Folklore; WHO Global Traditional Medicine Centre (Biodiversity and Indigenous Knowledges workstream). National bodies vary, for example India's National Biodiversity Authority under the Biological Diversity Act."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "tradition-indigenous-c1",
+      "claim_type": "identity",
+      "tradition": "indigenous",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The UN Declaration on the Rights of Indigenous Peoples affirms Indigenous peoples' right to their traditional medicines and health practices and to control their traditional knowledge.",
+        "hi": "देशज लोगों के अधिकारों पर संयुक्त राष्ट्र घोषणा-पत्र देशज लोगों के अपनी पारंपरिक दवाओं और स्वास्थ्य प्रथाओं तथा अपने पारंपरिक ज्ञान पर नियंत्रण के अधिकार की पुष्टि करता है।"
+      },
+      "badge": "strong",
+      "rationale": "States what the declaration itself says (tier A international instrument); this is a rights statement, not a health-effect claim.",
+      "sources": [
+        {
+          "id": "other-undrip",
+          "locator": "Articles 24 and 31 (full text linked from the page)",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "tradition-indigenous-c2",
+      "claim_type": "identity",
+      "tradition": "indigenous",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The Nagoya Protocol requires prior informed consent and fair benefit-sharing when traditional knowledge associated with genetic resources is used.",
+        "hi": "नागोया प्रोटोकॉल आनुवंशिक संसाधनों से जुड़े पारंपरिक ज्ञान के उपयोग के लिए पूर्व सूचित सहमति और उचित लाभ-साझेदारी की माँग करता है।"
+      },
+      "badge": "strong",
+      "rationale": "States what the treaty requires (tier A international instrument); this is a rights statement, not a health-effect claim.",
+      "sources": [
+        {
+          "id": "other-nagoya-protocol",
+          "locator": "Nagoya Protocol, Articles 5 and 7",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "tradition-indigenous-c3",
+      "claim_type": "identity",
+      "tradition": "indigenous",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "WHO's framework for engagement with Indigenous Peoples supports self-determination, free, prior and informed consent and Indigenous data sovereignty.",
+        "hi": "देशज लोगों के साथ जुड़ाव के लिए WHO का ढाँचा आत्मनिर्णय, स्वतंत्र, पूर्व और सूचित सहमति तथा देशज डेटा-संप्रभुता का समर्थन करता है।"
+      },
+      "badge": "strong",
+      "rationale": "States what the WHO framework says (tier A guidance); this is a rights statement, not a health-effect claim.",
+      "sources": [
+        {
+          "id": "who-indigenous-engagement-framework",
+          "locator": "Overview",
+          "supports": "supports"
+        },
+        {
+          "id": "who-gtmc",
+          "locator": "Biodiversity & Indigenous Knowledges",
+          "supports": "context"
+        }
+      ]
+    }
+  ],
+  "edges": [],
+  "related": [
+    "tradition-western-herbal",
+    "tradition-modern"
+  ]
+}

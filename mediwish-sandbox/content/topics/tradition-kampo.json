@@ -1,0 +1,144 @@
+{
+  "slug": "tradition-kampo",
+  "kind": "tradition",
+  "canonical_name": "Kampo (Japanese traditional medicine)",
+  "scientific_name": null,
+  "traditions": [
+    "kampo"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "cup",
+  "names": [
+    {
+      "name": "Kampo",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "काम्पो",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "漢方",
+      "lang": "ja",
+      "script": "Jpan",
+      "type": "classical",
+      "tradition": "kampo"
+    },
+    {
+      "name": "漢方医学",
+      "lang": "ja",
+      "script": "Jpan",
+      "type": "classical",
+      "tradition": "kampo"
+    },
+    {
+      "name": "kanpō",
+      "lang": "ja",
+      "script": "Latn",
+      "type": "transliteration",
+      "tradition": "kampo"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Kampo (Japanese traditional medicine)",
+      "tagline": "Japan's standardised herbal formulas, prescribed by medical doctors.",
+      "summary_short": "Kampo is the Japanese form of traditional East Asian herbal medicine. It adapted Chinese classics, especially the Shanghan Lun, to Japanese practice, and today standardised Kampo extract formulas are prescribed by licensed physicians and covered by Japan's national health insurance.",
+      "summary_full": "Chinese medicine reached Japan from about the sixth century, via Korea and China. In the Edo period (1603–1868), physicians of the Koho-ha or \"ancient formula school\", such as Yoshimasu Todo, returned to the Shanghan Lun and Jingui Yaolue and stressed matching a formula to the patient's observable pattern. The name \"Kampo\" (\"the Han method\") distinguished this medicine from Dutch-derived Western medicine (rangaku). After the Meiji government made Western medicine the basis of medical licensing in the 1870s and 1880s, Kampo survived through a small number of physicians and pharmacists and revived during the twentieth century.\n\nKampo diagnosis identifies a sho (pattern) using concepts such as excess and deficiency, heat and cold, and the state of ki (qi), blood and fluids, with special emphasis on abdominal palpation (fukushin). Treatment usually uses fixed, standardised formulas such as kakkonto or yokukansan rather than individually composed prescriptions. In Japan, Kampo extract products are approved as medicines under the Ministry of Health, Labour and Welfare (MHLW), 148 formulas are covered by national health insurance, the Japanese Pharmacopoeia includes Kampo extracts and crude drugs, and Kampo is part of medical school teaching."
+    },
+    "hi": {
+      "title": "काम्पो (जापानी पारंपरिक चिकित्सा)",
+      "tagline": "जापान के मानकीकृत हर्बल योग, जिन्हें डॉक्टर लिखते हैं।",
+      "summary_short": "काम्पो पारंपरिक पूर्व एशियाई हर्बल चिकित्सा का जापानी रूप है। इसने चीनी शास्त्रीय ग्रंथों, विशेषकर शांगहान लुन, को जापानी व्यवहार के अनुरूप ढाला, और आज मानकीकृत काम्पो अर्क-योग लाइसेंस-प्राप्त डॉक्टर लिखते हैं और ये जापान के राष्ट्रीय स्वास्थ्य बीमा में शामिल हैं।",
+      "summary_full": "चीनी चिकित्सा लगभग छठी सदी से कोरिया और चीन के रास्ते जापान पहुँची। एदो काल (1603–1868) में \"प्राचीन योग संप्रदाय\" (कोहो-हा) के चिकित्सकों, जैसे योशिमासु तोदो, ने शांगहान लुन और जिंगुई याओलुए की ओर लौटकर रोगी के दिखाई देने वाले पैटर्न से योग का मिलान करने पर ज़ोर दिया। \"काम्पो\" (\"हान पद्धति\") नाम इसे डच स्रोतों से आई पश्चिमी चिकित्सा (रांगाकु) से अलग करने के लिए रखा गया। 1870 और 1880 के दशक में मेइजी सरकार ने चिकित्सा लाइसेंस को पश्चिमी चिकित्सा पर आधारित कर दिया; इसके बाद काम्पो कुछ चिकित्सकों और फ़ार्मासिस्टों के सहारे बचा रहा और बीसवीं सदी में फिर उभरा।\n\nकाम्पो निदान में \"शो\" (पैटर्न) पहचाना जाता है, जिसमें अधिकता और कमी, गर्मी और ठंड, तथा की (ची), रक्त और द्रवों की अवस्था जैसी अवधारणाएँ शामिल हैं, और पेट की जाँच (फ़ुकुशिन) पर विशेष बल दिया जाता है। उपचार में आमतौर पर हर रोगी के लिए अलग नुस्ख़ा बनाने के बजाय काक्कोन्तो या योकुकानसान जैसे निश्चित, मानकीकृत योग इस्तेमाल होते हैं। जापान में काम्पो अर्क उत्पाद स्वास्थ्य, श्रम और कल्याण मंत्रालय (MHLW) के अंतर्गत दवा के रूप में स्वीकृत हैं, 148 योग राष्ट्रीय स्वास्थ्य बीमा में शामिल हैं, जापानी फ़ार्माकोपिया में काम्पो अर्क और कच्ची औषधियाँ हैं, और मेडिकल कॉलेजों में काम्पो पढ़ाया जाता है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Key texts: Shanghan Lun (Shokanron) and Jingui Yaolue (Kinki Yoryaku) of Zhang Zhongjing; Ishinpo (984 CE, the oldest surviving Japanese medical compilation); Yoshimasu Todo's Ruiju-ho and Yakucho; the Japanese Pharmacopoeia (Kampo extract and crude drug monographs).\n\nRegulators and research councils: Ministry of Health, Labour and Welfare (MHLW) and the Pharmaceuticals and Medical Devices Agency (PMDA), Japan; national health insurance drug price listing; Japan Society for Oriental Medicine (professional and evidence-report body); WHO Traditional Medicine Strategy and ICD-11 Traditional Medicine chapter."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "tradition-kampo-c1",
+      "claim_type": "identity",
+      "tradition": "kampo",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Kampo is used by most physicians in Japan, and 148 Kampo formulas are covered by the national health insurance system.",
+        "hi": "जापान में अधिकांश डॉक्टर काम्पो का उपयोग करते हैं, और 148 काम्पो योग राष्ट्रीय स्वास्थ्य बीमा में शामिल हैं।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Supported by a review of Kampo's history and status (tier C) and a national drug-safety database study that lists the insured formulas (tier B).",
+      "sources": [
+        {
+          "id": "pmid-21390572",
+          "locator": "Abstract",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-38165850",
+          "locator": "Abstract",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "tradition-kampo-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Kampo formulas that contain licorice can cause pseudoaldosteronism, a side effect involving low potassium and raised blood pressure, and Japanese reports mostly involve people aged 70 or older.",
+        "hi": "मुलेठी वाले काम्पो योग स्यूडोएल्डोस्टेरोनिज़्म (पोटैशियम कम होना और रक्तचाप बढ़ना) का कारण बन सकते हैं, और जापान की रिपोर्टों में ज़्यादातर 70 वर्ष या अधिक आयु के लोग प्रभावित हुए।"
+      },
+      "badge": "safety_alert",
+      "rationale": "Based on an analysis of Japan's national adverse drug event reports (tier B observational).",
+      "sources": [
+        {
+          "id": "pmid-38165850",
+          "locator": "Abstract",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "kampo-formula-logic",
+      "relation": "related_concept",
+      "claim": "tradition-kampo-c1"
+    },
+    {
+      "to": "licorice",
+      "relation": "related_concept",
+      "claim": "tradition-kampo-c2"
+    },
+    {
+      "to": "qi-and-yin-yang",
+      "relation": "related_concept",
+      "claim": "tradition-kampo-c1"
+    }
+  ],
+  "related": [
+    "kampo-formula-logic",
+    "qi-and-yin-yang",
+    "tradition-tcm",
+    "licorice",
+    "ginger",
+    "cinnamon",
+    "ephedra",
+    "common-cold"
+  ]
+}

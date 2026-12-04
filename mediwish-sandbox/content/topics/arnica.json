@@ -1,0 +1,238 @@
+{
+  "slug": "arnica",
+  "kind": "herb",
+  "canonical_name": "Arnica",
+  "scientific_name": "Arnica montana L.",
+  "traditions": [
+    "western_herbal",
+    "homeopathy",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "flower",
+  "names": [
+    {
+      "name": "Arnica",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Mountain arnica",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Leopard's bane",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "आर्निका",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "transliteration"
+    },
+    {
+      "name": "Arnica montana",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "ArniFlex Rapid Heal",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Arnica",
+      "tagline": "A mountain daisy applied to the skin for bruises, and a classic homeopathic remedy.",
+      "summary_short": "Arnica flower preparations are applied to the skin in European herbal tradition for bruises, sprains and swelling, and highly diluted arnica is one of homeopathy's best-known remedies. Herbal arnica taken by mouth is poisonous.",
+      "summary_full": "Arnica montana grows in European mountain meadows. Herbal practice uses gels, ointments and tinctures of the flower heads on unbroken skin for bruises, sprains and muscle aches, and the WHO monograph lists this external use. Homeopathy uses arnica in extreme dilutions, often for bruising and after injury or surgery.\n\nSmall trials found arnica gel eased hand or knee osteoarthritis pain about as well as an anti-inflammatory gel. Studies of homeopathic arnica give mixed results: an early systematic review found no effect beyond placebo, while a later meta-analysis reported a small effect. Herbal arnica taken by mouth can cause vomiting, heart damage, organ failure and death, and it should not be used on broken skin, in pregnancy or while breastfeeding."
+    },
+    "hi": {
+      "title": "आर्निका",
+      "tagline": "पहाड़ी डेज़ी जैसा फूल, जिसे चोट के नीले निशानों पर त्वचा पर लगाया जाता है और जो होम्योपैथी की प्रसिद्ध दवा भी है।",
+      "summary_short": "यूरोपीय जड़ी-बूटी परंपरा में आर्निका के फूल से बनी चीज़ें चोट, मोच और सूजन में त्वचा पर लगाई जाती हैं, और अत्यधिक तनु आर्निका होम्योपैथी की सबसे जानी-मानी दवाओं में है। मुँह से ली गई जड़ी-बूटी आर्निका ज़हरीली होती है।",
+      "summary_full": "जड़ी-बूटी चिकित्सा में आर्निका जेल या मलहम बिना कटी त्वचा पर चोट, मोच और मांसपेशियों के दर्द में लगाए जाते हैं। होम्योपैथी इसे अत्यधिक तनु रूप में प्रयोग करती है।\n\nछोटे परीक्षणों में आर्निका जेल हाथ या घुटने के ऑस्टियोआर्थराइटिस के दर्द में सूजनरोधी जेल जितना असरदार रहा। होम्योपैथिक आर्निका पर परिणाम मिले-जुले हैं। मुँह से ली गई जड़ी-बूटी आर्निका उल्टी, हृदय क्षति और मृत्यु तक का कारण बन सकती है; इसे कटी त्वचा पर, गर्भावस्था में या स्तनपान के दौरान प्रयोग न करें।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO monograph on the dried flower heads: lists external use for bruises, swelling and minor injuries, contraindications in pregnancy and in daisy-family allergy, and warns of poisoning when taken by mouth."
+          },
+          "source": "who-monographs-vol3",
+          "locator": "Flos Arnicae"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "arnica-c1",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Herbal arnica taken by mouth is poisonous and can cause vomiting, heart damage, organ failure and death; homeopathic dilutions contain little or none of the plant."
+      },
+      "badge": "safety_alert",
+      "rationale": "A MedlinePlus fact sheet and the warnings in the WHO monograph.",
+      "sources": [
+        {
+          "id": "medlineplus-arnica",
+          "locator": "Is it safe?",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol3",
+          "locator": "Flos Arnicae: Warnings",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "arnica-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Arnica should not be applied to broken skin or used in pregnancy or breastfeeding, and people allergic to the daisy family may react to it."
+      },
+      "badge": "safety_alert",
+      "rationale": "A MedlinePlus fact sheet and the contraindications in the WHO monograph.",
+      "sources": [
+        {
+          "id": "medlineplus-arnica",
+          "locator": "Is it safe? Special precautions and warnings",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol3",
+          "locator": "Flos Arnicae: Contraindications",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "arnica-c3",
+      "claim_type": "traditional_indication",
+      "tradition": "western_herbal",
+      "condition": "bruising",
+      "approach": null,
+      "statement": {
+        "en": "European herbal tradition applies arnica flower preparations to unbroken skin for bruises, sprains and swelling after minor injuries."
+      },
+      "badge": "traditional_use",
+      "rationale": "External use described in the WHO monograph and a MedlinePlus fact sheet; records use, not a tested effect.",
+      "sources": [
+        {
+          "id": "who-monographs-vol3",
+          "locator": "Flos Arnicae: Uses described in pharmacopoeias and well established documents",
+          "supports": "supports"
+        },
+        {
+          "id": "medlineplus-arnica",
+          "locator": "What is it?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "arnica-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "knee-osteoarthritis-pain",
+      "approach": null,
+      "statement": {
+        "en": "Small trials found arnica gel relieved hand or knee osteoarthritis pain about as well as an anti-inflammatory gel, but more high-quality research is needed."
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane systematic review and a randomised trial; the review judged the number and quality of studies insufficient, so we rate this cautiously.",
+      "sources": [
+        {
+          "id": "pmid-23728701",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-17318618",
+          "locator": "Results",
+          "supports": "supports"
+        },
+        {
+          "id": "medlineplus-arnica",
+          "locator": "How effective is it?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "arnica-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "bruising",
+      "approach": null,
+      "statement": {
+        "en": "Trials of homeopathic arnica for bruising and recovery after surgery give mixed results, and an early systematic review found no effect beyond placebo."
+      },
+      "badge": "limited",
+      "rationale": "Two systematic reviews reach different conclusions, so the overall evidence is weak and inconsistent.",
+      "sources": [
+        {
+          "id": "pmid-9820349",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-34977136",
+          "locator": "Conclusions",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "bruising",
+      "relation": "studied_for",
+      "claim": "arnica-c5"
+    },
+    {
+      "to": "bruising",
+      "relation": "treats_traditionally",
+      "claim": "arnica-c3"
+    },
+    {
+      "to": "knee-osteoarthritis-pain",
+      "relation": "studied_for",
+      "claim": "arnica-c4"
+    },
+    {
+      "to": "homeopathic-dilution",
+      "relation": "related_concept",
+      "claim": "arnica-c5"
+    }
+  ],
+  "related": [
+    "tradition-homeopathy",
+    "homeopathic-dilution",
+    "tradition-western-herbal",
+    "comfrey",
+    "knee-osteoarthritis-pain",
+    "placebo"
+  ]
+}

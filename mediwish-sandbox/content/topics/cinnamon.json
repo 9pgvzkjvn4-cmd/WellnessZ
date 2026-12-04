@@ -1,0 +1,244 @@
+{
+  "slug": "cinnamon",
+  "kind": "herb",
+  "canonical_name": "Cinnamon",
+  "scientific_name": "Cinnamomum verum J.Presl; Cinnamomum cassia (L.) J.Presl",
+  "traditions": [
+    "tcm",
+    "ayurveda",
+    "unani",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "bark",
+  "names": [
+    {
+      "name": "Cinnamon",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Ceylon cinnamon",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Cassia",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "दालचीनी",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "त्वक्",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "tvak",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "肉桂",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "ròu guì",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    },
+    {
+      "name": "دارچینی",
+      "lang": "ur",
+      "script": "Arab",
+      "tradition": "unani",
+      "type": "common"
+    },
+    {
+      "name": "dārchīnī",
+      "lang": "ur",
+      "script": "Latn",
+      "tradition": "unani",
+      "type": "transliteration"
+    },
+    {
+      "name": "இலவங்கப்பட்டை",
+      "lang": "ta",
+      "script": "Taml",
+      "tradition": "siddha",
+      "type": "common"
+    },
+    {
+      "name": "Cinnamomum verum",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "Cinnamomum cassia",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "CinnaSugar Balance",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Cinnamon",
+      "tagline": "A warming bark spice used in Chinese, Indian and Persian medicine.",
+      "summary_short": "Cinnamon bark has a long history in the traditional medicine of China, India and Persia. It is widely promoted for blood sugar, but reviews find the evidence unclear, and cassia cinnamon can contain enough coumarin to raise liver concerns with heavy use.",
+      "summary_full": "Two main kinds are sold: Ceylon or \"true\" cinnamon (Cinnamomum verum) and cassia (Cinnamomum cassia), which is the most common in many shops. Chinese medicine uses cassia bark (rou gui) as a warming herb, Ayurveda knows cinnamon as tvak, and Persian and Unani physicians used it for cough, inflammation and digestion.\n\nMany trials have tested cinnamon for diabetes, but results are inconsistent and products differ in species and plant part, so reviews find insufficient evidence of benefit. Food amounts are generally considered safe. Cassia can contain high levels of coumarin, which may harm the liver with prolonged heavy use, and the WHO monograph advises against medicinal bark preparations during pregnancy."
+    },
+    "hi": {
+      "title": "दालचीनी",
+      "tagline": "गर्म तासीर वाली छाल का मसाला, जो चीनी, भारतीय और फ़ारसी चिकित्सा में प्रयुक्त होता है।",
+      "summary_short": "दालचीनी की छाल का चीन, भारत और फ़ारस की पारंपरिक चिकित्सा में लंबा इतिहास है। इसे रक्त शर्करा के लिए खूब प्रचारित किया जाता है, पर समीक्षाएँ प्रमाण को अस्पष्ट पाती हैं, और कैसिया दालचीनी में मौजूद कूमरिन अधिक उपयोग पर लीवर के लिए चिंता का कारण बन सकता है।",
+      "summary_full": "बाज़ार में मुख्यतः सीलोन दालचीनी और कैसिया मिलती हैं। चीनी चिकित्सा कैसिया छाल (रौ गुई) को गर्म तासीर वाली जड़ी-बूटी मानती है, आयुर्वेद इसे त्वक् कहता है, और फ़ारसी व यूनानी चिकित्सक इसे खाँसी और पाचन के लिए प्रयोग करते थे।\n\nमधुमेह पर कई परीक्षण हुए हैं, पर परिणाम असंगत हैं। भोजन में सामान्य मात्रा सुरक्षित मानी जाती है। कैसिया में कूमरिन अधिक हो सकता है, और WHO मोनोग्राफ गर्भावस्था में इसकी औषधीय छाल से बचने की सलाह देता है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO monograph on the dried bark of Ceylon cinnamon or cassia: describes identity and quality, traditional uses and a caution against medicinal use in pregnancy."
+          },
+          "source": "who-monographs-vol1",
+          "locator": "Cortex Cinnamomi"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "cinnamon-c3",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "liver-injury",
+      "approach": null,
+      "statement": {
+        "en": "Cassia cinnamon can contain high levels of coumarin, which may harm the liver with prolonged use, especially in people with liver disease."
+      },
+      "badge": "safety_alert",
+      "rationale": "Safety information from an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "nccih-cinnamon",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "cinnamon-c4",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The WHO monograph advises against medicinal cinnamon bark preparations during pregnancy, which is different from ordinary amounts used in food."
+      },
+      "badge": "safety_alert",
+      "rationale": "Caution stated in an official WHO monograph.",
+      "sources": [
+        {
+          "id": "who-monographs-vol1",
+          "locator": "Cortex Cinnamomi: Precautions; Contraindications",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "cinnamon-c1",
+      "claim_type": "traditional_indication",
+      "tradition": "tcm",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Cinnamon bark has long been used in the traditional medicine of China, India and Persia for cough, inflammation and other complaints."
+      },
+      "badge": "traditional_use",
+      "rationale": "Historical uses summarised in an NCCIH fact sheet and the WHO monograph; records tradition, not a tested effect.",
+      "sources": [
+        {
+          "id": "nccih-cinnamon",
+          "locator": "Background",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol1",
+          "locator": "Cortex Cinnamomi: Medicinal uses",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "cinnamon-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "type-2-diabetes",
+      "approach": null,
+      "statement": {
+        "en": "Trials of cinnamon for blood sugar control give inconsistent results, and reviews find insufficient evidence to support its use in diabetes."
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane systematic review and an NCCIH fact sheet both judge the evidence insufficient.",
+      "sources": [
+        {
+          "id": "pmid-22972104",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-cinnamon",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "type-2-diabetes",
+      "relation": "studied_for",
+      "claim": "cinnamon-c2"
+    },
+    {
+      "to": "liver-injury",
+      "relation": "interacts_with",
+      "claim": "cinnamon-c3"
+    }
+  ],
+  "related": [
+    "type-2-diabetes",
+    "ginger",
+    "turmeric",
+    "tradition-tcm",
+    "tradition-unani"
+  ]
+}

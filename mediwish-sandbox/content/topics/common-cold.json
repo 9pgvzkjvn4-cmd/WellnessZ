@@ -1,0 +1,259 @@
+{
+  "slug": "common-cold",
+  "kind": "condition",
+  "canonical_name": "Common cold",
+  "scientific_name": null,
+  "traditions": [
+    "modern",
+    "tcm",
+    "western_herbal",
+    "ayurveda"
+  ],
+  "flagship": true,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "lungs",
+  "names": [
+    {
+      "name": "Common cold",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "सर्दी-ज़ुकाम",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "ज़ुकाम",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "प्रतिश्याय",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "pratiśyāya",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "感冒",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "gǎn mào",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Common cold",
+      "tagline": "A self-limiting viral infection of the nose and throat, and the remedies people reach for.",
+      "summary_short": "The common cold is a mild viral infection that usually clears within about a week to ten days. Honey can ease cough in children over one year old, zinc may shorten colds slightly, and echinacea has uncertain effects. Antibiotics do not help colds and can cause side effects.",
+      "summary_full": "Colds are caused by many different viruses, so no single remedy works for all of them; most remedies aim to ease symptoms while the body clears the infection. Chinese medicine treats the early stage of a cold as an invasion of wind-cold or wind-heat and uses warming herbs such as fresh ginger for chills, while Ayurveda describes pratishyaya (nasal catarrh) and uses warm, pungent spices and herbal teas.\n\nResearch gives a mixed picture. A Cochrane review found honey probably eases cough in children better than no treatment or placebo, but honey must never be given to babies under one year because of the risk of infant botulism. Zinc may shorten colds a little but causes more side effects such as nausea, and echinacea products have not clearly helped. Antibiotics do not work against cold viruses and can cause harm."
+    },
+    "hi": {
+      "title": "सर्दी-ज़ुकाम",
+      "tagline": "नाक और गले का अपने आप ठीक होने वाला वायरल संक्रमण, और लोग जिन उपायों को अपनाते हैं।",
+      "summary_short": "सर्दी-ज़ुकाम एक हल्का वायरल संक्रमण है, जो आमतौर पर लगभग एक सप्ताह से दस दिनों में ठीक हो जाता है। एक वर्ष से बड़े बच्चों में शहद खाँसी में राहत दे सकता है, ज़िंक ज़ुकाम की अवधि थोड़ी घटा सकता है, और इकिनेशिया के प्रभाव अनिश्चित हैं। एंटीबायोटिक ज़ुकाम में मदद नहीं करते और दुष्प्रभाव पैदा कर सकते हैं।",
+      "summary_full": "ज़ुकाम कई अलग-अलग वायरसों से होता है, इसलिए इसका कोई एक इलाज नहीं है; अधिकांश उपायों का उद्देश्य लक्षणों में राहत देना है, जबकि शरीर स्वयं संक्रमण से निपटता है। चीनी चिकित्सा ज़ुकाम की शुरुआती अवस्था को वायु-शीत या वायु-ताप के आक्रमण के रूप में देखती है और ठंड लगने पर ताज़ी अदरक जैसी गर्म औषधियों का उपयोग करती है, जबकि आयुर्वेद प्रतिश्याय (नाक से स्राव) का वर्णन करता है और गर्म, तीखे मसालों तथा हर्बल काढ़ों का उपयोग करता है।\n\nशोध मिली-जुली तस्वीर देता है। एक कोक्रेन समीक्षा में पाया गया कि शहद बच्चों की खाँसी में बिना उपचार या प्लेसीबो की तुलना में संभवतः अधिक राहत देता है, पर शिशु बोटुलिज़्म के जोखिम के कारण एक वर्ष से कम उम्र के शिशुओं को शहद कभी नहीं देना चाहिए। ज़िंक ज़ुकाम की अवधि थोड़ी घटा सकता है पर मतली जैसे दुष्प्रभाव अधिक करता है, और इकिनेशिया उत्पादों से स्पष्ट लाभ नहीं दिखा। एंटीबायोटिक ज़ुकाम के वायरसों पर काम नहीं करते और नुकसान पहुँचा सकते हैं।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "tcm",
+      "translation": {
+        "en": "The Shang Han Lun opens its discussion of the greater yang (taiyang) stage with Gui Zhi Tang, a decoction of cinnamon twig, peony, licorice, fresh ginger and jujube, used for 'wind strike' with fever, sweating and aversion to wind.",
+        "hi": "शांग हान लुन ताइयांग अवस्था की चर्चा में गुई ज़ी तांग का वर्णन करता है, जो दालचीनी की टहनी, पियोनी, मुलेठी, ताज़ी अदरक और जुजुबी (चीनी बेर) का काढ़ा है, और जिसका उपयोग बुखार, पसीना तथा हवा से अरुचि के साथ 'वायु-आघात' में होता है।"
+      },
+      "source": "classical-shang-han-lun",
+      "locator": "Taiyang chapter, Gui Zhi Tang (line 12 in the Song edition numbering)"
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Most traditions share the same basic advice for colds: rest, warmth, fluids and simple foods. Home remedies such as ginger tea, honey and steam are popular across India and East Asia. A cold that lasts more than about ten days, high fever, breathing difficulty, or any illness in a young baby needs medical attention.",
+        "hi": "अधिकांश परंपराएँ ज़ुकाम के लिए एक जैसी बुनियादी सलाह देती हैं: आराम, गर्माहट, तरल पदार्थ और सादा भोजन। अदरक की चाय, शहद और भाप जैसे घरेलू उपाय भारत और पूर्वी एशिया में लोकप्रिय हैं। लगभग दस दिन से अधिक चलने वाला ज़ुकाम, तेज़ बुखार, साँस लेने में कठिनाई, या छोटे शिशु की कोई भी बीमारी चिकित्सकीय ध्यान माँगती है।"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "common-cold-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "common-cold",
+      "approach": "Honey (for cough)",
+      "statement": {
+        "en": "Honey probably eases acute cough in children over one year old better than no treatment or placebo.",
+        "hi": "एक वर्ष से बड़े बच्चों में शहद तीव्र खाँसी में बिना उपचार या प्लेसीबो की तुलना में संभवतः अधिक राहत देता है।"
+      },
+      "badge": "moderate",
+      "rationale": "A 2018 Cochrane review of 6 RCTs found honey probably reduces cough symptoms (mostly moderate-certainty evidence), with no clear difference from dextromethorphan; most children were treated for only one night.",
+      "sources": [
+        {
+          "id": "pmid-29633783",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "medlineplus-honey",
+          "locator": "Effectiveness: Cough",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "common-cold-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "common-cold",
+      "approach": "Zinc",
+      "statement": {
+        "en": "Zinc may shorten a cold slightly but does not prevent colds and causes more side effects such as nausea.",
+        "hi": "ज़िंक ज़ुकाम की अवधि थोड़ी घटा सकता है, पर ज़ुकाम को रोकता नहीं और मतली जैसे दुष्प्रभाव अधिक करता है।"
+      },
+      "badge": "limited",
+      "rationale": "A 2024 Cochrane review found possible shorter duration with low-certainty evidence, little or no effect on prevention, and more non-serious side effects; trials varied widely.",
+      "sources": [
+        {
+          "id": "pmid-38719213",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "common-cold-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "western_herbal",
+      "condition": "common-cold",
+      "approach": "Echinacea",
+      "approach_topic": "echinacea",
+      "statement": {
+        "en": "Echinacea products have not clearly shortened colds; any preventive effect appears weak.",
+        "hi": "इकिनेशिया उत्पादों से ज़ुकाम की अवधि स्पष्ट रूप से कम नहीं हुई; रोकथाम का कोई प्रभाव कमज़ोर लगता है।"
+      },
+      "badge": "limited",
+      "rationale": "A 2014 Cochrane review of 24 RCTs found no clear treatment benefit and only weak, non-significant preventive trends; NCCIH notes it may slightly reduce the chance of catching a cold.",
+      "sources": [
+        {
+          "id": "pmid-24554461",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-echinacea",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "common-cold-c4",
+      "claim_type": "traditional_indication",
+      "tradition": "tcm",
+      "condition": "common-cold",
+      "approach": "Ginger (sheng jiang)",
+      "approach_topic": "ginger",
+      "statement": {
+        "en": "Chinese medicine traditionally uses fresh ginger (sheng jiang) in warming formulas for the chills of an early cold.",
+        "hi": "चीनी चिकित्सा में परंपरागत रूप से ज़ुकाम की शुरुआत में ठंड लगने पर गर्म करने वाले योगों में ताज़ी अदरक (शेंग जियांग) का उपयोग होता है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Based on the Shang Han Lun formula Gui Zhi Tang and a standard Chinese materia medica textbook; this records traditional use, not tested effect.",
+      "sources": [
+        {
+          "id": "classical-shang-han-lun",
+          "locator": "Taiyang chapter, Gui Zhi Tang",
+          "supports": "supports"
+        },
+        {
+          "id": "other-bensky-materia-medica",
+          "locator": "Sheng jiang",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "common-cold-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "common-cold",
+      "approach": "Antibiotics",
+      "statement": {
+        "en": "Antibiotics do not help the common cold and can cause side effects.",
+        "hi": "एंटीबायोटिक सामान्य ज़ुकाम में मदद नहीं करते और दुष्प्रभाव पैदा कर सकते हैं।"
+      },
+      "badge": "not_supported",
+      "rationale": "A 2025 Cochrane review of placebo-controlled trials found no benefit of antibiotics for colds and more adverse effects in adults.",
+      "sources": [
+        {
+          "id": "pmid-41277585",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "common-cold-c6",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "infant-botulism",
+      "approach": "Honey for babies under 1 year",
+      "statement": {
+        "en": "Never give honey to babies under one year old, because it can cause infant botulism.",
+        "hi": "एक वर्ष से कम उम्र के शिशुओं को कभी शहद न दें, क्योंकि इससे शिशु बोटुलिज़्म हो सकता है।"
+      },
+      "badge": "safety_alert",
+      "rationale": "MedlinePlus (US National Library of Medicine) advises that honey should not be fed to infants under one year because it can carry Clostridium botulinum spores.",
+      "sources": [
+        {
+          "id": "medlineplus-infant-botulism",
+          "locator": "Prevention",
+          "supports": "supports"
+        },
+        {
+          "id": "medlineplus-honey",
+          "locator": "Safety",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "ginger",
+      "relation": "related_concept",
+      "claim": "common-cold-c4"
+    },
+    {
+      "to": "infant-botulism",
+      "relation": "related_concept",
+      "claim": "common-cold-c6"
+    }
+  ],
+  "related": [
+    "ginger",
+    "echinacea",
+    "honey",
+    "tradition-tcm"
+  ]
+}

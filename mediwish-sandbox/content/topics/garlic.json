@@ -1,0 +1,256 @@
+{
+  "slug": "garlic",
+  "kind": "herb",
+  "canonical_name": "Garlic",
+  "scientific_name": "Allium sativum L.",
+  "traditions": [
+    "ayurveda",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "root",
+  "names": [
+    {
+      "name": "Garlic",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "लहसुन",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "लशुन",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "laśuna",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "大蒜",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "common"
+    },
+    {
+      "name": "dà suàn",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    },
+    {
+      "name": "ثوم",
+      "lang": "ar",
+      "script": "Arab",
+      "tradition": "unani",
+      "type": "common"
+    },
+    {
+      "name": "பூண்டு",
+      "lang": "ta",
+      "script": "Taml",
+      "tradition": "siddha",
+      "type": "common"
+    },
+    {
+      "name": "Allium sativum",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "GarliCardio Plus",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Garlic",
+      "tagline": "A kitchen staple with a long medicinal history and a large body of research.",
+      "summary_short": "Garlic has been used for health since ancient times in India, Egypt and Greece. Trials show garlic supplements can lower cholesterol and blood pressure by small amounts, but they can also increase bleeding risk.",
+      "summary_full": "Ancient writings from India, Egypt and Greece describe garlic for headaches, throat problems, chest infections and digestive complaints, and Ayurveda knows it as lashuna. Today garlic supplements are promoted mainly for heart and circulation.\n\nMeta-analyses of randomised trials show small reductions in total and LDL cholesterol in people with raised levels, and smaller studies suggest a slight fall in blood pressure in people with high blood pressure. Only one trial has looked at preventing colds. Garlic supplements may increase bleeding, which matters before surgery and for people taking blood thinners such as warfarin. Eating garlic as food is a different matter from taking concentrated supplements."
+    },
+    "hi": {
+      "title": "लहसुन",
+      "tagline": "रसोई का आम हिस्सा, जिसका औषधीय इतिहास लंबा है और जिस पर काफ़ी शोध हुआ है।",
+      "summary_short": "भारत, मिस्र और यूनान में प्राचीन काल से लहसुन का स्वास्थ्य के लिए उपयोग होता रहा है। परीक्षण दिखाते हैं कि लहसुन सप्लीमेंट कोलेस्ट्रॉल और रक्तचाप को थोड़ा घटा सकते हैं, पर इनसे रक्तस्राव का जोखिम भी बढ़ सकता है।",
+      "summary_full": "प्राचीन भारतीय, मिस्री और यूनानी लेखों में सिरदर्द, गले की तकलीफ़ और पाचन संबंधी शिकायतों में लहसुन का उल्लेख है; आयुर्वेद में इसे लशुन कहा जाता है।\n\nयादृच्छिक परीक्षणों के मेटा-विश्लेषण बढ़े हुए कोलेस्ट्रॉल वाले लोगों में थोड़ी कमी दिखाते हैं, और छोटे अध्ययन उच्च रक्तचाप में मामूली कमी का संकेत देते हैं। सर्दी-ज़ुकाम पर केवल एक परीक्षण हुआ है। सप्लीमेंट रक्तस्राव बढ़ा सकते हैं, इसलिए सर्जरी से पहले या वारफेरिन जैसी दवा लेते समय डॉक्टर को बताएँ।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO monograph on the fresh or dried bulb: describes its identity and quality, its experimental pharmacology and its reported adverse effects."
+          },
+          "source": "who-monographs-vol1",
+          "locator": "Bulbus Allii Sativi"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "garlic-c5",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "warfarin",
+      "approach": null,
+      "statement": {
+        "en": "Garlic supplements may increase bleeding risk, which matters before surgery and for people taking blood thinners such as warfarin."
+      },
+      "badge": "safety_alert",
+      "rationale": "Safety information from an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "nccih-garlic",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "garlic-c1",
+      "claim_type": "traditional_indication",
+      "tradition": "ayurveda",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Ancient writings from India, Egypt and Greece describe garlic for headaches, throat problems, chest infections and digestive complaints."
+      },
+      "badge": "traditional_use",
+      "rationale": "Historical uses summarised in an NCCIH fact sheet; this records tradition, not a tested effect.",
+      "sources": [
+        {
+          "id": "nccih-garlic",
+          "locator": "Background",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol1",
+          "locator": "Bulbus Allii Sativi: Medicinal uses",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "garlic-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "high-cholesterol",
+      "approach": null,
+      "statement": {
+        "en": "Garlic supplements lower total and LDL cholesterol by a small amount in people with raised cholesterol, according to meta-analyses of randomised trials."
+      },
+      "badge": "moderate",
+      "rationale": "Meta-analyses of randomised trials and an NCCIH fact sheet agree on a small effect; size of benefit is modest.",
+      "sources": [
+        {
+          "id": "pmid-23590705",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-garlic",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "garlic-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "hypertension",
+      "approach": null,
+      "statement": {
+        "en": "Garlic supplements may lower blood pressure slightly in people with high blood pressure, but the evidence is limited and long-term outcomes are unknown."
+      },
+      "badge": "limited",
+      "rationale": "Meta-analyses of mostly small trials; NCCIH describes this evidence as limited.",
+      "sources": [
+        {
+          "id": "pmid-18554422",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-26764326",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-garlic",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "garlic-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "common-cold",
+      "approach": null,
+      "statement": {
+        "en": "Only one trial has tested garlic for preventing colds, so there is not enough evidence to judge whether it helps."
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane systematic review found a single eligible trial.",
+      "sources": [
+        {
+          "id": "pmid-25386977",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "warfarin",
+      "relation": "interacts_with",
+      "claim": "garlic-c5"
+    },
+    {
+      "to": "high-cholesterol",
+      "relation": "studied_for",
+      "claim": "garlic-c2"
+    },
+    {
+      "to": "hypertension",
+      "relation": "studied_for",
+      "claim": "garlic-c3"
+    },
+    {
+      "to": "common-cold",
+      "relation": "studied_for",
+      "claim": "garlic-c4"
+    }
+  ],
+  "related": [
+    "ginger",
+    "turmeric",
+    "hypertension",
+    "common-cold",
+    "tradition-ayurveda"
+  ]
+}

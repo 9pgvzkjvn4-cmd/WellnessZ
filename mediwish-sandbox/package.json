@@ -1,0 +1,22 @@
+{
+  "name": "mediwish-sandbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MediWish multi-client demo sandbox: an education-only knowledge base of medical traditions with two-scale trust ratings.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec \"test/*.test.mjs\"",
+    "e2e": "node --disable-warning=ExperimentalWarning test/e2e/demo-script.mjs",
+    "seed": "node --disable-warning=ExperimentalWarning cli/seed.js",
+    "content:check": "node --disable-warning=ExperimentalWarning cli/content-check.js",
+    "reset": "node --disable-warning=ExperimentalWarning cli/reset.js",
+    "workspace:create": "node --disable-warning=ExperimentalWarning cli/workspace-create.js",
+    "workspace:list": "node --disable-warning=ExperimentalWarning cli/workspace-list.js",
+    "pipeline:draft": "node --disable-warning=ExperimentalWarning cli/pipeline-draft.js",
+    "book": "node docs/build-book.mjs"
+  }
+}

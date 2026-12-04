@@ -1,0 +1,173 @@
+{
+  "slug": "tradition-tcm",
+  "kind": "tradition",
+  "canonical_name": "Traditional Chinese Medicine",
+  "scientific_name": null,
+  "traditions": [
+    "tcm"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "yin",
+  "names": [
+    {
+      "name": "Traditional Chinese Medicine",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "TCM",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "पारंपरिक चीनी चिकित्सा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "中医",
+      "lang": "zh",
+      "script": "Hans",
+      "type": "classical",
+      "tradition": "tcm"
+    },
+    {
+      "name": "中醫",
+      "lang": "zh",
+      "script": "Hant",
+      "type": "classical",
+      "tradition": "tcm"
+    },
+    {
+      "name": "zhōngyī",
+      "lang": "zh",
+      "script": "Latn",
+      "type": "pinyin",
+      "tradition": "tcm"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Traditional Chinese Medicine",
+      "tagline": "A medical system built on qi, yin and yang, and patterns of disharmony.",
+      "summary_short": "Traditional Chinese Medicine (TCM) developed in China over more than two thousand years. It describes health as the smooth flow of qi and a dynamic balance of yin and yang, and uses herbal formulas, acupuncture, moxibustion, cupping, tui na massage, diet and movement practices such as tai chi and qigong.",
+      "summary_full": "Foundational works include the Huangdi Neijing (Yellow Emperor's Inner Classic, compiled around the Han period), the Shennong Bencao Jing on materia medica, and Zhang Zhongjing's Shanghan Zabing Lun (Treatise on Cold Damage and Miscellaneous Diseases, around 200 CE). Later landmarks include Li Shizhen's Bencao Gangmu (completed 1578) and the Qing-dynasty school of warm diseases. In the twentieth century TCM was standardised in China and taught alongside biomedicine.\n\nTCM views the body as a network of organ systems (zang-fu) linked by channels, with qi, blood and body fluids circulating through them. Practitioners identify a \"pattern\" (zheng) from the pulse, tongue, symptoms and history, and choose an approach to restore balance, so two people with the same biomedical disease may receive different formulas. In China, TCM is overseen by the National Administration of Traditional Chinese Medicine (NATCM), and the Chinese Pharmacopoeia contains herbal monographs. WHO's International Classification of Diseases (ICD-11) has a supplementary chapter on traditional medicine conditions drawn from Chinese, Japanese and Korean medicine, and WHO's traditional medicine strategies guide countries on regulation, safety and research."
+    },
+    "hi": {
+      "title": "पारंपरिक चीनी चिकित्सा",
+      "tagline": "ची, यिन-यांग और असंतुलन के पैटर्न पर आधारित चिकित्सा पद्धति।",
+      "summary_short": "पारंपरिक चीनी चिकित्सा (TCM) चीन में दो हज़ार से अधिक वर्षों में विकसित हुई। यह स्वास्थ्य को ची के सुचारु प्रवाह और यिन-यांग के गतिशील संतुलन के रूप में देखती है और जड़ी-बूटी के योग, एक्यूपंक्चर, मॉक्सीबस्टन, कपिंग, तुइ-ना मालिश, आहार तथा ताई ची और चीगोंग जैसे अभ्यासों का उपयोग करती है।",
+      "summary_full": "इसके आधारभूत ग्रंथों में हुआंगदी नेइजिंग (पीत सम्राट का आंतरिक ग्रंथ, लगभग हान काल में संकलित), द्रव्यगुण पर शेननोंग बेनकाओ जिंग, और लगभग 200 ईसवी का झांग झोंगजिंग का शांगहान ज़ाबिंग लुन शामिल हैं। बाद के प्रमुख ग्रंथों में ली शिज़ेन का बेनकाओ गांगमु (1578 में पूर्ण) और छिंग राजवंश का \"उष्ण रोग\" संप्रदाय आते हैं। बीसवीं सदी में चीन में TCM का मानकीकरण हुआ और इसे आधुनिक चिकित्सा के साथ पढ़ाया जाने लगा।\n\nTCM शरीर को अंग-तंत्रों (ज़ांग-फ़ू) के ऐसे जाल के रूप में देखती है जो नाड़ियों (चैनलों) से जुड़े हैं और जिनमें ची, रक्त और शरीर-द्रव बहते हैं। चिकित्सक नाड़ी, जीभ, लक्षणों और इतिहास से एक \"पैटर्न\" (झेंग) पहचानते हैं और संतुलन लौटाने का तरीका चुनते हैं, इसलिए एक ही आधुनिक रोग वाले दो लोगों को अलग-अलग योग मिल सकते हैं। चीन में TCM की देखरेख राष्ट्रीय पारंपरिक चीनी चिकित्सा प्रशासन (NATCM) करता है और चीनी फ़ार्माकोपिया में जड़ी-बूटियों के मोनोग्राफ़ हैं। विश्व स्वास्थ्य संगठन के ICD-11 में चीनी, जापानी और कोरियाई चिकित्सा से ली गई पारंपरिक चिकित्सा स्थितियों का एक पूरक अध्याय है, और WHO की पारंपरिक चिकित्सा रणनीतियाँ देशों को नियमन, सुरक्षा और शोध पर मार्गदर्शन देती हैं।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "tcm",
+      "original_script_text": "陰陽者，天地之道也，萬物之綱紀，變化之父母，生殺之本始，神明之府也。",
+      "transliteration": "Yīn yáng zhě, tiān dì zhī dào yě, wàn wù zhī gāng jì, biàn huà zhī fù mǔ, shēng shā zhī běn shǐ, shén míng zhī fǔ yě.",
+      "translation": {
+        "en": "Yin and yang are the way of heaven and earth, the framework of all things, the parents of change, the root of life and death, and the dwelling of the spirit.",
+        "hi": "यिन और यांग आकाश और पृथ्वी का मार्ग हैं, सभी वस्तुओं का ढाँचा, परिवर्तन के जनक, जीवन और मृत्यु का मूल, और चेतना का निवास।"
+      },
+      "source": "classical-huangdi-neijing-suwen",
+      "locator": "Suwen, chapter 5 (Yin Yang Ying Xiang Da Lun), opening passage"
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Key texts: Huangdi Neijing (Suwen and Lingshu); Nanjing (Classic of Difficulties); Shennong Bencao Jing; Shanghan Lun and Jingui Yaolue of Zhang Zhongjing; Zhenjiu Jiayi Jing (acupuncture); Bencao Gangmu of Li Shizhen; Wenbing Tiaobian (warm diseases); the Pharmacopoeia of the People's Republic of China.\n\nRegulators and research councils: National Administration of Traditional Chinese Medicine (NATCM, China); China Academy of Chinese Medical Sciences; National Medical Products Administration (NMPA) for herbal medicines; Chinese Pharmacopoeia Commission; Hong Kong Chinese Medicine Council; WHO Traditional Medicine Strategy and ICD-11 Traditional Medicine chapter; WHO Global Traditional Medicine Centre."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "tradition-tcm-c1",
+      "claim_type": "identity",
+      "tradition": "tcm",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The Huangdi Neijing describes yin and yang as the basic pattern of change in nature and in the body, and TCM uses this idea to explain health and illness.",
+        "hi": "हुआंगदी नेइजिंग यिन और यांग को प्रकृति और शरीर में परिवर्तन का मूल पैटर्न बताता है, और TCM इसी विचार से स्वास्थ्य और रोग को समझाती है।"
+      },
+      "badge": "traditional_use",
+      "rationale": "Based on the classical Chinese text (tier B); describes the tradition's theory rather than a tested health effect.",
+      "sources": [
+        {
+          "id": "classical-huangdi-neijing-suwen",
+          "locator": "Suwen, chapter 5",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-traditional-chinese-medicine",
+          "locator": "What Is Traditional Chinese Medicine?",
+          "supports": "context"
+        },
+        {
+          "id": "other-natcm",
+          "locator": "Official website",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "tradition-tcm-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Some Chinese herbal products have been found to contain heavy metals, pesticides, undeclared drugs or the wrong herbs.",
+        "hi": "कुछ चीनी हर्बल उत्पादों में भारी धातुएँ, कीटनाशक, बिना बताई दवाएँ या ग़लत जड़ी-बूटियाँ पाई गई हैं।"
+      },
+      "badge": "safety_alert",
+      "rationale": "Reported in an NCCIH fact sheet (tier C) summarising product testing and case reports.",
+      "sources": [
+        {
+          "id": "nccih-traditional-chinese-medicine",
+          "locator": "What Do We Know About the Safety of Traditional Chinese Medicine?",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "qi-and-yin-yang",
+      "relation": "related_concept",
+      "claim": "tradition-tcm-c1"
+    },
+    {
+      "to": "tai-chi",
+      "relation": "related_concept",
+      "claim": "tradition-tcm-c1"
+    },
+    {
+      "to": "cupping",
+      "relation": "related_concept",
+      "claim": "tradition-tcm-c1"
+    },
+    {
+      "to": "acupuncture",
+      "relation": "related_concept",
+      "claim": "tradition-tcm-c1"
+    }
+  ],
+  "related": [
+    "qi-and-yin-yang",
+    "tai-chi",
+    "cupping",
+    "acupuncture",
+    "ginseng",
+    "astragalus",
+    "ephedra",
+    "licorice",
+    "ginger"
+  ]
+}

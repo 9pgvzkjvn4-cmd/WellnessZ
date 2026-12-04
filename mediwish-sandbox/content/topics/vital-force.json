@@ -1,0 +1,127 @@
+{
+  "slug": "vital-force",
+  "kind": "concept",
+  "canonical_name": "Vital force (homeopathy)",
+  "scientific_name": null,
+  "traditions": [
+    "homeopathy"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "draft",
+  "icon": "heart",
+  "names": [
+    {
+      "name": "Vital force",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "जीवनी शक्ति",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "Lebenskraft",
+      "lang": "de",
+      "script": "Latn",
+      "type": "classical",
+      "tradition": "homeopathy"
+    },
+    {
+      "name": "Dynamis",
+      "lang": "de",
+      "script": "Latn",
+      "type": "classical",
+      "tradition": "homeopathy"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Vital force (homeopathy)",
+      "tagline": "Hahnemann's idea of an immaterial power that keeps the body in health.",
+      "summary_short": "In homeopathy, the vital force (Lebenskraft) is an immaterial, dynamic power that Samuel Hahnemann believed animates the body and keeps it in harmony. Illness is seen as a disturbance of this force, shown through symptoms, and remedies are thought to act on it rather than through chemistry.",
+      "summary_full": "Hahnemann described the vital force in the Organon, especially in its sixth edition: in health it governs the body and keeps all its parts in harmonious activity; in disease it is \"untuned\" by harmful dynamic influences, and the totality of symptoms is the outward picture of that disturbance. Because he saw the disturbance as non-material, he argued that remedies must also act dynamically — his explanation for why highly diluted and shaken (potentised) preparations could act. Similar ideas, known together as vitalism, were common in eighteenth- and nineteenth-century European medicine and philosophy.\n\nModern biology explains living processes through chemistry, physics, cells and genes without a separate vital force, and the idea that potentised remedies act on such a force conflicts with established science. Large evidence assessments have found no reliable evidence that homeopathic remedies work better than placebo for any condition. The concept remains central to classical homeopathic teaching and is presented here as part of that tradition's own theory."
+    },
+    "hi": {
+      "title": "जीवनी शक्ति (होम्योपैथी)",
+      "tagline": "हैनिमैन की वह अवधारणा जिसमें एक अभौतिक शक्ति शरीर को स्वस्थ रखती है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "homeopathy",
+      "translation": {
+        "en": "Our paraphrase: in health an immaterial vital force governs the body and keeps all its parts in harmony; in illness it is disturbed, and the symptoms are the visible sign of that disturbance.",
+        "hi": "हमारा सार: स्वास्थ्य में एक अभौतिक जीवनी शक्ति शरीर का संचालन करती है और उसके सभी अंगों में सामंजस्य बनाए रखती है; रोग में यह विचलित होती है और लक्षण उसी विचलन का दिखाई देने वाला संकेत हैं।"
+      },
+      "source": "classical-organon",
+      "locator": "Organon, 6th edition, §§ 9–11"
+    }
+  ],
+  "claims": [
+    {
+      "id": "vital-force-c1",
+      "claim_type": "identity",
+      "tradition": "homeopathy",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Hahnemann's Organon describes a vital force that keeps the body in harmony in health and reveals its disturbance through symptoms in illness."
+      },
+      "badge": "traditional_use",
+      "rationale": "Taken from the founding classical text of homeopathy (tier B); describes the tradition's theory, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-organon",
+          "locator": "§§ 9–11 (6th edition)",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "vital-force-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Highly diluted homeopathic remedies, which the vital-force theory is used to explain, have not been found reliably effective for any health condition."
+      },
+      "badge": "not_supported",
+      "rationale": "A tier A government assessment of systematic reviews found no reliable evidence of effect; NCCIH notes that key homeopathic concepts conflict with basic science.",
+      "sources": [
+        {
+          "id": "nhmrc-homeopathy",
+          "locator": "Information Paper, conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-homeopathy",
+          "locator": "What the Science Says",
+          "supports": "context"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "tradition-homeopathy",
+      "relation": "related_concept",
+      "claim": "vital-force-c1"
+    },
+    {
+      "to": "homeopathic-dilution",
+      "relation": "related_concept",
+      "claim": "vital-force-c1"
+    }
+  ],
+  "related": [
+    "tradition-homeopathy",
+    "homeopathic-dilution",
+    "placebo"
+  ]
+}

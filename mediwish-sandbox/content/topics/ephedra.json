@@ -1,0 +1,256 @@
+{
+  "slug": "ephedra",
+  "kind": "herb",
+  "canonical_name": "Ephedra (Ma huang)",
+  "scientific_name": "Ephedra sinica Stapf",
+  "traditions": [
+    "tcm",
+    "modern"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "leaf",
+  "names": [
+    {
+      "name": "Ephedra",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Ma huang",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Chinese ephedra",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "एफ़ेड्रा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "transliteration"
+    },
+    {
+      "name": "麻黄",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "麻黃",
+      "lang": "zh",
+      "script": "Hant",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "má huáng",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    },
+    {
+      "name": "Ephedra sinica",
+      "lang": "la",
+      "script": "Latn",
+      "type": "scientific"
+    },
+    {
+      "name": "MaHuang ThermoBurn",
+      "lang": "en",
+      "script": "Latn",
+      "type": "brand_excluded"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Ephedra (Ma huang)",
+      "tagline": "A classical Chinese herb for colds and wheezing whose supplements were banned in the US over serious harms.",
+      "summary_short": "Ma huang has been used in Chinese medicine for colds, cough and wheezing for about two thousand years. Its stimulant alkaloids caused serious heart and brain harms when sold as weight-loss and energy supplements, and the US FDA banned such supplements in 2004.",
+      "summary_full": "Ephedra stems contain ephedrine and related alkaloids, which open the airways and stimulate the heart and nervous system. Chinese medicine has used ma huang in classical formulas such as Ma Huang Tang for colds with chills and for wheezing, always within formulas and under a practitioner's guidance; ephedrine itself later became a conventional medicine.\n\nIn the 1990s ephedra was sold widely in supplements for weight loss and athletic performance. Trials showed only modest short-term weight loss, while reports linked ephedra to high blood pressure, heart attack, stroke, seizures, psychosis and deaths. In 2004 the US Food and Drug Administration banned dietary supplements containing ephedrine alkaloids. Ephedra is considered unsafe in pregnancy, while breastfeeding and for children."
+    },
+    "hi": {
+      "title": "एफ़ेड्रा (मा हुआंग)",
+      "tagline": "ज़ुकाम और साँस फूलने के लिए प्रयुक्त शास्त्रीय चीनी जड़ी-बूटी, जिसके सप्लीमेंट गंभीर नुकसान के कारण अमेरिका में प्रतिबंधित हुए।",
+      "summary_short": "चीनी चिकित्सा लगभग दो हज़ार वर्षों से ज़ुकाम, खाँसी और साँस फूलने में मा हुआंग का उपयोग करती है। वज़न घटाने और ऊर्जा के सप्लीमेंट के रूप में बिकने पर इसके उत्तेजक एल्कलॉइड से हृदय और मस्तिष्क को गंभीर नुकसान हुए, और अमेरिकी FDA ने 2004 में ऐसे सप्लीमेंट प्रतिबंधित कर दिए।",
+      "summary_full": "एफ़ेड्रा के तनों में एफ़ेड्रिन जैसे एल्कलॉइड होते हैं, जो श्वास-नलियों को खोलते हैं और हृदय व तंत्रिका तंत्र को उत्तेजित करते हैं। चीनी चिकित्सा में इसे मा हुआंग तांग जैसे शास्त्रीय योगों में ही, चिकित्सक की देखरेख में, दिया जाता है।\n\nवज़न घटाने वाले सप्लीमेंट में इससे थोड़ा ही अल्पकालिक लाभ दिखा, जबकि उच्च रक्तचाप, दिल का दौरा, स्ट्रोक, दौरे और मनोविकृति जैसे गंभीर दुष्प्रभाव जुड़े। गर्भावस्था, स्तनपान और बच्चों के लिए यह असुरक्षित माना जाता है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "tcm",
+      "translation": {
+        "en": "The Treatise on Cold Damage gives Ma Huang Tang, a decoction built around ma huang with cinnamon twig, apricot kernel and licorice, for cold-damage patterns with chills, aches, no sweating and wheezing."
+      },
+      "source": "classical-shanghan-lun",
+      "locator": "Taiyang disease chapter, Ma Huang Tang (clause numbering varies by edition)"
+    },
+    {
+      "kind": "monograph",
+      "items": [
+        {
+          "text": {
+            "en": "WHO monograph on the dried stems: describes identity and quality, uses for nasal congestion and asthma, and a long list of contraindications including heart disease, high blood pressure and use with MAO-inhibitor medicines."
+          },
+          "source": "who-monographs-vol1",
+          "locator": "Herba Ephedrae"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "ephedra-c1",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "The US FDA banned dietary supplements containing ephedrine alkaloids, such as ephedra, in 2004 because they present an unreasonable risk of illness or injury."
+      },
+      "badge": "safety_alert",
+      "rationale": "US federal regulation (FDA final rule) and an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "fda-ephedrine-alkaloids-final-rule-2004",
+          "locator": "Summary; 21 CFR Part 119",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ephedra",
+          "locator": "Background; What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ephedra-c2",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "hypertension",
+      "approach": null,
+      "statement": {
+        "en": "Ephedra has been linked to high blood pressure, heart attack, stroke, seizures and psychosis, even with relatively low doses and short-term use."
+      },
+      "badge": "safety_alert",
+      "rationale": "An NCCIH fact sheet and a meta-analysis of trials and adverse-event reports.",
+      "sources": [
+        {
+          "id": "nccih-ephedra",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-12672771",
+          "locator": "Conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ephedra-c3",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": null,
+      "approach": null,
+      "statement": {
+        "en": "Ephedra is considered unsafe in pregnancy, while breastfeeding and for children, and is especially risky with heart disease or other stimulants such as caffeine."
+      },
+      "badge": "safety_alert",
+      "rationale": "An NCCIH fact sheet and the contraindications in the WHO monograph.",
+      "sources": [
+        {
+          "id": "nccih-ephedra",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        },
+        {
+          "id": "who-monographs-vol1",
+          "locator": "Herba Ephedrae: Contraindications",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ephedra-c4",
+      "claim_type": "traditional_indication",
+      "tradition": "tcm",
+      "condition": "common-cold",
+      "approach": null,
+      "statement": {
+        "en": "Chinese medicine has used ma huang stems for colds, fever, cough and wheezing, for example in the classical formula Ma Huang Tang."
+      },
+      "badge": "traditional_use",
+      "rationale": "Classical Chinese formula text and an NCCIH fact sheet; records tradition, not a tested effect.",
+      "sources": [
+        {
+          "id": "classical-shanghan-lun",
+          "locator": "Taiyang disease chapter, Ma Huang Tang",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ephedra",
+          "locator": "Background",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "ephedra-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "weight-loss",
+      "approach": null,
+      "statement": {
+        "en": "Before the ban, trials found ephedra gave only modest short-term weight loss, with more psychiatric, heart and digestive side effects than placebo."
+      },
+      "badge": "limited",
+      "rationale": "A meta-analysis of controlled trials; the small benefit was judged not to outweigh the risks.",
+      "sources": [
+        {
+          "id": "pmid-12672771",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ephedra",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "tradition-tcm",
+      "relation": "same_as_in_tradition",
+      "claim": "ephedra-c4"
+    },
+    {
+      "to": "common-cold",
+      "relation": "treats_traditionally",
+      "claim": "ephedra-c4"
+    },
+    {
+      "to": "weight-loss",
+      "relation": "studied_for",
+      "claim": "ephedra-c5"
+    }
+  ],
+  "related": [
+    "tradition-tcm",
+    "licorice",
+    "astragalus",
+    "common-cold",
+    "hypertension"
+  ]
+}

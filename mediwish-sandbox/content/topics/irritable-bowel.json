@@ -1,0 +1,228 @@
+{
+  "slug": "irritable-bowel",
+  "kind": "condition",
+  "canonical_name": "Irritable bowel syndrome (IBS)",
+  "scientific_name": null,
+  "traditions": [
+    "modern",
+    "western_herbal",
+    "tcm"
+  ],
+  "flagship": false,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "stomach",
+  "names": [
+    {
+      "name": "Irritable bowel syndrome",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "IBS",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "Irritable bowel",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "इरिटेबल बाउल सिंड्रोम",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "चिड़चिड़ा आंत्र सिंड्रोम",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "ग्रहणी",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "grahaṇī",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Irritable bowel syndrome (IBS)",
+      "tagline": "Recurring belly pain with changes in bowel habit: comparing diet, fibre, peppermint oil, talking therapies and traditional approaches.",
+      "summary_short": "IBS causes recurring abdominal pain, bloating and diarrhoea or constipation without visible damage to the gut. Soluble fibre, a dietitian-guided low FODMAP diet, peppermint oil and gut-focused psychological therapies have the best evidence.",
+      "summary_full": "IBS is a disorder of gut-brain interaction: the bowel looks normal on tests, but it is more sensitive and moves differently. Because other conditions can cause similar symptoms, new or changing bowel symptoms, especially with weight loss, bleeding or a family history of bowel disease, should be checked by a clinician.\n\nGuidelines and meta-analyses support soluble fibre, a low FODMAP diet followed by careful reintroduction, peppermint oil capsules, and psychological therapies such as CBT and gut-directed hypnotherapy. Chinese herbal formulas have shown promise in small, lower-quality trials, while acupuncture has not beaten sham acupuncture in rigorous trials."
+    },
+    "hi": {
+      "title": "इरिटेबल बाउल सिंड्रोम (IBS)",
+      "tagline": "बार-बार पेट दर्द और मल-त्याग में बदलाव: आहार, फ़ाइबर, पुदीना तेल, बातचीत चिकित्सा और पारंपरिक उपायों की तुलना।",
+      "summary_short": "IBS में बार-बार पेट दर्द, पेट फूलना और दस्त या कब्ज़ होते हैं, पर आँत में कोई दिखाई देने वाली क्षति नहीं होती। घुलनशील फ़ाइबर, विशेषज्ञ की देखरेख में लो-FODMAP आहार, पुदीना तेल और आँत-केंद्रित मनोवैज्ञानिक चिकित्सा के प्रमाण सबसे अच्छे हैं।",
+      "summary_full": "IBS आँत और मस्तिष्क के संवाद की गड़बड़ी है। मिलते-जुलते लक्षण दूसरी बीमारियों में भी होते हैं, इसलिए नए या बदलते लक्षण, ख़ासकर वज़न घटना या ख़ून आना, डॉक्टर को दिखाएँ।\n\nदिशानिर्देश और मेटा-विश्लेषण घुलनशील फ़ाइबर, लो-FODMAP आहार, पुदीना तेल कैप्सूल और CBT या हिप्नोथेरेपी का समर्थन करते हैं। चीनी जड़ी-बूटी योगों के छोटे परीक्षण आशाजनक हैं, जबकि कठोर परीक्षणों में एक्यूपंक्चर नकली एक्यूपंक्चर से बेहतर नहीं रहा।"
+    }
+  },
+  "sections": [],
+  "claims": [
+    {
+      "id": "irritable-bowel-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "irritable-bowel",
+      "approach": "Soluble fibre",
+      "statement": {
+        "en": "Soluble fibre, such as psyllium, is recommended by gastroenterology guidelines to improve overall IBS symptoms."
+      },
+      "badge": "moderate",
+      "rationale": "American College of Gastroenterology clinical guideline (strong recommendation, moderate-quality evidence).",
+      "sources": [
+        {
+          "id": "pmid-33315591",
+          "locator": "Recommendations on soluble fiber",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "irritable-bowel-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "irritable-bowel",
+      "approach": "Low FODMAP diet",
+      "statement": {
+        "en": "A low FODMAP diet ranked first among dietary approaches for IBS symptoms in a network meta-analysis, ideally guided by a dietitian."
+      },
+      "badge": "moderate",
+      "rationale": "Systematic review and network meta-analysis of randomised trials plus the ACG guideline; most trials were short and in specialist settings.",
+      "sources": [
+        {
+          "id": "pmid-34376515",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-33315591",
+          "locator": "Recommendations on low FODMAP diet",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "irritable-bowel-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "western_herbal",
+      "condition": "irritable-bowel",
+      "approach": "Peppermint oil",
+      "statement": {
+        "en": "Enteric-coated peppermint oil reduced abdominal pain and overall IBS symptoms more than placebo in a meta-analysis of randomised trials."
+      },
+      "badge": "moderate",
+      "rationale": "Meta-analysis of randomised trials, the ACG guideline and an NCCIH fact sheet.",
+      "sources": [
+        {
+          "id": "pmid-30654773",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-33315591",
+          "locator": "Recommendations on peppermint",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-peppermint-oil",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "irritable-bowel-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "irritable-bowel",
+      "approach": "CBT and gut-directed hypnotherapy",
+      "statement": {
+        "en": "Psychological therapies, especially CBT and gut-directed hypnotherapy, improved IBS symptoms in a network meta-analysis of randomised trials."
+      },
+      "badge": "moderate",
+      "rationale": "Systematic review and network meta-analysis of randomised trials, supported by the ACG guideline.",
+      "sources": [
+        {
+          "id": "pmid-32276950",
+          "locator": "Conclusions",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-33315591",
+          "locator": "Recommendations on gut-directed psychotherapies",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "irritable-bowel-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "tcm",
+      "condition": "irritable-bowel",
+      "approach": "Chinese herbal medicine",
+      "statement": {
+        "en": "Some Chinese herbal formulas improved IBS symptoms in trials, but many trials were small and poorly designed, so results need confirmation."
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane systematic review judged the positive trials methodologically weak.",
+      "sources": [
+        {
+          "id": "pmid-16437473",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "irritable-bowel-c6",
+      "claim_type": "clinical_effect",
+      "tradition": "tcm",
+      "condition": "irritable-bowel",
+      "approach": "Acupuncture",
+      "approach_topic": "acupuncture",
+      "statement": {
+        "en": "In sham-controlled trials, acupuncture did not improve IBS symptoms or quality of life more than sham acupuncture."
+      },
+      "badge": "not_supported",
+      "rationale": "A Cochrane systematic review of sham-controlled randomised trials found no added benefit.",
+      "sources": [
+        {
+          "id": "pmid-22592702",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "acupuncture",
+      "relation": "related_concept",
+      "claim": "irritable-bowel-c6"
+    }
+  ],
+  "related": [
+    "acupuncture",
+    "ginger",
+    "triphala",
+    "meditation",
+    "placebo",
+    "tradition-tcm"
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "slug": "insomnia",
+  "kind": "condition",
+  "canonical_name": "Insomnia",
+  "scientific_name": null,
+  "traditions": [
+    "modern",
+    "ayurveda",
+    "tcm",
+    "western_herbal",
+    "homeopathy"
+  ],
+  "flagship": true,
+  "serious_condition": false,
+  "status": "published",
+  "icon": "moon",
+  "names": [
+    {
+      "name": "Insomnia",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "sleeplessness",
+      "lang": "en",
+      "script": "Latn",
+      "type": "common"
+    },
+    {
+      "name": "अनिद्रा",
+      "lang": "hi",
+      "script": "Deva",
+      "type": "common"
+    },
+    {
+      "name": "अनिद्रा",
+      "lang": "sa",
+      "script": "Deva",
+      "tradition": "ayurveda",
+      "type": "classical"
+    },
+    {
+      "name": "anidrā",
+      "lang": "sa",
+      "script": "Latn",
+      "tradition": "ayurveda",
+      "type": "transliteration"
+    },
+    {
+      "name": "失眠",
+      "lang": "zh",
+      "script": "Hans",
+      "tradition": "tcm",
+      "type": "classical"
+    },
+    {
+      "name": "shī mián",
+      "lang": "zh",
+      "script": "Latn",
+      "tradition": "tcm",
+      "type": "pinyin"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "Insomnia",
+      "tagline": "Trouble falling or staying asleep: what traditions suggest and what research shows.",
+      "summary_short": "Insomnia means regular difficulty falling asleep, staying asleep or waking too early, with daytime effects. Cognitive behavioural therapy for insomnia (CBT-I) has the strongest evidence. Herbs such as ashwagandha and valerian, acupuncture and tai chi have limited evidence, and homeopathy has not been shown to work.",
+      "summary_full": "Short spells of poor sleep are common; insomnia becomes chronic when it happens on most nights for months and affects daytime life. Ayurveda counts sleep (nidra) among the pillars of health and describes calming routines for sleeplessness, Chinese medicine links insomnia to disturbances of the heart and spirit (shen), and European herbalists have long used valerian.\n\nIn research, cognitive behavioural therapy for insomnia (CBT-I), which combines sleep scheduling, stimulus control and work on unhelpful thoughts about sleep, is the recommended first treatment for adults. Ashwagandha, valerian, acupuncture and tai chi have small or inconsistent trials, and reviews of homeopathy have found no reliable benefit. Loud snoring with breathing pauses, or very sleepy days, can signal sleep apnoea or another condition that needs medical assessment."
+    },
+    "hi": {
+      "title": "अनिद्रा",
+      "tagline": "नींद आने या बने रहने में कठिनाई: परंपराएँ क्या सुझाती हैं और शोध क्या दिखाता है।",
+      "summary_short": "अनिद्रा का अर्थ है नियमित रूप से नींद आने, नींद बने रहने या बहुत जल्दी जाग जाने में कठिनाई, जिसका असर दिन में भी दिखे। अनिद्रा के लिए संज्ञानात्मक व्यवहार चिकित्सा (CBT-I) के पक्ष में सबसे मज़बूत साक्ष्य है। अश्वगंधा और वेलेरियन जैसी जड़ी-बूटियों, एक्यूपंक्चर और ताई ची के लिए साक्ष्य सीमित है, और होम्योपैथी कारगर सिद्ध नहीं हुई है।",
+      "summary_full": "कभी-कभार खराब नींद आम बात है; अनिद्रा तब पुरानी (क्रॉनिक) मानी जाती है जब यह महीनों तक अधिकांश रातों में हो और दिन के जीवन को प्रभावित करे। आयुर्वेद नींद (निद्रा) को स्वास्थ्य के स्तंभों में गिनता है और अनिद्रा के लिए शांत करने वाली दिनचर्या बताता है, चीनी चिकित्सा अनिद्रा को हृदय और मन (शेन) की अशांति से जोड़ती है, और यूरोपीय हर्बल चिकित्सक लंबे समय से वेलेरियन का उपयोग करते आए हैं।\n\nशोध में, अनिद्रा के लिए संज्ञानात्मक व्यवहार चिकित्सा (CBT-I), जिसमें नींद का समय-निर्धारण, बिस्तर को केवल नींद से जोड़ना और नींद के बारे में अनुपयोगी विचारों पर काम शामिल है, वयस्कों के लिए अनुशंसित पहला उपचार है। अश्वगंधा, वेलेरियन, एक्यूपंक्चर और ताई ची के परीक्षण छोटे या असंगत हैं, और होम्योपैथी की समीक्षाओं में कोई विश्वसनीय लाभ नहीं मिला। तेज़ खर्राटे और साँस रुकना, या दिन में बहुत अधिक नींद आना, स्लीप एपनिया या किसी अन्य स्थिति का संकेत हो सकता है, जिसकी चिकित्सकीय जाँच आवश्यक है।"
+    }
+  },
+  "sections": [
+    {
+      "kind": "classical_source",
+      "tradition": "ayurveda",
+      "translation": {
+        "en": "The Charaka Samhita teaches that timely sleep supports happiness, strength and long life, while improper sleep harms them, and lists gentle measures for sleeplessness such as oil massage, bathing, milk, a comfortable bed and pleasant sounds and scents.",
+        "hi": "चरक संहिता सिखाती है कि समय पर ली गई नींद सुख, बल और दीर्घायु देती है, जबकि अनुचित नींद इन्हें हानि पहुँचाती है, और अनिद्रा के लिए अभ्यंग (तेल-मालिश), स्नान, दूध, आरामदायक शय्या तथा मधुर ध्वनि और सुगंध जैसे सौम्य उपाय बताती है।"
+      },
+      "source": "classical-charaka-samhita",
+      "locator": "Sutrasthana, chapter 21 (Ashtauninditiya), section on sleep (nidra)"
+    },
+    {
+      "kind": "practice_notes",
+      "body": {
+        "en": "Traditions approach sleeplessness through daily routine as much as remedies: Ayurveda emphasises a regular schedule, evening oil massage and a light dinner; Chinese medicine looks for patterns such as heart and spleen deficiency; CBT-I similarly works on habits and the timing of sleep. Sleeping pills and sedating herbs can cause next-day drowsiness and should not be mixed with alcohol.",
+        "hi": "परंपराएँ अनिद्रा को औषधियों जितना ही दिनचर्या के माध्यम से भी देखती हैं: आयुर्वेद नियमित समय-सारणी, शाम की तेल-मालिश और हल्के रात्रि-भोजन पर ज़ोर देता है; चीनी चिकित्सा हृदय और प्लीहा की कमी जैसे लक्षण-समूह खोजती है; CBT-I भी आदतों और नींद के समय पर काम करती है। नींद की गोलियाँ और नींद लाने वाली जड़ी-बूटियाँ अगले दिन सुस्ती ला सकती हैं और इन्हें शराब के साथ नहीं लेना चाहिए।"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "insomnia-c1",
+      "claim_type": "clinical_effect",
+      "tradition": "modern",
+      "condition": "insomnia",
+      "approach": "CBT-I",
+      "statement": {
+        "en": "Cognitive behavioural therapy for insomnia (CBT-I) improves sleep in adults with chronic insomnia and is the recommended first treatment.",
+        "hi": "अनिद्रा के लिए संज्ञानात्मक व्यवहार चिकित्सा (CBT-I) पुरानी अनिद्रा वाले वयस्कों की नींद सुधारती है और अनुशंसित पहला उपचार है।"
+      },
+      "badge": "strong",
+      "rationale": "The 2016 American College of Physicians guideline strongly recommends CBT-I as initial treatment, and a 2015 meta-analysis of 20 RCTs found clinically meaningful improvements.",
+      "sources": [
+        {
+          "id": "pmid-27136449",
+          "locator": "Recommendation 1",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-26054060",
+          "locator": "Results and conclusion",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-c2",
+      "claim_type": "clinical_effect",
+      "tradition": "ayurveda",
+      "condition": "insomnia",
+      "approach": "Ashwagandha",
+      "approach_topic": "ashwagandha",
+      "statement": {
+        "en": "Ashwagandha extract showed a small improvement in sleep in a few short trials.",
+        "hi": "कुछ कम अवधि के परीक्षणों में अश्वगंधा के अर्क से नींद में हल्का सुधार दिखा।"
+      },
+      "badge": "limited",
+      "rationale": "A 2021 meta-analysis of 5 RCTs (400 participants) found a small benefit; trials were few and short, with limited safety data.",
+      "sources": [
+        {
+          "id": "pmid-34559859",
+          "locator": "Results and conclusion",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-ashwagandha",
+          "locator": "What Have We Learned?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-c3",
+      "claim_type": "clinical_effect",
+      "tradition": "tcm",
+      "condition": "insomnia",
+      "approach": "Acupuncture",
+      "approach_topic": "acupuncture",
+      "statement": {
+        "en": "Acupuncture trials for insomnia are too flawed to show whether it helps.",
+        "hi": "अनिद्रा के लिए एक्यूपंक्चर के परीक्षण इतने त्रुटिपूर्ण हैं कि उनसे यह स्पष्ट नहीं होता कि यह मदद करता है या नहीं।"
+      },
+      "badge": "limited",
+      "rationale": "A Cochrane review of 33 RCTs found small effects, but all trials had high risk of bias and publication bias was likely.",
+      "sources": [
+        {
+          "id": "pmid-22972087",
+          "locator": "Authors' conclusions",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-c4",
+      "claim_type": "clinical_effect",
+      "tradition": "western_herbal",
+      "condition": "insomnia",
+      "approach": "Valerian",
+      "approach_topic": "valerian",
+      "statement": {
+        "en": "Some people report better sleep with valerian, but trials are inconsistent and a sleep-medicine guideline advises against it for chronic insomnia.",
+        "hi": "कुछ लोग वेलेरियन से बेहतर नींद बताते हैं, पर परीक्षण असंगत हैं और नींद-चिकित्सा का एक दिशानिर्देश पुरानी अनिद्रा में इसके विरुद्ध सलाह देता है।"
+      },
+      "badge": "limited",
+      "rationale": "A 2006 meta-analysis suggested a subjective benefit with publication bias; a 2024 umbrella review found no evidence of efficacy for insomnia, and the 2017 AASM guideline suggests not using it.",
+      "sources": [
+        {
+          "id": "pmid-17145239",
+          "locator": "Results",
+          "supports": "supports"
+        },
+        {
+          "id": "pmid-38359657",
+          "locator": "Abstract",
+          "supports": "contradicts"
+        },
+        {
+          "id": "pmid-27998379",
+          "locator": "Recommendations on valerian",
+          "supports": "contradicts"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-c5",
+      "claim_type": "clinical_effect",
+      "tradition": "homeopathy",
+      "condition": "insomnia",
+      "approach": "Homeopathy",
+      "approach_topic": "homeopathic-dilution",
+      "statement": {
+        "en": "Homeopathic remedies have not been shown to improve insomnia more than control treatments.",
+        "hi": "होम्योपैथिक औषधियाँ नियंत्रण उपचारों की तुलना में अनिद्रा में अधिक सुधार करती नहीं दिखी हैं।"
+      },
+      "badge": "not_supported",
+      "rationale": "A 2026 meta-analysis found no significant difference from control (low-certainty evidence), and Australia's NHMRC 2015 assessment found no condition with reliable evidence that homeopathy works.",
+      "sources": [
+        {
+          "id": "pmid-42551574",
+          "locator": "Conclusion",
+          "supports": "supports"
+        },
+        {
+          "id": "nhmrc-homeopathy-2015",
+          "locator": "Main findings",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-c6",
+      "claim_type": "clinical_effect",
+      "tradition": "tcm",
+      "condition": "insomnia",
+      "approach": "Tai chi",
+      "statement": {
+        "en": "Tai chi may improve sleep quality and sleep time in people with insomnia, based on low-certainty evidence.",
+        "hi": "कम निश्चितता वाले साक्ष्य के आधार पर, ताई ची अनिद्रा वाले लोगों में नींद की गुणवत्ता और अवधि में सुधार कर सकती है।"
+      },
+      "badge": "limited",
+      "rationale": "A 2026 network meta-analysis of 22 RCTs (1,348 adults with insomnia) found tai chi, yoga and walking helpful, but rated the tai chi evidence low certainty.",
+      "sources": [
+        {
+          "id": "pmid-40664502",
+          "locator": "Results and conclusion",
+          "supports": "supports"
+        },
+        {
+          "id": "nccih-traditional-chinese-medicine",
+          "locator": "What Is Traditional Chinese Medicine?",
+          "supports": "context"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-c7",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "sedative-medicines",
+      "approach": "Sedating herbs with alcohol or sleeping pills",
+      "statement": {
+        "en": "Sedating herbs such as valerian should not be combined with alcohol, sleeping pills or other sedatives.",
+        "hi": "वेलेरियन जैसी नींद लाने वाली जड़ी-बूटियों को शराब, नींद की गोलियों या अन्य शामक दवाओं के साथ नहीं लेना चाहिए।"
+      },
+      "badge": "safety_alert",
+      "rationale": "NCCIH fact sheet advises against combining valerian with alcohol or sedatives because effects may add up.",
+      "sources": [
+        {
+          "id": "nccih-valerian",
+          "locator": "What Do We Know About Safety?",
+          "supports": "supports"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-c8",
+      "claim_type": "safety",
+      "tradition": "modern",
+      "condition": "sleep-apnoea",
+      "approach": "Warning signs: sleep apnoea",
+      "statement": {
+        "en": "Loud snoring, breathing pauses during sleep or strong daytime sleepiness can signal sleep apnoea, which needs medical assessment.",
+        "hi": "तेज़ खर्राटे, नींद के दौरान साँस रुकना या दिन में बहुत अधिक नींद आना स्लीप एपनिया का संकेत हो सकता है, जिसकी चिकित्सकीय जाँच आवश्यक है।"
+      },
+      "badge": "safety_alert",
+      "rationale": "MedlinePlus (US National Library of Medicine) describes these signs, the need for a sleep study, and the higher accident risk with untreated sleep apnoea.",
+      "sources": [
+        {
+          "id": "medlineplus-sleep-apnea",
+          "locator": "Summary",
+          "supports": "supports"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "to": "ashwagandha",
+      "relation": "related_concept",
+      "claim": "insomnia-c2"
+    },
+    {
+      "to": "acupuncture",
+      "relation": "related_concept",
+      "claim": "insomnia-c3"
+    },
+    {
+      "to": "valerian",
+      "relation": "related_concept",
+      "claim": "insomnia-c4"
+    },
+    {
+      "to": "sleep-apnoea",
+      "relation": "related_concept",
+      "claim": "insomnia-c8"
+    }
+  ],
+  "related": [
+    "ashwagandha",
+    "valerian",
+    "acupuncture",
+    "homeopathic-dilution",
+    "tai-chi",
+    "anxiety"
+  ]
+}
