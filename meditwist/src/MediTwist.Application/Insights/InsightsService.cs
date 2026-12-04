@@ -95,7 +95,7 @@ public sealed class InsightsService(IDatabase db, ICurrentUser user)
         var (s, sample) = await OpenAsync();
         await using var _ = s;
         var rows = await s.L<CountItem>("""
-            SELECT TOP 20 c.Title AS Label, DATEDIFF(day, CAST(SYSUTCDATETIME() AS date), c.ReviewDue) AS Count, CONVERT(varchar(10), c.ReviewDue, 120) AS Extra
+            SELECT TOP 20 c.Title AS Label, CAST(DATEDIFF(day, CAST(SYSUTCDATETIME() AS date), c.ReviewDue) AS bigint) AS Count, CONVERT(varchar(10), c.ReviewDue, 120) AS Extra
             FROM kb.EvidenceCard c JOIN core.TenantPack tp ON tp.PackCode = c.PackCode AND c.PackVersionSort <= tp.VersionSort
             WHERE c.ReviewDue <= DATEADD(day, 120, CAST(SYSUTCDATETIME() AS date)) ORDER BY c.ReviewDue, c.Title
             """);

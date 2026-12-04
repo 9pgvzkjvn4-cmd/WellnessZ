@@ -1,0 +1,13 @@
+$ sandbox-cli provision   # 2026-12-04T16:16:18Z
+code     harbourview  written to sandbox/.codes/harbourview.txt (expires 2027-01-31) - share it with the client once, over a separate channel
+created  harbourview  general-hospital    2.7s
+code     saffron      written to sandbox/.codes/saffron.txt (expires 2027-01-31) - share it with the client once, over a separate channel
+created  saffron      general-hospital    1.1s
+code     desertrose   written to sandbox/.codes/desertrose.txt (expires 2027-01-31) - share it with the client once, over a separate channel
+created  desertrose   general-hospital    1.0s
+code     eastgate     written to sandbox/.codes/eastgate.txt (expires 2027-01-31) - share it with the client once, over a separate channel
+created  eastgate     specialty-clinic    0.7s
+code     lakeshore    written to sandbox/.codes/lakeshore.txt (expires 2027-01-31) - share it with the client once, over a separate channel
+created  lakeshore    fresh-setup         0.1s
+code     rehearsal    written to sandbox/.codes/rehearsal.txt (expires 2027-03-31) - share it with the client once, over a separate channel
+created  rehearsal    general-hospital    0.8s

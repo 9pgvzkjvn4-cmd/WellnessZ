@@ -73,10 +73,12 @@ public class SandboxFlowTests(WorkspaceFixture fx)
         var change = await Json(created);
         var id = change.GetProperty("changeRequestId").GetGuid();
         Assert.Equal("Submitted", change.GetProperty("status").GetString());
+        Assert.Equal("Looser", change.GetProperty("changes")[0].GetProperty("class").GetString()); // enums as strings
 
         // The author cannot approve their own change (lead is also a clinician, not an approver: refused either way).
         var self = await b.PostAsync($"/api/changes/{id}/decision", new { approve = true, comment = "mine" });
         Assert.Equal(HttpStatusCode.Forbidden, self.StatusCode);
+        Assert.Equal("change.selfApproval", (await Json(self)).GetProperty("code").GetString());
 
         foreach (var approver in new[] { "approver1", "approver2" })
         {
@@ -101,6 +103,7 @@ public class SandboxFlowTests(WorkspaceFixture fx)
         Assert.Contains("Dose", doctorView.GetProperty("allowedSections").EnumerateArray().Select(s => s.GetString()));
         await b.ChoosePersonaAsync("patient");
         var patientView = await b.GetJsonAsync($"/api/pathways/{htn}");
+        Assert.Equal(HttpStatusCode.NoContent, (await b.PostAsync($"/api/pathways/{htn}/listen?lang=en")).StatusCode);
         Assert.Equal(["PlainLanguage"], patientView.GetProperty("allowedSections").EnumerateArray().Select(s => s.GetString()!).ToArray());
         Assert.Equal(HttpStatusCode.Forbidden, (await b.GetAsync($"/api/pathways/{htn}?asRole=Clinician")).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await b.GetAsync("/api/insights/top-searches")).StatusCode);
@@ -109,6 +112,9 @@ public class SandboxFlowTests(WorkspaceFixture fx)
         await b.ChoosePersonaAsync("superadmin");
         var audit = await b.GetJsonAsync("/api/audit?action=change.decide");
         Assert.True(audit.GetArrayLength() >= 3);
+        foreach (var chart in new[] { "content-gaps", "top-searches", "pathway-use", "local-vs-universal", "review-due" })
+            Assert.Equal(HttpStatusCode.OK, (await b.GetAsync($"/api/insights/{chart}")).StatusCode);
+        Assert.True((await b.GetJsonAsync("/api/specialties")).GetArrayLength() >= 16);
         var csv = await b.GetAsync("/api/audit.csv");
         Assert.Equal("text/csv", csv.Content.Headers.ContentType?.MediaType);
     }

@@ -1,0 +1,89 @@
+$ npm test
+
+ RUN  v5.1.2 /home/user/WellnessZ/meditwist/src/MediTwist.Web
+
+ ✓ src/lib/format.test.ts > formatting > reads the numeric change class the API sends 2ms
+ ✓ src/lib/format.test.ts > formatting > treats server times without an offset as UTC 15ms
+ ✓ src/lib/format.test.ts > formatting > labels sections 0ms
+ ✓ src/api/client.test.ts > ApiClient antiforgery handling > fetches a token before the first unsafe call and sends it in the named header 23ms
+ ✓ src/api/client.test.ts > ApiClient antiforgery handling > never sends the token on safe methods 1ms
+ ✓ src/api/client.test.ts > ApiClient antiforgery handling > refreshes the token once and retries after a 400 antiforgery answer 6ms
+ ✓ src/api/client.test.ts > ApiClient antiforgery handling > does not retry other 400 answers 2ms
+ ✓ src/api/client.test.ts > ApiClient antiforgery handling > shares one token request between concurrent callers 1ms
+ ✓ src/api/client.test.ts > ApiClient antiforgery handling > uses the token returned when a persona is chosen 0ms
+ ✓ src/api/client.test.ts > ApiClient errors > turns a 403 into an ApiError with the server code and trace id 1ms
+ ✓ src/api/client.test.ts > ApiClient errors > calls the unauthorised handler on 401 unless asked to stay quiet 1ms
+ ✓ src/api/client.test.ts > ApiClient errors > reports a network failure as status 0 1ms
+ ✓ src/api/client.test.ts > ApiClient errors > reads errors that are not JSON 1ms
+ ✓ src/api/client.test.ts > ApiClient errors > returns text for non-JSON answers and undefined for 204 0ms
+ ✓ src/api/client.test.ts > helpers > knows which methods change state 0ms
+ ✓ src/api/client.test.ts > helpers > builds query strings from defined values only 0ms
+ ✓ src/lib/offline.test.ts > offline packs > hashes text with SHA-256 as lower-case hex 5ms
+ ✓ src/lib/offline.test.ts > offline packs > verifies the exact content against the server hash, case-insensitively 1ms
+ ✓ src/lib/offline.test.ts > offline packs > marks a pack stale after seven days 0ms
+ ✓ src/tour/tour.test.ts > tour scripts > there is one tour per persona 3ms
+ ✓ src/tour/tour.test.ts > tour scripts > the superadmin tour is valid 1ms
+ ✓ src/tour/tour.test.ts > tour scripts > the lead tour is valid 0ms
+ ✓ src/tour/tour.test.ts > tour scripts > the approver tour is valid 0ms
+ ✓ src/tour/tour.test.ts > tour scripts > the doctor tour is valid 0ms
+ ✓ src/tour/tour.test.ts > tour scripts > the nurse tour is valid 0ms
+ ✓ src/tour/tour.test.ts > tour scripts > the pharmacist tour is valid 0ms
+ ✓ src/tour/tour.test.ts > tour scripts > the patient tour is valid 0ms
+ ✓ src/tour/tour.test.ts > tour scripts > every highlighted element exists in the screens 4ms
+ ✓ src/tour/tour.test.ts > tour scripts > step ids are unique across tours (feedback is stored per step id) 1ms
+ ✓ src/tour/tour.test.ts > tour scripts > the superadmin tour follows the scenes in order 0ms
+ ✓ src/tour/tour.test.ts > tour scripts > validation reports broken scripts 4ms
+ ✓ src/tour/tour.test.ts > tour lookup and progress > approver 1, 2 and 3 share the approver tour 0ms
+ ✓ src/tour/tour.test.ts > tour lookup and progress > matches routes with parameters and ignores query strings 0ms
+ ✓ src/tour/tour.test.ts > tour lookup and progress > remembers progress for the session 0ms
+ ✓ src/lib/charts.test.ts > chart scaling > rounds the axis up to a nice maximum 3ms
+ ✓ src/lib/charts.test.ts > chart scaling > gives whole-number ticks for counts 2ms
+ ✓ src/lib/charts.test.ts > chart scaling > scales linearly and clamps 0ms
+ ✓ src/lib/charts.test.ts > chart scaling > lays out one bar per item, widest for the largest value 1ms
+ ✓ src/lib/charts.test.ts > chart scaling > copes with no data 0ms
+ ✓ src/i18n/i18n.test.ts > string tables > Hindi and Arabic use only keys that exist in English 6ms
+ ✓ src/i18n/i18n.test.ts > string tables > translations keep the same placeholders as English 3ms
+ ✓ src/i18n/i18n.test.ts > string tables > the chrome is translated: navigation, banner, footer and access notice 1ms
+ ✓ src/i18n/i18n.test.ts > string tables > no string carries a numeric dose 4ms
+ ✓ src/i18n/i18n.test.ts > language helpers > only Arabic is right to left 0ms
+ ✓ src/i18n/i18n.test.ts > language helpers > recognises supported languages 1ms
+ ✓ src/i18n/i18n.test.ts > language helpers > chooses a language the workspace offers 0ms
+ ✓ src/i18n/i18n.test.ts > language helpers > translates with English fallback and fills placeholders 0ms
+ ✓ src/i18n/i18n.test.ts > language helpers > sets lang and dir on the document 2ms
+ ✓ src/lib/calculators.test.ts > calculators (illustrative) > body mass index: 70 kg, 1.75 m gives 22.9 2ms
+ ✓ src/lib/calculators.test.ts > calculators (illustrative) > mean arterial pressure: 120/80 gives 93.3 0ms
+ ✓ src/lib/calculators.test.ts > calculators (illustrative) > body surface area (Mosteller): 170 cm, 70 kg gives 1.82 0ms
+ ✓ src/lib/calculators.test.ts > calculators (illustrative) > accepts a decimal comma 0ms
+ ✓ src/lib/calculators.test.ts > calculators (illustrative) > refuses "" 0ms
+ ✓ src/lib/calculators.test.ts > calculators (illustrative) > refuses "abc" 0ms
+ ✓ src/lib/calculators.test.ts > calculators (illustrative) > refuses "0" 0ms
+ ✓ src/lib/calculators.test.ts > calculators (illustrative) > refuses "-70" 0ms
+ ✓ src/lib/calculators.test.ts > calculators (illustrative) > refuses "1e" 0ms
+ ✓ src/lib/calculators.test.ts > calculators (illustrative) > refuses "7O" 0ms
+ ✓ src/lib/calculators.test.ts > calculators (illustrative) > refuses missing inputs and unknown calculators 1ms
+ ✓ src/lib/roles.test.ts > role-based navigation > clinicians see the four everyday screens 2ms
+ ✓ src/lib/roles.test.ts > role-based navigation > the department lead also builds, merges, publishes and sees insights 0ms
+ ✓ src/lib/roles.test.ts > role-based navigation > approvers get the approvals queue 0ms
+ ✓ src/lib/roles.test.ts > role-based navigation > the superadmin gets setup, configuration, insights and audit 0ms
+ ✓ src/lib/roles.test.ts > role-based navigation > the patient sees home and their information only 0ms
+ ✓ src/lib/roles.test.ts > role-based navigation > the platform administrator sees only the console 0ms
+ ✓ src/lib/roles.test.ts > role-based navigation > only leads and superadmins preview as another role, never as platform administrator 1ms
+ ✓ src/lib/roles.test.ts > role-based navigation > guards screens and labels roles 0ms
+ ✓ src/lib/configValue.test.ts > configuration values > parses each value type 4ms
+ ✓ src/lib/configValue.test.ts > configuration values > refuses values of the wrong type 1ms
+ ✓ src/lib/configValue.test.ts > configuration values > round-trips through the input text 0ms
+ ✓ src/lib/configValue.test.ts > configuration values > shows stored JSON briefly 0ms
+ ✓ src/lib/speech.test.ts > speech helpers > finds voices for a language, with or without a region 2ms
+ ✓ src/lib/speech.test.ts > speech helpers > keeps the configured speed within what speech synthesis accepts 0ms
+ ✓ src/lib/versions.test.ts > pack versions > compares dotted versions numerically 3ms
+ ✓ src/state/session.test.ts > branding > sets the workspace colour as a CSS variable (no inline style attribute in HTML) 3ms
+ ✓ src/state/session.test.ts > branding > falls back to the default for anything that is not a hex colour 1ms
+
+ Test Files  12 passed (12)
+      Tests  76 passed (76)
+   Start at  16:16:59
+   Duration  1.09s (environment 59%, transform 14%, tests 12%, import 12%, worker 4%)
+
+    Isolate  12 workers spawned · ~168ms startup each (spawn + environment, per file)
+             at least ~503ms faster with isolate: false — reuses workers across files instead of one per file
+

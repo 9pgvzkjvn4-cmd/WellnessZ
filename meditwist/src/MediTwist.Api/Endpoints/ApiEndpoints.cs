@@ -17,6 +17,7 @@ public static class ApiEndpoints
         // Who am I, where am I
         api.MapGet("/me", (TenancyService s) => s.GetMeAsync());
         api.MapGet("/sites", (TenancyService s) => s.GetSitesAsync());
+        api.MapGet("/specialties", (TenancyService s) => s.GetSpecialtiesAsync());
         api.MapGet("/departments", (TenancyService s) => s.GetDepartmentsAsync());
         api.MapGet("/departments/{id:guid}/home", (Guid id, DepartmentService s) => s.HomeAsync(id));
         api.MapPost("/departments/{id:guid}/offline-pack", (Guid id, DepartmentService s) => s.OfflinePackAsync(id));
@@ -26,6 +27,8 @@ public static class ApiEndpoints
         api.MapGet("/cards/{id:guid}", (Guid id, string? lang, KnowledgeService s) => s.GetCardAsync(id, lang));
         api.MapGet("/pathways", (string? specialty, KnowledgeService s) => s.ListAsync(specialty));
         api.MapGet("/pathways/{id:guid}", (Guid id, string? asRole, string? lang, Guid? departmentId, KnowledgeService s) => s.ViewAsync(id, asRole, lang, departmentId));
+        api.MapPost("/pathways/{id:guid}/listen", async (Guid id, string? lang, Guid? departmentId, KnowledgeService s) =>
+        { await s.RecordListenAsync(id, lang, departmentId); return Results.NoContent(); });
         api.MapGet("/pathways/{id:guid}/definition", (Guid id, KnowledgeService s) => s.DefinitionAsync(id));
         api.MapGet("/pathways/{id:guid}/versions", (Guid id, KnowledgeService s) => s.VersionsAsync(id));
         api.MapGet("/pathways/{id:guid}/versions/{versionNo:int}", (Guid id, int versionNo, KnowledgeService s) => s.VersionDefinitionAsync(id, versionNo));

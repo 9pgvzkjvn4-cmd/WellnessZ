@@ -9,9 +9,13 @@ export function niceMax(max: number): number {
   return 10 * base;
 }
 
-/** Evenly spaced tick values from 0 to niceMax(max). */
-export function ticks(max: number, count = 4): number[] {
+/**
+ * Evenly spaced tick values from 0 to niceMax(max). Without an explicit count, four, five or two
+ * steps are tried so that whole-number axes (counts) get whole-number ticks.
+ */
+export function ticks(max: number, count?: number): number[] {
   const top = niceMax(max);
+  if (count === undefined) count = [4, 5, 2].find(c => Number.isInteger(top / c)) ?? 4;
   return Array.from({ length: count + 1 }, (_, i) => Number(((top / count) * i).toPrecision(6)));
 }
 

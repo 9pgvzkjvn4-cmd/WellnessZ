@@ -122,6 +122,9 @@ public sealed class GovernanceService(IDatabase db, ICurrentUser user, IAuditLog
             var earlier = await check.L<string>("SELECT ApproverUserId FROM gov.Approval WHERE ChangeRequestId = @id", new { id });
             try
             {
+                // The two-person rule comes first, so the author always learns why they cannot decide.
+                if (string.Equals(cr.AuthorUserId, user.UserId, StringComparison.Ordinal))
+                    ChangeRules.EnsureCanDecide(Enum.Parse<ChangeStatus>(cr.Status), cr.AuthorUserId, user.UserId, earlier);
                 if (!user.IsInRole(Roles.ClinicalApprover))
                     throw new ForbiddenException("change.notApprover", "Only a clinical approver can decide on a change.");
                 ChangeRules.EnsureCanDecide(Enum.Parse<ChangeStatus>(cr.Status), cr.AuthorUserId, user.UserId, earlier);

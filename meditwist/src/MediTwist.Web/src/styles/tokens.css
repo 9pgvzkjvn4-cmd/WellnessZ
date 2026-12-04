@@ -1,0 +1,45 @@
+/* Design tokens. The workspace colour arrives at run time as --brand (set with style.setProperty,
+   allowed by the content security policy); everything else derives from it. */
+:root {
+  --brand: #0b6b57;
+  --brand-strong: color-mix(in srgb, var(--brand) 82%, black);
+  --brand-soft: color-mix(in srgb, var(--brand) 10%, white);
+  --brand-line: color-mix(in srgb, var(--brand) 35%, white);
+
+  --ink: #17212b;
+  --ink-2: #3e4b57;
+  --muted: #56636f;
+  --line: #d5dce2;
+  --line-soft: #e7ecf0;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+
+  --good: #1d6b35;
+  --good-bg: #e5f4e9;
+  --warn: #7a4a00;
+  --warn-bg: #fff3d6;
+  --bad: #a1251b;
+  --bad-bg: #fde8e6;
+  --info: #1f4f86;
+  --info-bg: #e6effa;
+
+  --radius: 10px;
+  --radius-small: 6px;
+  --shadow: 0 1px 2px rgb(16 24 32 / 6%), 0 2px 8px rgb(16 24 32 / 5%);
+  --focus: 0 0 0 3px color-mix(in srgb, var(--brand) 45%, white);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'DejaVu Sans', sans-serif;
+  --font-ar: 'Noto Sans Arabic', 'DejaVu Sans', var(--font);
+  --font-hi: 'Noto Sans Devanagari', 'FreeSans', var(--font);
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+
+  --nav-width: 220px;
+  --bottom-nav: 64px;
+}

@@ -65,6 +65,15 @@ public sealed class TenancyService(IDatabase db, ICurrentUser user, IAuditLog au
         ORDER BY d.Name
         """);
 
+    public sealed record SpecialtyRow { public string SpecialtyCode { get; init; } = ""; public string Name { get; init; } = ""; }
+
+    /// <summary>The specialty catalogue (reference data, the same for every tenant).</summary>
+    public async Task<IReadOnlyList<SpecialtyRow>> GetSpecialtiesAsync()
+    {
+        await using var s = await db.ForTenantAsync(user.RequireTenant());
+        return await s.L<SpecialtyRow>("SELECT SpecialtyCode, Name FROM core.Specialty ORDER BY Name");
+    }
+
     public async Task<IReadOnlyList<SiteRow>> GetSitesAsync()
     {
         await using var s = await db.ForTenantAsync(user.RequireTenant());

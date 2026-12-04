@@ -1,0 +1,29 @@
+Nonqualified transactions are being rolled back. Estimated rollback completion: 0%.
+Nonqualified transactions are being rolled back. Estimated rollback completion: 100%.
+Database MediTwist ready
+Changed database context to 'master'.
+Changed database context to 'MediTwist'.
+Logins and users ready
+applied I0_001_schemas_and_roles.sql
+applied I0_002_core_tenancy.sql
+applied I1_010_tenant_isolation_policy.sql
+applied I2_020_configuration.sql
+applied I3_030_knowledge_sources_and_packs.sql
+applied I4_040_knowledge_content.sql
+applied I5_050_governance.sql
+applied I6_060_audit_and_usage.sql
+applied I7_070_reference_data.sql
+applied I7_071_configuration_keys.sql
+applied I8_080_branding_and_locale_keys.sql
+applied I8_081_formulary.sql
+applied I8_082_pathway_base_version.sql
+ran P01_fulltext.sql
+ran D01_dev_tenant.sql
+Database is up to date.
+ran P01_fulltext.sql
+applied SBX_000_schema.sql
+applied SBX_001_workspace.sql
+applied SBX_002_feedback.sql
+ran SBX_S01_pack_catalogue.sql
+Database is up to date.
+reset-db: MediTwist rebuilt

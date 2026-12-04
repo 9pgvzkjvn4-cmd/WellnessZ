@@ -5,7 +5,8 @@ import { useSession } from '../state/session';
 import { Icon } from './ui';
 
 /** Reads text aloud with the device's voice at the workspace's voice.speed. Hidden when no voice exists. */
-export function ListenButton({ text, lang, large }: { text: string; lang: string; large?: boolean }) {
+/** onPlay runs when playback starts, e.g. to record a PlayAudio usage event. */
+export function ListenButton({ text, lang, large, onPlay }: { text: string; lang: string; large?: boolean; onPlay?: () => void }) {
   const { t } = useI18n();
   const { context } = useSession();
   const [available, setAvailable] = useState<boolean | null>(null);
@@ -33,6 +34,7 @@ export function ListenButton({ text, lang, large }: { text: string; lang: string
       onClick={() => {
         if (playing) { stopSpeaking(); setPlaying(false); return; }
         setPlaying(true);
+        onPlay?.();
         speak(text, lang, context?.voiceSpeed ?? 1, () => setPlaying(false));
       }}
     >

@@ -1,0 +1,9 @@
+$ workspace-summary.sql (per-workspace counts; row-level security applies to sa too)
+Workspace TenantStatus Departments LocalPathways Published Pending UsageEvents AuditEvents Formulary Packs
+--------- ------------ ----------- ------------- --------- ------- ----------- ----------- --------- -----
+desertrose Live 5 1 1 1 436 30 8 5
+eastgate Live 2 1 1 0 434 21 8 2
+harbourview Live 5 1 1 1 501 30 8 5
+lakeshore Draft 0 0 0 0 0 6 0 0
+rehearsal Live 5 1 1 1 478 30 8 5
+saffron Live 5 1 1 1 444 30 8 5

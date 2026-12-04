@@ -1,0 +1,52 @@
+$ npm run e2e   # 2026-12-04T16:17:00Z, against https://localhost:5443, fresh database
+
+> meditwist-web@1.0.0 e2e
+> playwright test --trace off --project=e2e
+
+[setup] harbourview: entered as doctor
+[setup] desertrose: entered as doctor
+[setup] lakeshore: entered as superadmin
+[setup] rehearsal: entered as lead
+[enter budget] waiting 62 s before the next entry (rate limit 5 a minute)
+[setup] platform: entered as platform
+
+Running 17 tests using 1 worker
+
+[axe] access page: 0 findings, none serious or critical; 24 rules passed
+[axe] persona chooser: 0 findings, none serious or critical; 21 rules passed
+[axe] department home (doctor): 0 findings, none serious or critical; 26 rules passed
+  ✓   1 [e2e] › e2e/access.spec.ts:8:3 › Entering the sandbox (harbourview) › notice, refused code, entry, persona choice, switch and leave (2.9s)
+[axe] configuration explorer: 0 findings, none serious or critical; 30 rules passed
+  ✓   2 [e2e] › e2e/config.spec.ts:8:1 › configuration explorer shows seven layers, a lock and a refused preview (1.5s)
+[axe] pathway builder: 0 findings, none serious or critical; 30 rules passed
+[axe] approval refusal: 0 findings, none serious or critical; 29 rules passed
+  ✓   3 [e2e] › e2e/governance.spec.ts:10:1 › lead writes a stricter change, cannot approve it, approver1 approves (rehearsal) (3.3s)
+[axe] insights: 0 findings, none serious or critical; 27 rules passed
+[axe] audit: 0 findings, none serious or critical; 29 rules passed
+  ✓   4 [e2e] › e2e/insights.spec.ts:7:1 › insights charts are labelled as sample data; the audit trail exports CSV (2.1s)
+[axe] tools: 0 findings, none serious or critical; 27 rules passed
+  ✓   5 [e2e] › e2e/offline-tools.spec.ts:13:1 › calculators give the expected illustrative results (1.2s)
+[axe] offline page: 0 findings, none serious or critical; 30 rules passed
+  ✓   6 [e2e] › e2e/offline-tools.spec.ts:36:1 › the offline pack is verified, stored and readable when the network drops (1.4s)
+[axe] pathway as doctor: 0 findings, none serious or critical; 30 rules passed
+[axe] patient view: 0 findings, none serious or critical; 24 rules passed
+  ✓   7 [e2e] › e2e/pathway-roles.spec.ts:16:3 › One pathway, every role (harbourview) › doctor, nurse and patient see different sections (1.7s)
+  ✓   8 [e2e] › e2e/pathway-roles.spec.ts:55:3 › One pathway, every role (harbourview) › the lead previews the pathway as another role (502ms)
+  ✓   9 [e2e] › e2e/pathway-roles.spec.ts:66:3 › One pathway, every role (harbourview) › Listen reads the plain-language text at the configured voice speed (385ms)
+[axe] workspace console: 0 findings, none serious or critical; 29 rules passed
+  ✓  10 [e2e] › e2e/platform.spec.ts:8:1 › the vendor console lists the workspaces and the tour feedback (1.2s)
+[axe] home in Arabic: 0 findings, none serious or critical; 27 rules passed
+[axe] search in Arabic: 0 findings, none serious or critical; 27 rules passed
+  ✓  11 [e2e] › e2e/rtl.spec.ts:7:1 › desertrose opens in Arabic, right to left, and switches to English and back (1.9s)
+[axe] search results: 0 findings, none serious or critical; 27 rules passed
+[axe] card detail: 0 findings, none serious or critical; 26 rules passed
+  ✓  12 [e2e] › e2e/search.spec.ts:13:3 › Search as the doctor (harbourview) › finds illustrative cards with grade, strength and source, and opens one (1.4s)
+  ✓  13 [e2e] › e2e/search.spec.ts:37:3 › Search as the doctor (harbourview) › a phrase with no answer shows the content-gap message (355ms)
+  ✓  14 [e2e] › e2e/search.spec.ts:42:3 › Search as the doctor (harbourview) › the screens run under the strict content security policy without violations (795ms)
+[axe] setup wizard: 0 findings, none serious or critical; 25 rules passed
+[axe] setup overlays with diff: 0 findings, none serious or critical; 27 rules passed
+  ✓  15 [e2e] › e2e/setup.spec.ts:8:1 › the setup wizard renders in lakeshore with the formulary diff preview (1.9s)
+  ✓  16 [e2e] › e2e/tour.spec.ts:9:1 › the superadmin tour runs end to end with feedback (2.0s)
+  ✓  17 [e2e] › e2e/updates.spec.ts:8:1 › a guideline update is proposed as a merge with conflicts for approvers (rehearsal) (970ms)
+
+  17 passed (1.5m)

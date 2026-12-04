@@ -20,7 +20,11 @@ builder.Services.AddSingleton<SandboxTicket>();
 builder.Services.AddMemoryCache();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ErrorHandler>();
-builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.PropertyNameCaseInsensitive = true);
+builder.Services.ConfigureHttpJsonOptions(o =>
+{
+    o.SerializerOptions.PropertyNameCaseInsensitive = true;
+    o.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+});
 
 var keysFolder = builder.Configuration["DataProtection:KeysFolder"];
 var dp = builder.Services.AddDataProtection().SetApplicationName("MediTwist");

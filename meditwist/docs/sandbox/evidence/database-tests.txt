@@ -1,0 +1,9 @@
+$ database/tests/run-tests.sh   # run as the mt_app login, SQL Server 2022 Express, 2026-12-04T16:16:35Z
+An invalid startup option '-version' was supplied, either from the registry or the command prompt. Correct or remove the option.
+T01 tenant isolation: PASS
+T02 application role permissions: PASS
+T03 no self-approval: PASS
+T04 audit ledger: PASS
+T05 universal content: PASS
+T06 workspace isolation (3 tenants): PASS
+Database tests: all passed

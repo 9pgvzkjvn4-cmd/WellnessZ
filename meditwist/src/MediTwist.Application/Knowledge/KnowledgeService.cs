@@ -194,6 +194,14 @@ public sealed class KnowledgeService(IDatabase db, ICurrentUser user, IUsageReco
     /// allowed only for department leads and superadmins; a patient never receives Dose,
     /// Administration or Interactions.
     /// </summary>
+    /// <summary>Records that the plain-language text of a pathway was played aloud (usage event PlayAudio).</summary>
+    public async Task RecordListenAsync(Guid pathwayId, string? language, Guid? departmentId)
+    {
+        await using var s = await db.ForTenantAsync(user.RequireTenant());
+        var e = await EffectiveAsync(s, pathwayId) ?? throw new NotFoundException("pathway.notFound", "Pathway not found.");
+        await usage.RecordAsync(s, new UsageRecord("PlayAudio", departmentId, e.Pathway.PathwayId, LanguageCode: language is "hi" or "ar" ? language : "en"));
+    }
+
     public async Task<PathwayView> ViewAsync(Guid pathwayId, string? asRole, string? language, Guid? departmentId)
     {
         var tenantId = user.RequireTenant();

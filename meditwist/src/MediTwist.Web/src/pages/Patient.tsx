@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
-import { qs } from '../api/client';
+import { api, qs } from '../api/client';
 import type { PathwayListItem, PathwayView } from '../api/types';
 import { ListenButton } from '../components/Listen';
 import { Async, Chip, Empty, IllustrativeChip, PageHeader } from '../components/ui';
@@ -87,7 +87,7 @@ export function PatientPathway() {
           return (
             <article className="patient-article" lang={view.languageCode}>
               <PageHeader title={view.title} lead={<><IllustrativeChip /> {machine && <Chip tone="info">{t('common.machineDraft')}</Chip>}</>} />
-              <ListenButton text={spoken} lang={LANGUAGES[lang].speechLang} large />
+              <ListenButton text={spoken} lang={LANGUAGES[lang].speechLang} large onPlay={() => { void api.post(`/api/pathways/${id}/listen${qs({ lang })}`).catch(() => undefined); }} />
               {text.map(f => <p key={f.path} className="patient-text">{f.value}</p>)}
               {questions.length > 0 && (
                 <section className="card section" aria-labelledby="questions">

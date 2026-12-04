@@ -43,7 +43,7 @@ function HomeTiles({ home, reload }: { home: DepartmentHome; reload: () => void 
     tools: (
       <section key="tools" className="tile card" aria-labelledby="tile-tools">
         <h2 id="tile-tools">{t('nav.tools')}</h2>
-        {home.calculators.length === 0 ? <p className="muted">No calculators for this department.</p> : (
+        {home.calculators.length === 0 ? <p className="muted">{t('home.noCalculators')}</p> : (
           <ul className="link-list">
             {home.calculators.map(c => <li key={c.code}><Link to={`/tools#${c.code}`}>{c.name}</Link></li>)}
           </ul>
@@ -52,9 +52,9 @@ function HomeTiles({ home, reload }: { home: DepartmentHome; reload: () => void 
     ),
     contacts: (
       <section key="contacts" className="tile card" aria-labelledby="tile-contacts">
-        <h2 id="tile-contacts">On-call contact</h2>
-        <p className="big-number">{home.onCallPhone}</p>
-        <p className="muted small">From escalation.onCallPhone (fictional number).</p>
+        <h2 id="tile-contacts">{t('home.onCall')}</h2>
+        <p className="big-number"><a href={`tel:${home.onCallPhone}`} dir="ltr">{home.onCallPhone}</a></p>
+        <p className="muted small">{t('home.onCallNote')}</p>
       </section>
     )
   };
@@ -62,14 +62,14 @@ function HomeTiles({ home, reload }: { home: DepartmentHome; reload: () => void 
     <>
       <PageHeader
         title={home.department.name}
-        lead={<>{home.department.specialtyName} · department home <IllustrativeChip /></>}
+        lead={<>{home.department.name === home.department.specialtyName ? t('home.departmentHome') : `${home.department.specialtyName} · ${t('home.departmentHome')}`} · {t('home.layoutNote')} <IllustrativeChip /></>}
       />
       <div className="tiles" data-tour="home-tiles">
         {home.layout.filter(k => tiles[k]).map(k => tiles[k])}
       </div>
       {home.recent.length > 0 && (
         <section className="card section" aria-labelledby="recent">
-          <h2 id="recent">Recently opened</h2>
+          <h2 id="recent">{t('home.recent')}</h2>
           <PathwayLinks pathways={home.recent} />
         </section>
       )}
@@ -101,23 +101,23 @@ function PathwaysTile({ pathways }: { pathways: PathwayListItem[] }) {
   return (
     <section className="tile card tile-wide" aria-labelledby="tile-pathways">
       <h2 id="tile-pathways">{t('pathways.title')}</h2>
-      {pathways.length === 0 ? <p className="muted">No pathways for this department yet.</p> : <PathwayLinks pathways={pathways} />}
+      {pathways.length === 0 ? <p className="muted">{t('home.noPathways')}</p> : <PathwayLinks pathways={pathways} />}
     </section>
   );
 }
 
-export function PathwayLinks({ pathways }: { pathways: PathwayListItem[] }) {
+export function PathwayLinks({ pathways, to }: { pathways: PathwayListItem[]; to?: (p: PathwayListItem) => string }) {
   const { t } = useI18n();
   return (
     <ul className="pathway-list">
       {pathways.map(p => (
         <li key={p.pathwayId}>
-          <Link to={`/pathways/${p.pathwayId}`} className="pathway-link">
+          <Link to={to ? to(p) : `/pathways/${p.pathwayId}`} className="pathway-link">
             <span className="pathway-title">{p.title}</span>
             <span className="pathway-meta">
               <code>{p.code}</code> · {t('common.version')} {p.versionNo}
               {p.isLocalVariation && <Chip tone="brand">{t('common.localVariation')}</Chip>}
-              {p.hasGuidelineUpdate && <Chip tone="warn">Guideline update</Chip>}
+              {p.hasGuidelineUpdate && <Chip tone="warn">{t('home.guidelineUpdate')}</Chip>}
             </span>
           </Link>
         </li>
@@ -127,15 +127,16 @@ export function PathwayLinks({ pathways }: { pathways: PathwayListItem[] }) {
 }
 
 function UpdatesTile({ home, roles }: { home: DepartmentHome; roles: string[] }) {
+  const { t } = useI18n();
   const items: React.ReactNode[] = [];
   if (isAuthor(roles) && home.guidelineUpdates > 0)
-    items.push(<li key="u"><Link to="/updates">{home.guidelineUpdates} guideline update{home.guidelineUpdates === 1 ? '' : 's'} to review</Link></li>);
+    items.push(<li key="u"><Link to="/updates">{t('home.guidelineUpdates', { n: home.guidelineUpdates })}</Link></li>);
   if (isApprover(roles) && home.approvalsWaiting > 0)
-    items.push(<li key="a"><Link to="/approvals">{home.approvalsWaiting} change{home.approvalsWaiting === 1 ? '' : 's'} waiting for your decision</Link></li>);
+    items.push(<li key="a"><Link to="/approvals">{t('home.approvalsWaiting', { n: home.approvalsWaiting })}</Link></li>);
   return (
     <section className="tile card" aria-labelledby="tile-updates">
-      <h2 id="tile-updates">Updates</h2>
-      {items.length ? <ul className="link-list">{items}</ul> : <p className="muted">Nothing waiting for you.</p>}
+      <h2 id="tile-updates">{t('home.updates')}</h2>
+      {items.length ? <ul className="link-list">{items}</ul> : <p className="muted">{t('home.nothing')}</p>}
     </section>
   );
 }
@@ -156,7 +157,7 @@ function OfflinePackCard({ home, onExported }: { home: DepartmentHome; onExporte
     const pack = await api.post<OfflinePackResponse>(`/api/departments/${deptId}/offline-pack`);
     if (!(await verifyPack(pack.contentJson, pack.contentHash))) {
       setError(null);
-      setResult('The pack did not match its SHA-256 and was not stored.');
+      setResult(t('offline.mismatch'));
       return;
     }
     const record: StoredPack = {
@@ -165,7 +166,7 @@ function OfflinePackCard({ home, onExported }: { home: DepartmentHome; onExporte
     };
     await savePack(record);
     setStored(record);
-    setResult(`Verified and stored: SHA-256 ${pack.contentHash.slice(0, 16)}…`);
+    setResult(t('offline.verified', { hash: pack.contentHash.slice(0, 16) }));
     onExported();
   });
 
@@ -173,7 +174,7 @@ function OfflinePackCard({ home, onExported }: { home: DepartmentHome; onExporte
     <section className="card section" aria-labelledby="offline-h" data-tour="home-offline">
       <h2 id="offline-h">{t('offline.pack')}</h2>
       <p className="muted">
-        Pathways in this pack: {home.offlinePathwayCodes.join(', ') || 'none'} (setting offline.packs). The pack contains the sections your role may see and the calculators.
+        {t('offline.packLead', { codes: home.offlinePathwayCodes.join(', ') || '—' })}
       </p>
       {home.lastExport && (
         <p className="small">
@@ -182,9 +183,9 @@ function OfflinePackCard({ home, onExported }: { home: DepartmentHome; onExporte
       )}
       {stored ? (
         <p className="small">
-          <Chip tone="good">{t('offline.stored')}</Chip> {formatDate(stored.createdUtc, lang)} · <Link to="/offline">Open offline view</Link>
+          <Chip tone="good">{t('offline.stored')}</Chip> {formatDate(stored.createdUtc, lang)} · <Link to="/offline">{t('offline.open')}</Link>
         </p>
-      ) : <p className="small muted">Not stored on this device yet.</p>}
+      ) : <p className="small muted">{t('offline.notStored')}</p>}
       {stored && isStale(stored.createdUtc) && <Notice tone="warn">{t('offline.stale')}</Notice>}
       <button type="button" className="btn btn-primary" onClick={() => void download()} disabled={busy}>{t('offline.download')}</button>
       {result && <p role="status" className="small" data-testid="offline-result">{result}</p>}
