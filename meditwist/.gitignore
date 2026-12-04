@@ -16,3 +16,6 @@ sandbox/workspaces.local.json
 *.pfx
 *.key
 *private*.pem
+
+# Delivery archive (built from Git, sent separately)
+MediTwist-Sandbox-Deliverables.zip
