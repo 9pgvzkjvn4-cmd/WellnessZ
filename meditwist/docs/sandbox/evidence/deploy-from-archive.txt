@@ -1,0 +1,76 @@
+# Deploy from the delivery archive only, 2026-12-04T16:53:57Z
+# git archive of commit 86dea95 extracted into an empty folder; previous stack destroyed (volumes deleted).
+
+$ docker build --no-cache --secret id=extra_ca,... --build-arg HTTPS_PROXY=... -t meditwist-sandbox:latest .
+
+real	0m28.508s
+user	0m0.199s
+sys	0m0.186s
+build exit=0
+#33 naming to docker.io/library/meditwist-sandbox:latest done
+#33 unpacking to docker.io/library/meditwist-sandbox:latest
+#33 unpacking to docker.io/library/meditwist-sandbox:latest 0.3s done
+#33 DONE 1.0s
+
+$ SANDBOX_NO_BUILD=1 ./sandbox.sh init-env
+Created sandbox/.env (mode 600). Building the image to generate the vendor admin code...
+New vendor admin code written to sandbox/.codes/platform.txt; its hash is in sandbox/.env.
+Restart the app to use it: ./sandbox.sh up
+
+$ SANDBOX_NO_BUILD=1 ./sandbox.sh up
+Waiting for the app...
+Ready: https://localhost:443/  (access codes: ./sandbox.sh codes)
+
+real	0m23.494s
+user	0m0.344s
+sys	0m0.173s
+
+$ ./sandbox.sh logs migrate (provisioning)
+migrate-1  | init: migrating database
+migrate-1  | init: provisioning workspaces from workspaces.json
+migrate-1  | created  harbourview  general-hospital    2.6s
+migrate-1  | created  saffron      general-hospital    1.1s
+migrate-1  | created  desertrose   general-hospital    0.9s
+migrate-1  | created  eastgate     specialty-clinic    0.7s
+migrate-1  | created  lakeshore    fresh-setup         0.1s
+migrate-1  | created  rehearsal    general-hospital    0.8s
+migrate-1  | init: done
+
+$ ./sandbox.sh test
+PASS  GET /health/ready
+PASS  CSP header
+PASS  X-Robots-Tag
+PASS  robots.txt disallows all
+PASS  index.html revalidated
+PASS  HSTS not pinned on localhost
+PASS  API needs session
+PASS  enter with code
+PASS  persona doctor
+PASS  session cookie flags (secure, httponly, samesite=strict, path=/)
+PASS  search sepsis
+PASS  pathway list
+PASS  POST without token refused
+PASS  leave
+PASS  rate limit (wrong codes)
+15 passed, 0 failed
+
+$ ./sandbox.sh verify-queries harbourview
+PASS  must be empty [ICU] "bunion surgery" -> 0 result(s)
+PASS  must be empty [ICU] "rabies vaccine" -> 0 result(s)
+56 passed, 0 failed
+
+$ ./sandbox.sh status
+NAME                        IMAGE                                        COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+meditwist-sandbox-app-1     meditwist-sandbox:latest                     "dotnet /app/MediTwi…"   app       About a minute ago   Up About a minute             8080/tcp
+meditwist-sandbox-db-1      mcr.microsoft.com/mssql/server:2022-latest   "/opt/mssql/bin/laun…"   db        About a minute ago   Up About a minute (healthy)   1433/tcp
+meditwist-sandbox-proxy-1   caddy:2-alpine                               "caddy run --config …"   proxy     About a minute ago   Up About a minute             0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp, 443/udp, 2019/tcp
+code         status    template          expires     last reset        last entered      feedback
+desertrose   Active    general-hospital  2027-01-31                    2026-12-04 16:56  0
+eastgate     Active    specialty-clinic  2027-01-31                                      0
+harbourview  Active    general-hospital  2027-01-31                                      0
+lakeshore    Active    fresh-setup       2027-01-31                                      0
+rehearsal    Active    general-hospital  2027-03-31                                      0
+saffron      Active    general-hospital  2027-01-31                                      0
+
+$ dotnet test tests/MediTwist.UnitTests   (in the extracted folder)
+Passed!  - Failed:     0, Passed:    70, Skipped:     0, Total:    70, Duration: 219 ms - MediTwist.UnitTests.dll (net10.0)

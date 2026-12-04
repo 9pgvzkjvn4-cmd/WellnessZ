@@ -12,6 +12,7 @@
 | Demo search phrases | ./sandbox.sh verify-queries | 56 passed, 0 failed (en, hi, ar) | verify-queries.txt |
 | Provisioning | sandbox CLI provision | 6 workspaces, 0.2 to 3.7 s each | provision.txt |
 | Compose stack from nothing | ./sandbox.sh init-env, up | ready in 26 s; app non-root, read-only, no capabilities | compose-up.txt |
+| Deploy from the archive only | git archive into an empty folder; docker build --no-cache; init-env; up | ready in 23 s; smoke 15/15; demo phrases 56/56; unit tests 70/70 | deploy-from-archive.txt |
 | Smoke test through Caddy | ./sandbox.sh test | 15 passed, 0 failed | smoke-test.txt |
 | ZAP baseline (S10.1) | zap-baseline.py with tests/security/zap-rules.tsv | 0 High, 0 Medium, 0 FAIL; Low and Informational reviewed | zap-baseline.txt |
 | Load (S10.3) | k6, 25 users, 10 minutes | p95 34 ms, 0.00 % errors, 20 705 requests | load-test.txt |

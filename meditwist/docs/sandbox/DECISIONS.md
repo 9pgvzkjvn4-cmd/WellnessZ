@@ -75,4 +75,7 @@ There is no starter to compare with, so this lists each control and where it is 
 
 - Self-approval: the refusal now says "You cannot approve a change you wrote" even when the author also holds the approver role (the check runs before the role check). Domain rule and database trigger unchanged.
 - Smoke test: the HSTS and cookie checks were wrong (see evidence/smoke-test.txt); the app was right.
+- The pack publisher public key was not in Git (the repository root ignores `*.pem`); found by deploying from the archive, now shipped.
+- Caddy: `default_sni` so clients that send no server name (Java tools such as ZAP, for `localhost`) get the certificate.
+- Static files: hashed assets cached for a year, everything else `no-cache`; `robots.txt` disallows all (ZAP follow-up).
 - Dockerfile: the web stage now copies the sample formulary the setup wizard bundles; the service-worker step honours `--outDir`.
