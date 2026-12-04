@@ -1,5 +1,10 @@
 # TLS in front of the app. SANDBOX_TLS=internal uses Caddy's local CA (for localhost / a private
 # hostname); set it to an e-mail address to get a public certificate for SANDBOX_DOMAIN.
+{
+	# Clients that send no server name (Java tools such as ZAP do not for "localhost") get this site's certificate.
+	default_sni {$SANDBOX_DOMAIN}
+}
+
 {$SANDBOX_DOMAIN} {
 	tls {$SANDBOX_TLS}
 	encode zstd gzip

@@ -16,15 +16,15 @@ Status legend: **Done** = built and checked here with real output in `docs/sandb
 | S7 | Pathway builder, governance, versions, restore, guideline-update merge | Done | unit + integration tests |
 | S8 | Departments, role views, calculators, offline pack | Done (local) | unit tests (calculators, role views), e2e |
 | S9 | Insights, audit with CSV, sample usage, guided demo page, feedback | Done (local) | integration tests, screenshots |
-| S10 | Hardening, deployment and runbook | Partly: see below | `evidence/S10.md` |
+| S10 | Hardening, deployment and runbook | Done (local): ZAP no High/Medium, scans clean, k6 p95 34 ms / 0 % errors, secret scan clean; real-host checks open (below) | `evidence/S10.md` |
 
 ## Acceptance checks still open (need the real host or a person)
 
 | Check | What remains |
 |-------|--------------|
 | D7 / S4 | A named clinician reviews the packs and signs `content/packs/sandbox/REVIEW-LOG.md`. Until then every item stays "not clinically reviewed". |
-| S10.1 | OWASP ZAP baseline against the real address (see `evidence/S10.md` for what ran here). |
-| S10.3 | k6 at 25 virtual users for 10 minutes against the real host. |
+| S10.1 | Re-run the ZAP baseline against the real address (ran here against localhost: no High/Medium; HSTS must then be present). |
+| S10.3 | Re-run k6 (25 users, 10 minutes) against the real host over the real network (ran here on the build host: p95 34 ms, 0 % errors). |
 | S10.6 | Fresh server, follow `sandbox/deploy.md` only, valid public certificate. |
 | S10.7 | A teammate follows the runbook to onboard a client and reset a workspace. |
 | S10.8 | R1 to R8 checked from outside the server, on a phone and a laptop. |

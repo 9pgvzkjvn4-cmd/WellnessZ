@@ -1,3 +1,4 @@
+# dotnet list package --vulnerable --include-transitive, 2026-12-04T16:49:29Z
   Determining projects to restore...
   All projects are up-to-date for restore.
 

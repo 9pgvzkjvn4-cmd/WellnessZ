@@ -23,7 +23,7 @@ async function shot(page: Page, name: string, fullPage = false): Promise<void> {
   await expect(page.locator('.state-loading')).toHaveCount(0);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
-  await page.screenshot({ path: `${OUT}/${name}.png`, fullPage, mask: [page.locator('#code')], animations: 'disabled' });
+  await page.screenshot({ path: `${OUT}/${name}.png`, fullPage, mask: [page.locator('#code')], maskColor: '#E5E7EB', animations: 'disabled' });
 }
 
 function inWorkspace(ws: Workspace, viewport = DESKTOP) {

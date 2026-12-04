@@ -1,0 +1,41 @@
+# Image scan (S10.2), 2026-12-04T16:47:25Z
+# aquasec/trivy:latest image --scanners vuln --severity HIGH,CRITICAL meditwist-sandbox:latest
+# (the vulnerability database download needed the build host's proxy CA mounted; nothing else changed)
+
+2026-12-04T16:46:50Z	INFO	[vulndb] Need to update DB
+2026-12-04T16:46:50Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-04T16:46:50Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-04T16:46:58Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-04T16:46:58Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-04T16:47:02Z	INFO	Detected OS	family="ubuntu" version="24.04"
+2026-12-04T16:47:02Z	INFO	[ubuntu] Detecting vulnerabilities...	os_version="24.04" pkg_num=97
+2026-12-04T16:47:02Z	INFO	Number of language-specific files	num=5
+2026-12-04T16:47:02Z	INFO	[dotnet-core] Detecting vulnerabilities...
+Report Summary
+┌──────────────────────────────────────────────────────────────────────────────────┬─────────────┬─────────────────┐
+│                                      Target                                      │    Type     │ Vulnerabilities │
+├──────────────────────────────────────────────────────────────────────────────────┼─────────────┼─────────────────┤
+│ meditwist-sandbox:latest (ubuntu 24.04)                                          │   ubuntu    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼─────────────┼─────────────────┤
+│ app/MediTwist.Api.deps.json                                                      │ dotnet-core │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼─────────────┼─────────────────┤
+│ app/cli/MediTwist.SandboxCli.deps.json                                           │ dotnet-core │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼─────────────┼─────────────────┤
+│ app/migrator/MediTwist.DbMigrator.deps.json                                      │ dotnet-core │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼─────────────┼─────────────────┤
+│ usr/share/dotnet/shared/Microsoft.AspNetCore.App/10.0.15/Microsoft.AspNetCore.A- │ dotnet-core │        0        │
+│ pp.deps.json                                                                     │             │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼─────────────┼─────────────────┤
+│ usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/Microsoft.NETCore.App.dep- │ dotnet-core │        0        │
+│ s.json                                                                           │             │                 │
+└──────────────────────────────────────────────────────────────────────────────────┴─────────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+## Secrets in the image
+# trivy image --scanners secret: no secret reported in any layer.
+# find / -xdev for *private*.pem, .env, *.pfx, .codes/ (as root inside the image): none.
+# /app/content/packs holds the signed packs and publisher-public.pem only (public key).
+
+Result: 0 High, 0 Critical; no secrets.

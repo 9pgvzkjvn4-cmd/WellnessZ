@@ -79,7 +79,7 @@ app.UseExceptionHandler();
 if (!app.Environment.IsDevelopment()) app.UseHsts();
 app.UseMediTwistSecurityHeaders(sandbox);
 app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions { OnPrepareResponse = StaticCache.Apply });
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
@@ -105,7 +105,7 @@ if (devAuth) app.MapDevAuth();
 app.MapMediTwistApi();
 app.MapFallback("/api/{**rest}", (HttpContext http) =>
     Results.Json(new ApiError("No such API route.", "route.notFound", 404, http.TraceIdentifier), statusCode: 404));
-app.MapFallbackToFile("index.html");
+app.MapFallbackToFile("index.html", new StaticFileOptions { OnPrepareResponse = StaticCache.Apply });
 
 app.Run();
 

@@ -21,10 +21,14 @@
 #   - Cookie: the check counted __Host-meditwist-af too. It now reads the Set-Cookie header of __Host-meditwist.
 ## An immediate re-run got 429 on entry: the 5-per-minute limit still counted the first run (control working).
 
-## Final run (65 s after the previous run)
+## Run after the fix (65 s after the previous run): 13 passed, 0 failed (two robots/cache checks added later)
+
+## Final run, 2026-12-04T16:45:42Z after the ZAP follow-up (robots.txt and cache headers), image rebuilt, ./sandbox.sh up
 PASS  GET /health/ready
 PASS  CSP header
 PASS  X-Robots-Tag
+PASS  robots.txt disallows all
+PASS  index.html revalidated
 PASS  HSTS not pinned on localhost
 PASS  API needs session
 PASS  enter with code
@@ -35,4 +39,4 @@ PASS  pathway list
 PASS  POST without token refused
 PASS  leave
 PASS  rate limit (wrong codes)
-13 passed, 0 failed
+15 passed, 0 failed

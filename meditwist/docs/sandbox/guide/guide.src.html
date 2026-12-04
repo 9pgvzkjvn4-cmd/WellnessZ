@@ -211,7 +211,7 @@ cd src/MediTwist.Web &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm run bu
 <table>
 <tr><th>Check</th><th>How</th><th>Expected</th></tr>
 <tr><td>Containers</td><td><code>./sandbox.sh status</code></td><td>db, app, proxy "running"; dbsetup and migrate "exited (0)"; every workspace Active.</td></tr>
-<tr><td>Smoke test</td><td><code>./sandbox.sh test</code></td><td>"13 passed, 0 failed": health, CSP, noindex, HSTS (sent for the real domain; deliberately not for <code>localhost</code>), sign-in, persona, cookie flags, search, antiforgery refusal, rate limit. Wait a minute before running it again: its last check uses up the entry limit.</td></tr>
+<tr><td>Smoke test</td><td><code>./sandbox.sh test</code></td><td>"15 passed, 0 failed": health, CSP, noindex, robots.txt, cache headers, HSTS (sent for the real domain; deliberately not for <code>localhost</code>), sign-in, persona, cookie flags, search, antiforgery refusal, rate limit. Wait a minute before running it again: its last check uses up the entry limit.</td></tr>
 <tr><td>Demo content</td><td><code>./sandbox.sh verify-queries harbourview</code></td><td>"56 passed, 0 failed" (must-return and must-return-nothing phrases, including Hindi and Arabic).</td></tr>
 <tr><td>Certificate</td><td>Open the address in a browser</td><td>Padlock, no warning (profile A).</td></tr>
 <tr><td>Isolation</td><td>Enter two workspaces in two browsers</td><td>Different names and colours; nothing of one appears in the other.</td></tr>
@@ -303,11 +303,11 @@ cd src/MediTwist.Web &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npm run bu
 <h2>5.1 Entering a workspace</h2>
 <ol>
 <li>Open the sandbox address. The access page explains that this is a demonstration with illustrative content.</li>
-<li>Tick "I understand: illustrative content, no patient information" (entry is refused without it).</li>
+<li>Tick "I have read this notice and will not enter patient information" (entry is refused without it).</li>
 <li>Type the access code (upper or lower case both work; O and 0, and I, L and 1, are treated alike).</li>
 <li>Choose a persona. The client's name and colours appear at once.</li>
 </ol>
-{{FIG:access|Access page: notice, tick box and access code.}}
+{{FIG:access|Access page: notice, tick box and access code (the code field is greyed out in this picture).}}
 {{FIG:persona|Persona chooser after a correct code.}}
 
 <h2>5.2 Personas and the persona switcher</h2>

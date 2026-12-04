@@ -1,0 +1,46 @@
+# k6 load check (S10.3), 25 virtual users for 10 minutes, 2026-12-04T16:40:48Z
+# Against the compose stack on this build host (https://localhost through Caddy); k6 on the same host.
+# docker run --rm --network host -v tests/load:/load:ro -v sandbox/.codes:/codes:ro -e BASE=https://localhost \
+#   -e WORKSPACES=harbourview,saffron,desertrose,eastgate,rehearsal grafana/k6 run --insecure-skip-tls-verify /load/meditwist-load.js
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: /load/meditwist-load.js
+        output: -
+     scenarios: (100.00%) 1 scenario, 25 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 25 looping VUs for 10m0s (gracefulStop: 30s)
+  █ THRESHOLDS 
+    http_req_duration
+    ✓ 'p(95)<800' p(95)=34.25ms
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+  █ TOTAL RESULTS 
+    checks_total.......: 20685   34.161638/s
+    checks_succeeded...: 100.00% 20685 out of 20685
+    checks_failed......: 0.00%   0 out of 20685
+    ✓ context 200
+    ✓ me 200
+    ✓ search 200
+    ✓ pathways 200
+    ✓ pathway 200
+    ✓ calculators 200
+    ✓ home 200
+    HTTP
+    http_req_duration..............: avg=12.55ms med=9.31ms p(90)=26.28ms p(95)=34.25ms p(99)=53.2ms max=235.38ms
+      { expected_response:true }...: avg=12.55ms med=9.31ms p(90)=26.28ms p(95)=34.25ms p(99)=53.2ms max=235.38ms
+    http_req_failed................: 0.00%  0 out of 20705
+    http_reqs......................: 20705  34.194669/s
+    EXECUTION
+    iteration_duration.............: avg=5.09s   med=5.08s  p(90)=5.11s   p(95)=5.12s   p(99)=5.17s  max=5.4s    
+    iterations.....................: 2955   4.880234/s
+    vus............................: 5      min=5          max=25
+    vus_max........................: 25     min=25         max=25
+    NETWORK
+    data_received..................: 38 MB  63 kB/s
+    data_sent......................: 1.1 MB 1.8 kB/s
+default ✓ [ 100% ] 25 VUs  10m0s
+exit=0

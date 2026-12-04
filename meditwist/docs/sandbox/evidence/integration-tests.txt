@@ -1,5 +1,17 @@
-# Integration tests, 2026-12-04T16:21:17Z, real API (Sandbox environment, in memory) against SQL Server 2022 Express
-  Passed MediTwist.IntegrationTests.StartupGuardTests.Sandbox_mode_is_allowed_in_sandbox_and_development(env: "Sandbox") [11 ms]
+# Integration tests, 2026-12-04T16:43:45Z, real API (Sandbox environment, in memory) against SQL Server 2022 Express
+  Passed MediTwist.IntegrationTests.EntryProtectionTests.The_sandbox_notice_must_be_accepted [1 s]
+  Passed MediTwist.IntegrationTests.EntryProtectionTests.Wrong_codes_get_401_and_the_sixth_attempt_in_a_minute_gets_429 [1 s]
+  Passed MediTwist.IntegrationTests.SandboxFlowTests.Hsts_is_sent_for_the_sandbox_host_name_but_not_for_localhost [11 ms]
+  Passed MediTwist.IntegrationTests.SandboxFlowTests.Search_returns_illustrative_cards_and_records_usage [245 ms]
+  Passed MediTwist.IntegrationTests.SandboxFlowTests.Configuration_lock_is_explained_and_user_override_ignored [217 ms]
+  Passed MediTwist.IntegrationTests.SandboxFlowTests.Workspaces_are_isolated [280 ms]
+  Passed MediTwist.IntegrationTests.SandboxFlowTests.Api_needs_a_session_and_persona_needs_a_ticket [11 ms]
+  Passed MediTwist.IntegrationTests.SandboxFlowTests.Platform_console_needs_the_platform_role [108 ms]
+  Passed MediTwist.IntegrationTests.SandboxFlowTests.Governance_flow_with_two_person_rule_and_role_views [695 ms]
+  Passed MediTwist.IntegrationTests.SandboxFlowTests.Security_headers_and_noindex_are_sent [8 ms]
+  Passed MediTwist.IntegrationTests.SandboxFlowTests.State_changes_without_antiforgery_token_are_refused [122 ms]
+  Passed MediTwist.IntegrationTests.ResetTests.Reset_creates_a_new_tenant_ends_old_sessions_and_takes_under_two_minutes [22 s]
+  Passed MediTwist.IntegrationTests.StartupGuardTests.Sandbox_mode_is_allowed_in_sandbox_and_development(env: "Sandbox") [4 ms]
   Passed MediTwist.IntegrationTests.StartupGuardTests.Sandbox_mode_is_allowed_in_sandbox_and_development(env: "Development") [< 1 ms]
   Passed MediTwist.IntegrationTests.StartupGuardTests.Sandbox_environment_without_admin_hash_refuses_to_start [1 ms]
   Passed MediTwist.IntegrationTests.StartupGuardTests.Missing_signing_keys_refuse_to_start [< 1 ms]
@@ -7,19 +19,8 @@
   Passed MediTwist.IntegrationTests.StartupGuardTests.Development_sign_in_outside_development_refuses_to_start(env: "Production") [< 1 ms]
   Passed MediTwist.IntegrationTests.StartupGuardTests.Sandbox_mode_outside_sandbox_and_development_refuses_to_start(env: "Production") [< 1 ms]
   Passed MediTwist.IntegrationTests.StartupGuardTests.Sandbox_mode_outside_sandbox_and_development_refuses_to_start(env: "Staging") [< 1 ms]
-  Passed MediTwist.IntegrationTests.StartupGuardTests.The_real_host_does_not_start_in_production_with_sandbox_enabled [77 ms]
-  Passed MediTwist.IntegrationTests.EntryProtectionTests.The_sandbox_notice_must_be_accepted [967 ms]
-  Passed MediTwist.IntegrationTests.EntryProtectionTests.Wrong_codes_get_401_and_the_sixth_attempt_in_a_minute_gets_429 [930 ms]
-  Passed MediTwist.IntegrationTests.SandboxFlowTests.Search_returns_illustrative_cards_and_records_usage [208 ms]
-  Passed MediTwist.IntegrationTests.SandboxFlowTests.Configuration_lock_is_explained_and_user_override_ignored [131 ms]
-  Passed MediTwist.IntegrationTests.SandboxFlowTests.Workspaces_are_isolated [268 ms]
-  Passed MediTwist.IntegrationTests.SandboxFlowTests.Api_needs_a_session_and_persona_needs_a_ticket [10 ms]
-  Passed MediTwist.IntegrationTests.SandboxFlowTests.Platform_console_needs_the_platform_role [106 ms]
-  Passed MediTwist.IntegrationTests.SandboxFlowTests.Governance_flow_with_two_person_rule_and_role_views [641 ms]
-  Passed MediTwist.IntegrationTests.SandboxFlowTests.Security_headers_and_noindex_are_sent [12 ms]
-  Passed MediTwist.IntegrationTests.SandboxFlowTests.State_changes_without_antiforgery_token_are_refused [131 ms]
-  Passed MediTwist.IntegrationTests.ResetTests.Reset_creates_a_new_tenant_ends_old_sessions_and_takes_under_two_minutes [22 s]
+  Passed MediTwist.IntegrationTests.StartupGuardTests.The_real_host_does_not_start_in_production_with_sandbox_enabled [9 ms]
 Test Run Successful.
-Total tests: 20
-     Passed: 20
- Total time: 30.2055 Seconds
+Total tests: 21
+     Passed: 21
+ Total time: 30.4555 Seconds

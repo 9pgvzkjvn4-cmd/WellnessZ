@@ -16,6 +16,8 @@ check "GET /health/ready" "$("${C[@]}" -o /dev/null -w '%{http_code}' "$BASE/hea
 H="$("${C[@]}" -D - -o /dev/null "$BASE/")"
 check "CSP header"         "$(grep -ci "^content-security-policy: default-src 'self'" <<<"$H")" 1
 check "X-Robots-Tag"       "$(grep -ci '^x-robots-tag: noindex' <<<"$H")" 1
+check "robots.txt disallows all" "$("${C[@]}" "$BASE/robots.txt" | grep -c '^Disallow: /$')" 1
+check "index.html revalidated" "$(grep -ci '^cache-control: no-cache' <<<"$H")" 1
 HOST="$(sed -E 's#^https?://([^/:]+).*#\1#' <<<"$BASE")"
 if [[ "$HOST" =~ ^(localhost|127\.0\.0\.1)$ ]]; then
   # ASP.NET Core leaves localhost out of HSTS on purpose; integration tests check the header for a real name.
