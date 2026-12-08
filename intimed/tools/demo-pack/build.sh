@@ -11,6 +11,7 @@ for arch in aarch64:AppleSilicon x64:Intel; do
   cp "$JAR" "$P/app/"
   tar xzf "$JRE/jre-mac-$a.tar.gz" -C "$P/runtime"
   cp "$ROOT"/tools/demo-pack/launchers/*.command "$ROOT"/tools/demo-pack/launchers/start-demo.* "$P/"
+  chmod +x "$P"/*.command "$P"/start-demo.sh   # double-clicking a .command without +x fails with "appropriate access privileges"
   cp "$ROOT"/security-test-kit/*.py "$ROOT"/security-test-kit/*.sh "$ROOT"/security-test-kit/README.md "$P/security-test-kit/"
   unzip -o -q "$JAR" "META-INF/sbom/application.cdx.json" -d "$P/security-test-kit/sbom-tmp" && mkdir -p "$P/sbom" && mv "$P/security-test-kit/sbom-tmp/META-INF/sbom/application.cdx.json" "$P/sbom/" && rm -rf "$P/security-test-kit/sbom-tmp"
   pandoc "$ROOT/docs/demo/Demo-Guide.md" -s --metadata title="IntiMed demo guide" -o "$P/docs/IntiMed-Demo-Guide.html"
@@ -18,11 +19,12 @@ for arch in aarch64:AppleSilicon x64:Intel; do
   for d in traceability/Deferred-and-Partial-Backlog traceability/Traceability-Matrix traceability/Increments-and-Capacity security/Security-Architecture integration/Integration-Guide; do
     pandoc "$ROOT/docs/$d.md" -s --metadata title="$(basename "$d" | tr '-' ' ')" -o "$P/docs/$(basename "$d").html"
   done
-  [ -n "$VIDEOS" ] && [ -d "$VIDEOS" ] && mkdir -p "$P/videos" && cp "$VIDEOS"/*.mp4 "$VIDEOS"/*.srt "$P/videos/" 2>/dev/null || true
+  if [ -n "$VIDEOS" ] && [ -d "$VIDEOS" ]; then mkdir -p "$P/videos"; cp "$VIDEOS"/*.mp4 "$VIDEOS"/*.srt "$P/videos/" 2>/dev/null || true; fi
   cat > "$P/README.txt" <<TXT
 IntiMed – Intelligent Medical Device Integration Platform · demo pack (macOS, $label)
 
-1. Right-click "Start IntiMed Demo.command" → Open (first time only), then follow docs/IntiMed-Demo-Guide.html.
+1. Double-click "Start IntiMed Demo.command". The first time macOS blocks it: on macOS 15 or later open
+   System Settings → Privacy & Security and click "Open Anyway"; on macOS 13/14 right-click it → Open. Then follow docs/IntiMed-Demo-Guide.html.
 2. Browser: https://localhost:9443 · personas and password in the guide (synthetic data only).
 3. "Run Security Test Kit.command" verifies the security controls (69 checks).
 4. "Stop IntiMed Demo.command" stops the platform; "Reset Demo Data.command" deletes ~/IntiMed-Demo-Data and the Keychain item.

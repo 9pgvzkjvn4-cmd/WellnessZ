@@ -1,4 +1,4 @@
-# IntiMed (independent product under intimed/) – build, tests, SBOM, driver signature verification, secret scan.
+# IntiMed (independent product under intimed/) – build, tests, SBOM, driver signature verification, secret scan, shell lint.
 name: intimed-ci
 on:
   push: { paths: ["intimed/**", ".github/workflows/intimed-ci.yml"] }
@@ -26,3 +26,18 @@ jobs:
         with: { args: "detect --source intimed --no-banner" }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: intimed-sbom, path: intimed/intimed-platform/target/classes/META-INF/sbom/application.cdx.json }
+  shellcheck:
+    runs-on: ubuntu-24.04
+    defaults: { run: { working-directory: intimed } }
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      - name: ShellCheck – every IntiMed shell script (warnings and errors)
+        run: |
+          shellcheck --version
+          git ls-files -z '*.sh' '*.command' | xargs -0 shellcheck --shell=bash --severity=warning
+      - name: ShellCheck – macOS demo launchers and bootstrap (all findings)
+        run: shellcheck --shell=bash tools/demo-pack/launchers/*.command tools/demo-pack/launchers/start-demo.sh tools/demo-pack/*.sh deploy/macos/bootstrap.sh
+      - name: Launchers and pack scripts are committed executable (double-click needs +x)
+        run: |
+          bad=$(git ls-files -s tools/demo-pack deploy/macos | awk -F'\t' '{ split($1, m, " ") } m[1] != "100755" && $2 ~ /\.(command|sh)$/ { print $2 }')
+          if [ -n "$bad" ]; then echo "not executable in git (git update-index --chmod=+x):"; echo "$bad"; exit 1; fi

@@ -7,8 +7,11 @@ generated for the demo. Nothing leaves your machine.
 ## 1. Start
 
 1. Unzip `IntiMed-2.0-Demo-Pack-macOS-Universal.zip` (Finder double-click). One pack for Apple silicon and Intel Macs.
-2. **Right-click → Open** `Start IntiMed Demo.command` (first time only: macOS asks to confirm an app from the internet).
-   The launcher picks the bundled Java runtime for your Mac (`uname -m`), stores a master key in your login Keychain (service `intimed-demo`),
+2. Double-click `Start IntiMed Demo.command`. The first time, macOS blocks it because it came from the internet:
+   on **macOS 15 Sequoia or later** open *System Settings → Privacy & Security* and click **Open Anyway** (right-click → Open
+   no longer works there); on macOS 13/14 **right-click → Open**. If Terminal asks to access your Downloads or Desktop folder,
+   allow it (or move the pack to your home folder first).
+   The launcher picks the bundled Java runtime for your Mac (Apple silicon or Intel, also under Rosetta), stores a master key in your login Keychain (service `intimed-demo`),
    starts the platform and opens https://localhost:9443. First start takes ~1 minute: it creates the PKI, the demo tenants
    and personas, and **auto-provisions 20 of the 22 template scenarios in the background** (TPL-02 and TPL-18 are left for
    you to provision live).
