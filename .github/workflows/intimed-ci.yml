@@ -19,6 +19,8 @@ jobs:
             dir /repo/intimed --config /repo/.gitleaks.toml --redact --no-banner
       - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
         with: { distribution: temurin, java-version: "21", cache: maven }
+      - name: Fetch the Maven distribution for the wrapper (retried; the download from Maven Central sometimes fails)
+        run: for i in 1 2 3; do ./mvnw -B -q --version && exit 0; echo "retry $i"; sleep 15; done; exit 1
       - name: Build, unit + integration + architecture tests, SBOM
         run: ./mvnw -B verify
       - name: Driver packages valid and signed by a trusted publisher
