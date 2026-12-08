@@ -1,0 +1,33 @@
+# IntiMed (independent product under intimed/) – build, tests, SBOM, driver signature verification, secret scan.
+name: intimed-ci
+on:
+  push: { paths: ["intimed/**", ".github/workflows/intimed-ci.yml"] }
+  pull_request: { paths: ["intimed/**", ".github/workflows/intimed-ci.yml"] }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    defaults: { run: { working-directory: intimed } }
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      - name: Secret scan (gitleaks, IntiMed tree)
+        # same pinned OSS CLI image as ci.yml (no licence key or token needed); runs before the build so only sources are scanned
+        working-directory: .
+        env: { GITLEAKS_IMAGE: "ghcr.io/gitleaks/gitleaks:v8.30.1" }
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" "$GITLEAKS_IMAGE" \
+            dir /repo/intimed --config /repo/.gitleaks.toml --redact --no-banner
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with: { distribution: temurin, java-version: "21", cache: maven }
+      - name: Fetch the Maven distribution for the wrapper (retried; the download from Maven Central sometimes fails)
+        run: for i in 1 2 3; do ./mvnw -B -q --version && exit 0; echo "retry $i"; sleep 15; done; exit 1
+      - name: Build, unit + integration + architecture tests, SBOM
+        run: ./mvnw -B verify
+      - name: Driver packages valid and signed by a trusted publisher
+        run: |
+          for f in intimed-platform/src/main/resources/drivers/*.json; do
+            test -f "$f.sig" || { echo "unsigned driver $f"; exit 1; }
+            java -jar intimed-platform/target/intimed-platform.jar sdk test "$f"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: intimed-sbom, path: intimed/intimed-platform/target/classes/META-INF/sbom/application.cdx.json }
