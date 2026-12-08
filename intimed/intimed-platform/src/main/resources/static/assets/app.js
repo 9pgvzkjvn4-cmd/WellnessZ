@@ -75,8 +75,7 @@ function shell(page, rest) {
   root.append(h('a', { class: 'skip', href: '#main' }, 'Skip to content'), nav, h('div', { class: 'col' }, top, main));
   const pages = { overview, catalogue, configs: configsPage, wizard, runs: runsPage, run: runDetail, fleet: fleetPage, templates: templatesPage, capture: capturePage,
     ops: opsPage, security: securityPage, integration: integrationPage, intelligence: intelligencePage, operations: operations2Page, partners: partnersPage, tenant: tenantPage, quality, demo };
-  const fn = Object.prototype.hasOwnProperty.call(pages, page) ? pages[page] : overview;
-  Promise.resolve(fn(main, rest)).catch(e => { main.append(card('Error', h('p', { class: 'err' }, e.message))); });
+  Promise.resolve((Object.prototype.hasOwnProperty.call(pages, page) ? pages[page] : overview)(main, rest)).catch(e => { main.append(card('Error', h('p', { class: 'err' }, e.message))); });
 }
 
 function loginView() {
