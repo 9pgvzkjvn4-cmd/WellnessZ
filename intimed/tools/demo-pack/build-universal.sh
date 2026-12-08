@@ -20,13 +20,14 @@ for d in Release-Notes-2.0.0-local traceability/Deferred-and-Partial-Backlog tra
   pandoc "$ROOT/docs/$d.md" -s --metadata title="$(basename "$d" | tr '-' ' ')" -o "$P/docs/$(basename "$d").html"
 done
 pandoc "$ROOT/docs/enhancements/IntiMed-2.0-Enhancement-Epics-and-Backlog.md" -s --metadata title="IntiMed 2.0 enhancement epics and backlog" -o "$P/docs/IntiMed-2.0-Enhancement-Epics-and-Backlog.html"
-if [ -n "$VIDEOS" ] && [ -d "$VIDEOS" ]; then mkdir -p "$P/videos" && cp "$VIDEOS"/*.mp4 "$VIDEOS"/*.srt "$P/videos/" 2>/dev/null || true; fi
+if [ -n "$VIDEOS" ] && [ -d "$VIDEOS" ]; then mkdir -p "$P/videos"; cp "$VIDEOS"/*.mp4 "$VIDEOS"/*.srt "$P/videos/" 2>/dev/null || true; fi
 cat > "$P/README.txt" <<TXT
 IntiMed 2.0 – Intelligent Medical Device Integration Platform · comprehensive demo pack (macOS, universal)
 
 Works on Apple silicon and Intel Macs: the launcher picks the bundled Java runtime for your Mac automatically.
 
-1. Right-click "Start IntiMed Demo.command" → Open (first time only), then follow docs/IntiMed-Demo-Guide.html
+1. Double-click "Start IntiMed Demo.command". The first time macOS blocks it: on macOS 15 or later open
+   System Settings → Privacy & Security and click "Open Anyway"; on macOS 13/14 right-click it → Open. Then follow docs/IntiMed-Demo-Guide.html
    (Excel version: docs/IntiMed-Demo-Guide.xlsx). Section 5 covers the IntiMed 2.0 intelligence scenarios.
 2. Browser: https://localhost:9443 · personas and password in the guide (synthetic data only).
 3. "Run Security Test Kit.command" verifies the security controls (69 checks).
