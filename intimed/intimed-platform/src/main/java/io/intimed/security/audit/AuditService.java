@@ -41,6 +41,9 @@ public class AuditService {
 
     public AuditService(JdbcClient jdbc) { this.jdbc = jdbc; }
 
+    /** The SIEM sink file this instance writes to (resolved from the platform home when the service was created). */
+    public Path siemSink() { return siem; }
+
     public synchronized long record(String tenant, String actor, String action, String target, Object detail) {
         String det = detail == null ? null : PhiMasker.mask(detail instanceof String s ? s : Json.write(detail));
         String prev = jdbc.sql("select hash from audit_log order by seq desc limit 1").query(String.class).optional().orElse(GENESIS);

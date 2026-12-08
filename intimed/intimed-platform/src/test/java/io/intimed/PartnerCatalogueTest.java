@@ -386,7 +386,7 @@ class PartnerCatalogueTest {
         assertThatThrownBy(() -> g.explain(P, "How is FEV1 transmitted?", "user:p.reviewer1")).hasMessageContaining("not enabled for this tenant");
         Current.as(tadmin, () -> { g.setTenantEnabled(P, true, "user:p.tadmin"); return null; });
         assertThatThrownBy(() -> g.explain(P, "How is FEV1 transmitted?", "user:p.reviewer1")).hasMessageContaining("azure-openai-key");
-        secrets.put(P, "azure-openai-key", "test-key-0123456789", "user:p.soc");
+        secrets.put(P, "azure-openai-key", "test-key-0123456789", "user:p.soc"); // gitleaks:allow (test-only placeholder)
         // no citations → no model call
         ObjectNode none = g.explain(P, "zzqx wwvy", "user:p.reviewer1");
         assertThat(none.get("status").asString()).isEqualTo("NO_CITATIONS");

@@ -1,5 +1,5 @@
-# IntiMed – Azure infrastructure (Terraform) for Qatar Central (IM-E08-BL-002). Pull requests: fmt + validate + plan
-# (UAT). Manual run: plan + apply for the chosen environment behind the GitHub environment approval.
+# IntiMed – Azure infrastructure (Terraform) for Qatar Central (IM-E08-BL-002). Pull requests: fmt + validate + offline
+# tests, plus plan (UAT) once the Azure variables are set. Manual run: plan + apply for the chosen environment behind the GitHub environment approval.
 name: intimed-azure-infra
 on:
   pull_request: { paths: ["intimed/deploy/azure/terraform/**"] }
@@ -26,8 +26,16 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with: { terraform_version: 1.9.8 }
       - run: terraform fmt -check -recursive
-      - run: terraform init -input=false -backend-config=envs/backend-$ENVNAME.hcl
-      - run: terraform validate
-      - run: terraform plan -input=false -var-file=envs/$ENVNAME.tfvars -var-file=envs/$ENVNAME.local.tfvars -out=tfplan
-      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.apply }}
+      # offline: no Azure credentials or state backend needed
+      - run: terraform init -backend=false -input=false && terraform validate && terraform test
+      # cloud plan only once the repository is wired to Azure (OIDC variables + backend/tfvars files from the Setup Guide)
+      - if: ${{ vars.AZURE_CLIENT_ID == '' }}
+        run: echo "::notice::AZURE_CLIENT_ID is not set – skipping terraform plan (offline fmt, validate and test ran)."
+      - if: ${{ vars.AZURE_CLIENT_ID != '' }}
+        run: terraform init -input=false -reconfigure -backend-config=envs/backend-$ENVNAME.hcl
+      - if: ${{ vars.AZURE_CLIENT_ID != '' }}
+        run: |
+          EXTRA=""; [ -f envs/$ENVNAME.local.tfvars ] && EXTRA="-var-file=envs/$ENVNAME.local.tfvars"
+          terraform plan -input=false -var-file=envs/$ENVNAME.tfvars $EXTRA -out=tfplan
+      - if: ${{ vars.AZURE_CLIENT_ID != '' && github.event_name == 'workflow_dispatch' && inputs.apply }}
         run: terraform apply -input=false tfplan

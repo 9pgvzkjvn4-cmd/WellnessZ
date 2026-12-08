@@ -25,11 +25,17 @@ jobs:
         with: { terraform_version: 1.9.8 }
       - run: terraform fmt -check -recursive
       - run: terraform init -backend=false -input=false && terraform validate && terraform test
-      - uses: google-github-actions/auth@v2
+      # cloud plan only once the repository is wired to GCP (Workload Identity Federation variables from the Setup Guide)
+      - if: ${{ vars.GCP_WIF_PROVIDER == '' }}
+        run: echo "::notice::GCP_WIF_PROVIDER is not set – skipping terraform plan (offline fmt, validate and test ran)."
+      - if: ${{ vars.GCP_WIF_PROVIDER != '' }}
+        uses: google-github-actions/auth@v2
         with: { workload_identity_provider: "${{ vars.GCP_WIF_PROVIDER }}", service_account: "${{ vars.GCP_TERRAFORM_SA }}" }
-      - run: terraform init -input=false -reconfigure -backend-config="bucket=${{ vars.GCP_PROJECT }}-intimed-tfstate" -backend-config="prefix=intimed/$ENVNAME"
-      - run: |
+      - if: ${{ vars.GCP_WIF_PROVIDER != '' }}
+        run: terraform init -input=false -reconfigure -backend-config="bucket=${{ vars.GCP_PROJECT }}-intimed-tfstate" -backend-config="prefix=intimed/$ENVNAME"
+      - if: ${{ vars.GCP_WIF_PROVIDER != '' }}
+        run: |
           EXTRA=""; [ -f envs/$ENVNAME.local.tfvars ] && EXTRA="-var-file=envs/$ENVNAME.local.tfvars"
           terraform plan -input=false -var-file=envs/$ENVNAME.tfvars $EXTRA -out=tfplan
-      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.apply }}
+      - if: ${{ vars.GCP_WIF_PROVIDER != '' && github.event_name == 'workflow_dispatch' && inputs.apply }}
         run: terraform apply -input=false tfplan

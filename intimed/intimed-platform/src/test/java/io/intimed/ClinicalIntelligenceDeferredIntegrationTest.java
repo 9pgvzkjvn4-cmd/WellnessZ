@@ -85,14 +85,8 @@ class ClinicalIntelligenceDeferredIntegrationTest {
     static HttpsServer stub;
     static final AtomicInteger stubCalls = new AtomicInteger();
 
-    static {
-        try {
-            Path home = Files.createTempDirectory("intimed-it21");
-            System.setProperty("intimed.home", home.toString());
-            System.setProperty("spring.datasource.url", "jdbc:h2:file:" + home + "/db/intimed;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;CIPHER=AES");
-            IntiMedApplication.prepareTls();
-        } catch (Exception e) { throw new IllegalStateException(e); }
-    }
+    // shares the cached application context (and so the platform home) with the other integration test classes
+    static { TestHome.init(); }
 
     @Autowired TenantService tenants;
     @Autowired UserService users;
@@ -509,14 +503,7 @@ class ClinicalIntelligenceDeferredIntegrationTest {
         assertThat(manual.get("resolution").asString()).isEqualTo("MANUAL");
         assertThatThrownBy(() -> drift.resolve(D, again.get("id").asString(), "again", null, "user:d21.biomed")).hasMessageContaining("already resolved");
         assertThat(audit.byTarget(D, DriftMonitor.KIND + "/" + id)).extracting(x -> x.get("action")).contains("drift.alert.raised", "drift.alert.ack", "drift.alert.auto-resolved");
-        String siem = Files.readString(Path.of(System.getProperty("intimed.home")).resolve("siem").resolve("audit.jsonl"));
-        if (!siem.contains("drift.alert.ack")) {
-            // the shared Spring context may have been created by another test class with its own intimed.home
-            try (var files = Files.walk(Path.of(System.getProperty("java.io.tmpdir")), 3)) {
-                siem = files.filter(p -> p.endsWith(Path.of("siem", "audit.jsonl"))).map(p -> { try { return Files.readString(p); } catch (Exception e) { return ""; } })
-                        .filter(x -> x.contains("drift.alert.ack")).findFirst().orElse("");
-            }
-        }
+        String siem = Files.readString(audit.siemSink());
         assertThat(siem).contains("drift.alert.ack").contains("drift.alert.auto-resolved").contains("drift.alert.resolve");
     }
 

@@ -10,6 +10,13 @@ jobs:
     defaults: { run: { working-directory: intimed } }
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      - name: Secret scan (gitleaks, IntiMed tree)
+        # same pinned OSS CLI image as ci.yml (no licence key or token needed); runs before the build so only sources are scanned
+        working-directory: .
+        env: { GITLEAKS_IMAGE: "ghcr.io/gitleaks/gitleaks:v8.30.1" }
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" "$GITLEAKS_IMAGE" \
+            dir /repo/intimed --config /repo/.gitleaks.toml --redact --no-banner
       - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
         with: { distribution: temurin, java-version: "21", cache: maven }
       - name: Build, unit + integration + architecture tests, SBOM
@@ -20,9 +27,5 @@ jobs:
             test -f "$f.sig" || { echo "unsigned driver $f"; exit 1; }
             java -jar intimed-platform/target/intimed-platform.jar sdk test "$f"
           done
-      - name: Secret scan (gitleaks)
-        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
-        env: { GITLEAKS_CONFIG: .gitleaks.toml }
-        with: { args: "detect --source intimed --no-banner" }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: intimed-sbom, path: intimed/intimed-platform/target/classes/META-INF/sbom/application.cdx.json }
