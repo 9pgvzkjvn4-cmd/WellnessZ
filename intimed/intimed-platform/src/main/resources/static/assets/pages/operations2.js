@@ -21,8 +21,9 @@ export async function operations2Page(main, [sub]) {
     h('p', { class: 'lead' }, 'Nightly regression of published configurations, shadow-run discrepancy review with four-eyes clinical sign-off, executive reporting, tenant health, privacy-preserving benchmarks, billing exports, branding and trials.'),
     tabs(visible.map(([id, label]) => [id, label]), tab, t => { location.hash = '#/operations/' + t; }));
   const box = h('div'); main.append(box);
-  const views = { regression, shadow, report, health, billing, branding, trials };
-  await (Object.prototype.hasOwnProperty.call(views, tab) ? views[tab] : health)(box);
+  // pick by comparing names, so the tab from the URL never indexes an object
+  const hit = [['regression', regression], ['shadow', shadow], ['report', report], ['health', health], ['billing', billing], ['branding', branding], ['trials', trials]].find(([name]) => name === tab);
+  await (hit ? hit[1] : health)(box);
 }
 
 const pct = v => (v === undefined || v === null ? '—' : v + ' %');

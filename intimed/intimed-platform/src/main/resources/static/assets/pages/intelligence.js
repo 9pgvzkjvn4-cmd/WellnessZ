@@ -14,8 +14,9 @@ export async function intelligencePage(main, [sub]) {
     h('p', { class: 'lead' }, 'See exactly what a device sends, what IntiMed maps it to, and how it is validated and flagged for each healthcare-platform category – with age-, sex- and context-partitioned reference ranges.'),
     tabs(TABS, tab, t => { location.hash = '#/intelligence/' + t; }));
   const box = h('div'); main.append(box);
-  const views = { validate, identify, automap, cohorts, trajectories, ranges, intervals, categories, types, drift };
-  await (Object.prototype.hasOwnProperty.call(views, tab) ? views[tab] : validate)(box);
+  // pick by comparing names, so the tab from the URL never indexes an object
+  const hit = [['validate', validate], ['identify', identify], ['automap', automap], ['cohorts', cohorts], ['trajectories', trajectories], ['ranges', ranges], ['intervals', intervals], ['categories', categories], ['types', types], ['drift', drift]].find(([name]) => name === tab);
+  await (hit ? hit[1] : validate)(box);
 }
 
 const FLAG_KIND = { N: 'ok', L: 'warn', H: 'warn', LL: 'bad', HH: 'bad' };

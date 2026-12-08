@@ -5,8 +5,9 @@ export async function integrationPage(main, [sub]) {
   const tab = sub || 'clients';
   main.append(h('h1', null, 'Interoperability APIs & SDKs'), tabs([['clients', 'API clients (OAuth2)'], ['webhooks', 'Webhooks & events'], ['fhir', 'FHIR explorer'], ['sdk', 'SDK & integration patterns']], tab, t => { location.hash = '#/integration/' + t; }));
   const box = h('div'); main.append(box);
-  const views = { clients, webhooks, fhir, sdk };
-  await (Object.prototype.hasOwnProperty.call(views, tab) ? views[tab] : clients)(box);
+  // pick by comparing names, so the tab from the URL never indexes an object
+  const hit = [['clients', clients], ['webhooks', webhooks], ['fhir', fhir], ['sdk', sdk]].find(([name]) => name === tab);
+  await (hit ? hit[1] : clients)(box);
 }
 
 async function clients(box) {

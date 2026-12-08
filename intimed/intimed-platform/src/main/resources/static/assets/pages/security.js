@@ -7,8 +7,9 @@ export async function securityPage(main, [sub]) {
     tabs([['endpoints', 'Endpoints & PKI'], ['alerts', 'Anomalies & isolation'], ['audit', 'Audit trail'], ['secrets', 'Secrets'], ['posture', 'Vendor posture'], ['controls', 'Controls SC-01…SC-20']], tab, (t) => { location.hash = '#/security/' + t; }));
   const box = h('div');
   main.append(box);
-  const views = { endpoints, alerts, audit, secrets, posture, controls };
-  await (Object.prototype.hasOwnProperty.call(views, tab) ? views[tab] : endpoints)(box);
+  // pick by comparing names, so the tab from the URL never indexes an object
+  const hit = [['endpoints', endpoints], ['alerts', alerts], ['audit', audit], ['secrets', secrets], ['posture', posture], ['controls', controls]].find(([name]) => name === tab);
+  await (hit ? hit[1] : endpoints)(box);
 }
 
 async function endpoints(box) {

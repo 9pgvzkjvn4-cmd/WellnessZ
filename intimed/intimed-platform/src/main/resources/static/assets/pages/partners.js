@@ -23,8 +23,9 @@ export async function partnersPage(main, [sub]) {
     h('p', { class: 'lead' }, 'Vendor self-service submissions with harness evidence and four-eyes certification, partner badges, UDI register feeds with reviewer approval, AI explanations with citations, and the public API description.'),
     tabs(items, tab, t => { location.hash = '#/partners/' + t; }));
   const box = h('div'); main.append(box);
-  const views = { submissions, badges, feeds, ai, api };
-  await (Object.prototype.hasOwnProperty.call(views, tab) ? views[tab] : submissions)(box);
+  // pick by comparing names, so the tab from the URL never indexes an object
+  const hit = [['submissions', submissions], ['badges', badges], ['feeds', feeds], ['ai', ai], ['api', api]].find(([name]) => name === tab);
+  await (hit ? hit[1] : submissions)(box);
 }
 
 // ---------------------------------------------------------------- submissions
