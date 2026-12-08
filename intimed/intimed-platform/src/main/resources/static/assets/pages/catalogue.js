@@ -25,7 +25,7 @@ export async function catalogue(main) {
 }
 
 async function detail(id) {
-  const m = await get('/api/catalogue/models/' + id);
+  const m = await get('/api/catalogue/models/' + encodeURIComponent(id));
   const body = h('div', { class: 'detail' },
     h('p', null, h('b', null, m.manufacturer), ' · ', m.family, ' · settings ', m.settings.join(', ')),
     h('p', { class: 'muted' }, m.use),
@@ -57,7 +57,7 @@ function posture(id) {
   const eol = input({ type: 'date' });
   const vulns = input({ type: 'number', value: 0, min: 0 });
   modal('Vendor posture – ' + id, h('div', { class: 'form' }, field('MDS2 form', mds2), field('SBOM', sbom), field('End of life / support', eol), field('Known exploitable vulnerabilities', vulns)),
-    (close) => [button('Save', async () => { await guard(() => put('/api/catalogue/models/' + id + '/posture', { mds2: mds2.value, sbom: sbom.value, eol: eol.value || null, knownVulnerabilities: +vulns.value }), 'Posture recorded'); close(); })]);
+    (close) => [button('Save', async () => { await guard(() => put('/api/catalogue/models/' + encodeURIComponent(id) + '/posture', { mds2: mds2.value, sbom: sbom.value, eol: eol.value || null, knownVulnerabilities: +vulns.value }), 'Posture recorded'); close(); })]);
 }
 
 function requestModel() {

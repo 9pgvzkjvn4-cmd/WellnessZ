@@ -14,11 +14,11 @@ export async function configsPage(main) {
 }
 
 export async function wizard(main, [id, stepArg]) {
-  let cfg = await get('/api/console/configs/' + id);
+  let cfg = await get('/api/console/configs/' + encodeURIComponent(id));
   let step = +(stepArg || firstOpen(cfg));
   const head = h('div'), body = h('div', { class: 'wiz' });
   main.append(head, body);
-  const reload = async (s) => { cfg = await get('/api/console/configs/' + id); if (s) step = s; render(); };
+  const reload = async (s) => { cfg = await get('/api/console/configs/' + encodeURIComponent(id)); if (s) step = s; render(); };
   async function render() {
     clear(head).append(h('h1', null, cfg.name), h('p', { class: 'muted' }, cfg.modelId + ' · ', cfg.manufacturer, ' ', cfg.model, ' · ', badge(cfg.status), ' stage ', badge(cfg.stage, 'neutral'),
       cfg.blocked ? badge('POLICY BLOCK', 'bad') : null, cfg.retestReason ? badge('RE-TEST: ' + cfg.retestReason, 'warn') : null, ' · hash ', h('code', null, (cfg.hash || '').slice(0, 12))),
@@ -251,6 +251,6 @@ export async function runsPage(main) {
 }
 
 export async function runDetail(main, [id]) {
-  const r = await get('/api/console/runs/' + id);
+  const r = await get('/api/console/runs/' + encodeURIComponent(id));
   main.append(h('h1', null, 'Exchange test ' + id), h('p', null, h('a', { href: '#/wizard/' + r.configId + '/6' }, 'Open configuration ' + r.configId)), runView(r));
 }

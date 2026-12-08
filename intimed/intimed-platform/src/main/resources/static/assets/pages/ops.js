@@ -17,7 +17,7 @@ export async function fleetPage(main) {
 }
 
 async function diagnostics(id) {
-  const d = await get('/api/console/configs/' + id + '/diagnostics');
+  const d = await get('/api/console/configs/' + encodeURIComponent(id) + '/diagnostics');
   modal('Diagnostics (PHI-masked) – ' + id, h('div', null,
     h('h4', null, 'Recent payloads'), table([{ label: 'Received', key: 'receivedAt' }, { label: 'Mode', key: 'mode' }, { label: 'SHA-256', render: p => p.sha256.slice(0, 16) + '…' },
       { label: 'Masked payload', render: p => h('pre', { class: 'code small' }, p.payloadMasked.replace(/\r/g, '\n').slice(0, 600)) },

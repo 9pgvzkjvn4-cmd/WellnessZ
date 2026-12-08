@@ -7,7 +7,8 @@ export async function securityPage(main, [sub]) {
     tabs([['endpoints', 'Endpoints & PKI'], ['alerts', 'Anomalies & isolation'], ['audit', 'Audit trail'], ['secrets', 'Secrets'], ['posture', 'Vendor posture'], ['controls', 'Controls SC-01…SC-20']], tab, (t) => { location.hash = '#/security/' + t; }));
   const box = h('div');
   main.append(box);
-  await ({ endpoints, alerts, audit, secrets, posture, controls }[tab] || endpoints)(box);
+  const views = { endpoints, alerts, audit, secrets, posture, controls };
+  await (Object.prototype.hasOwnProperty.call(views, tab) ? views[tab] : endpoints)(box);
 }
 
 async function endpoints(box) {
