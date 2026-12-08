@@ -61,6 +61,30 @@ function route() {
   shell(page, rest);
 }
 
+/** Page for a route name; a fixed switch, so a name from the URL hash can never select anything else. */
+function pageFor(name) {
+  switch (name) {
+    case 'catalogue': return catalogue;
+    case 'configs': return configsPage;
+    case 'wizard': return wizard;
+    case 'runs': return runsPage;
+    case 'run': return runDetail;
+    case 'fleet': return fleetPage;
+    case 'templates': return templatesPage;
+    case 'capture': return capturePage;
+    case 'ops': return opsPage;
+    case 'security': return securityPage;
+    case 'integration': return integrationPage;
+    case 'intelligence': return intelligencePage;
+    case 'operations': return operations2Page;
+    case 'partners': return partnersPage;
+    case 'tenant': return tenantPage;
+    case 'quality': return quality;
+    case 'demo': return demo;
+    default: return overview;
+  }
+}
+
 function shell(page, rest) {
   const root = clear($('#app'));
   const main = h('main', { id: 'main', class: 'main', tabindex: '-1' });
@@ -73,10 +97,7 @@ function shell(page, rest) {
     h('div', { class: 'who' }, h('span', null, state.me.displayName), h('small', null, state.me.roleLabels.join(' · ')),
       button('Sign out', async () => { await post('/api/auth/logout').catch(() => {}); state.me = null; location.hash = '#/login'; location.reload(); }, 'ghost')));
   root.append(h('a', { class: 'skip', href: '#main' }, 'Skip to content'), nav, h('div', { class: 'col' }, top, main));
-  const pages = new Map(Object.entries({ overview, catalogue, configs: configsPage, wizard, runs: runsPage, run: runDetail, fleet: fleetPage, templates: templatesPage, capture: capturePage,
-    ops: opsPage, security: securityPage, integration: integrationPage, intelligence: intelligencePage, operations: operations2Page, partners: partnersPage, tenant: tenantPage, quality, demo }));
-  // a Map lookup never reaches Object.prototype members such as 'constructor'
-  const fn = pages.get(page) || overview;
+  const fn = pageFor(page);
   Promise.resolve(fn(main, rest)).catch(e => { main.append(card('Error', h('p', { class: 'err' }, e.message))); });
 }
 
