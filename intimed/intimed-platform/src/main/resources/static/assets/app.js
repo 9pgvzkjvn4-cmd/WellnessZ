@@ -73,10 +73,10 @@ function shell(page, rest) {
     h('div', { class: 'who' }, h('span', null, state.me.displayName), h('small', null, state.me.roleLabels.join(' · ')),
       button('Sign out', async () => { await post('/api/auth/logout').catch(() => {}); state.me = null; location.hash = '#/login'; location.reload(); }, 'ghost')));
   root.append(h('a', { class: 'skip', href: '#main' }, 'Skip to content'), nav, h('div', { class: 'col' }, top, main));
-  const pages = { overview, catalogue, configs: configsPage, wizard, runs: runsPage, run: runDetail, fleet: fleetPage, templates: templatesPage, capture: capturePage,
-    ops: opsPage, security: securityPage, integration: integrationPage, intelligence: intelligencePage, operations: operations2Page, partners: partnersPage, tenant: tenantPage, quality, demo };
-  const target = Object.prototype.hasOwnProperty.call(pages, page) ? pages[page] : undefined;
-  const fn = typeof target === 'function' ? target : overview;
+  const pages = new Map(Object.entries({ overview, catalogue, configs: configsPage, wizard, runs: runsPage, run: runDetail, fleet: fleetPage, templates: templatesPage, capture: capturePage,
+    ops: opsPage, security: securityPage, integration: integrationPage, intelligence: intelligencePage, operations: operations2Page, partners: partnersPage, tenant: tenantPage, quality, demo }));
+  // a Map lookup never reaches Object.prototype members such as 'constructor'
+  const fn = pages.get(page) || overview;
   Promise.resolve(fn(main, rest)).catch(e => { main.append(card('Error', h('p', { class: 'err' }, e.message))); });
 }
 
