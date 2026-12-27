@@ -2,7 +2,7 @@
 # IntiMed security test kit – runs every locally applicable script against the running platform and builds the report.
 # Usage: INTIMED_HOME=~/IntiMed-Demo-Data ./run-kit.sh      (demo profile personas; see README for other environments)
 set -u
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 export INTIMED_HOME="${INTIMED_HOME:-$HOME/IntiMed-Demo-Data}"
 rm -rf results; mkdir -p results
 fail=0

@@ -14,7 +14,7 @@ if [ "${CONSOLE_PUBLISH:-false}" = "true" ]; then
   [ -n "${CONSOLE_HOSTNAME:-}" ] || { echo "set CONSOLE_HOSTNAME when CONSOLE_PUBLISH=true" >&2; exit 3; }
   kubectl -n "$NS" get secret intimed-console-tls >/dev/null 2>&1 || { echo "console TLS secret intimed-console-tls missing – set CONSOLE_TLS_CERT/CONSOLE_TLS_KEY (Setup Guide §8)" >&2; exit 3; }
 fi
-cd "$ROOT/deploy/helm"
+cd "$ROOT/deploy/helm" || exit 1
 helm upgrade --install intimed ./intimed -n "$NS" -f "./intimed/values-gcp-$ENV.yaml" -f "./intimed/values-gcp-$ENV.generated.yaml" --wait --timeout 15m
 helm test intimed -n "$NS" --logs
 [ "${CONSOLE_PUBLISH:-false}" = "true" ] && kubectl -n "$NS" get gateway intimed-console -o jsonpath='{.status.addresses[0].value}{"\n"}' | sed 's/^/console address: /' || echo "console not published (phase 1) – use kubectl port-forward"
